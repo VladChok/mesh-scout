@@ -101,11 +101,11 @@ def unpack_bundle(archive: Path, destination: Path) -> tuple[Path, dict]:
     return min(candidates, key=lambda p: (priorities[p.suffix.lower()], len(p.parts), p.name)), metadata
 
 
-def import_model(bpy, input_path: Path) -> None:
+def import_model(bpy, input_path: Path, pack_images=True) -> None:
     suffix = input_path.suffix.lower()
     filepath = str(input_path)
     if suffix in ('.glb', '.gltf'):
-        bpy.ops.import_scene.gltf(filepath=filepath, import_pack_images=True)
+        bpy.ops.import_scene.gltf(filepath=filepath, import_pack_images=pack_images)
     elif suffix == '.fbx':
         bpy.ops.import_scene.fbx(filepath=filepath)
     elif suffix == '.obj':

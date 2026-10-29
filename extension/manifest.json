@@ -3,7 +3,7 @@
   "name": "Mesh Scout вЂ” 3D Asset Catcher",
   "short_name": "Mesh Scout",
   "description": "Р›РѕРєР°Р»СЊРЅС‹Р№ РёРЅСЃРїРµРєС‚РѕСЂ 3D: С„Р°Р№Р»С‹, BLOB, WebGL-Р·Р°С…РІР°С‚ Рё Blender Bridge.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "minimum_chrome_version": "121",
   "action": {
     "default_title": "Mesh Scout вЂў 3D-С„Р°Р№Р»С‹ РЅР° СЃС‚СЂР°РЅРёС†Рµ",

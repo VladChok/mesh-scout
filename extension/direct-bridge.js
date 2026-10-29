@@ -14,8 +14,8 @@ const DirectBridge = (() => {
     }catch(e){if(e instanceof TypeError)throw Error('Blender недоступен. Запусти Blender → N → Mesh Scout → Start Bridge.');throw e;}
   }
   async function fetchAsset(url){
-    if(!/^https?:\/\//.test(url))throw Error('Нужен HTTP(S) источник');
-    const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});
+    url=MeshSourcePolicy.validate(url,running.page,running.origins);
+    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});
     if(!r.ok)throw Error('Источник HTTP '+r.status);
     if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');
     const reader=r.body.getReader(),pieces=[];let size=0;
@@ -24,14 +24,17 @@ const DirectBridge = (() => {
     return new Uint8Array(await new Blob(pieces).arrayBuffer());
   }
   async function packageAsset(item){
-    if(item.format==='GLB')return {blob:item.url,kind:'glb'};
     const main=await fetchAsset(item.url);
-    const entries=[],warnings=[];let total=main.length;
+    item={...item,format:MeshSourcePolicy.sniff(main,item.format)};
+    if(item.format==='GLB')return {blob:new Blob([main]),kind:'glb'};
+    if(item.format==='FBX')throw Error('FBX_DIRECT_HOLD: external paths in arbitrary FBX require isolated local import');
+    const entries=[],warnings=[],rewrites=[];let total=main.length;
+    entries.push({name:'originals/model.source',bytes:main});total+=main.length;
     async function dep(url,name){
       if(entries.length>=145)throw Error('Лимит 150 файлов');
       // Dependencies may be publicly hosted elsewhere, but never include credentials.
       const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');
-      entries.push({name,bytes});return bytes;
+      entries.push({name,bytes});rewrites.push({source_path:new URL(url).pathname,target:name,sha256:new MeshSHA256().update(bytes).hex()});return bytes;
     }
     let plan,root;
     if(item.format==='GLTF'){
@@ -66,6 +69,7 @@ const DirectBridge = (() => {
           continue;
         }
         total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');
+        entries.push({name:'originals/'+MeshPackage.safeSlug(d.target)+'.source',bytes:data});total+=data.length;
         const mtl=MeshPackage.planMtl(data,d.url),missing=[];
         for(const t of mtl.deps){
           try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}
@@ -77,7 +81,7 @@ const DirectBridge = (() => {
       }
     }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');
     entries.unshift({name:root,bytes:plan.bytes});
-    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,
+    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,rewrites,original_root:'originals/model.source',
       source_host:new URL(item.url).hostname,license:'unverified'})});
     const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');
     return {blob,kind:'zip'};
@@ -85,8 +89,8 @@ const DirectBridge = (() => {
   async function upload(blob,kind,host){
     let reader;
     if(typeof blob==='string'){
-      if(!/^https?:\/\//.test(blob))throw Error('Недопустимый URL');
-      const response=await fetch(blob,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});
+      blob=MeshSourcePolicy.validate(blob,running.page,running.origins);
+      const response=await fetch(blob,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});
       if(!response.ok)throw Error('Модель HTTP '+response.status);
       if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');
       reader=response.body.getReader();
@@ -141,12 +145,26 @@ const DirectBridge = (() => {
       if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}
     }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}
   }
-  async function start(tabId,item){
+  async function start(tabId,item,candidates=[]){
     if(running)throw Error('Передача уже выполняется');
     running={controller:new AbortController()};
     try{
       await status({text:'Подключение'});await request('/health');
       const tab=await chrome.tabs.get(tabId);
+      running.page=tab.url;running.origins=(await chrome.storage.local.get('bridgeAllowedOrigins')).bridgeAllowedOrigins||[];
+      // A BIN is associated only when an observed glTF explicitly references its URL.
+      if(item&&['BIN','UNKNOWN'].includes(item.format.toUpperCase())){
+        const bytes=await fetchAsset(item.url);let isGlb=false;
+        try{isGlb=MeshSourcePolicy.sniff(bytes)==='GLB';}catch(e){if(!e.message.startsWith('BIN_NEEDS_GLTF_METADATA'))throw e;}
+        if(isGlb)item={...item,format:'GLB'};
+        else{let match=null;
+          for(const candidate of candidates.filter(x=>x.format.toUpperCase()==='GLTF').slice(0,12)){
+            const bytes=await fetchAsset(candidate.url),doc=JSON.parse(new TextDecoder().decode(bytes));
+            if(doc.asset?.version==='2.0'&&(doc.buffers||[]).some(b=>b.uri&&new URL(b.uri,candidate.url).href===item.url)){match=candidate;break;}
+          }
+          if(!match)throw Error('BIN_NEEDS_GLTF_METADATA: no observed glTF references this buffer');item=match;
+        }
+      }
       let payload;
       if(!item||item.source==='blob'){
         const blob=await captured(tabId,item);

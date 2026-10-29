@@ -1,7 +1,7 @@
 bl_info = {
     'name': 'Mesh Scout Blender Bridge',
     'author': 'Mesh Scout',
-    'version': (0, 5, 0),
+    'version': (0, 6, 0),
     'blender': (4, 0, 0),
     'location': '3D View > Sidebar > Mesh Scout',
     'description': 'Import and convert downloaded Mesh Scout WebGL/3D models locally',
@@ -70,7 +70,7 @@ def _direct_tick():
     before = set(bpy.data.objects)
     collection = None
     try:
-        import_model(bpy, path)
+        import_model(bpy, path, pack_images=bpy.context.scene.mesh_scout_bridge.pack_import_images)
         added = set(bpy.data.objects) - before
         meshes = [o for o in added if o.type == 'MESH']
         if not meshes:
@@ -86,14 +86,35 @@ def _direct_tick():
         warnings = RECEIVER.jobs[jid].get('warnings', [])
         for image in images:
             if len(image.pixels) > 0:
-                if not image.packed_file:
+                if bpy.context.scene.mesh_scout_bridge.pack_import_images and not image.packed_file:
                     image.pack()
             else:
                 warnings.append('Missing image: ' + image.name[:80])
-        stats = dict(meshes=len(meshes), vertices=sum(len(o.data.vertices) for o in meshes),
-                     materials=len(materials), images=len(images), missing_assets=sum('Missing ' in w or 'Unverified sampler' in w or 'Texture unsupported' in w or 'Texture readback' in w for w in warnings), linked_images=sum(i.has_data for i in images),
+        linked = set()
+        for material in materials:
+            if not material.use_nodes:
+                continue
+            reachable = {n for n in material.node_tree.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output}
+            changed = True
+            while changed:
+                before_count = len(reachable)
+                for link in material.node_tree.links:
+                    if link.is_valid and link.to_node in reachable:
+                        reachable.add(link.from_node)
+                changed = len(reachable)!=before_count
+            linked.update(n.image for n in reachable if n.type=='TEX_IMAGE' and n.image and n.image.has_data)
+        for image in images-linked:
+            if image.has_data:
+                warnings.append('Unlinked texture retained: '+image.name[:80])
+        for mesh in meshes:
+            mesh.data.calc_loop_triangles()
+        stats = dict(unlinked_images=len(images-linked), triangles=sum(len(o.data.loop_triangles) for o in meshes), uv_layers=sum(len(o.data.uv_layers) for o in meshes), collection=collection.name, meshes=len(meshes), vertices=sum(len(o.data.vertices) for o in meshes),
+                     materials=len(materials), images=len(images), missing_assets=sum('Missing ' in w or 'Unverified sampler' in w or 'Texture unsupported' in w or 'Texture readback' in w for w in warnings), linked_images=len(linked),
                      uv=sum(bool(o.data.uv_layers) for o in meshes))
-        RECEIVER.jobs[jid] = dict(status='done', warnings=warnings, **stats)
+        RECEIVER.jobs[jid].update(status='done', result='PARTIAL' if warnings else 'PASS', warnings=warnings, **stats)
+        collection['mesh_scout_job_id'] = jid
+        collection['mesh_scout_source_host'] = host
+        collection['mesh_scout_originals'] = RECEIVER.jobs[jid].get('originals_dir','')
         SESSION.direct_report = RECEIVER.jobs[jid].copy()
         LAST_COLLECTION = collection
         SESSION.status = 'Импортировано: ' + json.dumps(stats, ensure_ascii=False)
@@ -106,9 +127,10 @@ def _direct_tick():
             bpy.data.objects.remove(obj, do_unlink=True)
         if collection:
             bpy.data.collections.remove(collection)
-        RECEIVER.jobs[jid] = dict(status='error', error='Importer: ' + str(exc)[:180])
+        RECEIVER.jobs[jid].update(status='error', error='Importer: ' + str(exc)[:180])
         SESSION.status = RECEIVER.jobs[jid]['error']
     finally:
+        RECEIVER.write_receipt(jid)
         RECEIVER.release(jid)
 
 
@@ -125,7 +147,7 @@ class MESHSCOUT_OT_bridge(bpy.types.Operator):
             return {'FINISHED'}
         try:
             pair = json.loads(_credentials().read_text())
-            RECEIVER = Receiver(pair['origin'], pair['token'])
+            RECEIVER = Receiver(pair['origin'], pair['token'], import_root=os.environ.get('MESH_SCOUT_IMPORT_ROOT') or bpy.path.abspath(context.scene.mesh_scout_bridge.originals_dir))
             SESSION.status = 'Bridge: 127.0.0.1:17553 · подключён'
             return {'FINISHED'}
         except OSError as exc:
@@ -290,6 +312,8 @@ def _timer():
 
 
 class MESHSCOUT_Settings(bpy.types.PropertyGroup):
+    originals_dir: StringProperty(name='Originals folder', subtype='DIR_PATH', default=str(Path.home()/'Documents'/'MeshScoutImports'))
+    pack_import_images: BoolProperty(name='Pack external images', default=True)
     extension_id: StringProperty(name="Chrome Extension ID", default="")
     download_dir: StringProperty(name='Папка загрузок', subtype='DIR_PATH',
         default=str(Path.home() / 'Downloads'),
@@ -464,6 +488,8 @@ class MESHSCOUT_PT_sidebar(bpy.types.Panel):
         box = layout.box()
         box.label(text='Direct Bridge: ON' if RECEIVER else 'Direct Bridge: OFF')
         box.prop(settings, 'extension_id')
+        box.prop(settings, 'originals_dir')
+        box.prop(settings, 'pack_import_images')
         box.operator('mesh_scout.pair_extension')
         box.operator('mesh_scout.direct_bridge', text='Stop Bridge' if RECEIVER else 'Start Bridge')
         box.operator('mesh_scout.remove_direct')
