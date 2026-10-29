@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Mesh Scout GPU QA</title>
+<style>body{background:#111720;color:#e7eee9;font:16px system-ui;margin:40px auto;max-width:800px}canvas{background:#233145;border-radius:14px;border:1px solid #597caa}code{color:#9be1bb}</style>
+</head><body>
+<h1>GPU Capture • тестовая сцена Mesh Scout</h1>
+<p>Сцена нарисована <code>WebGL drawElements</code>, без отдельного GLB-файла. Используй <strong>Захват + перезагрузка</strong>, затем <strong>Capture Frame</strong>.</p>
+<canvas width="500" height="360" id="cv"></canvas><p id="state">инициализация...</p>
+<script>
+(() => {
+'use strict';
+const gl=document.getElementById('cv').getContext('webgl2',{preserveDrawingBuffer:true})||document.getElementById('cv').getContext('webgl',{preserveDrawingBuffer:true});
+if(!gl){document.getElementById('state').textContent='WebGL не доступен';return;}
+function shader(type,code){const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+const useGL2=typeof WebGL2RenderingContext!=='undefined' && gl instanceof WebGL2RenderingContext;
+const vertexSource=useGL2?`#version 300 es
+in vec3 a_position; in vec3 a_normal; uniform mat4 modelMatrix; out vec3 vNormal; void main(){vNormal=a_normal;gl_Position=modelMatrix * vec4(a_position,1.0);}` :
+  `attribute vec3 a_position; attribute vec3 a_normal; uniform mat4 modelMatrix; varying vec3 vNormal; void main(){vNormal=a_normal;gl_Position=modelMatrix*vec4(a_position,1.0);}`;
+const fragmentSource=useGL2?`#version 300 es
+precision mediump float; in vec3 vNormal; uniform vec4 diffuse; out vec4 fragColor; void main(){fragColor=vec4(diffuse.rgb*(0.75+0.25*abs(vNormal.z)),1.0);}` :
+  `precision mediump float; varying vec3 vNormal; uniform vec4 diffuse; void main(){gl_FragColor=vec4(diffuse.rgb*(0.75+0.25*abs(vNormal.z)),1.0);}`;
+const vs=shader(gl.VERTEX_SHADER,vertexSource),fs=shader(gl.FRAGMENT_SHADER,fragmentSource);
+const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const positions=new Float32Array([
+ -0.42,-0.42,0.0, 0.42,-0.42,0.0, 0.42,0.42,0.0,-0.42,0.42,0.0,
+ -0.24,-0.24,0.3, 0.24,-0.24,0.3, 0.24,0.24,0.3,-0.24,0.24,0.3]);
+const normals=new Float32Array(Array.from({length:8},()=>[0,0,1]).flat());
+const indices=new Uint16Array([0,1,2,0,2,3,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]);
+function attribute(name,bufferData){const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,bufferData,gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);return buffer;}
+attribute('a_position',positions);attribute('a_normal',normals);
+const elements=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+const locModel=gl.getUniformLocation(program,'modelMatrix'),locDiffuse=gl.getUniformLocation(program,'diffuse');
+let theta=0,draws=0;
+function loop(){
+  theta+=0.01;const c=Math.cos(theta),s=Math.sin(theta);
+  const model=new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]);
+  gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
+  gl.clearColor(0.08,0.11,0.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(locModel,false,model);gl.uniform4fv(locDiffuse,[0.15,0.79,0.62,1]);
+  gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+  draws++;document.getElementById('state').textContent='WebGL активен · drawElements: '+draws;
+  requestAnimationFrame(loop);
+}
+window.__meshScoutDemo={gl,positions,indices,draws:()=>draws};
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

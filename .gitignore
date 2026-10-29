@@ -1,0 +1,8 @@
+__pycache__/
+node_modules/
+qa-work/
+qa-output/
+*.zip
+*.log
+*.blend
+*.fbx

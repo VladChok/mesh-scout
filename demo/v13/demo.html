@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>3D Extractor Bridge test</title>
+<style>body{background:#181720;color:#dad6eb;font:16px system-ui;padding:50px;}a{color:#c4a9fc}canvas{border:1px solid #9877ca;background:#353142}</style>
+<h1>3D Extractor — test scene</h1><p>This page loads a real glTF + raw BIN + PNG.</p>
+<p><a href="textured-triangle.gltf" data-model="textured-triangle.gltf">Test GLTF + BIN + PNG</a> | <a href="textured-triangle.glb">Test GLB with embedded PNG</a></p>
+<canvas id="gl" width="400" height="320"></canvas><p id="status">Loading WebGL demo...</p>
+<script>
+(async()=>{
+const canvas=document.getElementById('gl'); const gl=canvas.getContext('webgl',{antialias:true});
+if(!gl){document.getElementById('status').textContent='WebGL unavailable. The model URLs still work.';return;}
+const source=await (await fetch('textured-triangle.gltf')).json();
+const bin=await (await fetch(source.buffers[0].uri)).arrayBuffer();
+const image=new Image(); image.src=source.images[0].uri; await image.decode();
+const shader=(kind,src)=>{const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);return s;};
+const program=gl.createProgram(); gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec3 pos; attribute vec2 tex; varying vec2 uv; void main(){gl_Position=vec4(pos,1.);uv=tex;}'));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision mediump float; varying vec2 uv; uniform sampler2D albedo; void main(){gl_FragColor=texture2D(albedo,uv);}'));
+gl.linkProgram(program);gl.useProgram(program);
+for(const [key,index,size] of [['pos',0,3],['tex',1,2]]){
+ const view=source.bufferViews[index],data=new Float32Array(bin.slice(view.byteOffset,view.byteOffset+view.byteLength));
+ const buff=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buff);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(program,key);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(loc);
+}
+const view=source.bufferViews[2]; const idx=new Uint16Array(bin.slice(view.byteOffset,view.byteOffset+view.byteLength));
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+gl.viewport(0,0,400,320);gl.clearColor(.14,.11,.18,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,3,gl.UNSIGNED_SHORT,0);
+document.getElementById('status').textContent='Rendered. Open extension Models and click В Blender.';
+})().catch(e=>document.getElementById('status').textContent=e.message);
+</script></html>

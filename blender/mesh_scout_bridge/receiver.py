@@ -1,0 +1,379 @@
+"""Bounded loopback transport. No bpy, URL fetching, or subprocesses here."""
+import hashlib
+import base64
+import hmac
+import json
+import queue
+import re
+import secrets
+import shutil
+import stat
+import struct
+import tempfile
+import threading
+import time
+import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote
+
+LIMIT = 32 * 1024 * 1024
+CHUNK = 256 * 1024
+MAX_FILES = 150
+
+
+def validate_image(data):
+    if data.startswith(b'\x89PNG\r\n\x1a\n') and len(data) >= 24:
+        width, height = struct.unpack('>II', data[16:24])
+    elif data.startswith(b'\xff\xd8'):
+        at = 2
+        width = height = 0
+        while at + 9 < len(data):
+            if data[at] != 255:
+                break
+            marker = data[at+1]
+            if marker == 255:
+                at += 1
+                continue
+            size = struct.unpack('>H', data[at+2:at+4])[0]
+            if marker in (0xc0, 0xc1, 0xc2):
+                height, width = struct.unpack('>HH', data[at+5:at+9])
+                break
+            if size < 2:
+                break
+            at += 2 + size
+    else:
+        raise ValueError('Unsupported image: only PNG/JPEG supported by direct bridge')
+    if not width or not height or width > 4096 or height > 4096 or width * height * 4 > 16 * 1024 * 1024:
+        raise ValueError('Image dimension/memory limit')
+    return width * height * 4
+
+
+def relative(name):
+    if not isinstance(name, str) or not name or len(name) > 200 or '\\' in name or ':' in name:
+        raise ValueError('Unsafe asset path')
+    p = PurePosixPath(unquote(name))
+    if p.is_absolute() or '..' in p.parts or name.endswith('/'):
+        raise ValueError('Unsafe asset path')
+    for part in p.parts:
+        if part.rstrip(' .') != part or re.search(r'[\x00-\x1f<>"|?*]', part) or re.fullmatch(r'(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?', part, re.I):
+            raise ValueError('Unsafe Windows asset path')
+    return p
+
+
+def validate_gltf(doc, base, resources):
+    if not isinstance(doc, dict) or doc.get('asset', {}).get('version') != '2.0':
+        raise ValueError('Invalid glTF 2.0')
+    for field, cap in [('meshes', 320), ('images', 150), ('textures', 150), ('materials', 512), ('buffers', 150), ('nodes', 2000), ('accessors', 10000), ('bufferViews', 10000)]:
+        if len(doc.get(field, [])) > cap:
+            raise ValueError('Too many ' + field)
+    if any(not isinstance(a.get('count'), int) or a['count'] < 0 or a['count'] > 2000000 for a in doc.get('accessors', [])):
+        raise ValueError('Accessor count limit')
+    missing = []
+    image_memory = 0
+    for item in doc.get('buffers', []) + doc.get('images', []):
+        uri = item.get('uri')
+        if uri and uri.startswith('data:'):
+            if ';base64,' not in uri or len(uri) > LIMIT * 1.4:
+                raise ValueError('Unsupported data URI')
+            raw = base64.b64decode(uri.split(',', 1)[1], validate=True)
+            if item in doc.get('images', []):
+                image_memory += validate_image(raw)
+                if image_memory > 64 * 1024 * 1024:
+                    raise ValueError('Decoded image memory budget')
+        if uri and not uri.startswith('data:'):
+            rel = relative(uri)
+            name = str(base / rel)
+            if name not in resources:
+                missing.append(name)
+    # Never allow Blender's importer to fetch external URLs or resolve local paths.
+    if missing:
+        raise ValueError('Missing dependency: ' + missing[0][:100])
+    return image_memory
+
+
+def validate_glb(path):
+    size = path.stat().st_size
+    with path.open('rb') as f:
+        header = f.read(20)
+        if len(header) != 20:
+            raise ValueError('Malformed GLB header')
+        magic, version, length, jsonlen, kind = struct.unpack('<5I', header)
+        if magic != 0x46546C67 or version != 2 or length != size or kind != 0x4E4F534A or jsonlen > min(size - 20, 4 * 1024 * 1024) or jsonlen % 4:
+            raise ValueError('Malformed GLB length/chunk')
+        doc = json.loads(f.read(jsonlen))
+        image_memory = validate_gltf(doc, PurePosixPath('.'), set())
+        remaining = size - 20 - jsonlen
+        if remaining:
+            chunk = f.read(8)
+            if len(chunk) != 8:
+                raise ValueError('Malformed BIN chunk')
+            n, kind = struct.unpack('<2I', chunk)
+            if kind != 0x004E4942 or n != remaining - 8 or n % 4:
+                raise ValueError('Malformed BIN length')
+            bin_at = f.tell()
+            for view in doc.get('bufferViews', []):
+                start, length = view.get('byteOffset', 0), view.get('byteLength', 0)
+                if not isinstance(start, int) or not isinstance(length, int) or min(start, length) < 0 or start + length > n:
+                    raise ValueError('Buffer view outside BIN')
+            for image in doc.get('images', []):
+                if 'bufferView' in image:
+                    view = doc['bufferViews'][image['bufferView']]
+                    if view['byteLength'] > 8 * 1024 * 1024:
+                        raise ValueError('Embedded image size limit')
+                    f.seek(bin_at + view.get('byteOffset', 0))
+                    image_memory += validate_image(f.read(view['byteLength']))
+                    if image_memory > 64 * 1024 * 1024:
+                        raise ValueError('Decoded image memory budget')
+    return doc
+
+
+def validate_payload(path, kind, folder):
+    if kind == 'glb':
+        doc = validate_glb(path)
+        return path, [str(w)[:180] for w in doc.get('extras', {}).get('meshScoutWarnings', [])[:20]]
+    if kind != 'zip':
+        raise ValueError('Unsupported payload')
+    with zipfile.ZipFile(path) as z:
+        infos = z.infolist()
+        if not infos or len(infos) > MAX_FILES:
+            raise ValueError('ZIP file count')
+        total = 0
+        names = set()
+        image_memory = 0
+        for i in infos:
+            name = str(relative(i.orig_filename))
+            if name in names or stat.S_IFMT(i.external_attr >> 16) not in (0, stat.S_IFREG) or i.flag_bits & 1:
+                raise ValueError('ZIP duplicate/link/encrypted file')
+            names.add(name)
+            total += i.file_size
+            if total > LIMIT or i.file_size > LIMIT or i.file_size > max(i.compress_size, 1) * 100:
+                raise ValueError('ZIP expanded size/ratio')
+        if 'mesh-scout-manifest.json' not in names:
+            raise ValueError('Missing manifest')
+        if z.getinfo('mesh-scout-manifest.json').file_size > 65536:
+            raise ValueError('Manifest size')
+        manifest = json.loads(z.read('mesh-scout-manifest.json'))
+        root = str(relative(manifest.get('root_asset')))
+        if root not in names:
+            raise ValueError('Missing root asset')
+        # Inspect before extracting; permit only passive model dependencies.
+        for i in infos:
+            suffix = PurePosixPath(i.filename).suffix.lower()
+            if suffix not in {'.json', '.gltf', '.glb', '.bin', '.obj', '.mtl', '.png', '.jpg', '.jpeg', '.webp'}:
+                raise ValueError('Unsupported bundle entry')
+            data = z.read(i)
+            if suffix == '.gltf':
+                image_memory += validate_gltf(json.loads(data), PurePosixPath(i.filename).parent, names)
+            elif suffix in ('.obj', '.mtl'):
+                for line in data.decode('utf-8').splitlines():
+                    bits = line.strip().split()
+                    if bits and (bits[0].lower() == 'mtllib' or bits[0].lower().startswith('map_') or bits[0].lower() in ('bump', 'disp', 'norm', 'refl')):
+                        # Resolve ../textures from materials, but never outside package.
+                        from posixpath import normpath
+                        raw = bits[-1]
+                        if ':' in raw or '\\' in raw or raw.startswith('/'):
+                            raise ValueError('Unsafe material reference')
+                        ref = normpath(str(PurePosixPath(i.filename).parent / raw))
+                        relative(ref)
+                        if ref not in names:
+                            raise ValueError('Missing material dependency')
+            elif suffix in ('.png', '.jpg', '.jpeg', '.webp'):
+                image_memory += validate_image(data)
+            if image_memory > 64 * 1024 * 1024:
+                raise ValueError('Decoded image memory budget')
+            target = (folder / i.filename).resolve()
+            if not target.is_relative_to(folder.resolve()):
+                raise ValueError('ZIP path escapes destination')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        model = folder / root
+        if model.suffix == '.glb':
+            validate_glb(model)
+        elif model.suffix not in ('.gltf', '.obj'):
+            raise ValueError('Unsupported root asset')
+        return model, [str(w)[:160] for w in manifest.get('warnings', [])[:20]]
+
+
+class Receiver:
+    def __init__(self, origin, token, port=17553):
+        if not re.fullmatch(r'chrome-extension://[a-p]{32}', origin) or len(token) < 32:
+            raise ValueError('Pair the exact Chrome extension ID first')
+        self.origin, self.token = origin, token
+        self.root = Path(tempfile.mkdtemp(prefix='mesh-scout-bridge-'))
+        self.jobs, self.uploads = {}, {}
+        self.queue = queue.Queue(maxsize=5)
+        self.lock = threading.RLock()
+        self.attempts = []
+        owner = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass  # Never log auth headers, payloads or query strings.
+
+            def setup(self):
+                super().setup()
+                self.connection.settimeout(10)
+
+            def reply(self, code, value):
+                raw = json.dumps(value).encode()
+                self.send_response(code)
+                if self.headers.get('Origin') == owner.origin:
+                    self.send_header('Access-Control-Allow-Origin', owner.origin)
+                    self.send_header('Vary', 'Origin')
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(raw)))
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                self.wfile.write(raw)
+
+            def do_OPTIONS(self):
+                if self.headers.get('Origin') != owner.origin:
+                    return self.reply(403, {'error': 'Origin rejected'})
+                self.send_response(204)
+                self.send_header('Access-Control-Allow-Origin', owner.origin)
+                self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT')
+                self.send_header('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Offset')
+                self.end_headers()
+
+            def dispatch(self):
+                now = time.monotonic()
+                owner.attempts = [t for t in owner.attempts if now-t < 60]
+                if self.headers.get('Host') != f'127.0.0.1:{owner.server.server_port}' or self.headers.get('Origin') != owner.origin or not hmac.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + owner.token):
+                    owner.attempts.append(now)
+                    return self.reply(429 if len(owner.attempts) > 30 else 403, {'error': 'Origin/token rejected; pair again'})
+                if len(owner.attempts) > 30:
+                    return self.reply(429, {'error': 'Retry after 60 seconds'})
+                with owner.lock:
+                    owner.expire()
+                    try:
+                        self.route()
+                    except (ValueError, KeyError, TypeError, zipfile.BadZipFile, json.JSONDecodeError) as exc:
+                        if self.path.startswith('/v1/commit/') and self.path.split('/')[-1] in owner.uploads:
+                            jid = self.path.split('/')[-1]
+                            owner.uploads.pop(jid, None)
+                            owner.jobs[jid] = {'status': 'error', 'error': str(exc)[:180]}
+                            owner.release(jid)
+                        self.reply(400, {'error': str(exc)[:180]})
+                    except Exception:
+                        self.reply(500, {'error': 'Receiver failed'})
+
+            def body(self, limit):
+                if self.headers.get('Transfer-Encoding'):
+                    raise ValueError('Transfer-Encoding unsupported')
+                n = int(self.headers.get('Content-Length', '-1'))
+                if n < 0 or n > limit:
+                    raise ValueError('Payload too large or missing length')
+                data = self.rfile.read(n)
+                if len(data) != n:
+                    raise ValueError('Truncated request')
+                return data
+
+            def route(self):
+                parts = self.path.split('/')
+                if self.command == 'POST' and self.path == '/v1/health':
+                    return self.reply(200, {'version': '0.5.0', 'running': True})
+                if len(parts) != 4 or not re.fullmatch('[a-f0-9-]{36}', parts[3]):
+                    raise ValueError('Invalid endpoint/job ID')
+                group, jid = parts[2:]
+                if group == 'jobs' and self.command == 'POST':
+                    return self.reply(200, owner.jobs[jid])
+                if group == 'cancel' and self.command == 'POST':
+                    if jid not in owner.jobs or owner.jobs[jid]['status'] not in ('receiving', 'queued'):
+                        raise ValueError('Job is not cancellable')
+                    if owner.jobs.get(jid, {}).get('status') == 'importing':
+                        raise ValueError('Import already started')
+                    owner.jobs[jid] = {'status': 'cancelled'}
+                    upload = owner.uploads.pop(jid, None)
+                    if upload:
+                        shutil.rmtree(upload['folder'], ignore_errors=True)
+                    owner.release(jid)
+                    return self.reply(200, owner.jobs[jid])
+                if group == 'uploads' and self.command == 'POST':
+                    if jid in owner.jobs or len(owner.jobs) >= 200 or sum(j['status'] in ('receiving', 'queued', 'importing') for j in owner.jobs.values()) >= 5:
+                        raise ValueError('Repeated job ID or session/queue limit')
+                    meta = json.loads(self.body(2048))
+                    if meta.get('kind') not in ('glb', 'zip') or not re.fullmatch(r'[a-zA-Z0-9._-]{1,100}', meta.get('source_host', '')):
+                        raise ValueError('Invalid source metadata')
+                    folder = owner.root / jid
+                    folder.mkdir()
+                    path = folder / ('payload.' + meta['kind'])
+                    path.touch()
+                    owner.uploads[jid] = {'path': path, 'folder': folder, 'size': 0, 'time': time.monotonic(),
+                                          'kind': meta['kind'], 'source_host': meta['source_host']}
+                    owner.jobs[jid] = {'status': 'receiving'}
+                    return self.reply(201, {'job_id': jid})
+                upload = owner.uploads[jid]
+                if group == 'uploads' and self.command == 'PUT':
+                    data = self.body(CHUNK)
+                    if int(self.headers.get('X-Offset', '-1')) != upload['size'] or upload['size'] + len(data) > LIMIT:
+                        raise ValueError('Offset or payload size limit')
+                    with upload['path'].open('ab') as f:
+                        f.write(data)
+                    upload['size'] += len(data)
+                    return self.reply(200, {'received': upload['size']})
+                if group == 'commit' and self.command == 'POST':
+                    if owner.jobs[jid]['status'] != 'receiving' or owner.queue.full():
+                        raise ValueError('Repeated commit or full queue')
+                    check = json.loads(self.body(256))
+                    with upload['path'].open('rb') as source:
+                        digest = hashlib.file_digest(source, 'sha256').hexdigest()
+                    if check.get('sha256') != digest:
+                        raise ValueError('Checksum mismatch')
+                    model, warnings = validate_payload(upload['path'], upload['kind'], upload['folder'] / 'assets')
+                    owner.jobs[jid] = {'status': 'queued', 'warnings': warnings}
+                    owner.queue.put_nowait((jid, model, upload['source_host']))
+                    del owner.uploads[jid]
+                    return self.reply(202, {'job_id': jid})
+                raise ValueError('Unsupported endpoint')
+
+            do_GET = dispatch
+            do_POST = dispatch
+            do_PUT = dispatch
+
+        class Server(ThreadingHTTPServer):
+            daemon_threads = True
+            block_on_close = False
+            slots = threading.BoundedSemaphore(8)
+
+            def process_request(self, request, address):
+                if not self.slots.acquire(blocking=False):
+                    self.shutdown_request(request)
+                    return
+                try:
+                    super().process_request(request, address)
+                except Exception:
+                    self.slots.release()
+                    raise
+
+            def process_request_thread(self, request, address):
+                try:
+                    super().process_request_thread(request, address)
+                finally:
+                    self.slots.release()
+
+        try:
+            self.server = Server(('127.0.0.1', port), Handler)
+        except Exception:
+            shutil.rmtree(self.root, ignore_errors=True)
+            raise
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def expire(self):
+        for jid, up in list(self.uploads.items()):
+            if time.monotonic() - up['time'] > 120:
+                self.uploads.pop(jid)
+                self.jobs[jid] = {'status': 'error', 'error': 'Upload timed out'}
+                shutil.rmtree(up['folder'], ignore_errors=True)
+
+    def release(self, jid):
+        if re.fullmatch('[a-f0-9-]{36}', jid):
+            shutil.rmtree(self.root / jid, ignore_errors=True)
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+        with self.lock:
+            shutil.rmtree(self.root, ignore_errors=True)

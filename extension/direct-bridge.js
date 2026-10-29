@@ -1,0 +1,177 @@
+/* Extension service worker only. Website messages cannot start these jobs. */
+const DirectBridge = (() => {
+  const LIMIT=32*1024*1024, CHUNK=256*1024, BASE='http://127.0.0.1:17553/v1';
+  let running=null;
+  const pending=new Map();
+  async function status(value){await chrome.storage.session.set({directStatus:value});}
+  async function request(path,options={}){
+    const {bridgeToken}=await chrome.storage.local.get('bridgeToken');
+    if(!bridgeToken)throw Error('Blender не подключён. Запусти Blender → N → Mesh Scout → Pair Extension → Start Bridge.');
+    try {
+      const r=await fetch(BASE+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
+        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});
+      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;
+    }catch(e){if(e instanceof TypeError)throw Error('Blender недоступен. Запусти Blender → N → Mesh Scout → Start Bridge.');throw e;}
+  }
+  async function fetchAsset(url){
+    if(!/^https?:\/\//.test(url))throw Error('Нужен HTTP(S) источник');
+    const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});
+    if(!r.ok)throw Error('Источник HTTP '+r.status);
+    if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');
+    const reader=r.body.getReader(),pieces=[];let size=0;
+    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;
+      if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}
+    return new Uint8Array(await new Blob(pieces).arrayBuffer());
+  }
+  async function packageAsset(item){
+    if(item.format==='GLB')return {blob:item.url,kind:'glb'};
+    const main=await fetchAsset(item.url);
+    const entries=[],warnings=[];let total=main.length;
+    async function dep(url,name){
+      if(entries.length>=145)throw Error('Лимит 150 файлов');
+      // Dependencies may be publicly hosted elsewhere, but never include credentials.
+      const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');
+      entries.push({name,bytes});return bytes;
+    }
+    let plan,root;
+    if(item.format==='GLTF'){
+      plan=MeshPackage.planGltf(main,item.url);root='scene.gltf';
+      const document=JSON.parse(new TextDecoder().decode(plan.bytes)),missing=new Set();
+      const imagePaths=new Set((document.images||[]).map(i=>i.uri));
+      for(const d of plan.deps){
+        try{await dep(d.url,d.target);}catch(e){
+          if(!imagePaths.has(d.target)||/лимит|MiB|150/i.test(e.message))throw e;
+          missing.add(d.target);warnings.push('Missing texture: '+d.target);
+        }
+      }
+      if(missing.size){
+        const imageMap=new Map(),textureMap=new Map();
+        document.images=(document.images||[]).filter((image,i)=>{if(missing.has(image.uri))return false;imageMap.set(i,imageMap.size);return true;});
+        document.textures=(document.textures||[]).filter((texture,i)=>{if(texture.source!==undefined&&!imageMap.has(texture.source))return false;textureMap.set(i,textureMap.size);if(texture.source!==undefined)texture.source=imageMap.get(texture.source);return true;});
+        for(const material of document.materials||[]){
+          for(const owner of [material,material.pbrMetallicRoughness||{}])for(const key of ['baseColorTexture','metallicRoughnessTexture','normalTexture','occlusionTexture','emissiveTexture']){
+            if(owner[key]){const index=textureMap.get(owner[key].index);if(index===undefined)delete owner[key];else owner[key].index=index;}
+          }
+        }
+        plan.bytes=new TextEncoder().encode(JSON.stringify(document));
+      }
+    }else if(item.format==='OBJ'){
+      plan=MeshPackage.planObj(main,item.url);root='scene.obj';
+      for(const d of plan.deps){
+        let data;
+        try{data=await fetchAsset(d.url);}catch(e){
+          if(/лимит|MiB/i.test(e.message))throw e;
+          warnings.push('Missing material: '+d.target);
+          plan.bytes=new TextEncoder().encode(new TextDecoder().decode(plan.bytes).split('\n').filter(line=>line.trim()!=='mtllib '+d.target).join('\n'));
+          continue;
+        }
+        total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');
+        const mtl=MeshPackage.planMtl(data,d.url),missing=[];
+        for(const t of mtl.deps){
+          try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}
+          catch(e){if(/лимит|MiB|150/i.test(e.message))throw e;missing.push('../'+t.target);warnings.push('Missing texture: '+t.target);}
+        }
+        let text=new TextDecoder().decode(mtl.bytes).split('\n').filter(line=>!missing.some(path=>line.trim().endsWith(path))).join('\n');
+        text=text.replaceAll('../textures/','../textures/'+MeshPackage.safeSlug(d.target)+'_');
+        entries.push({name:d.target,text});
+      }
+    }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');
+    entries.unshift({name:root,bytes:plan.bytes});
+    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,
+      source_host:new URL(item.url).hostname,license:'unverified'})});
+    const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');
+    return {blob,kind:'zip'};
+  }
+  async function upload(blob,kind,host){
+    let reader;
+    if(typeof blob==='string'){
+      if(!/^https?:\/\//.test(blob))throw Error('Недопустимый URL');
+      const response=await fetch(blob,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});
+      if(!response.ok)throw Error('Модель HTTP '+response.status);
+      if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');
+      reader=response.body.getReader();
+    }else{
+      if(blob.size>LIMIT)throw Error('Лимит передачи 32 MiB');
+      reader=blob.stream().getReader();
+    }
+    const id=crypto.randomUUID();running.id=id;
+    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});
+    await status({text:'Отправка'});
+    const hash=new MeshSHA256();let offset=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();if(done)break;
+        for(let at=0;at<value.length;at+=CHUNK){
+          const bytes=value.subarray(at,at+CHUNK);
+          if(offset+bytes.length>LIMIT)throw Error('Лимит передачи 32 MiB');
+          hash.update(bytes);
+          await request('/uploads/'+id,{method:'PUT',headers:{'X-Offset':String(offset)},body:bytes});
+          offset+=bytes.length;
+        }
+      }
+    }finally{await reader.cancel().catch(()=>{});}
+    const digest=hash.hex();
+    await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});
+    for(let i=0;i<120;i++){
+      const receipt=await request('/jobs/'+id);
+      if(receipt.status==='done'){
+        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;
+      }
+      if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');
+      await new Promise(r=>setTimeout(r,500));
+    }
+    throw Error('Импорт не завершён за 60 секунд. Проверь Blender.');
+  }
+  async function captured(tabId,item){
+    const rid=crypto.randomUUID();
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи Захват + перезагрузка; подвигай сцену.'));},12000);
+      pending.set(rid,{tabId,frame:item?.frameId??0,next:0,size:0,parts:[],resolve,reject,timer});
+      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});
+    });
+  }
+  function chunk(message,sender){
+    const p=pending.get(message.rid);
+    if(!p||sender.tab?.id!==p.tabId||sender.frameId!==p.frame)return;
+    try{
+      if(message.error)throw Error(String(message.error).slice(0,180));
+      if(message.index!==p.next++||typeof message.data!=='string'||message.data.length>CHUNK*1.34)throw Error('Invalid chunk');
+      const data=Uint8Array.from(atob(message.data),c=>c.charCodeAt(0));p.size+=data.length;
+      if(p.size>LIMIT)throw Error('GPU/BLOB больше 32 MiB');p.parts.push(data);
+      if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}
+    }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}
+  }
+  async function start(tabId,item){
+    if(running)throw Error('Передача уже выполняется');
+    running={controller:new AbortController()};
+    try{
+      await status({text:'Подключение'});await request('/health');
+      const tab=await chrome.tabs.get(tabId);
+      let payload;
+      if(!item||item.source==='blob'){
+        const blob=await captured(tabId,item);
+        if(item?.format==='GLTF'){
+          const bytes=new Uint8Array(await blob.arrayBuffer());
+          const plan=MeshPackage.planGltf(bytes,item.url);
+          if(plan.deps.length)throw Error('BLOB GLTF: внешние зависимости недоступны; выбери сетевой GLTF.');
+          payload={kind:'zip',blob:MeshZip.makeZip([{name:'scene.gltf',bytes},{name:'mesh-scout-manifest.json',text:JSON.stringify({root_asset:'scene.gltf',warnings:[]})}])};
+        }else payload={blob,kind:'glb'};
+      }
+      else payload=await packageAsset(item);
+      return await upload(payload.blob,payload.kind,new URL(tab.url).hostname);
+    }catch(e){await status({text:String(e.message||e),error:true});throw e;}
+    finally{running=null;}
+  }
+  async function cancel(){
+    if(!running)return;
+    const current=running,id=current.id;current.controller.abort();
+    for(const [rid,p] of pending){clearTimeout(p.timer);p.reject(Error('Отменено'));pending.delete(rid);}
+    current.controller=new AbortController();
+    if(id){
+      try{await request('/cancel/'+id,{method:'POST'});}
+      catch(e){await status({text:'Отмена не подтверждена. Импорт мог уже начаться; проверь Blender.',error:true});return;}
+    }
+    await status({text:'Отменено'});
+  }
+  return {start,cancel,chunk,request,busy:()=>!!running};
+})();

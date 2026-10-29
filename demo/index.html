@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Mesh Scout v0.2 Demo</title>
+<style>body{font:16px system-ui;background:#111b24;color:#dcebe7;max-width:700px;margin:100px auto}a{color:#78efb4}button{padding:12px;border:0;border-radius:6px;background:#78efb4;color:#15221b}</style>
+</head><body><h1>Mesh Scout v0.2 — demo</h1><p>Тестовый сайт с собственными моделями (маленький треугольник GLB, GLTF, BIN и текстура). Можно нажать «Захват + перезагрузка».</p>
+<p><a href="/sample-triangle.glb">Модель GLB</a> | <a href="/sample-scene.gltf">Модель GLTF</a> | <a href="/sample-triangle.obj">OBJ</a></p><button id="load">Сделать запросы к файлам</button><p id="result">Ожидание</p>
+<script>
+async function run(){let found=[];for(const url of ['/sample-triangle.glb','/sample-scene.gltf','/mesh.bin','/textures/albedo.png','/sample-triangle.obj','/api/assets/geometry?src=model']){try{const r=await fetch(url);found.push(`${url}: ${r.status}`);}catch(e){found.push(`${url}: ошибка ${e.message}`)}}document.querySelector('#result').textContent=found.join(' | ');const raw=await (await fetch('/sample-triangle.glb')).arrayBuffer();const blob=URL.createObjectURL(new Blob([raw],{type:'model/gltf-binary'}));window.testBlobURL=blob;}
+addEventListener('DOMContentLoaded',run);document.querySelector('#load').addEventListener('click',run);
+</script></body></html>

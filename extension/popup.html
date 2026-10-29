@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesh Scout</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <div class="mark" aria-hidden="true"><span>⬡</span></div>
+      <div class="head-copy"><div class="eyebrow">LOCAL 3D SCOUT / v0.5</div><h1>Mesh Scout<span class="period">.</span></h1></div>
+      <div id="dot" class="status-dot" title="Ожидание"></div>
+    </header>
+    <section class="domain-row">
+      <span class="label">АКТИВНАЯ ВКЛАДКА</span>
+      <strong id="domain" class="domain">не определена</strong>
+      <span id="capture-status" class="state-badge">STOPPED</span>
+    </section>
+
+    <section class="bridge-panel">
+      <button id="direct-send" class="main-button">⬢ ОТПРАВИТЬ В BLENDER</button>
+      <select id="direct-model" class="filter" aria-label="Модель для Blender"><option value="">Текущая WebGL-сцена (весь кадр)</option></select>
+      <div id="direct-status" role="status">Blender не подключён</div>
+      <details><summary>Подключить Blender один раз</summary>
+        <p>ID расширения: <code id="extension-id"></code></p>
+        <p>Blender → N → Mesh Scout: вставь ID, Pair Extension. Вставь скопированный код ниже и нажми Start Bridge в Blender.</p>
+        <input id="pair-token" type="password" class="filter" placeholder="Код сопряжения" autocomplete="off">
+        <div class="small-actions"><button id="pair-save" class="secondary">Сохранить код</button></div>
+      </details>
+      <div class="small-actions"><button id="direct-cancel" class="secondary">Отменить передачу</button></div>
+      <p class="help">Локально · Лицензия не проверена · WebGL экспериментальный</p>
+    </section>
+    <section class="capture-actions">
+      <button id="start" class="main-button">◉ Захват + перезагрузка</button>
+      <div class="small-actions">
+        <button id="scan" class="secondary">⌕ Найти в HTML</button>
+        <button id="stop" class="secondary">■ Стоп</button>
+        <button id="clear" class="quiet" title="Очистить список">↺</button>
+      </div>
+      <p class="help">Захват HTTP-запросов и BLOB-моделей включается вручную. Для перехвата созданных JS-файлов нужна перезагрузка страницы.</p>
+    </section>
+
+    <section class="gpu-panel" aria-label="WebGL GPU Capture">
+      <div class="gpu-head"><span class="gpu-glyph">⬡</span><div><strong>WebGL GPU Capture</strong><span>DRAW CALL → GEOMETRY → GLB</span></div><span class="gpu-chip">v0.5</span></div>
+      <button id="gpu" class="gpu-button" disabled>◈ CAPTURE FRAME → GLB</button>
+      <div id="gpu-summary" class="gpu-summary" role="status">Включи захват и дождись перезагрузки 3D-страницы.</div>
+      <p class="gpu-hint">Сохраняет геометрию, UV, normals, vertex colors и некоторые матрицы. Без исходного рига, анимации и большинства GPU-текстур. Для статичной сцены подвигай камеру.</p>
+    </section>
+
+    <section class="bridge-panel" aria-label="Blender Bridge">
+      <div class="bridge-head"><span class="bridge-symbol">⬢</span><div><strong>Blender Bridge</strong><small>CAPTURE → IMPORT → .BLEND / FBX / OBJ / GLB</small></div><span class="bridge-version">NEW</span></div>
+      <p>Резервный режим: Blender может следить за загрузками и отдельно конвертировать файлы в фоне.</p>
+      <div class="bridge-buttons"><button id="bridge-addon" class="bridge-primary">⬇ Получить аддон</button><button id="bridge-guide" class="bridge-guide">Как включить ↗</button></div>
+      <div class="bridge-hint">Без облака и API. Аддон устанавливается в Blender вручную.</div>
+    </section>
+
+    <section class="stats" aria-label="Статистика">
+      <div><span id="models-num" class="big-number">0</span><span class="mini-label">3D МОДЕЛИ</span></div>
+      <div><span id="resources-num" class="big-number">0</span><span class="mini-label">ЗАВИСИМОСТИ</span></div>
+      <div><span id="format-num" class="big-number">0</span><span class="mini-label">ЗАПРОСЫ</span></div>
+    </section>
+
+    <section class="assets-section">
+      <div class="section-heading"><h2>Найденные файлы</h2><button id="export" class="text-button" title="Сохранить JSON с источниками">⇩ INDEX.JSON</button></div>
+      <div class="tabs" role="tablist" aria-label="Категория файлов">
+        <button id="tab-models" class="tab active" role="tab" aria-selected="true">Модели</button>
+        <button id="tab-resources" class="tab" role="tab" aria-selected="false">Ресурсы</button>
+        <button id="tab-requests" class="tab" role="tab" aria-selected="false">Network</button>
+      </div>
+      <input id="query" class="filter" type="search" placeholder="⌕ Имя, формат, адрес..." aria-label="Фильтр файлов">
+      <label id="candidates-wrap" class="candidate-switch"><input id="candidates" type="checkbox" checked> Показывать только вероятные 3D-запросы</label>
+      <div id="items" class="items" aria-live="polite"><p class="empty">Пока пусто. Включи захват и открой 3D-страницу.</p></div>
+      <button id="download-all" class="download-all" disabled>⇩ Скачать все модели (до 30)</button>
+    </section>
+
+    <section class="tip"><span class="tip-icon">✦</span><p><strong>Сложная сцена, skinned-персонаж или PBR-текстуры?</strong> Для продвинутого GPU-захвата есть <a href="https://int3re.github.io/WebGLRipper/ru/" target="_blank" rel="noopener noreferrer">WebGL Ripper ↗</a>. GPU Capture остаётся экспериментальным.</p></section>
+    <footer><span>Локально · Blender Bridge</span><span>Проверяй лицензии моделей</span></footer>
+    <output id="toast" class="toast" role="status" aria-live="polite"></output>
+  </main>
+  <script src="detector.js"></script>
+  <script src="popup.js"></script>
+  <script src="direct-popup.js"></script>
+</body>
+</html>
