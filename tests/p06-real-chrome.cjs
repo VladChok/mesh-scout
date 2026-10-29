@@ -101,5 +101,3 @@ const ROOT=path.resolve(__dirname,'..');process.chdir(ROOT);fs.mkdirSync('qa-wor
  await page.waitForTimeout(1500);
  await browser.close();
 })().catch(e=>{console.error(e);process.exitCode=1});
-
-

@@ -173,4 +173,3 @@ def uv_screenshot():
 
 
 bpy.app.timers.register(record, first_interval=1.0)
-
