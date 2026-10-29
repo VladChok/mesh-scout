@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checked_persistent_files": 57,
+  "chrome_cases": 19,
+  "extractor_cases": 3,
+  "fbx": {
+    "meshes": 10,
+    "vertices": 17089,
+    "uv_layers": 4
+  },
+  "pbr": {
+    "images": 5,
+    "linked_images": 4,
+    "uv_layers": 4,
+    "warnings": [
+      "Unlinked texture retained: 005_ao.png"
+    ]
+  }
+}

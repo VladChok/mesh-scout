@@ -2,16 +2,19 @@
 const bridgeStatusText = document.getElementById('bridge-status');
 const bridgeTokenInput = document.getElementById('bridge-token');
 document.getElementById('bridge-extension-id').textContent = 'Extension ID: ' + chrome.runtime.id;
-chrome.storage.local.get(['bridgeToken'], (prefs) => {
+chrome.storage.local.get(['bridgeToken','bridgeAllowedOrigins'], (prefs) => {
   if (prefs.bridgeToken) bridgeTokenInput.value = prefs.bridgeToken;
+  document.getElementById('bridge-origins').value=(prefs.bridgeAllowedOrigins||[]).join(', ');
 });
 document.getElementById('bridge-save').addEventListener('click', () => {
   const token = bridgeTokenInput.value.trim();
   if (token.length < 32) {bridgeStatusText.textContent='Ключ слишком короткий. Скопируй ключ из Blender.';return;}
-  chrome.storage.local.set({bridgeToken:token}, () => {bridgeStatusText.textContent='Ключ сохранён локально. Нажми «Проверить связь».';});
+  const bridgeAllowedOrigins=document.getElementById('bridge-origins').value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(bridgeAllowedOrigins.length>8||bridgeAllowedOrigins.some(x=>{try{return new URL(x).origin!==x||!x.startsWith('https://');}catch{return true;}})){bridgeStatusText.textContent='Нужны точные HTTPS origins, максимум 8';return;}
+  chrome.storage.local.set({bridgeToken:token,bridgeAllowedOrigins}, () => {bridgeStatusText.textContent='Ключ сохранён локально. Нажми «Проверить связь».';});
 });
 document.getElementById('bridge-check').addEventListener('click', () => {
-  bridgeStatusText.textContent='Проверка 127.0.0.1:17554…';
+  bridgeStatusText.textContent='Проверка 127.0.0.1:17553…';
   chrome.runtime.sendMessage({action:'bridgeStatus'}, (r) => {
     bridgeStatusText.textContent = r?.success ? '🟢 Blender Bridge подключён. ' + (r.info?.message||'') : '🔴 ' + (r?.error || chrome.runtime.lastError?.message || 'Нет соединения');
   });
@@ -23,8 +26,8 @@ function sendToBlender(btn, model) {
   chrome.runtime.sendMessage({action:'sendToBlender',tabId:currentTabId,url:model.url}, (r) => {
     if (r?.success) {
       const i=r.result;
-      bridgeStatusText.textContent=`🟢 Blender: ${i.meshes||0} мешей, ${i.images||0} изображений, ${i.materials||0} материалов. ${i.warnings?.join(' · ')||''}`;
-      btn.textContent='✓ Импортировано';
+      bridgeStatusText.textContent=`${i.warnings?.length?'🟡 PARTIAL':'🟢 PASS'} Blender: ${i.meshes||0} мешей, ${i.images||0} изображений, ${i.materials||0} материалов. ${i.warnings?.join(' · ')||''}`;
+      btn.textContent=i.warnings?.length?'⚠ Частично':'✓ Импортировано';
     } else {
       bridgeStatusText.textContent='🔴 '+(r?.error||chrome.runtime.lastError?.message||'Неизвестная ошибка');
       btn.textContent='Ошибка импорта';
@@ -41,7 +44,7 @@ let expandedRequestIds = new Set();
 
 chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   if (tabs[0]) {
-    currentTabId = tabs[0].id;
+    currentTabId = Number(new URLSearchParams(location.search).get('tab')) || tabs[0].id;
     refresh();
   }
 });

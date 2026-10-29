@@ -1,3 +1,13 @@
+# P06 protocol update
+
+Both frontends use mesh-scout/v1 on 127.0.0.1:17553. POST health/jobs is intentional: Chrome service-worker GET requests do not reliably include Origin. Authorization remains exact Origin plus Bearer token, including for status. Windows binds the port exclusively.
+
+Validated uploads are copied to the owner-selected originals folder before main-thread import. Temporary staging is cleaned; originals and final receipt.json persist. File hashes, original text documents and URI rewrites are retained. The receipt includes job_id, payload_sha256, result PASS/PARTIAL, triangles, uv_layers, images, linked_images, unlinked_images and warnings. See docs/P06_SETUP.md for policy and limits.
+
+## Historical P05 protocol details
+
+The text below describes the inherited transport. Where its temporary-file lifetime differs, the P06 rules above apply.
+
 # Mesh Scout Bridge v1 / implementation 0.5.0
 
 All receiver endpoints bind exclusively to `127.0.0.1:17553`. Start is opt-in in the running Blender process. There is no cloud service and no Blender-side URL fetching. Installation does not start a listener.

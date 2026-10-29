@@ -1,4 +1,4 @@
-importScripts('bridge-core.js');
+importScripts('bridge-core.js','source-policy.js','package-core.js','zip-store.js','sha256.js','direct-bridge.js');
 // 3D Model Extractor — background service worker
 // Detects 3D models across formats and exposes a full network inspector per tab.
 
@@ -397,7 +397,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
   if (request.action === 'bridgeStatus' || request.action === 'sendToBlender') {
     // Only the extension UI may request a local import, never a content script or website.
-    if (sender.tab || (sender.url && !sender.url.startsWith(chrome.runtime.getURL('')))) {
+    if (sender.id !== chrome.runtime.id || !sender.url?.startsWith(chrome.runtime.getURL(''))) {
       sendResponse({success:false,error:'Only the extension UI can send models to Blender.'});
       return true;
     }
@@ -405,18 +405,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       const stored = await chrome.storage.local.get(['bridgeToken']);
       const token = stored.bridgeToken || '';
       if (request.action === 'bridgeStatus') {
-        const info = await ExtractorBridge.bridgeFetch('/health',token);
+        const info = await DirectBridge.request('/health');
         sendResponse({success:true,info});
         return;
       }
       const models = tabModels.get(tabId) || [];
       let model = models.find(m => m.url === request.url);
       if (!model) throw new Error('Этой модели нет в списке текущей вкладки.');
-      if (model.format === 'bin' || model.format === 'unknown') {
-        const sibling = findSiblingGltf(tabId,model.url);
-        if (sibling) model = {url:sibling,format:'gltf'};
-      }
-      const result = await ExtractorBridge.transferToBlender(model,token);
+      const candidates=models.map(m=>({...m,format:m.format.toUpperCase()}));
+      const result=await DirectBridge.start(tabId,{...model,format:model.format.toUpperCase()},candidates);
       sendResponse({success:true,result});
     })().catch(error=>sendResponse({success:false,error:String(error.message||error)}));
     return true;

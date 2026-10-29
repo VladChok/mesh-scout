@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-require('../extension/bridge-core.js');
+require('../extractor-extension/bridge-core.js');
 const bridge=globalThis.ExtractorBridge;
 const enc=new TextEncoder();
 const json=u=>enc.encode(JSON.stringify(u));
@@ -61,32 +61,8 @@ test('OBJ + MTL + PNG links preserved and texture bytes exact',async()=>{
  assert.match(mtl,/map_Kd asset_002.png/);
  assert.deepEqual(Buffer.from(got.files.find(f=>f.path.endsWith('.png')).bytes),png);
 });
-test('bridge requires 32+ char key',async()=>{
- await assert.rejects(()=>bridge.bridgeFetch('/health','abc'),/ключ/);
-});
 test('source fetches never include credentials',async()=>{
  const got=await bridge.collectModel({url:'https://example.test/mesh.gltf',format:'gltf'},sourceFetcher);
  assert.ok(got.files.length>0);
 });
-test('bridge upload protocol uses raw octet stream',async()=>{
- const glb=glbBytes();let count=0;const staged=[];
- const server=async(url,opts)=>{
-  if(url.endsWith('/jobs') && opts.method==='POST') {
-   const manifest=JSON.parse(opts.body);
-   assert.equal(manifest.files.length,1);
-   assert.equal(manifest.files[0].sha256.length,64);
-  }
-  if(url.includes('/files/')) {staged.push(Buffer.from(opts.body)); assert.equal(opts.headers['Content-Type'],'application/octet-stream');}
-  if(url.endsWith('/jobs/') && opts.method==='GET') throw new Error('wrong URL');
-  if(opts.method==='GET' && url.includes('/jobs/')) return {ok:true,status:200,text:async()=>JSON.stringify({status:'imported',meshes:1,images:1,materials:1})};
-  count++;
-  return {ok:true,status:200,text:async()=>JSON.stringify({ok:true})};
- };
- const bundle=await bridge.collectModel({url:'https://example.test/a.glb',format:'glb'},async (url)=>fakeResponse(url,glb));
- // transferToBlender uses the same fetcher for source and bridge calls
- const dual=async(url,opts)=> url.startsWith('http://127.0.0.1')?server(url,opts):fakeResponse(url,glb);
- const receipt=await bridge.transferToBlender({url:'https://example.test/a.glb',format:'glb'},'b'.repeat(64),dual);
- assert.equal(receipt.meshes,1);
- assert.deepEqual(staged,[glb]);
- assert.equal(count,3);
-});
+test('obsolete v1.3 transfer cannot start a second protocol',async()=>{await assert.rejects(()=>bridge.transferToBlender(),/DirectBridge/);});

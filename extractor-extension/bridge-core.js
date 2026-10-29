@@ -6,7 +6,7 @@
   'use strict';
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
-  const ENDPOINT = 'http://127.0.0.1:17554/v1';
+  const ENDPOINT = 'http://127.0.0.1:17553/v1';
   const MAX_FILE = 192 * 1024 * 1024;
   const MAX_TOTAL = 384 * 1024 * 1024;
   const MAX_ASSETS = 80;
@@ -24,7 +24,7 @@
   }
   function sniff(bytes, suggestion='') {
     if (bytes.length >= 4 && decoder.decode(bytes.subarray(0,4)) === 'glTF') return 'glb';
-    if (decoder.decode(bytes.subarray(0, 19)) === 'Kaydara FBX Binary') return 'fbx';
+    if (decoder.decode(bytes.subarray(0, 17)) === 'Kaydara FBX Binary') return 'fbx';
     if (decoder.decode(bytes.subarray(0, 7)) === 'BLENDER') return 'blend';
     if (bytes.length >= 8 && bytes[0] === 0x50 && bytes[1] === 0x4b) return suggestion === 'usdz' ? 'usdz' : 'zip';
     if (bytes.length && [123, 32, 10, 13, 9].includes(bytes[0])) {
@@ -44,7 +44,7 @@
   async function fetchBytes(url, fetcher=fetch) {
     validateUrl(url);
     // Explicitly never transmit browser cookies or authorization headers.
-    const response = await fetcher(url, {credentials:'omit', redirect:'follow', cache:'no-store'});
+    const response = await fetcher(url, {credentials:'omit', redirect:'error', cache:'no-store'});
     if (!response.ok) fail('Не удалось получить ' + new URL(url).pathname.slice(-70) + ': HTTP ' + response.status);
     if (!response.url || !['http:', 'https:'].includes(new URL(response.url).protocol)) fail('Небезопасный редирект ресурса.');
     const length = Number(response.headers?.get?.('content-length') || 0);
@@ -183,45 +183,8 @@
     const digest=await crypto.subtle.digest('SHA-256',bytes);
     return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
   }
-  async function bridgeFetch(path,token,options={}, fetcher=fetch) {
-    if (!token || token.length < 32) fail('Введи секретный ключ из Blender Bridge.');
-    const headers={'X-Bridge-Token':token,...options.headers};
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),120000);
-    let r;
-    try {r=await fetcher(ENDPOINT+path,{...options,headers,signal:controller.signal,credentials:'omit',cache:'no-store'});}
-    catch(e) {fail('Blender Bridge недоступен (127.0.0.1:17554): '+e.message);}
-    finally {clearTimeout(timeout);}
-    const text=await r.text();
-    let data={}; try {data=JSON.parse(text);} catch {data={error:text.slice(0,100)};}
-    if (!r.ok) fail(data.error||('Bridge HTTP '+r.status));
-    return data;
-  }
-  async function transferToBlender(model, token, fetcher=fetch, report=()=>{}) {
-    report('Поиск исходных файлов...');
-    const pkg=await collectModel(model,fetcher);
-    const origin=new URL(model.url).hostname;
-    const desc=[];
-    for (const file of pkg.files) desc.push({path:file.path,size:file.bytes.byteLength,sha256:await hashHex(file.bytes)});
-    const id=crypto.randomUUID();
-    const data={job_id:id,main_path:pkg.mainPath,format:pkg.format,source_host:origin,files:desc};
-    report(`Найдено ${pkg.files.length} файл(ов). Передача без перекодирования...`);
-    await bridgeFetch('/jobs',token,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)},fetcher);
-    for(let i=0;i<pkg.files.length;i++) {
-      await bridgeFetch('/jobs/'+id+'/files/'+i,token,
-        {method:'PUT',headers:{'Content-Type':'application/octet-stream'},body:pkg.files[i].bytes},fetcher);
-      report('Передано '+(i+1)+'/'+pkg.files.length+' файлов');
-    }
-    await bridgeFetch('/jobs/'+id+'/commit',token,{method:'POST'},fetcher);
-    report('Blender импортирует сцену...');
-    for(let i=0;i<50;i++) {
-      await new Promise(resolve=>setTimeout(resolve,400));
-      const state=await bridgeFetch('/jobs/'+id,token,{method:'GET'},fetcher);
-      if(state.status==='imported') return {...state,format:pkg.format,textureSources:pkg.reportedTextures,warnings:[...pkg.warnings,...(state.warnings||[])]};
-      if(state.status==='failed') fail(state.error||'Blender не смог импортировать файл.');
-    }
-    fail('Blender обрабатывает импорт дольше 20 секунд. Проверь вкладку Bridge.');
-  }
+  async function bridgeFetch() { throw Error('Use the canonical DirectBridge API with paired extension storage'); }
+  async function transferToBlender() { throw Error('Use DirectBridge.start(tabId, selectedModel, observedModels)'); }
   scope.ExtractorBridge={collectModel,packGltf,packObj,sniff,hashHex,bridgeFetch,transferToBlender,
     ENDPOINT,MAX_FILE,MAX_TOTAL};
 })(typeof self!=='undefined'?self:globalThis);

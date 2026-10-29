@@ -3,6 +3,7 @@
   'use strict';
 
   const EXTENSIONS = [
+    'bin',
     'glb', 'gltf', 'm3f', '3mf', 'fbx', 'obj', 'usdz', 'usdc', 'usd',
     'stl', 'ply', 'dae', '3ds', 'blend', 'x3d', 'vrml'
   ];

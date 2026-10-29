@@ -1,22 +1,12 @@
-# Mesh Scout v0.5 · Отправить в Blender
+# Mesh Scout × 3D Extractor · P06
 
-Одна кнопка передаёт выбранный GLB, GLTF + BIN/изображения, OBJ + MTL/изображения, BLOB GLB или экспериментальный WebGL-кадр в уже запущенный Blender. Прямая передача не использует Downloads. При нескольких моделях требуется выбор; отсутствие текстур отмечается явно.
+Two Chrome interfaces, one opt-in Blender bridge. Select a network model and click **В Blender** to import its original geometry, UVs, materials and supported textures into the open scene. There is no STL/3MF intermediary and no source-image recompression.
 
-Установка и обновление: [UPGRADE.md](UPGRADE.md). Chrome: загрузить папку `extension` как распакованное расширение. Blender: Install from Disk → `mesh_scout_blender_bridge_addon.zip`. Затем один раз Pair по ID расширения и нажать Start Bridge в Blender. После этого используется «⬢ ОТПРАВИТЬ В BLENDER».
+- `extension/`: Mesh Scout, network/BLOB capture and experimental WebGL GPU capture.
+- `extractor-extension/`: Extractor Models/Network interface and retained manual exports.
+- `blender/mesh_scout_bridge/`: the only shipped receiver, `127.0.0.1:17553/v1`.
+- [Setup and limits](docs/P06_SETUP.md), [verified report](P06_REPORT.md), [protocol](BRIDGE_PROTOCOL.md), [licenses](THIRD_PARTY.md).
 
-Аддон выключает listener по умолчанию при запуске/повторном включении. Он слушает только 127.0.0.1:17553, требует секрет и точный origin расширения. Все импорты идут через таймер главного потока Blender, в отдельные коллекции. Рабочий .blend не сохраняется автоматически. Протокол и ограничения: [BRIDGE_PROTOCOL.md](BRIDGE_PROTOCOL.md).
+Build installable ZIPs with `python tools/package_release.py`. Run `node --test tests/*.test.cjs` and `python -m unittest discover -s tests -p "test_*.py" -v`. Python and Node tests require no Blender installation. Fixture generation additionally uses Pillow; headed browser QA uses Playwright, installed Chrome, and Blender.
 
-Сохранены прежние захват/перезагрузка, Models / Resources / Network, BLOB, ручной CAPTURE FRAME → GLB, ZIP + файлы, Downloads watcher и CLI-конвертер. Описание резервных режимов находится в [README-v0.4.md](README-v0.4.md).
-
-Проверено в Windows, Chrome 155.0.8059.85 и Blender 5.2.3 LTS: сетевые GLB/GLTF/OBJ, BLOB GLB, WebGL1/WebGL2, RGBA8 PNG → UV → материал Blender. Отчёт и доказательства находятся рядом с этой папкой: `P05_REPORT.md`, `P05_TEST_ARTIFACTS/`. Это поддержка проверенных сценариев; извлечение с произвольных сайтов не гарантируется.
-
-Прямая передача ограничена 32 MiB, 150 файлами и PNG/JPEG. WebGL восстанавливает доступные draw calls, UV и распознаваемые матрицы. Шейдерное освещение, WebGPU, анимация, риги, инстансы, неизвестные и сжатые GPU-текстуры не восстанавливаются. Отсутствующие сетевые изображения дают частичный импорт; отсутствие BIN — ошибку. Лицензия исходной модели не проверяется.
-
-Тесты из этой папки:
-
-```powershell
-node --test tests/*.test.cjs
-python -X utf8 -m unittest discover -s tests -p "test_*.py" -v
-```
-
-30 JS и 19 Python тестов. Исправлены Windows-проверка исходных ZIP-путей и среда unit-тестов для новых MV3-модулей. Интеграция дополнительно проверяется настоящими Chrome и Blender, а не fake-bpy. Для повторения см. `tests/P05_REAL_QA.md`.
+The previous source baseline is preserved on `baseline/p05-v13`; P06 is developed on `codex/one-click-blender-p06-20261030`. No automatic merge. User models, pairing credentials, browser profiles, original downloads and local `.blend` proofs are excluded from Git.

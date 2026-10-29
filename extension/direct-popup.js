@@ -2,16 +2,19 @@
 (() => {
   const $=id=>document.getElementById(id);let tabId,signature='';
   $('extension-id').textContent=chrome.runtime.id;
+  chrome.storage.local.get('bridgeAllowedOrigins').then(s=>$('allowed-origins').value=(s.bridgeAllowedOrigins||[]).join(', '));
   $('pair-save').onclick=async()=>{
     const token=$('pair-token').value.trim();
     if(token.length<32){$('direct-status').textContent='Неверный код';return;}
-    await chrome.storage.local.set({bridgeToken:token});$('pair-token').value='';
+    const bridgeAllowedOrigins=$('allowed-origins').value.split(',').map(x=>x.trim()).filter(Boolean);
+    if(bridgeAllowedOrigins.length>8||bridgeAllowedOrigins.some(x=>{try{return new URL(x).origin!==x||!x.startsWith('https://');}catch{return true;}})){$('direct-status').textContent='Нужны точные HTTPS origins, максимум 8';return;}
+    await chrome.storage.local.set({bridgeToken:token,bridgeAllowedOrigins});$('pair-token').value='';
     $('direct-status').textContent='Код сохранён. Нажми Start Bridge в Blender.';
   };
   async function refresh(){
     if(!tabId)return;
     const res=await chrome.runtime.sendMessage({type:'GET_STATE',tabId});
-    const items=(res.result?.models||[]).filter(x=>['GLB','GLTF','OBJ'].includes(x.format));
+    const items=[...(res.result?.models||[]),...(res.result?.resources||[])].filter(x=>['GLB','GLTF','OBJ','BIN','FBX'].includes(x.format));
     const sig=items.map(x=>x.url).join('|');
     if(sig!==signature){signature=sig;const sel=$('direct-model'),previous=sel.value;
       sel.replaceChildren(new Option('Текущая WebGL-сцена (весь кадр)',''));

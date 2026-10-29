@@ -1,6 +1,6 @@
 /* Mesh Scout v0.3: opt-in per-tab request inspector, model catalog and blob bridge. */
 importScripts('detector.js');
-importScripts('package-core.js','zip-store.js','sha256.js','direct-bridge.js');
+importScripts('source-policy.js','package-core.js','zip-store.js','sha256.js','direct-bridge.js');
 const MAX_PER_ROLE = 200;
 const MAX_REQUESTS = 350;
 const TAB_PREFIX = 'mesh_scout_tab_';
@@ -202,10 +202,10 @@ async function handleMessage(message) {
     case 'DIRECT_SEND': {
       if(DirectBridge.busy())throw Error('Передача уже выполняется');
       const state=stateCache.get(tabId);
-      const item=message.url ? state?.models.find(m=>m.url===message.url) : null;
+      const item=message.url ? [...(state?.models||[]),...(state?.resources||[])].find(m=>m.url===message.url) : null;
       if(!message.url&&!state?.enabled)throw Error('Включи «Захват + перезагрузка» для WebGL-сцены.');
       if(message.url&&!item)throw Error('Выбранная модель исчезла; обнови список');
-      void DirectBridge.start(tabId,item).catch(()=>{});
+      void DirectBridge.start(tabId,item,state?.models||[]).catch(()=>{});
       return {started:true};
     }
     case 'DIRECT_CANCEL': await DirectBridge.cancel(); return {cancelled:true};

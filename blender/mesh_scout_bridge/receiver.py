@@ -6,6 +6,7 @@ import json
 import queue
 import re
 import secrets
+import socket
 import shutil
 import stat
 import struct
@@ -52,7 +53,10 @@ def validate_image(data):
 def relative(name):
     if not isinstance(name, str) or not name or len(name) > 200 or '\\' in name or ':' in name:
         raise ValueError('Unsafe asset path')
-    p = PurePosixPath(unquote(name))
+    name = unquote(name)
+    if ':' in name or '\\' in name:
+        raise ValueError('Unsafe encoded path')
+    p = PurePosixPath(name)
     if p.is_absolute() or '..' in p.parts or name.endswith('/'):
         raise ValueError('Unsafe asset path')
     for part in p.parts:
@@ -67,6 +71,37 @@ def validate_gltf(doc, base, resources):
     for field, cap in [('meshes', 320), ('images', 150), ('textures', 150), ('materials', 512), ('buffers', 150), ('nodes', 2000), ('accessors', 10000), ('bufferViews', 10000)]:
         if len(doc.get(field, [])) > cap:
             raise ValueError('Too many ' + field)
+    unsupported = {'KHR_draco_mesh_compression', 'EXT_meshopt_compression', 'KHR_texture_basisu'}
+    used = set(doc.get('extensionsUsed', [])) | set(doc.get('extensionsRequired', []))
+    for extension in unsupported:
+        if extension in used or ('"' + extension + '"') in json.dumps(doc):
+            raise ValueError('HOLD: unsupported/unverified codec ' + extension)
+    for view in doc.get('bufferViews', []):
+        index = view.get('buffer')
+        if not isinstance(index, int) or index < 0 or index >= len(doc.get('buffers', [])):
+            raise ValueError('Invalid buffer index')
+        start, length = view.get('byteOffset', 0), view.get('byteLength')
+        if not isinstance(start, int) or not isinstance(length, int) or start < 0 or length < 1 or start + length > doc['buffers'][index].get('byteLength', 0):
+            raise ValueError('Buffer view outside declared buffer')
+    for accessor in doc.get('accessors', []):
+        if 'bufferView' not in accessor:
+            continue  # Sparse/zero-initialized accessors are delegated to Blender.
+        index = accessor['bufferView']
+        if not isinstance(index, int) or index < 0 or index >= len(doc.get('bufferViews', [])):
+            raise ValueError('Invalid accessor bufferView')
+        component = {5120:1,5121:1,5122:2,5123:2,5125:4,5126:4}.get(accessor.get('componentType'))
+        dims = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT2':4,'MAT3':9,'MAT4':16}.get(accessor.get('type'))
+        if not component or not dims:
+            raise ValueError('Invalid accessor layout')
+        element = component * dims
+        if accessor['type'] in ('MAT2','MAT3'):
+            columns = 2 if accessor['type']=='MAT2' else 3
+            element = ((component*columns+3)//4)*4*columns
+        view = doc['bufferViews'][index]
+        offset, count = accessor.get('byteOffset',0), accessor.get('count',0)
+        stride = view.get('byteStride',element)
+        if not all(isinstance(x,int) for x in (offset,count,stride)) or offset<0 or count<0 or stride<element or offset + max(0,count-1)*stride + (element if count else 0)>view['byteLength']:
+            raise ValueError('Accessor outside bufferView')
     if any(not isinstance(a.get('count'), int) or a['count'] < 0 or a['count'] > 2000000 for a in doc.get('accessors', [])):
         raise ValueError('Accessor count limit')
     missing = []
@@ -77,6 +112,8 @@ def validate_gltf(doc, base, resources):
             if ';base64,' not in uri or len(uri) > LIMIT * 1.4:
                 raise ValueError('Unsupported data URI')
             raw = base64.b64decode(uri.split(',', 1)[1], validate=True)
+            if item in doc.get('buffers', []) and len(raw)<item.get('byteLength',0):
+                raise ValueError('Truncated data URI buffer')
             if item in doc.get('images', []):
                 image_memory += validate_image(raw)
                 if image_memory > 64 * 1024 * 1024:
@@ -111,6 +148,9 @@ def validate_glb(path):
             n, kind = struct.unpack('<2I', chunk)
             if kind != 0x004E4942 or n != remaining - 8 or n % 4:
                 raise ValueError('Malformed BIN length')
+            declared = doc.get('buffers',[{}])[0].get('byteLength',0)
+            if not isinstance(declared,int) or not declared<=n<=declared+3:
+                raise ValueError('BIN size differs from glTF metadata')
             bin_at = f.tell()
             for view in doc.get('bufferViews', []):
                 start, length = view.get('byteOffset', 0), view.get('byteLength', 0)
@@ -140,12 +180,14 @@ def validate_payload(path, kind, folder):
             raise ValueError('ZIP file count')
         total = 0
         names = set()
+        folded_names = set()
         image_memory = 0
         for i in infos:
             name = str(relative(i.orig_filename))
-            if name in names or stat.S_IFMT(i.external_attr >> 16) not in (0, stat.S_IFREG) or i.flag_bits & 1:
+            if name.casefold() in folded_names or stat.S_IFMT(i.external_attr >> 16) not in (0, stat.S_IFREG) or i.flag_bits & 1:
                 raise ValueError('ZIP duplicate/link/encrypted file')
             names.add(name)
+            folded_names.add(name.casefold())
             total += i.file_size
             if total > LIMIT or i.file_size > LIMIT or i.file_size > max(i.compress_size, 1) * 100:
                 raise ValueError('ZIP expanded size/ratio')
@@ -160,11 +202,17 @@ def validate_payload(path, kind, folder):
         # Inspect before extracting; permit only passive model dependencies.
         for i in infos:
             suffix = PurePosixPath(i.filename).suffix.lower()
-            if suffix not in {'.json', '.gltf', '.glb', '.bin', '.obj', '.mtl', '.png', '.jpg', '.jpeg', '.webp'}:
+            if suffix not in {'.json', '.gltf', '.glb', '.bin', '.obj', '.mtl', '.png', '.jpg', '.jpeg', '.webp', '.source'}:
                 raise ValueError('Unsupported bundle entry')
             data = z.read(i)
             if suffix == '.gltf':
-                image_memory += validate_gltf(json.loads(data), PurePosixPath(i.filename).parent, names)
+                doc = json.loads(data)
+                base = PurePosixPath(i.filename).parent
+                image_memory += validate_gltf(doc, base, names)
+                for buffer in doc.get('buffers',[]):
+                    uri = buffer.get('uri','')
+                    if uri and not uri.startswith('data:') and z.getinfo(str(base/relative(uri))).file_size<buffer.get('byteLength',0):
+                        raise ValueError('Truncated BIN dependency')
             elif suffix in ('.obj', '.mtl'):
                 for line in data.decode('utf-8').splitlines():
                     bits = line.strip().split()
@@ -196,11 +244,12 @@ def validate_payload(path, kind, folder):
 
 
 class Receiver:
-    def __init__(self, origin, token, port=17553):
+    def __init__(self, origin, token, port=17553, import_root=None):
         if not re.fullmatch(r'chrome-extension://[a-p]{32}', origin) or len(token) < 32:
             raise ValueError('Pair the exact Chrome extension ID first')
         self.origin, self.token = origin, token
         self.root = Path(tempfile.mkdtemp(prefix='mesh-scout-bridge-'))
+        self.import_root = Path(import_root).expanduser().resolve() if import_root else None
         self.jobs, self.uploads = {}, {}
         self.queue = queue.Queue(maxsize=5)
         self.lock = threading.RLock()
@@ -272,7 +321,7 @@ class Receiver:
             def route(self):
                 parts = self.path.split('/')
                 if self.command == 'POST' and self.path == '/v1/health':
-                    return self.reply(200, {'version': '0.5.0', 'running': True})
+                    return self.reply(200, {'version': '0.6.0', 'running': True, 'protocol': 'mesh-scout/v1'})
                 if len(parts) != 4 or not re.fullmatch('[a-f0-9-]{36}', parts[3]):
                     raise ValueError('Invalid endpoint/job ID')
                 group, jid = parts[2:]
@@ -321,7 +370,10 @@ class Receiver:
                     if check.get('sha256') != digest:
                         raise ValueError('Checksum mismatch')
                     model, warnings = validate_payload(upload['path'], upload['kind'], upload['folder'] / 'assets')
-                    owner.jobs[jid] = {'status': 'queued', 'warnings': warnings}
+                    saved = owner.preserve(jid, model, digest, upload['source_host'])
+                    if saved:
+                        model = Path(saved['model_path'])
+                    owner.jobs[jid] = {'status': 'queued', 'job_id': jid, 'warnings': warnings, 'payload_sha256': digest, **saved}
                     owner.queue.put_nowait((jid, model, upload['source_host']))
                     del owner.uploads[jid]
                     return self.reply(202, {'job_id': jid})
@@ -332,9 +384,15 @@ class Receiver:
             do_PUT = dispatch
 
         class Server(ThreadingHTTPServer):
+            allow_reuse_address = False
             daemon_threads = True
             block_on_close = False
             slots = threading.BoundedSemaphore(8)
+
+            def server_bind(self):
+                if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                    self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                super().server_bind()
 
             def process_request(self, request, address):
                 if not self.slots.acquire(blocking=False):
@@ -359,6 +417,35 @@ class Receiver:
             raise
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
+
+    def preserve(self, jid, model, digest, host):
+        if self.import_root is None:
+            return {}
+        root = self.import_root
+        root.mkdir(parents=True, exist_ok=True)
+        if sum(p.stat().st_size for p in root.rglob('*') if p.is_file()) > 2*1024**3 or shutil.disk_usage(root).free < 100*1024**2:
+            raise ValueError('Local originals storage budget/free space limit')
+        source = (self.root / jid).resolve()
+        target = (root / jid).resolve()
+        if not source.is_relative_to(self.root.resolve()) or not target.is_relative_to(root) or target.exists():
+            raise ValueError('Invalid originals destination')
+        relative_model = model.resolve().relative_to(source)
+        shutil.copytree(source, target)
+        files = []
+        for path in sorted(target.rglob('*')):
+            if path.is_file():
+                with path.open('rb') as f:
+                    files.append(dict(path=path.relative_to(target).as_posix(), size=path.stat().st_size,
+                                      sha256=hashlib.file_digest(f, 'sha256').hexdigest()))
+        return dict(originals_dir=str(target), model_path=str(target/relative_model),
+                    source_host=host, files=files)
+
+    def write_receipt(self, jid):
+        receipt = self.jobs[jid]
+        if self.import_root and receipt.get('originals_dir'):
+            folder = Path(receipt['originals_dir']).resolve()
+            if folder.is_relative_to(self.import_root):
+                (folder/'receipt.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2), encoding='utf-8')
 
     def expire(self):
         for jid, up in list(self.uploads.items()):
