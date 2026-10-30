@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Mesh Scout вЂ” 3D Asset Catcher",
+  "name": "Mesh Scout · 3D Asset Catcher",
   "short_name": "Mesh Scout",
-  "description": "Р›РѕРєР°Р»СЊРЅС‹Р№ РёРЅСЃРїРµРєС‚РѕСЂ 3D: С„Р°Р№Р»С‹, BLOB, WebGL-Р·Р°С…РІР°С‚ Рё Blender Bridge.",
-  "version": "0.6.0",
+  "description": "Локальный инспектор 3D, BLOB и WebGL. Движки Basic GPU / WebGL Ripper, прямая передача в Blender.",
+  "version": "0.7.0",
   "minimum_chrome_version": "121",
   "action": {
-    "default_title": "Mesh Scout вЂў 3D-С„Р°Р№Р»С‹ РЅР° СЃС‚СЂР°РЅРёС†Рµ",
+    "default_title": "Mesh Scout · 3D-модели на странице",
     "default_popup": "popup.html"
   },
   "background": {
