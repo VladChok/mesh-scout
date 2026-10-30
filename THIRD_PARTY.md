@@ -7,3 +7,11 @@ The inherited manual converter includes Google Draco wrapper/WASM and meshoptimi
 P06 policy/transport changes and authored synthetic QA fixtures use the root MIT license. No SID/FBX or third-party website model is included in Git or release packages. Websites' own model rights are not inferred from technical accessibility.
 
 Validation references: [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html). We validate container/buffer/accessor bounds and delegate supported material/scene import to Blender; this is not a replacement for the complete Khronos validator.
+
+## P07 · Vendored WebGL Ripper
+
+WebGL Ripper 1.3.2: https://github.com/int3re/WebGLRipper/tree/v1.3.2 — **MIT**, copyright (c) 2021 Rilshrink, unchanged license in `extension/vendor/webglripper/LICENSE`.
+
+Upstream `webglripper.js` blob SHA: `00f8bd537e51f69620da60c0bcf6ab500f679942` (adapted to existing Blender Bridge). `viewer.js` blob SHA: `766a502a23eff17587b72008736b81c22ad732a6` (unchanged).
+
+All modifications and integration limits are documented in `extension/vendor/webglripper/INTEGRATION.md`. GPU-readback PNG textures are **not guaranteed byte-identical** to the original file on a website: the direct bridge avoids additional quantization/JPEG after WebGL Ripper's reconstruction. This distinction matters for provenance and fidelity.
