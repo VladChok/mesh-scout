@@ -4,7 +4,7 @@
 
 ## Install
 1. Keep a backup of the P06 unpacked extension folder and leave its Draft PR unchanged.
-2. Build the P07 extension ZIP via `python tools/package_release.py` on the P07 branch, or use the source `extension/` folder via `chrome://extensions` → Load unpacked.
+2. Disable any separately installed WebGL Ripper extension while testing P07: the engine is already bundled and parallel copies can hook the same page. Build the P07 extension ZIP via `python tools/package_release.py` on the P07 branch, or use the source `extension/` folder via `chrome://extensions` → Load unpacked.
 3. If Chrome assigns a new extension ID because the unpacked folder changed, pair the new ID in Blender: `N → Mesh Scout → Pair Extension`. Paste token into Chrome and choose Start Bridge.
 4. Open a 3D page. In Mesh Scout, set **Движок WebGL → WebGL Ripper (Advanced)**. The tab is reloaded to install the engine before site scripts. On the first run, wait for the model to render.
 5. Click **⬢ ОТПРАВИТЬ В BLENDER** with current WebGL scene chosen to stream the Advanced GLB directly into the running Blender. The captured scene should appear as a new collection; no Downloads intermediate.
@@ -22,6 +22,7 @@
 ## Known limits and test gate
 - **Alpha, not GUI-verified yet.** CI/static tests are not a substitute for real Chrome + Blender on the user's Windows.
 - Chrome MV3 background processing and long user pick sessions require a real end-to-end stability test.
+- Origin-scoped Chrome dynamic registrations affect freshly loaded documents on the same site origin, not exclusively the selected tab. Other tabs on the same origin should be reloaded or kept outside the test.
 - Direct Blender transport caps **32 MiB** (generated GLB including PNGs). Over the cap, use upstream Ripper download mode and import manually or through a watcher.
 - No WebGPU, OffscreenCanvas in Web Workers, skeleton or animation extraction. WebGL2 poses may bake to mesh; rig remains absent. P06 Blender Bridge still rejects some compressed GLB extensions, and advanced GPU textures are reconstructed, not original network image bytes.
 - Some pages with CSP, unusual shaders, draw-call formats or iframes may not capture. Direct path currently targets top frame.
