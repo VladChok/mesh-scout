@@ -1,0 +1,42 @@
+name: P07 static and regression checks
+
+on:
+  push:
+    branches:
+      - codex/p07-webglripper-advanced-20261030
+  pull_request:
+    branches:
+      - codex/one-click-blender-p06-20261030
+      - baseline/p05-v13
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Parse every browser JavaScript module
+        run: |
+          find extension extractor-extension -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Run Node tests
+        run: node --test tests/*.test.cjs
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Build all three distribution archives
+        run: python tools/package_release.py
+      - name: Verify package size
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for name in ['MeshScout-v0.7-P07.zip', '3DExtractor-P06.zip', 'mesh_scout_blender_bridge_addon.zip']:
+              p=Path(name)
+              assert p.is_file() and p.stat().st_size > 1000, name
+              print(name,p.stat().st_size)
+          PY
