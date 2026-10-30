@@ -85,18 +85,25 @@ function showAssets(){
 function paint(state){
   current={...state,requests:state.requests||[]};
   setText('domain',hostname(state.pageUrl||''));
-  setText('capture-status',state.enabled?'RECORDING':'STOPPED');
+  setText('capture-status',state.enabled?(state.engine==='ripper'?'RIPPER':'RECORDING'):'STOPPED');
   el('capture-status').classList.toggle('on',state.enabled);
   el('dot').classList.toggle('on',state.enabled);
   setText('models-num',state.models.length);
   setText('resources-num',state.resources.length);
   setText('format-num',current.requests.length);
   el('stop').disabled=!state.enabled;
-  el('gpu').disabled=!state.enabled;
+  const advanced=state.engine==='ripper';
+  el('gpu-engine').value=advanced?'ripper':'basic';
+  el('gpu').disabled=!state.enabled||advanced;
+  el('gpu').hidden=advanced;
+  el('ripper-actions').hidden=!advanced;
+  el('ripper-preview').disabled=!state.enabled||!advanced;
+  el('ripper-pick').disabled=!state.enabled||!advanced;
   const g=state.gpu||{status:'idle'};
-  const m=el('gpu-summary');
-  m.dataset.status=g.status||'idle';
-  if(g.status==='saved')m.textContent=`🟢 ${g.filename} · ${g.meshes||0} мешей · ${g.triangles||0} треугольников · ${formatSize(g.bytes)}`;
+  const m=el('gpu-summary'),r=state.ripper||{status:'idle'};
+  m.dataset.status=advanced?r.status||'idle':g.status||'idle';
+  if(advanced)m.textContent=`Advanced Ripper: ${r.status||'ожидание'} · ${r.text||'Нажми «В Blender» или «Предпросмотр». Для статичной сцены подвигай камеру.'}${r.meshes?' · мешей: '+r.meshes:''}${r.textures?' · текстур: '+r.textures:''}${r.failedTextures?' · потеряно: '+r.failedTextures:''}`;
+  else if(g.status==='saved')m.textContent=`🟢 ${g.filename} · ${g.meshes||0} мешей · ${g.triangles||0} треугольников · ${formatSize(g.bytes)}`;
   else if(g.status==='armed')m.textContent='🟡 Жду WebGL-отрисовку... подвигай модель или камеру.';
   else if(g.status==='empty')m.textContent='🟠 Геометрия не найдена. Двигай сцену, либо используй WebGL Ripper.';
   else if(g.status==='error')m.textContent=`🔴 ${g.message||'Ошибка WebGL-захвата'}`;
@@ -157,6 +164,22 @@ function attachActions(){
   act('stop','STOP_CAPTURE','Захват остановлен.');
   act('clear','CLEAR','Список очищен.');
   act('scan','SCAN_DOM','HTML проверен.');
+  el('gpu-engine').addEventListener('change',async()=>{
+    try{
+      const mode=el('gpu-engine').value;
+      await ask('SET_GPU_ENGINE',{engine:mode});
+      await reloadState(true);
+      notice(mode==='ripper'?'Advanced Ripper включён. Вкладка перезагружается.':'Basic GPU включён. Вкладка перезагружается.');
+    }catch(e){notice(e.message,true);await reloadState(true);}
+  });
+  el('ripper-preview').addEventListener('click',async()=>{
+    try{await ask('RIPPER_TRIGGER',{action:'preview'});notice('Риппер записывает следующий кадр; выбери меши на странице.');}
+    catch(e){notice(e.message,true);}
+  });
+  el('ripper-pick').addEventListener('click',async()=>{
+    try{await ask('DIRECT_RIPPER_PICK');notice('Кликни по нужному объекту в 3D-сцене. Он отправится в Blender.');}
+    catch(e){notice(e.message,true);}
+  });
   el('gpu').addEventListener('click',async()=>{
     try{
       await ask('CAPTURE_GPU');
@@ -195,7 +218,7 @@ async function initialize(){
     const [tab]=requested===null?await chrome.tabs.query({active:true,currentWindow:true}):[await chrome.tabs.get(Number(requested))];
     if(!tab||!Number.isInteger(tab.id)||!/^https?:\/\//.test(tab.url||'')){
       notice('Открой обычную страницу, не chrome:// или file://.',true);
-      for(const id of ['start','stop','scan','clear','export','gpu'])el(id).disabled=true;
+      for(const id of ['start','stop','scan','clear','export','gpu','ripper-preview','ripper-pick','gpu-engine'])el(id).disabled=true;
       return;
     }
     tabId=tab.id;await reloadState(true);
