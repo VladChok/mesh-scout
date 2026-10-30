@@ -10,7 +10,7 @@ Copied source:
 
 Changes limited to webglripper.js:
 - User-initiated Mesh Scout bridgeRid in capture/pick commands.
-- GLB-only direct streaming in 256 KiB chunks through meshscout:direct-data, preserving the original PNG texture bytes in the generated GLB.
+- GLB-only direct streaming in 256 KiB chunks through meshscout:direct-data, without changing the GLB bytes produced by the Ripper exporter. GPU PNG readback is reconstructed, not necessarily byte-identical to source files.
 - Max 32 MiB for Blender Bridge v1; no automatic Downloads in direct mode.
 - Error propagation and source-URL sanitization to origin + pathname.
 
