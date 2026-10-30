@@ -44,9 +44,18 @@
 
     <section class="gpu-panel" aria-label="WebGL GPU Capture">
       <div class="gpu-head"><span class="gpu-glyph">⬡</span><div><strong>WebGL GPU Capture</strong><span>DRAW CALL → GEOMETRY → GLB</span></div><span class="gpu-chip">v0.5</span></div>
+      <label for="gpu-engine" class="gpu-hint">Движок WebGL (переключение перезагружает вкладку)</label>
+      <select id="gpu-engine" class="filter" aria-label="Движок захвата WebGL">
+        <option value="basic">🔵 Mesh Scout GPU (базовый)</option>
+        <option value="ripper">🟣 WebGL Ripper 1.3.2 (Advanced)</option>
+      </select>
       <button id="gpu" class="gpu-button" disabled>◈ CAPTURE FRAME → GLB</button>
+      <div id="ripper-actions" class="bridge-buttons" hidden>
+        <button id="ripper-preview" class="secondary" disabled>◈ Предпросмотр и скачать GLB</button>
+        <button id="ripper-pick" class="secondary" disabled>⬢ Выбрать объект → Blender</button>
+      </div>
       <div id="gpu-summary" class="gpu-summary" role="status">Включи захват и дождись перезагрузки 3D-страницы.</div>
-      <p class="gpu-hint">Сохраняет геометрию, UV, normals, vertex colors и некоторые матрицы. Без исходного рига, анимации и большинства GPU-текстур. Для статичной сцены подвигай камеру.</p>
+      <p class="gpu-hint">Basic: геометрия и доступные текстуры. Advanced: WebGL Ripper 1.3.2, выбор мешей, GPU PBR-карты, поза WebGL2. Кнопка «⬢ ОТПРАВИТЬ В BLENDER» выше отправляет весь Advanced-кадр напрямую (GLB без JPEG/quantization, до 32 MiB). Настройка требует перезагрузки вкладки.</p>
     </section>
 
     <section class="bridge-panel" aria-label="Blender Bridge">
