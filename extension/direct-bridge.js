@@ -126,12 +126,12 @@ const DirectBridge = (() => {
     }
     throw Error('Импорт не завершён за 60 секунд. Проверь Blender.');
   }
-  async function captured(tabId,item){
+  async function captured(tabId,item,engine='basic'){
     const rid=crypto.randomUUID();
     return new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи Захват + перезагрузка; подвигай сцену.'));},12000);
+      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи захват, подвигай сцену и проверь Blender.'));},engine.startsWith('ripper')?120000:12000);
       pending.set(rid,{tabId,frame:item?.frameId??0,next:0,size:0,parts:[],resolve,reject,timer});
-      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});
+      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url,engine},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});
     });
   }
   function chunk(message,sender){
@@ -145,7 +145,7 @@ const DirectBridge = (() => {
       if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}
     }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}
   }
-  async function start(tabId,item,candidates=[]){
+  async function start(tabId,item,candidates=[],engine='basic'){
     if(running)throw Error('Передача уже выполняется');
     running={controller:new AbortController()};
     try{
@@ -167,7 +167,7 @@ const DirectBridge = (() => {
       }
       let payload;
       if(!item||item.source==='blob'){
-        const blob=await captured(tabId,item);
+        const blob=await captured(tabId,item,engine);
         if(item?.format==='GLTF'){
           const bytes=new Uint8Array(await blob.arrayBuffer());
           const plan=MeshPackage.planGltf(bytes,item.url);
