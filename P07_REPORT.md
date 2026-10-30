@@ -24,6 +24,7 @@ Branch: codex/p07-webglripper-advanced-20261030
 ## Verification
 - GitHub Actions CI PASS on 2026-10-30: JavaScript syntax check + **45 Node tests** + **26 Python tests** + all three installable ZIPs built. Evidence: https://github.com/VladChok/mesh-scout/actions/runs/41034341888 . Also fixed Linux loopback TIME_WAIT restart without reducing Windows exclusive bind.
 - Passing CI proves compatibility of existing parsers, adapters, and build. It is not real WebGL Chrome/Blender GUI proof.
+- Additional real **Chromium SwiftShader WebGL2 engine-only smoke PASS**: generated 2-mesh/2-PNG GLB, then click-picked single-mesh/1-PNG GLB, independently parsed and validated through the P06 receiver. Evidence and hashes: [docs/evidence/P07_ENGINE_SMOKE.md](docs/evidence/P07_ENGINE_SMOKE.md). This does **not** count as installed-extension / Blender GUI E2E.
 - **Do not mark PASS for Chrome/Blender E2E without fresh screenshots, scene report, receipts and source hash comparisons.**
 - Build and smoke test instructions: docs/P07_SETUP.md. Real Windows GUI verification task: docs/P07_CODEX_GUI_QA.md.
 
