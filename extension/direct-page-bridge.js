@@ -14,9 +14,14 @@
       window.dispatchEvent(new CustomEvent('meshscout:direct-read',{detail:{rid}}));
     }
     window.addEventListener('meshscout:direct-data',onData);
-    timer=setTimeout(cleanup,11000);
-    window.dispatchEvent(new CustomEvent(msg.blobUrl?'meshscout:direct-blob':'meshscout:gpu-request',
-      {detail:{rid,url:msg.blobUrl}}));
+    timer=setTimeout(()=>{
+      window.removeEventListener('meshscout:direct-data',onData);
+      busy=false;
+      chrome.runtime.sendMessage({type:'DIRECT_CHUNK',rid,error:'Transfer timeout'}).catch(()=>{});
+    },String(msg.engine||'').startsWith('ripper')?120000:11000);
+    const advanced=!msg.blobUrl&&String(msg.engine||'').startsWith('ripper');
+    window.dispatchEvent(new CustomEvent(msg.blobUrl?'meshscout:direct-blob':advanced?'meshscout:ripper-direct':'meshscout:gpu-request',
+      {detail:{rid,url:msg.blobUrl,pick:msg.engine==='ripper-pick'}}));
     return false;
   });
 })();
