@@ -22,9 +22,10 @@ Branch: codex/p07-webglripper-advanced-20261030
 - The P06 receiver still limits package size and source codecs (Draco/KTX2/WebP hold).
 
 ## Verification
-- GitHub source review and static checks are preparatory only.
+- GitHub Actions CI PASS on 2026-10-30: JavaScript syntax check + **45 Node tests** + **26 Python tests** + all three installable ZIPs built. Evidence: https://github.com/VladChok/mesh-scout/actions/runs/41034341888 . Also fixed Linux loopback TIME_WAIT restart without reducing Windows exclusive bind.
+- Passing CI proves compatibility of existing parsers, adapters, and build. It is not real WebGL Chrome/Blender GUI proof.
 - **Do not mark PASS for Chrome/Blender E2E without fresh screenshots, scene report, receipts and source hash comparisons.**
-- Build and smoke test instructions: docs/P07_SETUP.md
+- Build and smoke test instructions: docs/P07_SETUP.md. Real Windows GUI verification task: docs/P07_CODEX_GUI_QA.md.
 
 ## Acceptance proposal
 Move to product trial only after Codex/owner runs P07 setup on Windows, captures a textured WebGL2 model, sends it directly to existing Blender, validates Shader Editor/UV/mesh counts and shows no Downloads intermediate. Preserve P06 Draft PR and release as rollback.
