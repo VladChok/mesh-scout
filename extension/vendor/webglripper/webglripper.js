@@ -3421,7 +3421,7 @@ function meshScoutWireGLB(blob, rid) {
 function saveBlob(filename, blob) {
 	if (meshScoutDirectRid) {
 		const rid = meshScoutDirectRid; meshScoutDirectRid = null;
-		if (!/\\.glb$/i.test(filename)) meshScoutWireError(rid, 'Direct Blender import requires an uncompressed GLB.');
+		if (!/\.glb$/i.test(filename)) meshScoutWireError(rid, 'Direct Blender import requires an uncompressed GLB.');
 		else meshScoutWireGLB(blob, rid);
 		return; // No Downloads in direct mode. Normal preview/download mode remains upstream behavior.
 	}
