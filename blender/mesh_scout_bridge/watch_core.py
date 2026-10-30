@@ -1,7 +1,7 @@
 """Blender-independent Mesh Scout download discovery and stabilization rules.
 
 No recursive scan of the user's entire Downloads folder: only a top-level
-mesh-scout-gpu-*.glb and files inside the explicit MeshScout/ subtree.
+mesh-scout-gpu-*.glb, webglripper_*.glb and files inside the MeshScout/ subtree.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ MAX_FILES = 2000
 
 
 def looks_like_asset(path: Path, root: Path) -> bool:
-    """Only files produced by Mesh Scout, or inside its selected output dir."""
+    """Only files produced by Mesh Scout / WebGL Ripper or inside selected output dir."""
     try:
         rel = path.relative_to(root)
     except ValueError:
@@ -22,7 +22,8 @@ def looks_like_asset(path: Path, root: Path) -> bool:
     if len(rel.parts) == 1:
         name = rel.name.lower()
         return ((name.startswith('mesh-scout-gpu-') and path.suffix.lower() == '.glb')
-                or (name.startswith('mesh-scout-') and path.suffix.lower() == '.zip'))
+                or (name.startswith('mesh-scout-') and path.suffix.lower() == '.zip')
+                or (name.startswith('webglripper_') and path.suffix.lower() == '.glb'))
     if rel.parts[0].lower() != 'meshscout':
         return False
     # The addon itself is downloaded into MeshScout/ as a ZIP. Never import it.
@@ -35,7 +36,7 @@ def discover(downloads_dir: str | Path, limit: int = MAX_FILES) -> list[Path]:
     try:
         if not root.is_dir():
             return []
-        for pattern in ('mesh-scout-gpu-*.glb', 'mesh-scout-*.zip'):
+        for pattern in ('mesh-scout-gpu-*.glb', 'mesh-scout-*.zip', 'webglripper_*.glb'):
             for path in root.glob(pattern):
                 if path.is_file() and not path.is_symlink():
                     found.append(path)
