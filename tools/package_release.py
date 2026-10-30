@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 shared=['direct-bridge.js','source-policy.js','package-core.js','zip-store.js','sha256.js']
 for name in shared:
     assert (ROOT/'extension'/name).read_bytes()==(ROOT/'extractor-extension'/name).read_bytes(),name
-packages=[('MeshScout-v0.6-P06.zip','extension'),('3DExtractor-P06.zip','extractor-extension'),
+packages=[('MeshScout-v0.7-P07.zip','extension'),('3DExtractor-P06.zip','extractor-extension'),
           ('mesh_scout_blender_bridge_addon.zip','blender/mesh_scout_bridge')]
 result=[]
 for name,source in packages:
