@@ -384,7 +384,9 @@ class Receiver:
             do_PUT = dispatch
 
         class Server(ThreadingHTTPServer):
-            allow_reuse_address = False
+            # Linux SO_REUSEADDR allows immediate restart after TIME_WAIT, not two live listeners.
+            # On Windows retain SO_EXCLUSIVEADDRUSE below to prevent port takeover.
+            allow_reuse_address = not hasattr(socket, 'SO_EXCLUSIVEADDRUSE')
             daemon_threads = True
             block_on_close = False
             slots = threading.BoundedSemaphore(8)

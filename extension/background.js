@@ -16,10 +16,10 @@ const restored = chrome.storage.session.get(null).then(snapshot => {
   }
 }).catch(() => {});
 function blankState(tabId, pageUrl = '') {
-  return {tabId, enabled:false, pageUrl, startedAt:null, models:[], resources:[], requests:[], gpu:{status:'idle'}};
+  return {tabId, enabled:false, engine:'basic', pageUrl, startedAt:null, models:[], resources:[], requests:[], gpu:{status:'idle'},ripper:{status:'idle'}};
 }
 function normalizeState(state, tabId) {
-  return {...blankState(tabId), ...state, models:state.models || [], resources:state.resources || [], requests:state.requests || [], gpu:state.gpu || {status:'idle'}};
+  return {...blankState(tabId), ...state, models:state.models || [], resources:state.resources || [], requests:state.requests || [], gpu:state.gpu || {status:'idle'},engine:state.engine==='ripper'?'ripper':'basic',ripper:state.ripper || {status:'idle'}};
 }
 function putInQueue(tabId, fn) {
   const last = queues.get(tabId) || Promise.resolve();
@@ -59,7 +59,7 @@ function resetIfNavigated(state, url) {
   if (state.pageUrl !== url) {
     state.pageUrl = url;
     state.models = []; state.resources = []; state.requests = [];
-    state.gpu={status:state.enabled?'ready':'idle'};
+    state.gpu={status:state.enabled?'ready':'idle'};state.ripper={status:state.enabled?'ready':'idle'};
   }
 }
 chrome.webRequest.onHeadersReceived.addListener(details => {
@@ -146,11 +146,15 @@ function scriptMatch(url) {
   if (!u) throw new Error('Неподдерживаемый адрес.');
   return `${u.protocol}//${u.hostname}/*`; // Match patterns omit custom ports.
 }
-async function registerSiteScripts(url) {
+async function registerSiteScripts(url,engine='basic') {
   const match = scriptMatch(url);
+  // Exclusive hook engines per origin; never install both on the same new document.
+  const advanced=engine==='ripper';
+  const main=advanced ? ['blob-hook.js','vendor/webglripper/webglripper.js','vendor/webglripper/viewer.js'] : ['blob-hook.js','gpu-glb.js','gpu-hook.js'];
+  const bridge=advanced ? ['blob-bridge.js','direct-page-bridge.js','ripper-bridge.js'] : ['blob-bridge.js','gpu-bridge.js','direct-page-bridge.js'];
   const list = [
-    {id:scriptId(url,'main'),js:['blob-hook.js','gpu-glb.js','gpu-hook.js'],world:'MAIN'},
-    {id:scriptId(url,'bridge'),js:['blob-bridge.js','gpu-bridge.js','direct-page-bridge.js'],world:'ISOLATED'}
+    {id:scriptId(url,'main'),js:main,world:'MAIN'},
+    {id:scriptId(url,'bridge'),js:bridge,world:'ISOLATED'}
   ].map(row=>({...row,matches:[match],runAt:'document_start',allFrames:true,
     matchOriginAsFallback:true,persistAcrossSessions:false}));
   const available=await chrome.scripting.getRegisteredContentScripts();
@@ -205,7 +209,7 @@ async function handleMessage(message) {
       const item=message.url ? [...(state?.models||[]),...(state?.resources||[])].find(m=>m.url===message.url) : null;
       if(!message.url&&!state?.enabled)throw Error('Включи «Захват + перезагрузка» для WebGL-сцены.');
       if(message.url&&!item)throw Error('Выбранная модель исчезла; обнови список');
-      void DirectBridge.start(tabId,item,state?.models||[]).catch(()=>{});
+      void DirectBridge.start(tabId,item,state?.models||[],state?.engine||'basic').catch(()=>{});
       return {started:true};
     }
     case 'DIRECT_CANCEL': await DirectBridge.cancel(); return {cancelled:true};
@@ -213,8 +217,8 @@ async function handleMessage(message) {
     case 'START_CAPTURE': return putInQueue(tabId,async()=>{
       const tab = await chrome.tabs.get(tabId);
       if (!MeshDetect.legalHttpUrl(tab.url)) throw new Error('Открой обычную http(s)-страницу.');
-      await registerSiteScripts(tab.url);
       const state = stateCache.get(tabId) || blankState(tabId);
+      await registerSiteScripts(tab.url,state.engine);
       resetIfNavigated(state,tab.url);
       state.enabled = true;
       state.startedAt = new Date().toISOString();
@@ -223,16 +227,47 @@ async function handleMessage(message) {
       await chrome.tabs.reload(tabId);
       return state;
     });
+    case 'SET_GPU_ENGINE': return putInQueue(tabId,async()=>{
+      const engine=message.engine;
+      if(!['basic','ripper'].includes(engine))throw Error('Unknown GPU engine');
+      const tab=await chrome.tabs.get(tabId);
+      if(!MeshDetect.legalHttpUrl(tab.url))throw Error('Нужна обычная WebGL-страница.');
+      const state=stateCache.get(tabId)||blankState(tabId);
+      resetIfNavigated(state,tab.url);state.engine=engine;state.enabled=true;
+      state.gpu={status:'ready'};state.ripper={status:'ready',text:'Перезагрузка страницы для раннего WebGL hook.'};
+      await registerSiteScripts(tab.url,engine);
+      await storeState(state);
+      await chrome.tabs.reload(tabId);
+      return state;
+    });
+    case 'RIPPER_TRIGGER': {
+      const state=stateCache.get(tabId);
+      if(!state?.enabled||state.engine!=='ripper')throw Error('Выбери WebGL Ripper и перезагрузи страницу.');
+      if(!['preview','pick'].includes(message.action))throw Error('Unknown Ripper action');
+      const delivered=await chrome.tabs.sendMessage(tabId,{type:'MESH_RIPPER_TRIGGER',action:message.action})
+        .catch(()=>{throw Error('Advanced Ripper не загружен. Перезагрузи вкладку.');});
+      if(!delivered?.ok)throw Error('Advanced Ripper не ответил');
+      return {armed:true};
+    }
+    case 'DIRECT_RIPPER_PICK': {
+      const state=stateCache.get(tabId);
+      if(!state?.enabled||state.engine!=='ripper')throw Error('Активируй WebGL Ripper');
+      if(DirectBridge.busy())throw Error('Передача уже выполняется');
+      void DirectBridge.start(tabId,null,state.models||[],'ripper-pick').catch(()=>{});
+      return {started:true};
+    }
     case 'STOP_CAPTURE': return putInQueue(tabId,async()=>{
       const state = stateCache.get(tabId) || blankState(tabId);
+      const wasRipper=state.engine==='ripper';
       state.enabled = false;
-      state.gpu={status:'stopped'};
+      state.gpu={status:'stopped'};state.ripper={status:'stopped'};
       await storeState(state);
       try {
         await chrome.scripting.executeScript({target:{tabId,allFrames:true},world:'MAIN',
           func:()=>window.dispatchEvent(new Event('meshscout:stop'))});
       } catch (_) {}
       await cleanupScripts();
+      if(wasRipper)await chrome.tabs.reload(tabId).catch(()=>{});
       return state;
     });
     case 'CLEAR': return putInQueue(tabId,async()=>{
@@ -270,6 +305,7 @@ async function handleMessage(message) {
     case 'CAPTURE_GPU': return putInQueue(tabId,async()=>{
       const state=stateCache.get(tabId);
       if(!state?.enabled)throw new Error('Нажми «Захват + перезагрузка» перед GPU Capture.');
+      if(state.engine==='ripper')throw new Error('В Advanced режиме используй Ripper Preview или «В Blender».');
       const tab=await chrome.tabs.get(tabId);
       if(!MeshDetect.legalHttpUrl(tab.url))throw new Error('WebGL доступен только на обычных страницах.');
       let delivered;
@@ -327,6 +363,21 @@ chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
       mergeAsset(state,{url:b.url,filename:MeshDetect.safeFilename(b.filename||`capture.${b.format.toLowerCase()}`),
         format:b.format,role:'model',mime:b.mime||'',bytes:b.bytes,source:'blob',frameId:sender.frameId,
         discoveredAt:new Date().toISOString()});
+      await storeState(state);
+    });
+    return false;
+  }
+  if (message?.type==='RIPPER_STATUS') {
+    if(!sender.tab?.id||!Number.isInteger(sender.frameId))return false;
+    const tabId=sender.tab.id;
+    void putInQueue(tabId,async()=>{
+      await restored;
+      const state=stateCache.get(tabId),r=message.ripper;
+      if(!state?.enabled||state.engine!=='ripper'||!r||typeof r.status!=='string')return;
+      state.ripper={status:r.status.slice(0,30),text:String(r.text||'').slice(0,240),
+        meshes:Math.min(100000,Math.max(0,Number(r.meshes)||0)),
+        textures:Math.min(100000,Math.max(0,Number(r.textures)||0)),
+        failedTextures:Math.min(100000,Math.max(0,Number(r.failedTextures)||0))};
       await storeState(state);
     });
     return false;
