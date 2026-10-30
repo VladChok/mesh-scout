@@ -6,7 +6,7 @@
   const COMMAND = 'webglripper:page';
   const STATUS = 'webglripper:ext';
   const base = Object.freeze({
-    show_preview: false, export_format: 'glb', glb_compact: false,
+    __version: '1.3.2', show_preview: false, export_format: 'glb', glb_compact: false,
     export_camera: true, bake_poses: true, should_download_zip: false,
     do_model_view_matrix: true, center_model: false, compute_normals: true,
     unflip_textures: true, skip_duplicates: true, skip_overlays: true,
