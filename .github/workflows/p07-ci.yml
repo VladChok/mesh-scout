@@ -40,3 +40,13 @@ jobs:
               assert p.is_file() and p.stat().st_size > 1000, name
               print(name,p.stat().st_size)
           PY
+      - name: Upload P07 install packages (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeshScout-P07-alpha-install
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            MeshScout-v0.7-P07.zip
+            3DExtractor-P06.zip
+            mesh_scout_blender_bridge_addon.zip
