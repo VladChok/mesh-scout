@@ -1,0 +1,25 @@
+{
+  "scope": "health only; no upload/import/start/stop or GUI",
+  "paired_origin": "chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "pair_file_sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168",
+  "valid": {
+    "http_status": 200,
+    "body": {
+      "version": "0.6.0",
+      "running": true,
+      "protocol": "mesh-scout/v1"
+    }
+  },
+  "wrong_token": {
+    "http_status": 403,
+    "body": {
+      "error": "Origin/token rejected; pair again"
+    }
+  },
+  "website_origin": {
+    "http_status": 403,
+    "body": {
+      "error": "Origin/token rejected; pair again"
+    }
+  }
+}

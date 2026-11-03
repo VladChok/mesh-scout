@@ -424,7 +424,12 @@ class Receiver:
             shutil.rmtree(self.root, ignore_errors=True)
             raise
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
+        try:
+            self.thread.start()
+        except BaseException:
+            self.server.server_close()
+            shutil.rmtree(self.root, ignore_errors=True)
+            raise
 
     def preserve(self, jid, model, digest, host):
         if self.import_root is None:

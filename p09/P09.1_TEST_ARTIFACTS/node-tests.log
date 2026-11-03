@@ -1,0 +1,15 @@
+✔ stable extension id derived from public manifest key (1.3919ms)
+✔ Native Messaging bootstrap stores secret only in Chrome extension storage (9.064ms)
+✔ no native host executable is supplied to webpages (16.6417ms)
+✔ P09 compact UI retains exactly two main actions and Maya/Blender selector (4.5882ms)
+✔ P09 UI defaults to advanced Ripper, retains old inspector in settings (20.9355ms)
+✔ P09 target routing uses only two fixed loopback ports and requires explicit extension command (0.5801ms)
+✔ P09 stored DCC target, correct send action and fail-safe invalid target (0.4246ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.5373

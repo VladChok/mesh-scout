@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import threading
+import time
 from pathlib import Path
 
 from mesh_scout_receiver import Receiver
@@ -21,7 +22,17 @@ APP = Path(os.getenv('LOCALAPPDATA') or Path.home()) / 'MeshScout'
 PAIR = APP / 'config' / 'pair.json'
 ORIGINALS = Path.home() / 'Documents' / 'MeshScoutImportsMaya'
 CONVERT = Path(__file__).with_name('maya_convert.py')
-_STATE = {'receiver': None, 'timer': None, 'busy': None, 'ready': queue.Queue(), 'status': 'Остановлен'}
+# importlib.reload retains the module dictionary. Preserve ownership of live
+# sockets/callbacks; overwriting this dict strands both in the previous generation.
+if '_STATE' not in globals():
+    _STATE = {}
+for _key, _value in {
+    'receiver': None, 'timer': None, 'busy': None, 'ready': queue.Queue(),
+    'status': 'Остановлен', 'generation': 0, 'timer_callback': None,
+    'pending_receiver': None, 'enabled': False, 'ticks': 0,
+    'last_tick_at': None, 'last_error': None, 'events': [],
+}.items():
+    _STATE.setdefault(_key, _value)
 
 
 def blender_executable():
@@ -55,8 +66,9 @@ def _set_status(msg):
         pass
 
 
-def _convert_in_worker(jid, source, out):
+def _convert_in_worker(jid, source, out, result_queue=None):
     """Only approved trusted Blender executable and a fixed trusted script, no shell."""
+    result_queue = _STATE['ready'] if result_queue is None else result_queue
     try:
         exe = blender_executable()
         if not exe:
@@ -74,9 +86,9 @@ def _convert_in_worker(jid, source, out):
         meta = out / 'material_manifest.json'
         if not fbx.is_file() or not meta.is_file():
             raise RuntimeError('Blender did not produce FBX and manifest')
-        _STATE['ready'].put((jid, fbx, meta, None))
+        result_queue.put((jid, fbx, meta, None))
     except Exception as exc:
-        _STATE['ready'].put((jid, None, None, str(exc)[:220]))
+        result_queue.put((jid, None, None, str(exc)[:220]))
 
 
 def _add_texture_nodes(mat, links, folder, warnings):
@@ -231,7 +243,7 @@ def _tick(_elapsed, _last, _data=None):
         receiver.jobs[jid]['status'] = 'converting'
         _STATE['busy'] = jid
         out = Path(receiver.jobs[jid].get('originals_dir') or path.parent) / 'maya-adapter'
-        threading.Thread(target=_convert_in_worker, args=(jid, Path(path), out), daemon=True).start()
+        threading.Thread(target=_convert_in_worker, args=(jid, Path(path), out, _STATE['ready']), daemon=True).start()
         _set_status('Конвертация GLB → FBX для Maya…')
 
 
@@ -248,45 +260,160 @@ def show_panel():
     cmds.showWindow(win)
 
 
-def start():
-    """Opt-in Maya plugin startup, called after Maya GUI is initialized."""
-    if _STATE['receiver']:
-        return
-    import maya.api.OpenMaya as om
-    if not PAIR.is_file():
-        _set_status('Сначала запусти Mesh Scout Setup P09')
-        show_panel()
-        return
-    cfg = json.loads(PAIR.read_text(encoding='utf-8'))
-    rec = None
-    try:
-        rec = Receiver(cfg['origin'], cfg['token'], port=PORT, import_root=ORIGINALS)
-        timer = om.MTimerMessage.addTimerCallback(0.4, _tick)
-        _STATE.update(receiver=rec, timer=timer)
-    except Exception as exc:
-        if rec:
-            rec.close()
-        _STATE['receiver'] = None
-        _STATE['timer'] = None
-        _set_status('Maya Bridge HOLD: ' + str(exc))
-        show_panel()
-        return
-    _set_status('Подключено · готово к приёму в Maya')
-    # Keep the artist's workspace unchanged; diagnostics are available via show_panel().
+def _event(phase, error=None):
+    item = {'phase': phase, 'at': time.monotonic()}
+    if error is not None:
+        # Exception strings can include config values. Record safe fields only.
+        item.update(exception=type(error).__name__, errno=getattr(error, 'errno', None),
+                    winerror=getattr(error, 'winerror', None))
+        _STATE['last_error'] = item.copy()
+    _STATE['events'].append(item)
+    del _STATE['events'][:-32]
 
 
-def stop():
-    import maya.api.OpenMaya as om
-    if _STATE['timer'] is not None:
-        om.MMessage.removeCallback(_STATE['timer'])
-        _STATE['timer'] = None
+def diagnostics():
+    """Read-only, JSON-safe resource snapshot; never expose config or job payloads.
+
+    A stored timer ID is not proof of a currently registered/firing Maya timer.
+    ticks/last_tick_age are evidence only after the idle loop dispatches it.
+    """
     rec = _STATE['receiver']
-    _STATE['receiver'] = None
-    if rec:
-        rec.close()
+    thread = getattr(rec, 'thread', None)
+    server = getattr(rec, 'server', None)
+    socket_open = server is not None and server.fileno() >= 0
+    last = _STATE['last_tick_at']
+    return dict(version='0.9.1', generation=_STATE['generation'], status=_STATE['status'],
+                receiver_present=rec is not None, socket_open=socket_open,
+                http_thread_alive=bool(thread and thread.is_alive()),
+                listener=list(server.server_address) if socket_open else None,
+                timer_handle_present=_STATE['timer'] is not None,
+                timer_callback_owned=_STATE['timer_callback'] is not None,
+                dispatch_enabled=_STATE['enabled'], ticks=_STATE['ticks'],
+                last_tick_age=None if last is None else max(0, time.monotonic() - last),
+                cleanup_pending=_STATE['pending_receiver'] is not None,
+                last_error=None if _STATE['last_error'] is None else _STATE['last_error'].copy(),
+                events=[item.copy() for item in _STATE['events']])
+
+
+def _cleanup_resources(om):
+    # Invalidate stale callbacks before releasing the socket. Keep failed handles
+    # for retry instead of losing the only reference to an outstanding resource.
+    _STATE['enabled'] = False
+    _STATE['generation'] += 1
+    _STATE['ready'] = queue.Queue()
     _STATE['busy'] = None
-    while not _STATE['ready'].empty():
-        try: _STATE['ready'].get_nowait()
-        except queue.Empty: break
-    _set_status('Остановлен')
-    show_panel()
+    clean = True
+    if _STATE['timer'] is not None:
+        try:
+            om.MMessage.removeCallback(_STATE['timer'])
+        except Exception as exc:
+            _event('timer_remove', exc)
+            clean = False
+        else:
+            _STATE['timer'] = None
+            _STATE['timer_callback'] = None
+    rec = _STATE['receiver'] or _STATE['pending_receiver']
+    _STATE['receiver'] = None
+    if rec is not None:
+        _STATE['pending_receiver'] = rec
+        try:
+            rec.close()
+        except Exception as exc:
+            _event('receiver_close', exc)
+            clean = False
+        else:
+            _STATE['pending_receiver'] = None
+    return clean
+
+
+def _hold():
+    error = _STATE['last_error'] or {'phase': 'unknown', 'exception': 'UnknownError'}
+    _set_status('Maya Bridge HOLD: ' + error['phase'] + ' / ' + error['exception'])
+
+
+def start(show_ui=True):
+    """Explicit, idempotent startup on Maya's main thread (userSetup defers it).
+
+    Import/reload alone does not start, stop or register anything. Existing owned
+    callbacks resolve the current _tick through the retained module dictionary.
+    """
+    import maya.api.OpenMaya as om
+    state = diagnostics()
+    if (state['http_thread_alive'] and state['socket_open'] and
+            state['timer_handle_present'] and state['timer_callback_owned'] and
+            state['dispatch_enabled']):
+        return state
+    rec = _STATE['receiver']
+    if _STATE['busy'] is not None or (rec and any(
+            job.get('status') in ('receiving', 'queued', 'importing', 'converting')
+            for job in rec.jobs.values())):
+        _event('recovery_busy', RuntimeError())
+        _hold()
+        return diagnostics()
+    # Parse and validate first: a bad config must not tear down an old receiver.
+    try:
+        cfg = json.loads(PAIR.read_text(encoding='utf-8'))
+        origin, token = cfg['origin'], cfg['token']
+        if (not isinstance(origin, str) or not isinstance(token, str) or
+                not re.fullmatch(r'chrome-extension://[a-p]{32}', origin) or
+                not re.fullmatch(r'[A-Za-z0-9_-]{32,128}', token)):
+            raise ValueError('Invalid pairing configuration')
+    except Exception as exc:
+        _event('pair_config', exc)
+        _hold()
+        if show_ui:
+            show_panel()
+        return diagnostics()
+    if not _cleanup_resources(om):
+        _hold()
+        return diagnostics()
+    try:
+        rec = Receiver(origin, token, port=PORT, import_root=ORIGINALS)
+    except Exception as exc:
+        _event('receiver_bind', exc)
+        _hold()
+        if show_ui:
+            show_panel()
+        return diagnostics()
+    generation = _STATE['generation']
+    _STATE.update(receiver=rec, enabled=True, ticks=0, last_tick_at=None)
+
+    def dispatch(elapsed, last, data=None):
+        if (not _STATE['enabled'] or _STATE['generation'] != generation or
+                _STATE['receiver'] is not rec):
+            return
+        _STATE['ticks'] += 1
+        _STATE['last_tick_at'] = time.monotonic()
+        try:
+            _tick(elapsed, last, data)
+        except Exception as exc:
+            _event('timer_tick', exc)
+            _hold()
+
+    try:
+        timer = om.MTimerMessage.addTimerCallback(0.4, dispatch)
+        if timer is None:
+            raise RuntimeError('No timer handle returned')
+    except Exception as exc:
+        _event('timer_register', exc)
+        _cleanup_resources(om)
+        _hold()
+        if show_ui:
+            show_panel()
+        return diagnostics()
+    _STATE.update(timer=timer, timer_callback=dispatch, last_error=None)
+    _event('started')
+    _set_status('Подключено · готово к приёму в Maya')
+    return diagnostics()
+
+
+def stop(show_ui=True):
+    import maya.api.OpenMaya as om
+    if _cleanup_resources(om):
+        _event('stopped')
+        _set_status('Остановлен')
+    else:
+        _hold()
+    if show_ui:
+        show_panel()
+    return diagnostics()
