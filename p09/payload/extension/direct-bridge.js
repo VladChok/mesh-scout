@@ -1,0 +1,217 @@
+/* Extension service worker only. Website messages cannot start these jobs. */
+const DirectBridge = (() => {
+  const LIMIT=32*1024*1024, CHUNK=256*1024;
+  const ENDPOINTS=Object.freeze({blender:'http://127.0.0.1:17553/v1',maya:'http://127.0.0.1:17556/v1'});
+  let running=null;
+  const pending=new Map();
+  const NATIVE_HOST='com.meshscout.bridge';
+  async function bootstrap(force=false){
+    const saved=await chrome.storage.local.get('bridgeToken');
+    if(saved.bridgeToken && !force)return {paired:true,source:'saved'};
+    if(!chrome.runtime.sendNativeMessage)throw Error('Native Messaging недоступен в Chrome.');
+    let answer;
+    try{answer=await chrome.runtime.sendNativeMessage(NATIVE_HOST,{cmd:'bootstrap'});}
+    catch(e){throw Error('Установщик Mesh Scout не найден. Запусти MeshScout-Setup-P09.exe: '+String(e.message||e).slice(0,150));}
+    if(!answer?.ok || typeof answer.token!=='string' || !/^[a-zA-Z0-9_-]{32,128}$/.test(answer.token))
+      throw Error('Native Bridge: нет действующего ключа. Запусти Repair в Mesh Scout Setup.');
+    await chrome.storage.local.set({bridgeToken:answer.token});
+    return {paired:true,source:'native'};
+  }
+
+  async function status(value){await chrome.storage.session.set({directStatus:{...value,target:running?.target||'blender'}});}
+  async function request(path,options={}){
+    let {bridgeToken}=await chrome.storage.local.get('bridgeToken');
+    if(!bridgeToken){await bootstrap();bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;}
+    try {
+      let r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
+        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});
+      // An installer repair may have rotated the key. Retry health only to avoid repeating an upload.
+      if(r.status===403 && path==='/health'){
+        try{await bootstrap(true);bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;
+          r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
+            signal:AbortSignal.timeout(12000)});}catch(_){}
+      }
+      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;
+    }catch(e){if(e instanceof TypeError)throw Error((running?.target==='maya'?'Maya':'Blender')+' не запущена или Bridge не активен. Открой DCC после установки.');throw e;}
+  }
+  async function fetchAsset(url){
+    url=MeshSourcePolicy.validate(url,running.page,running.origins);
+    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});
+    if(!r.ok)throw Error('Источник HTTP '+r.status);
+    if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');
+    const reader=r.body.getReader(),pieces=[];let size=0;
+    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;
+      if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}
+    return new Uint8Array(await new Blob(pieces).arrayBuffer());
+  }
+  async function packageAsset(item){
+    const main=await fetchAsset(item.url);
+    item={...item,format:MeshSourcePolicy.sniff(main,item.format)};
+    if(item.format==='GLB')return {blob:new Blob([main]),kind:'glb'};
+    if(item.format==='FBX')throw Error('FBX_DIRECT_HOLD: external paths in arbitrary FBX require isolated local import');
+    const entries=[],warnings=[],rewrites=[];let total=main.length;
+    entries.push({name:'originals/model.source',bytes:main});total+=main.length;
+    async function dep(url,name){
+      if(entries.length>=145)throw Error('Лимит 150 файлов');
+      // Dependencies may be publicly hosted elsewhere, but never include credentials.
+      const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');
+      entries.push({name,bytes});rewrites.push({source_path:new URL(url).pathname,target:name,sha256:new MeshSHA256().update(bytes).hex()});return bytes;
+    }
+    let plan,root;
+    if(item.format==='GLTF'){
+      plan=MeshPackage.planGltf(main,item.url);root='scene.gltf';
+      const document=JSON.parse(new TextDecoder().decode(plan.bytes)),missing=new Set();
+      const imagePaths=new Set((document.images||[]).map(i=>i.uri));
+      for(const d of plan.deps){
+        try{await dep(d.url,d.target);}catch(e){
+          if(!imagePaths.has(d.target)||/лимит|MiB|150/i.test(e.message))throw e;
+          missing.add(d.target);warnings.push('Missing texture: '+d.target);
+        }
+      }
+      if(missing.size){
+        const imageMap=new Map(),textureMap=new Map();
+        document.images=(document.images||[]).filter((image,i)=>{if(missing.has(image.uri))return false;imageMap.set(i,imageMap.size);return true;});
+        document.textures=(document.textures||[]).filter((texture,i)=>{if(texture.source!==undefined&&!imageMap.has(texture.source))return false;textureMap.set(i,textureMap.size);if(texture.source!==undefined)texture.source=imageMap.get(texture.source);return true;});
+        for(const material of document.materials||[]){
+          for(const owner of [material,material.pbrMetallicRoughness||{}])for(const key of ['baseColorTexture','metallicRoughnessTexture','normalTexture','occlusionTexture','emissiveTexture']){
+            if(owner[key]){const index=textureMap.get(owner[key].index);if(index===undefined)delete owner[key];else owner[key].index=index;}
+          }
+        }
+        plan.bytes=new TextEncoder().encode(JSON.stringify(document));
+      }
+    }else if(item.format==='OBJ'){
+      plan=MeshPackage.planObj(main,item.url);root='scene.obj';
+      for(const d of plan.deps){
+        let data;
+        try{data=await fetchAsset(d.url);}catch(e){
+          if(/лимит|MiB/i.test(e.message))throw e;
+          warnings.push('Missing material: '+d.target);
+          plan.bytes=new TextEncoder().encode(new TextDecoder().decode(plan.bytes).split('\n').filter(line=>line.trim()!=='mtllib '+d.target).join('\n'));
+          continue;
+        }
+        total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');
+        entries.push({name:'originals/'+MeshPackage.safeSlug(d.target)+'.source',bytes:data});total+=data.length;
+        const mtl=MeshPackage.planMtl(data,d.url),missing=[];
+        for(const t of mtl.deps){
+          try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}
+          catch(e){if(/лимит|MiB|150/i.test(e.message))throw e;missing.push('../'+t.target);warnings.push('Missing texture: '+t.target);}
+        }
+        let text=new TextDecoder().decode(mtl.bytes).split('\n').filter(line=>!missing.some(path=>line.trim().endsWith(path))).join('\n');
+        text=text.replaceAll('../textures/','../textures/'+MeshPackage.safeSlug(d.target)+'_');
+        entries.push({name:d.target,text});
+      }
+    }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');
+    entries.unshift({name:root,bytes:plan.bytes});
+    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,rewrites,original_root:'originals/model.source',
+      source_host:new URL(item.url).hostname,license:'unverified'})});
+    const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');
+    return {blob,kind:'zip'};
+  }
+  async function upload(blob,kind,host){
+    let reader;
+    if(typeof blob==='string'){
+      blob=MeshSourcePolicy.validate(blob,running.page,running.origins);
+      const response=await fetch(blob,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});
+      if(!response.ok)throw Error('Модель HTTP '+response.status);
+      if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');
+      reader=response.body.getReader();
+    }else{
+      if(blob.size>LIMIT)throw Error('Лимит передачи 32 MiB');
+      reader=blob.stream().getReader();
+    }
+    const id=crypto.randomUUID();running.id=id;
+    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});
+    await status({text:'Отправка'});
+    const hash=new MeshSHA256();let offset=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();if(done)break;
+        for(let at=0;at<value.length;at+=CHUNK){
+          const bytes=value.subarray(at,at+CHUNK);
+          if(offset+bytes.length>LIMIT)throw Error('Лимит передачи 32 MiB');
+          hash.update(bytes);
+          await request('/uploads/'+id,{method:'PUT',headers:{'X-Offset':String(offset)},body:bytes});
+          offset+=bytes.length;
+        }
+      }
+    }finally{await reader.cancel().catch(()=>{});}
+    const digest=hash.hex();
+    await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});
+    for(let i=0;i<180;i++){
+      const receipt=await request('/jobs/'+id);
+      if(receipt.status==='done'){
+        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;
+      }
+      if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');
+      await new Promise(r=>setTimeout(r,600));
+    }
+    throw Error('Импорт не завершён. Проверь выбранную программу и журнал Mesh Scout.');
+  }
+  async function captured(tabId,item,engine='basic'){
+    const rid=crypto.randomUUID();
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи захват, подвигай сцену и проверь Blender.'));},engine.startsWith('ripper')?120000:12000);
+      pending.set(rid,{tabId,frame:item?.frameId??0,next:0,size:0,parts:[],resolve,reject,timer});
+      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url,engine},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});
+    });
+  }
+  function chunk(message,sender){
+    const p=pending.get(message.rid);
+    if(!p||sender.tab?.id!==p.tabId||sender.frameId!==p.frame)return;
+    try{
+      if(message.error)throw Error(String(message.error).slice(0,180));
+      if(message.index!==p.next++||typeof message.data!=='string'||message.data.length>CHUNK*1.34)throw Error('Invalid chunk');
+      const data=Uint8Array.from(atob(message.data),c=>c.charCodeAt(0));p.size+=data.length;
+      if(p.size>LIMIT)throw Error('GPU/BLOB больше 32 MiB');p.parts.push(data);
+      if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}
+    }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}
+  }
+  async function start(tabId,item,candidates=[],engine='basic',target='blender'){
+    if(!['blender','maya'].includes(target))throw Error('Unknown DCC target');
+    if(running)throw Error('Передача уже выполняется');
+    running={controller:new AbortController(),target};
+    try{
+      await status({text:'Подключение'});await request('/health');
+      const tab=await chrome.tabs.get(tabId);
+      running.page=tab.url;running.origins=(await chrome.storage.local.get('bridgeAllowedOrigins')).bridgeAllowedOrigins||[];
+      // A BIN is associated only when an observed glTF explicitly references its URL.
+      if(item&&['BIN','UNKNOWN'].includes(item.format.toUpperCase())){
+        const bytes=await fetchAsset(item.url);let isGlb=false;
+        try{isGlb=MeshSourcePolicy.sniff(bytes)==='GLB';}catch(e){if(!e.message.startsWith('BIN_NEEDS_GLTF_METADATA'))throw e;}
+        if(isGlb)item={...item,format:'GLB'};
+        else{let match=null;
+          for(const candidate of candidates.filter(x=>x.format.toUpperCase()==='GLTF').slice(0,12)){
+            const bytes=await fetchAsset(candidate.url),doc=JSON.parse(new TextDecoder().decode(bytes));
+            if(doc.asset?.version==='2.0'&&(doc.buffers||[]).some(b=>b.uri&&new URL(b.uri,candidate.url).href===item.url)){match=candidate;break;}
+          }
+          if(!match)throw Error('BIN_NEEDS_GLTF_METADATA: no observed glTF references this buffer');item=match;
+        }
+      }
+      let payload;
+      if(!item||item.source==='blob'){
+        const blob=await captured(tabId,item,engine);
+        if(item?.format==='GLTF'){
+          const bytes=new Uint8Array(await blob.arrayBuffer());
+          const plan=MeshPackage.planGltf(bytes,item.url);
+          if(plan.deps.length)throw Error('BLOB GLTF: внешние зависимости недоступны; выбери сетевой GLTF.');
+          payload={kind:'zip',blob:MeshZip.makeZip([{name:'scene.gltf',bytes},{name:'mesh-scout-manifest.json',text:JSON.stringify({root_asset:'scene.gltf',warnings:[]})}])};
+        }else payload={blob,kind:'glb'};
+      }
+      else payload=await packageAsset(item);
+      return await upload(payload.blob,payload.kind,new URL(tab.url).hostname);
+    }catch(e){await status({text:String(e.message||e),error:true});throw e;}
+    finally{running=null;}
+  }
+  async function cancel(){
+    if(!running)return;
+    const current=running,id=current.id;current.controller.abort();
+    for(const [rid,p] of pending){clearTimeout(p.timer);p.reject(Error('Отменено'));pending.delete(rid);}
+    current.controller=new AbortController();
+    if(id){
+      try{await request('/cancel/'+id,{method:'POST'});}
+      catch(e){await status({text:'Отмена не подтверждена. Импорт мог уже начаться; проверь Blender.',error:true});return;}
+    }
+    await status({text:'Отменено'});
+  }
+  return {start,cancel,chunk,request,bootstrap,busy:()=>!!running};
+})();

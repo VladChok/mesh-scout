@@ -1,0 +1,11 @@
+{
+  "prior_userSetup_sha256": "77B3B0175DB447532F03CA8BED3203D5DD4A5B891012C3AB1A9FA8AC922F8F04",
+  "current_userSetup_sha256": "4FBC6B84191D778B797E290BA40AD339049D14619B9AB29459B28C1B25369500",
+  "original_prefix_preserved": true,
+  "snapshot_folders": [
+    "MeshScout",
+    "Blender",
+    "maya2026-scripts"
+  ],
+  "tokens_in_evidence": false
+}

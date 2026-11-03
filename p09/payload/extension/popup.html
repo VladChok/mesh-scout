@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesh Scout P09</title><link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="app">
+  <header class="masthead">
+    <div class="mark" aria-hidden="true">⬡</div>
+    <div class="head-copy"><div class="eyebrow">LOCAL 3D TOOL · P09</div><h1>Mesh Scout<span class="period">.</span></h1></div>
+    <div id="dot" class="status-dot" title="Состояние страницы"></div>
+  </header>
+  <section class="domain-row" aria-label="Открытая страница">
+    <strong id="domain" class="domain">Выбери страницу с 3D</strong>
+    <span id="capture-status" class="state-badge">OFF</span>
+  </section>
+  <section class="quick-flow">
+    <div class="step"><span class="step-number">01</span><div><strong>Найти 3D</strong><small>Модели, BIN, текстуры или WebGL-сцена</small></div></div>
+    <button id="start" class="main-button soft">⌕ Найти на странице</button>
+    <div class="quick-count"><strong id="models-num" class="big-number">0</strong><span>моделей</span><span class="dot-sep">·</span><strong id="resources-num">0</strong><span>ресурсов</span></div>
+    <div class="step spaced"><span class="step-number">02</span><div><strong>Отправить в программу</strong><small>В открытую сцену, с доступными UV и текстурами</small></div></div>
+    <div class="target-tabs" role="group" aria-label="Куда отправить модель">
+      <label for="send-target" class="visually-hidden">Программа для импорта</label>
+      <select id="send-target" class="filter" aria-label="Получатель модели">
+        <option value="maya">Maya 2026</option>
+        <option value="blender">Blender</option>
+      </select>
+    </div>
+    <select id="direct-model" class="filter" aria-label="Что отправить"><option value="">Текущая 3D-сцена</option></select>
+    <button id="direct-send" class="main-button">⬢ Отправить в Maya</button>
+    <div id="direct-status" role="status" class="connection-status">Ожидание подключения…</div>
+  </section>
+  <details class="advanced" id="advanced-settings">
+    <summary>⚙ Дополнительно <span>Режимы захвата · Файлы · Network</span></summary>
+    <div class="advanced-body">
+      <section class="gpu-panel" aria-label="Режим WebGL">
+        <div class="gpu-head"><strong>Захват WebGL</strong><span class="gpu-chip">ADVANCED</span></div>
+        <select id="gpu-engine" class="filter" aria-label="Движок захвата">
+          <option value="ripper">WebGL Ripper · Лучше для текстур</option>
+          <option value="basic">Basic GPU · Простой захват</option>
+        </select>
+        <div id="gpu-summary" class="gpu-summary" role="status">Захват выключен</div>
+        <button id="gpu" class="secondary full" disabled>Сохранить текущий WebGL-кадр</button>
+        <div id="ripper-actions" class="small-actions" hidden>
+          <button id="ripper-preview" class="secondary" disabled>Предпросмотр GLB</button>
+          <button id="ripper-pick" class="secondary" disabled>Выбрать объект → DCC</button>
+        </div>
+      </section>
+      <div class="small-actions">
+        <button id="scan" class="secondary">Проверить HTML</button>
+        <button id="stop" class="secondary">Остановить</button>
+        <button id="clear" class="quiet" title="Очистить журнал">Очистить</button>
+      </div>
+      <section class="assets-section">
+        <div class="section-heading"><h2>Найденные файлы</h2><button id="export" class="text-button">INDEX.JSON</button></div>
+        <div class="tabs" role="tablist" aria-label="Данные страницы">
+          <button id="tab-models" class="tab active" role="tab" aria-selected="true">Модели</button>
+          <button id="tab-resources" class="tab" role="tab" aria-selected="false">Текстуры</button>
+          <button id="tab-requests" class="tab" role="tab" aria-selected="false">Network</button>
+        </div>
+        <input id="query" class="filter" type="search" placeholder="Поиск по файлам" aria-label="Поиск">
+        <label id="candidates-wrap" class="candidate-switch"><input id="candidates" type="checkbox" checked> Только 3D-кандидаты</label>
+        <div id="items" class="items"><p class="empty">Запусти поиск, чтобы увидеть файлы</p></div>
+        <button id="download-all" class="download-all" disabled>Скачать модели</button>
+      </section>
+      <section class="bridge-panel">
+        <h2>Подключение и диагностика</h2>
+        <p>Blender: 127.0.0.1:17553 · Maya: 127.0.0.1:17556. После установщика P09 ключ вводить не нужно.</p>
+        <details><summary>Ручное сопряжение</summary>
+          <p>ID расширения: <code id="extension-id"></code></p>
+          <input id="pair-token" class="filter" type="password" placeholder="Ключ" autocomplete="off">
+          <button id="pair-save" class="secondary">Сохранить ключ</button>
+        </details>
+        <input id="allowed-origins" class="filter" placeholder="Разрешённые CDN origins (HTTPS, до 8)">
+        <div class="small-actions">
+          <button id="direct-cancel" class="secondary">Отменить отправку</button>
+          <button id="bridge-addon" class="secondary">Аддон Blender</button>
+          <button id="bridge-guide" class="secondary">Инструкция</button>
+        </div>
+        <span id="format-num" hidden>0</span>
+      </section>
+    </div>
+  </details>
+  <footer><span>Локально · без облака</span><span>Права на модели проверяй отдельно</span></footer>
+  <output id="toast" class="toast" role="status"></output>
+</main>
+<script src="detector.js"></script><script src="popup.js"></script><script src="direct-popup.js"></script>
+</body></html>

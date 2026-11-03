@@ -1,0 +1,728 @@
+✔ opt-in network capture, session persistence, DOM scan and downloads (105.5472ms)
+✔ bulk download limited to first 30, and reset on page change (29.8557ms)
+✔ network inspector records only selected tab and user can tag opaque model, open packager (29.5598ms)
+✖ GPU capture requires opt-in and registers WebGL MAIN world scripts (5.0938ms)
+✔ main-world blob hook identifies GLB magic, ignores arbitrary private blobs (82.1925ms)
+✔ GLB and GLTF file extensions detected (1.5792ms)
+✔ model MIME detected without filename extension (0.2973ms)
+✔ Content-Disposition name is preferred (0.2806ms)
+✔ mime type case and content length work with Chrome header arrays (0.2069ms)
+✔ scene dependencies detected, unrelated images ignored (0.3409ms)
+✔ all model-family formats (0.1542ms)
+✔ non-http protocols are rejected (0.0918ms)
+✔ unsafe file names sanitized and limited (0.0969ms)
+✔ source URLs scrub all query strings and fragments (0.0899ms)
+✔ tricky param filenames and percent-encoded spaces (0.1676ms)
+✔ incremental SHA256 matches native hashing across arbitrary chunk boundaries (57.7506ms)
+✔ GPU GLB embeds PNG and links only textured primitives with UV (3.2894ms)
+✔ GLB source bytes unchanged: no conversion, no recompression (1.5529ms)
+✔ raw .bin with no header is rejected, not sent as triangles (0.4354ms)
+✔ GLTF external BIN and PNG preserved byte for byte (2.5675ms)
+✔ cross origin glTF dependency is blocked (0.8175ms)
+✔ OBJ + MTL + PNG links preserved and texture bytes exact (1.0726ms)
+✔ source fetches never include credentials (0.3458ms)
+✔ obsolete v1.3 transfer cannot start a second protocol (0.1585ms)
+✔ GLB geometry is structurally valid, aligned, includes color and metadata (3.8967ms)
+✔ vertex colors, 32bit indices and 2 meshes (9.5188ms)
+✔ invalid vertices and unsupported empty input rejected (0.4586ms)
+✔ WebGL drawElements data is exported to GLB without a source model file (579.5057ms)
+✔ empty GPU capture returns status empty without downloads (23.5467ms)
+✔ extensionless opaque 3D responses marked candidate without auto-claiming model (2.1399ms)
+✔ website CSS and JS noise not labeled 3d (0.7664ms)
+✔ MIME wins when remote endpoint mislabeled with .bin (0.6814ms)
+✔ private targets, encoded loopback, credentials and signed URLs are rejected (1.2794ms)
+✔ same-page assets and explicit owner CDN origins only; local fixtures cannot escape their origin (0.5429ms)
+✔ GLB in BIN is identified by signature; truncated GLB and arbitrary triangle bytes fail (2.749ms)
+✖ both interfaces ship the identical canonical policy/transport modules (9.3112ms)
+✖ P07: WebGL Ripper is vendored with MIT notice, pinned engine and independent viewer (28.1129ms)
+✔ P07: exclusive MAIN/ISOLATED scripts, no simultaneous Basic and Advanced hooks (1.0631ms)
+✖ P07: direct Ripper transport uses existing bounded Blender Bridge (12.993ms)
+✔ P07: command bridge requests uncompressed GLB and relays bounded progress (5.4519ms)
+✔ glTF graph collects BIN and image, rewrites URLs without tokens (1.171ms)
+✔ glTF refuses non glTF JSON (0.3149ms)
+✔ OBJ + MTL dependency path maps to valid locations (0.5546ms)
+✔ insecure URI blocked (0.1522ms)
+✔ ZIP maker constructs a valid archive with correct header and UTF-8 paths (1.1673ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 41
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 790.3114
+
+✖ failing tests:
+
+test at ..\p07-regression\tests\background.test.cjs:116:1
+✖ GPU capture requires opt-in and registers WebGL MAIN world scripts (5.0938ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(main.js.includes('gpu-hook.js'))
+  
+      at TestContext.<anonymous> (C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\background.test.cjs:121:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ..\p07-regression\tests\p06_source_policy.test.cjs:20:1
+✖ both interfaces ship the identical canonical policy/transport modules (9.3112ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+  + Buffer(2504) [Uint8Array] [
+  - Buffer(2541) [Uint8Array] [
+      47,
+      42,
+      32,
+      83,
+      104,
+  ...
+      47,
+  -   13,
+      10,
+      40,
+      102,
+      117,
+      110,
+  ...
+      123,
+  -   13,
+      10,
+      32,
+      32,
+      102,
+      117,
+  ...
+      123,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      124,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      124,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      124,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      124,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      125,
+  -   13,
+      10,
+      32,
+      32,
+      102,
+      117,
+  ...
+      123,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      125,
+  -   13,
+      10,
+      32,
+      32,
+      102,
+      117,
+  ...
+      123,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      123,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+      125,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      123,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      125,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+      125,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      32,
+      32,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      125,
+  -   13,
+      10,
+      32,
+      32,
+      99,
+      111,
+  ...
+      59,
+  -   13,
+      10,
+      32,
+      32,
+      105,
+      102,
+  ...
+      59,
+  -   13,
+      10,
+      125,
+      41,
+      40,
+      103,
+  ...
+      59,
+  -   13,
+      10
+    ]
+  
+      at TestContext.<anonymous> (C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\p06_source_policy.test.cjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 2f 2a 20 53 68 61 72 65 64 2c 20 64 65 70 65 6e 64 65 6e 63 79 2d 66 72 65 65 20 73 6f 75 72 63 65 20 70 6f 6c 69 63 79 2e 20 4e 6f 20 72 65 71 75 65 ... 2454 more bytes>,
+    expected: <Buffer 2f 2a 20 53 68 61 72 65 64 2c 20 64 65 70 65 6e 64 65 6e 63 79 2d 66 72 65 65 20 73 6f 75 72 63 65 20 70 6f 6c 69 63 79 2e 20 4e 6f 20 72 65 71 75 65 ... 2491 more bytes>,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ..\p07-regression\tests\p07_ripper_integration.test.cjs:6:1
+✖ P07: WebGL Ripper is vendored with MIT notice, pinned engine and independent viewer (28.1129ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '0.9.0' !== '0.7.0'
+  
+      at TestContext.<anonymous> (C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\p07_ripper_integration.test.cjs:12:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0.9.0',
+    expected: '0.7.0',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\p07-regression\tests\p07_ripper_integration.test.cjs:25:1
+✖ P07: direct Ripper transport uses existing bounded Blender Bridge (12.993ms)
+  AssertionError [ERR_ASSERTION]: Keep shared transport equal
+  + actual - expected
+  
+  + '/* Extension service worker only. Website messages cannot start these jobs. */\n' +
+  +   'const DirectBridge = (() => {\n' +
+  +   '  const LIMIT=32*1024*1024, CHUNK=256*1024;\n' +
+  +   "  const ENDPOINTS=Object.freeze({blender:'http://127.0.0.1:17553/v1',maya:'http://127.0.0.1:17556/v1'});\n" +
+  +   '  let running=null;\n' +
+  +   '  const pending=new Map();\n' +
+  +   "  const NATIVE_HOST='com.meshscout.bridge';\n" +
+  +   '  async function bootstrap(force=false){\n' +
+  +   "    const saved=await chrome.storage.local.get('bridgeToken');\n" +
+  +   "    if(saved.bridgeToken && !force)return {paired:true,source:'saved'};\n" +
+  +   "    if(!chrome.runtime.sendNativeMessage)throw Error('Native Messaging недоступен в Chrome.');\n" +
+  +   '    let answer;\n' +
+  +   "    try{answer=await chrome.runtime.sendNativeMessage(NATIVE_HOST,{cmd:'bootstrap'});}\n" +
+  +   "    catch(e){throw Error('Установщик Mesh Scout не найден. Запусти MeshScout-Setup-P09.exe: '+String(e.message||e).slice(0,150));}\n" +
+  +   "    if(!answer?.ok || typeof answer.token!=='string' || !/^[a-zA-Z0-9_-]{32,128}$/.test(answer.token))\n" +
+  +   "      throw Error('Native Bridge: нет действующего ключа. Запусти Repair в Mesh Scout Setup.');\n" +
+  +   '    await chrome.storage.local.set({bridgeToken:answer.token});\n' +
+  +   "    return {paired:true,source:'native'};\n" +
+  +   '  }\n' +
+  +   '\n' +
+  +   "  async function status(value){await chrome.storage.session.set({directStatus:{...value,target:running?.target||'blender'}});}\n" +
+  +   '  async function request(path,options={}){\n' +
+  +   "    let {bridgeToken}=await chrome.storage.local.get('bridgeToken');\n" +
+  +   "    if(!bridgeToken){await bootstrap();bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;}\n" +
+  +   '    try {\n' +
+  +   "      let r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},\n" +
+  +   '        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});\n' +
+  +   '      // An installer repair may have rotated the key. Retry health only to avoid repeating an upload.\n' +
+  +   "      if(r.status===403 && path==='/health'){\n" +
+  +   "        try{await bootstrap(true);bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;\n" +
+  +   "          r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},\n" +
+  +   '            signal:AbortSignal.timeout(12000)});}catch(_){}\n' +
+  +   '      }\n' +
+  +   "      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;\n" +
+  +   "    }catch(e){if(e instanceof TypeError)throw Error((running?.target==='maya'?'Maya':'Blender')+' не запущена или Bridge не активен. Открой DCC после установки.');throw e;}\n" +
+  +   '  }\n' +
+  +   '  async function fetchAsset(url){\n' +
+  +   '    url=MeshSourcePolicy.validate(url,running.page,running.origins);\n' +
+  +   "    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});\n" +
+  +   "    if(!r.ok)throw Error('Источник HTTP '+r.status);\n" +
+  +   "    if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');\n" +
+  +   '    const reader=r.body.getReader(),pieces=[];let size=0;\n' +
+  +   '    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;\n' +
+  +   "      if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}\n" +
+  +   '    return new Uint8Array(await new Blob(pieces).arrayBuffer());\n' +
+  +   '  }\n' +
+  +   '  async function packageAsset(item){\n' +
+  +   '    const main=await fetchAsset(item.url);\n' +
+  +   '    item={...item,format:MeshSourcePolicy.sniff(main,item.format)};\n' +
+  +   "    if(item.format==='GLB')return {blob:new Blob([main]),kind:'glb'};\n" +
+  +   "    if(item.format==='FBX')throw Error('FBX_DIRECT_HOLD: external paths in arbitrary FBX require isolated local import');\n" +
+  +   '    const entries=[],warnings=[],rewrites=[];let total=main.length;\n' +
+  +   "    entries.push({name:'originals/model.source',bytes:main});total+=main.length;\n" +
+  +   '    async function dep(url,name){\n' +
+  +   "      if(entries.length>=145)throw Error('Лимит 150 файлов');\n" +
+  +   '      // Dependencies may be publicly hosted elsewhere, but never include credentials.\n' +
+  +   "      const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');\n" +
+  +   '      entries.push({name,bytes});rewrites.push({source_path:new URL(url).pathname,target:name,sha256:new MeshSHA256().update(bytes).hex()});return bytes;\n' +
+  +   '    }\n' +
+  +   '    let plan,root;\n' +
+  +   "    if(item.format==='GLTF'){\n" +
+  +   "      plan=MeshPackage.planGltf(main,item.url);root='scene.gltf';\n" +
+  +   '      const document=JSON.parse(new TextDecoder().decode(plan.bytes)),missing=new Set();\n' +
+  +   '      const imagePaths=new Set((document.images||[]).map(i=>i.uri));\n' +
+  +   '      for(const d of plan.deps){\n' +
+  +   '        try{await dep(d.url,d.target);}catch(e){\n' +
+  +   '          if(!imagePaths.has(d.target)||/лимит|MiB|150/i.test(e.message))throw e;\n' +
+  +   "          missing.add(d.target);warnings.push('Missing texture: '+d.target);\n" +
+  +   '        }\n' +
+  +   '      }\n' +
+  +   '      if(missing.size){\n' +
+  +   '        const imageMap=new Map(),textureMap=new Map();\n' +
+  +   '        document.images=(document.images||[]).filter((image,i)=>{if(missing.has(image.uri))return false;imageMap.set(i,imageMap.size);return true;});\n' +
+  +   '        document.textures=(document.textures||[]).filter((texture,i)=>{if(texture.source!==undefined&&!imageMap.has(texture.source))return false;textureMap.set(i,textureMap.size);if(texture.source!==undefined)texture.source=imageMap.get(texture.source);return true;});\n' +
+  +   '        for(const material of document.materials||[]){\n' +
+  +   "          for(const owner of [material,material.pbrMetallicRoughness||{}])for(const key of ['baseColorTexture','metallicRoughnessTexture','normalTexture','occlusionTexture','emissiveTexture']){\n" +
+  +   '            if(owner[key]){const index=textureMap.get(owner[key].index);if(index===undefined)delete owner[key];else owner[key].index=index;}\n' +
+  +   '          }\n' +
+  +   '        }\n' +
+  +   '        plan.bytes=new TextEncoder().encode(JSON.stringify(document));\n' +
+  +   '      }\n' +
+  +   "    }else if(item.format==='OBJ'){\n" +
+  +   "      plan=MeshPackage.planObj(main,item.url);root='scene.obj';\n" +
+  +   '      for(const d of plan.deps){\n' +
+  +   '        let data;\n' +
+  +   '        try{data=await fetchAsset(d.url);}catch(e){\n' +
+  +   '          if(/лимит|MiB/i.test(e.message))throw e;\n' +
+  +   "          warnings.push('Missing material: '+d.target);\n" +
+  +   "          plan.bytes=new TextEncoder().encode(new TextDecoder().decode(plan.bytes).split('\\n').filter(line=>line.trim()!=='mtllib '+d.target).join('\\n'));\n" +
+  +   '          continue;\n' +
+  +   '        }\n' +
+  +   "        total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');\n" +
+  +   "        entries.push({name:'originals/'+MeshPackage.safeSlug(d.target)+'.source',bytes:data});total+=data.length;\n" +
+  +   '        const mtl=MeshPackage.planMtl(data,d.url),missing=[];\n' +
+  +   '        for(const t of mtl.deps){\n' +
+  +   "          try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}\n" +
+  +   "          catch(e){if(/лимит|MiB|150/i.test(e.message))throw e;missing.push('../'+t.target);warnings.push('Missing texture: '+t.target);}\n" +
+  +   '        }\n' +
+  +   "        let text=new TextDecoder().decode(mtl.bytes).split('\\n').filter(line=>!missing.some(path=>line.trim().endsWith(path))).join('\\n');\n" +
+  +   "        text=text.replaceAll('../textures/','../textures/'+MeshPackage.safeSlug(d.target)+'_');\n" +
+  +   '        entries.push({name:d.target,text});\n' +
+  +   '      }\n' +
+  +   "    }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');\n" +
+  +   '    entries.unshift({name:root,bytes:plan.bytes});\n' +
+  +   "    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,rewrites,original_root:'originals/model.source',\n" +
+  +   "      source_host:new URL(item.url).hostname,license:'unverified'})});\n" +
+  +   "    const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');\n" +
+  +   "    return {blob,kind:'zip'};\n" +
+  +   '  }\n' +
+  +   '  async function upload(blob,kind,host){\n' +
+  +   '    let reader;\n' +
+  +   "    if(typeof blob==='string'){\n" +
+  +   '      blob=MeshSourcePolicy.validate(blob,running.page,running.origins);\n' +
+  +   "      const response=await fetch(blob,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});\n" +
+  +   "      if(!response.ok)throw Error('Модель HTTP '+response.status);\n" +
+  +   "      if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');\n" +
+  +   '      reader=response.body.getReader();\n' +
+  +   '    }else{\n' +
+  +   "      if(blob.size>LIMIT)throw Error('Лимит передачи 32 MiB');\n" +
+  +   '      reader=blob.stream().getReader();\n' +
+  +   '    }\n' +
+  +   '    const id=crypto.randomUUID();running.id=id;\n' +
+  +   "    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});\n" +
+  +   "    await status({text:'Отправка'});\n" +
+  +   '    const hash=new MeshSHA256();let offset=0;\n' +
+  +   '    try{\n' +
+  +   '      while(true){\n' +
+  +   '        const {done,value}=await reader.read();if(done)break;\n' +
+  +   '        for(let at=0;at<value.length;at+=CHUNK){\n' +
+  +   '          const bytes=value.subarray(at,at+CHUNK);\n' +
+  +   "          if(offset+bytes.length>LIMIT)throw Error('Лимит передачи 32 MiB');\n" +
+  +   '          hash.update(bytes);\n' +
+  +   "          await request('/uploads/'+id,{method:'PUT',headers:{'X-Offset':String(offset)},body:bytes});\n" +
+  +   '          offset+=bytes.length;\n' +
+  +   '        }\n' +
+  +   '      }\n' +
+  +   '    }finally{await reader.cancel().catch(()=>{});}\n' +
+  +   '    const digest=hash.hex();\n' +
+  +   "    await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});\n" +
+  +   '    for(let i=0;i<180;i++){\n' +
+  +   "      const receipt=await request('/jobs/'+id);\n" +
+  +   "      if(receipt.status==='done'){\n" +
+  +   "        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;\n" +
+  +   '      }\n' +
+  +   "      if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');\n" +
+  +   '      await new Promise(r=>setTimeout(r,600));\n' +
+  +   '    }\n' +
+  +   "    throw Error('Импорт не завершён. Проверь выбранную программу и журнал Mesh Scout.');\n" +
+  +   '  }\n' +
+  +   "  async function captured(tabId,item,engine='basic'){\n" +
+  +   '    const rid=crypto.randomUUID();\n' +
+  +   '    return new Promise((resolve,reject)=>{\n' +
+  +   '      const timer=setTimeout(()=>{pending.delete(rid);rejec'... 3998 more characters
+  - '/* Extension service worker only. Website messages cannot start these jobs. */\r\n' +
+  -   'const DirectBridge = (() => {\r\n' +
+  -   "  const LIMIT=32*1024*1024, CHUNK=256*1024, BASE='http://127.0.0.1:17553/v1';\r\n" +
+  -   '  let running=null;\r\n' +
+  -   '  const pending=new Map();\r\n' +
+  -   '  async function status(value){await chrome.storage.session.set({directStatus:value});}\r\n' +
+  -   '  async function request(path,options={}){\r\n' +
+  -   "    const {bridgeToken}=await chrome.storage.local.get('bridgeToken');\r\n" +
+  -   "    if(!bridgeToken)throw Error('Blender не подключён. Запусти Blender → N → Mesh Scout → Pair Extension → Start Bridge.');\r\n" +
+  -   '    try {\r\n' +
+  -   "      const r=await fetch(BASE+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},\r\n" +
+  -   '        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});\r\n' +
+  -   "      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;\r\n" +
+  -   "    }catch(e){if(e instanceof TypeError)throw Error('Blender недоступен. Запусти Blender → N → Mesh Scout → Start Bridge.');throw e;}\r\n" +
+  -   '  }\r\n' +
+  -   '  async function fetchAsset(url){\r\n' +
+  -   '    url=MeshSourcePolicy.validate(url,running.page,running.origins);\r\n' +
+  -   "    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});\r\n" +
+  -   "    if(!r.ok)throw Error('Источник HTTP '+r.status);\r\n" +
+  -   "    if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');\r\n" +
+  -   '    const reader=r.body.getReader(),pieces=[];let size=0;\r\n' +
+  -   '    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;\r\n' +
+  -   "      if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}\r\n" +
+  -   '    return new Uint8Array(await new Blob(pieces).arrayBuffer());\r\n' +
+  -   '  }\r\n' +
+  -   '  async function packageAsset(item){\r\n' +
+  -   '    const main=await fetchAsset(item.url);\r\n' +
+  -   '    item={...item,format:MeshSourcePolicy.sniff(main,item.format)};\r\n' +
+  -   "    if(item.format==='GLB')return {blob:new Blob([main]),kind:'glb'};\r\n" +
+  -   "    if(item.format==='FBX')throw Error('FBX_DIRECT_HOLD: external paths in arbitrary FBX require isolated local import');\r\n" +
+  -   '    const entries=[],warnings=[],rewrites=[];let total=main.length;\r\n' +
+  -   "    entries.push({name:'originals/model.source',bytes:main});total+=main.length;\r\n" +
+  -   '    async function dep(url,name){\r\n' +
+  -   "      if(entries.length>=145)throw Error('Лимит 150 файлов');\r\n" +
+  -   '      // Dependencies may be publicly hosted elsewhere, but never include credentials.\r\n' +
+  -   "      const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');\r\n" +
+  -   '      entries.push({name,bytes});rewrites.push({source_path:new URL(url).pathname,target:name,sha256:new MeshSHA256().update(bytes).hex()});return bytes;\r\n' +
+  -   '    }\r\n' +
+  -   '    let plan,root;\r\n' +
+  -   "    if(item.format==='GLTF'){\r\n" +
+  -   "      plan=MeshPackage.planGltf(main,item.url);root='scene.gltf';\r\n" +
+  -   '      const document=JSON.parse(new TextDecoder().decode(plan.bytes)),missing=new Set();\r\n' +
+  -   '      const imagePaths=new Set((document.images||[]).map(i=>i.uri));\r\n' +
+  -   '      for(const d of plan.deps){\r\n' +
+  -   '        try{await dep(d.url,d.target);}catch(e){\r\n' +
+  -   '          if(!imagePaths.has(d.target)||/лимит|MiB|150/i.test(e.message))throw e;\r\n' +
+  -   "          missing.add(d.target);warnings.push('Missing texture: '+d.target);\r\n" +
+  -   '        }\r\n' +
+  -   '      }\r\n' +
+  -   '      if(missing.size){\r\n' +
+  -   '        const imageMap=new Map(),textureMap=new Map();\r\n' +
+  -   '        document.images=(document.images||[]).filter((image,i)=>{if(missing.has(image.uri))return false;imageMap.set(i,imageMap.size);return true;});\r\n' +
+  -   '        document.textures=(document.textures||[]).filter((texture,i)=>{if(texture.source!==undefined&&!imageMap.has(texture.source))return false;textureMap.set(i,textureMap.size);if(texture.source!==undefined)texture.source=imageMap.get(texture.source);return true;});\r\n' +
+  -   '        for(const material of document.materials||[]){\r\n' +
+  -   "          for(const owner of [material,material.pbrMetallicRoughness||{}])for(const key of ['baseColorTexture','metallicRoughnessTexture','normalTexture','occlusionTexture','emissiveTexture']){\r\n" +
+  -   '            if(owner[key]){const index=textureMap.get(owner[key].index);if(index===undefined)delete owner[key];else owner[key].index=index;}\r\n' +
+  -   '          }\r\n' +
+  -   '        }\r\n' +
+  -   '        plan.bytes=new TextEncoder().encode(JSON.stringify(document));\r\n' +
+  -   '      }\r\n' +
+  -   "    }else if(item.format==='OBJ'){\r\n" +
+  -   "      plan=MeshPackage.planObj(main,item.url);root='scene.obj';\r\n" +
+  -   '      for(const d of plan.deps){\r\n' +
+  -   '        let data;\r\n' +
+  -   '        try{data=await fetchAsset(d.url);}catch(e){\r\n' +
+  -   '          if(/лимит|MiB/i.test(e.message))throw e;\r\n' +
+  -   "          warnings.push('Missing material: '+d.target);\r\n" +
+  -   "          plan.bytes=new TextEncoder().encode(new TextDecoder().decode(plan.bytes).split('\\n').filter(line=>line.trim()!=='mtllib '+d.target).join('\\n'));\r\n" +
+  -   '          continue;\r\n' +
+  -   '        }\r\n' +
+  -   "        total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');\r\n" +
+  -   "        entries.push({name:'originals/'+MeshPackage.safeSlug(d.target)+'.source',bytes:data});total+=data.length;\r\n" +
+  -   '        const mtl=MeshPackage.planMtl(data,d.url),missing=[];\r\n' +
+  -   '        for(const t of mtl.deps){\r\n' +
+  -   "          try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}\r\n" +
+  -   "          catch(e){if(/лимит|MiB|150/i.test(e.message))throw e;missing.push('../'+t.target);warnings.push('Missing texture: '+t.target);}\r\n" +
+  -   '        }\r\n' +
+  -   "        let text=new TextDecoder().decode(mtl.bytes).split('\\n').filter(line=>!missing.some(path=>line.trim().endsWith(path))).join('\\n');\r\n" +
+  -   "        text=text.replaceAll('../textures/','../textures/'+MeshPackage.safeSlug(d.target)+'_');\r\n" +
+  -   '        entries.push({name:d.target,text});\r\n' +
+  -   '      }\r\n' +
+  -   "    }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');\r\n" +
+  -   '    entries.unshift({name:root,bytes:plan.bytes});\r\n' +
+  -   "    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,rewrites,original_root:'originals/model.source',\r\n" +
+  -   "      source_host:new URL(item.url).hostname,license:'unverified'})});\r\n" +
+  -   "    const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');\r\n" +
+  -   "    return {blob,kind:'zip'};\r\n" +
+  -   '  }\r\n' +
+  -   '  async function upload(blob,kind,host){\r\n' +
+  -   '    let reader;\r\n' +
+  -   "    if(typeof blob==='string'){\r\n" +
+  -   '      blob=MeshSourcePolicy.validate(blob,running.page,running.origins);\r\n' +
+  -   "      const response=await fetch(blob,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});\r\n" +
+  -   "      if(!response.ok)throw Error('Модель HTTP '+response.status);\r\n" +
+  -   "      if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');\r\n" +
+  -   '      reader=response.body.getReader();\r\n' +
+  -   '    }else{\r\n' +
+  -   "      if(blob.size>LIMIT)throw Error('Лимит передачи 32 MiB');\r\n" +
+  -   '      reader=blob.stream().getReader();\r\n' +
+  -   '    }\r\n' +
+  -   '    const id=crypto.randomUUID();running.id=id;\r\n' +
+  -   "    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});\r\n" +
+  -   "    await status({text:'Отправка'});\r\n" +
+  -   '    const hash=new MeshSHA256();let offset=0;\r\n' +
+  -   '    try{\r\n' +
+  -   '      while(true){\r\n' +
+  -   '        const {done,value}=await reader.read();if(done)break;\r\n' +
+  -   '        for(let at=0;at<value.length;at+=CHUNK){\r\n' +
+  -   '          const bytes=value.subarray(at,at+CHUNK);\r\n' +
+  -   "          if(offset+bytes.length>LIMIT)throw Error('Лимит передачи 32 MiB');\r\n" +
+  -   '          hash.update(bytes);\r\n' +
+  -   "          await request('/uploads/'+id,{method:'PUT',headers:{'X-Offset':String(offset)},body:bytes});\r\n" +
+  -   '          offset+=bytes.length;\r\n' +
+  -   '        }\r\n' +
+  -   '      }\r\n' +
+  -   '    }finally{await reader.cancel().catch(()=>{});}\r\n' +
+  -   '    const digest=hash.hex();\r\n' +
+  -   "    await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});\r\n" +
+  -   '    for(let i=0;i<120;i++){\r\n' +
+  -   "      const receipt=await request('/jobs/'+id);\r\n" +
+  -   "      if(receipt.status==='done'){\r\n" +
+  -   "        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;\r\n" +
+  -   '      }\r\n' +
+  -   "      if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');\r\n" +
+  -   '      await new Promise(r=>setTimeout(r,500));\r\n' +
+  -   '    }\r\n' +
+  -   "    throw Error('Импорт не завершён за 60 секунд. Проверь Blender.');\r\n" +
+  -   '  }\r\n' +
+  -   "  async function captured(tabId,item,engine='basic'){\r\n" +
+  -   '    const rid=crypto.randomUUID();\r\n' +
+  -   '    return new Promise((resolve,reject)=>{\r\n' +
+  -   "      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи захват, подвигай сцену и проверь Blender.'));},engine.startsWith('ripper')?120000:12000);\r\n" +
+  -   '      pending.set(rid,{tabId,frame:item?.frameId??0,next:0,size:0,parts:[],resolve,reject,timer});\r\n' +
+  -   "      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url,engine},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});\r\n" +
+  -   '    });\r\n' +
+  -   '  }\r\n' +
+  -   '  function chunk(message,sender){\r\n' +
+  -   '    const p=pending.get(message.rid);\r\n' +
+  -   '    if(!p||sender.tab?.id!==p.tabId||sender.frameId!==p.frame)return;\r\n' +
+  -   '    try{\r\n' +
+  -   '      if(message.error)throw Error(String(message.error).slice(0,180));\r\n' +
+  -   "      if(message.index!==p.next++||typeof message.data!=='string'||message.data.length>CHUNK*1.34)throw Error('Invalid chunk');\r\n" +
+  -   '      const data=Uint8Array.from(atob(message.data),c=>c.charCodeAt(0));p.size+=data.length;\r\n' +
+  -   "      if(p.size>LIMIT)throw Error('GPU/BLOB больше 32 MiB');p.parts.push(data);\r\n" +
+  -   '      if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}\r\n' +
+  -   '    }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}\r\n' +
+  -   '  }\r\n' +
+  -   "  async function start(tabId,item,candidates=[],engine='basic'){\r\n" +
+  -   "    if(running)throw Error('Передача уже выполняется');\r\n" +
+  -   '    running={controller:new AbortController()};\r\n' +
+  -   '    try{\r\n' +
+  -   "      await status({text:'Подключение'});await request('/health"... 2552 more characters
+  
+      at TestContext.<anonymous> (C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\p07_ripper_integration.test.cjs:36:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: "/* Extension service worker only. Website messages cannot start these jobs. */\nconst DirectBridge = (() => {\n  const LIMIT=32*1024*1024, CHUNK=256*1024;\n  const ENDPOINTS=Object.freeze({blender:'http://127.0.0.1:17553/v1',maya:'http://127.0.0.1:17556/v1'});\n  let running=null;\n  const pending=new Map();\n  const NATIVE_HOST='com.meshscout.bridge';\n  async function bootstrap(force=false){\n    const saved=await chrome.storage.local.get('bridgeToken');\n    if(saved.bridgeToken && !force)return {paired:true,source:'saved'};\n    if(!chrome.runtime.sendNativeMessage)throw Error('Native Messaging недоступен в Chrome.');\n    let answer;\n    try{answer=await chrome.runtime.sendNativeMessage(NATIVE_HOST,{cmd:'bootstrap'});}\n    catch(e){throw Error('Установщик Mesh Scout не найден. Запусти MeshScout-Setup-P09.exe: '+String(e.message||e).slice(0,150));}\n    if(!answer?.ok || typeof answer.token!=='string' || !/^[a-zA-Z0-9_-]{32,128}$/.test(answer.token))\n      throw Error('Native Bridge: нет действующего ключа. Запусти Repair в Mesh Scout Setup.');\n    await chrome.storage.local.set({bridgeToken:answer.token});\n    return {paired:true,source:'native'};\n  }\n\n  async function status(value){await chrome.storage.session.set({directStatus:{...value,target:running?.target||'blender'}});}\n  async function request(path,options={}){\n    let {bridgeToken}=await chrome.storage.local.get('bridgeToken');\n    if(!bridgeToken){await bootstrap();bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;}\n    try {\n      let r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},\n        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});\n      // An installer repair may have rotated the key. Retry health only to avoid repeating an upload.\n      if(r.status===403 && path==='/health'){\n        try{await bootstrap(true);bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;\n          r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},\n            signal:AbortSignal.timeout(12000)});}catch(_){}\n      }\n      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;\n    }catch(e){if(e instanceof TypeError)throw Error((running?.target==='maya'?'Maya':'Blender')+' не запущена или Bridge не активен. Открой DCC после установки.');throw e;}\n  }\n  async function fetchAsset(url){\n    url=MeshSourcePolicy.validate(url,running.page,running.origins);\n    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});\n    if(!r.ok)throw Error('Источник HTTP '+r.status);\n    if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');\n    const reader=r.body.getReader(),pieces=[];let size=0;\n    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;\n      if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}\n    return new Uint8Array(await new Blob(pieces).arrayBuffer());\n  }\n  async function packageAsset(item){\n    const main=await fetchAsset(item.url);\n    item={...item,format:MeshSourcePolicy.sniff(main,item.format)};\n    if(item.format==='GLB')return {blob:new Blob([main]),kind:'glb'};\n    if(item.format==='FBX')throw Error('FBX_DIRECT_HOLD: external paths in arbitrary FBX require isolated local import');\n    const entries=[],warnings=[],rewrites=[];let total=main.length;\n    entries.push({name:'originals/model.source',bytes:main});total+=main.length;\n    async function dep(url,name){\n      if(entries.length>=145)throw Error('Лимит 150 файлов');\n      // Dependencies may be publicly hosted elsewhere, but never include credentials.\n      const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');\n      entries.push({name,bytes});rewrites.push({source_path:new URL(url).pathname,target:name,sha256:new MeshSHA256().update(bytes).hex()});return bytes;\n    }\n    let plan,root;\n    if(item.format==='GLTF'){\n      plan=MeshPackage.planGltf(main,item.url);root='scene.gltf';\n      const document=JSON.parse(new TextDecoder().decode(plan.bytes)),missing=new Set();\n      const imagePaths=new Set((document.images||[]).map(i=>i.uri));\n      for(const d of plan.deps){\n        try{await dep(d.url,d.target);}catch(e){\n          if(!imagePaths.has(d.target)||/лимит|MiB|150/i.test(e.message))throw e;\n          missing.add(d.target);warnings.push('Missing texture: '+d.target);\n        }\n      }\n      if(missing.size){\n        const imageMap=new Map(),textureMap=new Map();\n        document.images=(document.images||[]).filter((image,i)=>{if(missing.has(image.uri))return false;imageMap.set(i,imageMap.size);return true;});\n        document.textures=(document.textures||[]).filter((texture,i)=>{if(texture.source!==undefined&&!imageMap.has(texture.source))return false;textureMap.set(i,textureMap.size);if(texture.source!==undefined)texture.source=imageMap.get(texture.source);return true;});\n        for(const material of document.materials||[]){\n          for(const owner of [material,material.pbrMetallicRoughness||{}])for(const key of ['baseColorTexture','metallicRoughnessTexture','normalTexture','occlusionTexture','emissiveTexture']){\n            if(owner[key]){const index=textureMap.get(owner[key].index);if(index===undefined)delete owner[key];else owner[key].index=index;}\n          }\n        }\n        plan.bytes=new TextEncoder().encode(JSON.stringify(document));\n      }\n    }else if(item.format==='OBJ'){\n      plan=MeshPackage.planObj(main,item.url);root='scene.obj';\n      for(const d of plan.deps){\n        let data;\n        try{data=await fetchAsset(d.url);}catch(e){\n          if(/лимит|MiB/i.test(e.message))throw e;\n          warnings.push('Missing material: '+d.target);\n          plan.bytes=new TextEncoder().encode(new TextDecoder().decode(plan.bytes).split('\\n').filter(line=>line.trim()!=='mtllib '+d.target).join('\\n'));\n          continue;\n        }\n        total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');\n        entries.push({name:'originals/'+MeshPackage.safeSlug(d.target)+'.source',bytes:data});total+=data.length;\n        const mtl=MeshPackage.planMtl(data,d.url),missing=[];\n        for(const t of mtl.deps){\n          try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}\n          catch(e){if(/лимит|MiB|150/i.test(e.message))throw e;missing.push('../'+t.target);warnings.push('Missing texture: '+t.target);}\n        }\n        let text=new TextDecoder().decode(mtl.bytes).split('\\n').filter(line=>!missing.some(path=>line.trim().endsWith(path))).join('\\n');\n        text=text.replaceAll('../textures/','../textures/'+MeshPackage.safeSlug(d.target)+'_');\n        entries.push({name:d.target,text});\n      }\n    }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');\n    entries.unshift({name:root,bytes:plan.bytes});\n    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,rewrites,original_root:'originals/model.source',\n      source_host:new URL(item.url).hostname,license:'unverified'})});\n    const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');\n    return {blob,kind:'zip'};\n  }\n  async function upload(blob,kind,host){\n    let reader;\n    if(typeof blob==='string'){\n      blob=MeshSourcePolicy.validate(blob,running.page,running.origins);\n      const response=await fetch(blob,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});\n      if(!response.ok)throw Error('Модель HTTP '+response.status);\n      if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');\n      reader=response.body.getReader();\n    }else{\n      if(blob.size>LIMIT)throw Error('Лимит передачи 32 MiB');\n      reader=blob.stream().getReader();\n    }\n    const id=crypto.randomUUID();running.id=id;\n    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});\n    await status({text:'Отправка'});\n    const hash=new MeshSHA256();let offset=0;\n    try{\n      while(true){\n        const {done,value}=await reader.read();if(done)break;\n        for(let at=0;at<value.length;at+=CHUNK){\n          const bytes=value.subarray(at,at+CHUNK);\n          if(offset+bytes.length>LIMIT)throw Error('Лимит передачи 32 MiB');\n          hash.update(bytes);\n          await request('/uploads/'+id,{method:'PUT',headers:{'X-Offset':String(offset)},body:bytes});\n          offset+=bytes.length;\n        }\n      }\n    }finally{await reader.cancel().catch(()=>{});}\n    const digest=hash.hex();\n    await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});\n    for(let i=0;i<180;i++){\n      const receipt=await request('/jobs/'+id);\n      if(receipt.status==='done'){\n        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;\n      }\n      if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');\n      await new Promise(r=>setTimeout(r,600));\n    }\n    throw Error('Импорт не завершён. Проверь выбранную программу и журнал Mesh Scout.');\n  }\n  async function captured(tabId,item,engine='basic'){\n    const rid=crypto.randomUUID();\n    return new Promise((resolve,reject)=>{\n      const timer=setTimeout(()=>{pending.delete(rid);rejec"... 3998 more characters,
+    expected: "/* Extension service worker only. Website messages cannot start these jobs. */\r\nconst DirectBridge = (() => {\r\n  const LIMIT=32*1024*1024, CHUNK=256*1024, BASE='http://127.0.0.1:17553/v1';\r\n  let running=null;\r\n  const pending=new Map();\r\n  async function status(value){await chrome.storage.session.set({directStatus:value});}\r\n  async function request(path,options={}){\r\n    const {bridgeToken}=await chrome.storage.local.get('bridgeToken');\r\n    if(!bridgeToken)throw Error('Blender не подключён. Запусти Blender → N → Mesh Scout → Pair Extension → Start Bridge.');\r\n    try {\r\n      const r=await fetch(BASE+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},\r\n        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});\r\n      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;\r\n    }catch(e){if(e instanceof TypeError)throw Error('Blender недоступен. Запусти Blender → N → Mesh Scout → Start Bridge.');throw e;}\r\n  }\r\n  async function fetchAsset(url){\r\n    url=MeshSourcePolicy.validate(url,running.page,running.origins);\r\n    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});\r\n    if(!r.ok)throw Error('Источник HTTP '+r.status);\r\n    if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');\r\n    const reader=r.body.getReader(),pieces=[];let size=0;\r\n    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;\r\n      if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}\r\n    return new Uint8Array(await new Blob(pieces).arrayBuffer());\r\n  }\r\n  async function packageAsset(item){\r\n    const main=await fetchAsset(item.url);\r\n    item={...item,format:MeshSourcePolicy.sniff(main,item.format)};\r\n    if(item.format==='GLB')return {blob:new Blob([main]),kind:'glb'};\r\n    if(item.format==='FBX')throw Error('FBX_DIRECT_HOLD: external paths in arbitrary FBX require isolated local import');\r\n    const entries=[],warnings=[],rewrites=[];let total=main.length;\r\n    entries.push({name:'originals/model.source',bytes:main});total+=main.length;\r\n    async function dep(url,name){\r\n      if(entries.length>=145)throw Error('Лимит 150 файлов');\r\n      // Dependencies may be publicly hosted elsewhere, but never include credentials.\r\n      const bytes=await fetchAsset(url);total+=bytes.length;if(total>LIMIT)throw Error('Пакет больше 32 MiB');\r\n      entries.push({name,bytes});rewrites.push({source_path:new URL(url).pathname,target:name,sha256:new MeshSHA256().update(bytes).hex()});return bytes;\r\n    }\r\n    let plan,root;\r\n    if(item.format==='GLTF'){\r\n      plan=MeshPackage.planGltf(main,item.url);root='scene.gltf';\r\n      const document=JSON.parse(new TextDecoder().decode(plan.bytes)),missing=new Set();\r\n      const imagePaths=new Set((document.images||[]).map(i=>i.uri));\r\n      for(const d of plan.deps){\r\n        try{await dep(d.url,d.target);}catch(e){\r\n          if(!imagePaths.has(d.target)||/лимит|MiB|150/i.test(e.message))throw e;\r\n          missing.add(d.target);warnings.push('Missing texture: '+d.target);\r\n        }\r\n      }\r\n      if(missing.size){\r\n        const imageMap=new Map(),textureMap=new Map();\r\n        document.images=(document.images||[]).filter((image,i)=>{if(missing.has(image.uri))return false;imageMap.set(i,imageMap.size);return true;});\r\n        document.textures=(document.textures||[]).filter((texture,i)=>{if(texture.source!==undefined&&!imageMap.has(texture.source))return false;textureMap.set(i,textureMap.size);if(texture.source!==undefined)texture.source=imageMap.get(texture.source);return true;});\r\n        for(const material of document.materials||[]){\r\n          for(const owner of [material,material.pbrMetallicRoughness||{}])for(const key of ['baseColorTexture','metallicRoughnessTexture','normalTexture','occlusionTexture','emissiveTexture']){\r\n            if(owner[key]){const index=textureMap.get(owner[key].index);if(index===undefined)delete owner[key];else owner[key].index=index;}\r\n          }\r\n        }\r\n        plan.bytes=new TextEncoder().encode(JSON.stringify(document));\r\n      }\r\n    }else if(item.format==='OBJ'){\r\n      plan=MeshPackage.planObj(main,item.url);root='scene.obj';\r\n      for(const d of plan.deps){\r\n        let data;\r\n        try{data=await fetchAsset(d.url);}catch(e){\r\n          if(/лимит|MiB/i.test(e.message))throw e;\r\n          warnings.push('Missing material: '+d.target);\r\n          plan.bytes=new TextEncoder().encode(new TextDecoder().decode(plan.bytes).split('\\n').filter(line=>line.trim()!=='mtllib '+d.target).join('\\n'));\r\n          continue;\r\n        }\r\n        total+=data.length;if(total>LIMIT||entries.length>=145)throw Error('Лимит пакета 32 MiB / 150 файлов');\r\n        entries.push({name:'originals/'+MeshPackage.safeSlug(d.target)+'.source',bytes:data});total+=data.length;\r\n        const mtl=MeshPackage.planMtl(data,d.url),missing=[];\r\n        for(const t of mtl.deps){\r\n          try{await dep(t.url,t.target.replace('textures/','textures/'+MeshPackage.safeSlug(d.target)+'_'));}\r\n          catch(e){if(/лимит|MiB|150/i.test(e.message))throw e;missing.push('../'+t.target);warnings.push('Missing texture: '+t.target);}\r\n        }\r\n        let text=new TextDecoder().decode(mtl.bytes).split('\\n').filter(line=>!missing.some(path=>line.trim().endsWith(path))).join('\\n');\r\n        text=text.replaceAll('../textures/','../textures/'+MeshPackage.safeSlug(d.target)+'_');\r\n        entries.push({name:d.target,text});\r\n      }\r\n    }else throw Error('Прямой импорт: GLB, GLTF, OBJ или текущая WebGL-сцена');\r\n    entries.unshift({name:root,bytes:plan.bytes});\r\n    entries.push({name:'mesh-scout-manifest.json',text:JSON.stringify({protocol:'mesh-scout/v1',root_asset:root,warnings,rewrites,original_root:'originals/model.source',\r\n      source_host:new URL(item.url).hostname,license:'unverified'})});\r\n    const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');\r\n    return {blob,kind:'zip'};\r\n  }\r\n  async function upload(blob,kind,host){\r\n    let reader;\r\n    if(typeof blob==='string'){\r\n      blob=MeshSourcePolicy.validate(blob,running.page,running.origins);\r\n      const response=await fetch(blob,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(30000)])});\r\n      if(!response.ok)throw Error('Модель HTTP '+response.status);\r\n      if(Number(response.headers.get('Content-Length'))>LIMIT)throw Error('Лимит передачи 32 MiB');\r\n      reader=response.body.getReader();\r\n    }else{\r\n      if(blob.size>LIMIT)throw Error('Лимит передачи 32 MiB');\r\n      reader=blob.stream().getReader();\r\n    }\r\n    const id=crypto.randomUUID();running.id=id;\r\n    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});\r\n    await status({text:'Отправка'});\r\n    const hash=new MeshSHA256();let offset=0;\r\n    try{\r\n      while(true){\r\n        const {done,value}=await reader.read();if(done)break;\r\n        for(let at=0;at<value.length;at+=CHUNK){\r\n          const bytes=value.subarray(at,at+CHUNK);\r\n          if(offset+bytes.length>LIMIT)throw Error('Лимит передачи 32 MiB');\r\n          hash.update(bytes);\r\n          await request('/uploads/'+id,{method:'PUT',headers:{'X-Offset':String(offset)},body:bytes});\r\n          offset+=bytes.length;\r\n        }\r\n      }\r\n    }finally{await reader.cancel().catch(()=>{});}\r\n    const digest=hash.hex();\r\n    await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});\r\n    for(let i=0;i<120;i++){\r\n      const receipt=await request('/jobs/'+id);\r\n      if(receipt.status==='done'){\r\n        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;\r\n      }\r\n      if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');\r\n      await new Promise(r=>setTimeout(r,500));\r\n    }\r\n    throw Error('Импорт не завершён за 60 секунд. Проверь Blender.');\r\n  }\r\n  async function captured(tabId,item,engine='basic'){\r\n    const rid=crypto.randomUUID();\r\n    return new Promise((resolve,reject)=>{\r\n      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи захват, подвигай сцену и проверь Blender.'));},engine.startsWith('ripper')?120000:12000);\r\n      pending.set(rid,{tabId,frame:item?.frameId??0,next:0,size:0,parts:[],resolve,reject,timer});\r\n      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url,engine},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});\r\n    });\r\n  }\r\n  function chunk(message,sender){\r\n    const p=pending.get(message.rid);\r\n    if(!p||sender.tab?.id!==p.tabId||sender.frameId!==p.frame)return;\r\n    try{\r\n      if(message.error)throw Error(String(message.error).slice(0,180));\r\n      if(message.index!==p.next++||typeof message.data!=='string'||message.data.length>CHUNK*1.34)throw Error('Invalid chunk');\r\n      const data=Uint8Array.from(atob(message.data),c=>c.charCodeAt(0));p.size+=data.length;\r\n      if(p.size>LIMIT)throw Error('GPU/BLOB больше 32 MiB');p.parts.push(data);\r\n      if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}\r\n    }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}\r\n  }\r\n  async function start(tabId,item,candidates=[],engine='basic'){\r\n    if(running)throw Error('Передача уже выполняется');\r\n    running={controller:new AbortController()};\r\n    try{\r\n      await status({text:'Подключение'});await request('/health"... 2552 more characters,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

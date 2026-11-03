@@ -1,0 +1,26 @@
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\vladek\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+21:57:59 | INFO: Data are loaded, start creating Blender stuff
+21:57:59 | INFO: Blender create Mesh node 0
+21:57:59 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\backend\\p09.glb\\import.fbx'
+export finished in 0.0227 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\vladek\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+21:57:59 | INFO: Data are loaded, start creating Blender stuff
+21:57:59 | INFO: Blender create Mesh node 0
+21:57:59 | INFO: glTF import finished in 0.06s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\backend\\p09.gltf\\import.fbx'
+export finished in 0.0025 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\vladek\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\backend\\sample-triangle.obj\\import.fbx'
+export finished in 0.0019 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+P09_BACKEND_QA_OK
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+OBJ import of 'sample-triangle.obj' took 3.88 ms
+
+Blender quit

@@ -1,0 +1,4 @@
+/dist/
+/setup/assets/
+__pycache__/
+*.pyc

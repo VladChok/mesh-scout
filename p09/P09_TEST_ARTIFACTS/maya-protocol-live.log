@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\receiver_live_qa.py", line 16, in <module>
+    security={'health':ask('health')[0],'wrong_token':ask('health',token='wrong')[0],
+                       ~~~^^^^^^^^^^
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\receiver_live_qa.py", line 13, in ask
+    conn.request(method,'/v1/'+path,body=data,headers=headers)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it

@@ -1,0 +1,13 @@
+System exception: Cannot get temporary directory long path name
+[11/03/26 21:58:10] error    System exception
+[11/03/26 21:58:10] error    System exception
+Logfile: "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.34 seconds.
+Logfile: "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0079 seconds.
+Traceback (most recent call last):
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\maya_backend_qa.py", line 21, in <module>
+    bridge._import_maya(jid,out/'import.fbx',out/'material_manifest.json')
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\repo\p09\payload\maya\mesh_scout_maya.py", line 137, in _import_maya
+    raise RuntimeError('Maya FBX import created no mesh')
+RuntimeError: Maya FBX import created no mesh

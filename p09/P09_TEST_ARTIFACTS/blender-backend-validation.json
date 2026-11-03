@@ -1,0 +1,152 @@
+[
+  {
+    "source": "p09.glb",
+    "blender": "5.2.3 LTS",
+    "meshes": 1,
+    "vertices": 3,
+    "polygons": 1,
+    "uv_layers": 1,
+    "world_vertices": [
+      [
+        1.0,
+        -3.0,
+        2.0
+      ],
+      [
+        2.0,
+        -3.0,
+        2.0
+      ],
+      [
+        1.0,
+        -3.0,
+        3.0
+      ]
+    ],
+    "manifest": {
+      "format": "maya-fbx-bridge-v1",
+      "source": "p09.glb",
+      "generated_fbx": "import.fbx",
+      "source_sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+      "images": [
+        {
+          "name": "f98da5e423d2134c6aefb635.png",
+          "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "size": 77
+        }
+      ],
+      "materials": [
+        {
+          "name": "P09_Albedo",
+          "textures": {
+            "baseColor": "f98da5e423d2134c6aefb635.png"
+          }
+        }
+      ],
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "conversion": "PARTIAL"
+    }
+  },
+  {
+    "source": "p09.gltf",
+    "blender": "5.2.3 LTS",
+    "meshes": 1,
+    "vertices": 3,
+    "polygons": 1,
+    "uv_layers": 1,
+    "world_vertices": [
+      [
+        1.0,
+        -3.0,
+        2.0
+      ],
+      [
+        2.0,
+        -3.0,
+        2.0
+      ],
+      [
+        1.0,
+        -3.0,
+        3.0
+      ]
+    ],
+    "manifest": {
+      "format": "maya-fbx-bridge-v1",
+      "source": "p09.gltf",
+      "generated_fbx": "import.fbx",
+      "source_sha256": "8bd7fe0e5a7e89961f8ebb1a41e915c1656c77da951defb6656a084158377e85",
+      "images": [
+        {
+          "name": "f98da5e423d2134c6aefb635.png",
+          "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "size": 77
+        }
+      ],
+      "materials": [
+        {
+          "name": "P09_Albedo",
+          "textures": {
+            "baseColor": "f98da5e423d2134c6aefb635.png"
+          }
+        }
+      ],
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "conversion": "PARTIAL"
+    }
+  },
+  {
+    "source": "sample-triangle.obj",
+    "blender": "5.2.3 LTS",
+    "meshes": 1,
+    "vertices": 3,
+    "polygons": 1,
+    "uv_layers": 1,
+    "world_vertices": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "manifest": {
+      "format": "maya-fbx-bridge-v1",
+      "source": "sample-triangle.obj",
+      "generated_fbx": "import.fbx",
+      "source_sha256": "419e2c54ab8b0c21cdd3b5e85ff2584f317d6f6562e14f9d58c9fb2c6c560ba6",
+      "images": [
+        {
+          "name": "f98da5e423d2134c6aefb635.png",
+          "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "size": 77
+        }
+      ],
+      "materials": [
+        {
+          "name": "Demo",
+          "textures": {
+            "baseColor": "f98da5e423d2134c6aefb635.png"
+          }
+        }
+      ],
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "conversion": "PARTIAL"
+    }
+  }
+]
