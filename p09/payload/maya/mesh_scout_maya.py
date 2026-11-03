@@ -134,6 +134,19 @@ def _add_texture_nodes(mat, links, folder, warnings):
     return linked
 
 
+def _missing_assets_from_warnings(warnings):
+    """Count only explicitly missing source dependencies, never fidelity/connection warnings.
+
+    A texture retained on disk but not linked to a Maya shader is NOT a missing
+    source asset. Likewise the required FBX-intermediary warning says nothing
+    about the presence of source images.
+    """
+    prefixes = ('MISSING TEXTURE:', 'MISSING MATERIAL:',
+                'NO_ORIGINAL_IMAGE_BYTES:', 'INVALID_TEXTURE:')
+    return len({str(w).strip() for w in warnings
+                if str(w).strip().upper().startswith(prefixes)})
+
+
 def _import_maya(jid, fbx, meta):
     """Executed from MTimerMessage / Maya UI thread. Never from HTTP or converter thread."""
     import maya.cmds as cmds
@@ -187,7 +200,8 @@ def _import_maya(jid, fbx, meta):
                    meshes=len(meshes), vertices=vertices, uv_layers=uv_layers,
                    uv=uv_meshes, uv_coordinates=uv_coordinates,
                    materials=len(doc.get('materials', [])), images=len(doc.get('images', [])),
-                   linked_images=linked, missing_assets=len(warnings), maya_namespace=namespace)
+                   linked_images=linked, missing_assets=_missing_assets_from_warnings(warnings),
+                   maya_namespace=namespace)
         _set_status(f'Импортировано в Maya: {len(meshes)} мешей, {linked} карт · PARTIAL')
     except Exception:
         failed = True
