@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-11-04T00:58:19.9306375+07:00",
+  "processes": [
+    {
+      "ProcessId": 22148,
+      "CreationDate": "2026-11-04T00:17:07.901671+07:00",
+      "ExecutablePath": "E:\\apps\\Maya_2026\\Maya2026\\bin\\maya.exe"
+    }
+  ],
+  "tcp": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "State": "Listen",
+      "OwningProcess": 22148
+    }
+  ],
+  "model_uploads_by_agent": 0,
+  "GUI_actions_by_agent": 0
+}

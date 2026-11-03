@@ -1,0 +1,25 @@
+{
+  "format": "maya-fbx-bridge-v1",
+  "source": "scene.gltf",
+  "generated_fbx": "import.fbx",
+  "source_sha256": "a2a7d41786908d7be2db47783eb90192dcfd09397d5075e1b1f7e7eea9a03614",
+  "images": [
+    {
+      "name": "f98da5e423d2134c6aefb635.png",
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "size": 77
+    }
+  ],
+  "materials": [
+    {
+      "name": "Fixture albedo",
+      "textures": {
+        "baseColor": "f98da5e423d2134c6aefb635.png"
+      }
+    }
+  ],
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed"
+  ],
+  "conversion": "PARTIAL"
+}

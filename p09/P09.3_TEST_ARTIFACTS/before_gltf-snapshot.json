@@ -1,0 +1,15 @@
+{
+  "mode": "before_gltf",
+  "pid": 22148,
+  "module_loaded": true,
+  "receiver": true,
+  "timer": true,
+  "thread_alive": true,
+  "ticks": null,
+  "node_count": 63,
+  "uuid_set_sha256": "031050b4e3cba0a5df839f086761757b4421f44e0dab86b042bd93be7bad4839",
+  "fingerprint_sha256": "fce8ab06ee18ce49714141fd9901c2d6ebd3e59bc29297dd5ac13e0346da11e2",
+  "scene_modified": true,
+  "scene_has_filename": false,
+  "meshes_total": 0
+}

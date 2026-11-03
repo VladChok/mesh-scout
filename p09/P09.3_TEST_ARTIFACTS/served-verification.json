@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-04T00:49:35.9577779+07:00",
+  "url": "http://127.0.0.1:54340/",
+  "page_http": 200,
+  "files": [
+    {
+      "file": "sample-scene.gltf",
+      "http": 200,
+      "size": 1838,
+      "sha256": "0072386876262d0047259fd84fb85596a6647eb04f85a906e413304f1eb82694",
+      "matches_source": true
+    },
+    {
+      "file": "mesh.bin",
+      "http": 200,
+      "size": 68,
+      "sha256": "5176db4fc13eeee738ccf33cd2ac88ca7039398d3144858f8b5a8f9c1e169583",
+      "matches_source": true
+    },
+    {
+      "file": "sample-triangle.obj",
+      "http": 200,
+      "size": 123,
+      "sha256": "419e2c54ab8b0c21cdd3b5e85ff2584f317d6f6562e14f9d58c9fb2c6c560ba6",
+      "matches_source": true
+    },
+    {
+      "file": "sample-triangle.mtl",
+      "http": 200,
+      "size": 63,
+      "sha256": "3c9b0fcc8150a14664f1626c03f01be86e44d6ed7132e9f2d2e08266431ddac5",
+      "matches_source": true
+    },
+    {
+      "file": "textures/albedo.png",
+      "http": 200,
+      "size": 77,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "matches_source": true
+    }
+  ],
+  "gui_used": false
+}

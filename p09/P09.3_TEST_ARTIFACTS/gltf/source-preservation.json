@@ -1,0 +1,24 @@
+[
+  {
+    "source": "sample-scene.gltf",
+    "expected_sha256": "0072386876262d0047259fd84fb85596a6647eb04f85a906e413304f1eb82694",
+    "matching_preserved_files": [
+      "assets/originals/model.source"
+    ]
+  },
+  {
+    "source": "mesh.bin",
+    "expected_sha256": "5176db4fc13eeee738ccf33cd2ac88ca7039398d3144858f8b5a8f9c1e169583",
+    "matching_preserved_files": [
+      "assets/assets/001_mesh.bin"
+    ]
+  },
+  {
+    "source": "textures/albedo.png",
+    "expected_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+    "matching_preserved_files": [
+      "assets/assets/002_albedo.png",
+      "maya-adapter/textures/f98da5e423d2134c6aefb635.png"
+    ]
+  }
+]

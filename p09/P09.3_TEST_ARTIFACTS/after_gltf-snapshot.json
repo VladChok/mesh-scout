@@ -1,0 +1,76 @@
+{
+  "mode": "after_gltf",
+  "pid": 22148,
+  "module_loaded": true,
+  "receiver": true,
+  "timer": true,
+  "thread_alive": true,
+  "ticks": null,
+  "node_count": 70,
+  "uuid_set_sha256": "4f89da5476fe94afc3e6f0655f901572322b1c7890fe445b658a95b677d8e4ec",
+  "fingerprint_sha256": "0bcb5cf21ae00815079910e61528135b99e73c2db675ebc2c73edbc50d2ddef4",
+  "scene_modified": true,
+  "scene_has_filename": false,
+  "meshes_total": 1,
+  "preservation": {
+    "baseline": "before_gltf",
+    "old_nodes": 63,
+    "old_uuid_missing": 0,
+    "old_fingerprints_changed": 1,
+    "changed_types": [
+      "transform"
+    ],
+    "all_old_uuids_preserved": true,
+    "all_old_fingerprints_preserved": false,
+    "same_scene_path": true,
+    "new_nodes": 7
+  },
+  "job_id": "f6109fef-2afe-43b9-808b-91718cb2af03",
+  "meshes": [
+    {
+      "name": "|MS_f6109fef2afe43b9808b91718cb2af03:Mesh_0|MS_f6109fef2afe43b9808b91718cb2af03:Mesh_0Shape",
+      "uuid": "E4E537C7-4482-C665-F6DA-0AA57BE87114",
+      "vertices": 3,
+      "triangles": 1,
+      "uv_sets": [
+        "UVMap"
+      ],
+      "uv_coordinates": 3,
+      "bbox_cm": [
+        0.0,
+        0.0,
+        -1.6292067961387602e-05,
+        100.0,
+        99.99999999999868,
+        0.0
+      ],
+      "shading_groups": [
+        "MS_f6109fef2afe43b9808b91718cb2af03:Mesh_0SG"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "MS_f6109fef2afe43b9808b91718cb2af03:FixtureFBXASC032albedo",
+      "type": "phong",
+      "inputs": {
+        "color": [
+          "MS_f6109fef2afe43b9808b91718cb2af03:base_color_texture.outColor"
+        ],
+        "incandescence": []
+      },
+      "files": [
+        {
+          "node": "MS_f6109fef2afe43b9808b91718cb2af03:base_color_texture",
+          "filename": "002_albedo.png",
+          "exists": false,
+          "sha256": null,
+          "colorspace": "sRGB Encoded Rec.709 (sRGB)",
+          "outputs": [
+            "MS_f6109fef2afe43b9808b91718cb2af03:FixtureFBXASC032albedo.color"
+          ]
+        }
+      ]
+    }
+  ]
+}
