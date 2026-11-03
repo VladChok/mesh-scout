@@ -36,3 +36,8 @@ jobs:
         run: |
           cd p09/native
           go test ./...
+      - name: Build unsigned P09 installer candidate (do not install)
+        shell: pwsh
+        run: |
+          python p09/build_from_source.py
+          if (!(Test-Path 'p09/dist/MeshScout-Setup-P09.exe')) { throw 'Installer build missing' }
