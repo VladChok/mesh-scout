@@ -1,0 +1,21 @@
+{
+  "owned_synthetic": true,
+  "filename": "p09.glb",
+  "size": 1180,
+  "sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+  "valid_glb_header": true,
+  "mesh_count": 1,
+  "material_count": 1,
+  "embedded_images": [
+    {
+      "mime": "image/png",
+      "size": 77,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "png_signature": true
+    }
+  ],
+  "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+  "image_matches_source": true,
+  "direct_send_clicks": 0,
+  "upload_jobs_started": 0
+}
