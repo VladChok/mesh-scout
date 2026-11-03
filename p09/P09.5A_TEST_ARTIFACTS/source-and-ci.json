@@ -1,0 +1,22 @@
+{
+  "branch": "codex/p09-windows-qa-20261103",
+  "audited_head": "3ecd790cc171cc1079de858ffc95bba103046896",
+  "p094_source": "21d4a7c990f78763ec8262e6b77d37f58ad3ac54",
+  "p094_report": "207a0f5ad8ed1bcac46557d1137d98c56877a12a",
+  "production_diff_from_p094": "EMPTY",
+  "candidate_file_bytes_match_p094_manifest": true,
+  "ci_runs": [
+    {
+      "id": 41696383847,
+      "head_sha": "207a0f5ad8ed1bcac46557d1137d98c56877a12a",
+      "conclusion": "success"
+    },
+    {
+      "id": 41700132185,
+      "head_sha": "3ecd790cc171cc1079de858ffc95bba103046896",
+      "conclusion": "success"
+    }
+  ],
+  "tests_not_executed_locally_in_p095a": true,
+  "gui_acceptance": "NOT_RUN"
+}

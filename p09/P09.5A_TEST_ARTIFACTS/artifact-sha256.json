@@ -1,0 +1,12 @@
+{
+  ".gitattributes": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8",
+  "environment-presence.json": "ba7a1b9e581b13b815ece9782ab7356089bb072cd729fc0087dc2a48f7d1ec93",
+  "filesystem-after.json": "0149041781bdb2408456a80fd474b63673d63ecc4a339bada11b5999ecd4cc63",
+  "filesystem-before.json": "0149041781bdb2408456a80fd474b63673d63ecc4a339bada11b5999ecd4cc63",
+  "http-options.json": "5b46c4b1999e74a93fff46bfffb44d055d8ec0cf1ff1623a5b14d1cbd7e4a94b",
+  "os-after.json": "865bdeea0947b323995f466fb78efb5ac34428ea51b4fb54c91a1490417c72d0",
+  "os-before.json": "60f2324e60b76d41a774ec8ad57687ea67b3897217630e3ce9019aaccd8eff04",
+  "preservation.json": "5a94f57d733adc50860aec1061969bf33b9a38b7ce3370b92bc6a2f0e826bc9f",
+  "source-and-ci.json": "0399835d429a02e9e6291934fe992bcddd2bb45553a72e0ab82073662ee99ffa",
+  "tool-versions.json": "bc7073f44e4564e0592a93392812133094c2660e1ab9e9fa75b7d2af19009194"
+}
