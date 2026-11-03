@@ -1,0 +1,8 @@
+{
+  "audited_head": "430282db269c9070bfb5487a58485ea3fe19f5bd",
+  "p094_production_source": "21d4a7c990f78763ec8262e6b77d37f58ad3ac54",
+  "production_diff": "EMPTY",
+  "ci_run": 41709101934,
+  "ci_conclusion": "success",
+  "local_dcc_tests_in_p095c": false
+}

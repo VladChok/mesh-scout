@@ -1,0 +1,14 @@
+{
+  ".gitattributes": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8",
+  "diagnosis.json": "67e4da98ba23a2d94f3ef729f2c23ffd4fbbcc77a192d16ee95683fbf9ed37bc",
+  "inspector-provenance.json": "3e131b4845a597366efd960ea5069438fc9292de5d37427ef2388dd18833ec4f",
+  "operator-snapshots.json": "327c0235db111fb122602b9bbe6c3e4eddd9999a1251c99e2363a76cff3e605e",
+  "os-after-inspector.json": "669641e6e5b06c5a50fcc6e7483a10caab8cb18d3034ddc9da62141c1ca38ca3",
+  "os-begin.json": "3d3127e2e4090d2a74eb91573e3c30c8c15d14a0186cbd248b0993c456303b07",
+  "P09.5C_READONLY_SNAPSHOT.py": "4600d8d3194727de28e4567c887a5700d5c37f2590b8a8660d1cf028957aec5c",
+  "scope-and-preservation.json": "b0dcfdfca8279bf608f0ec37ebaca1aef7e5426851c6c8fe5f23114b5192db16",
+  "source-and-ci.json": "6fa896e4e678c99e8ed9822759e1d8ab8626598c0b0ba16f629c3fb145331648",
+  "startup-history-summary.json": "eb90734ff8c021ea2513de8be4364ef80a29093a3b52490da1506f0cc836caaf",
+  "static-after.json": "1cff93c45b5145ed1e89261480b45d4fab20c552cc29a9b0e81fea90efd5f962",
+  "static-before.json": "dad058f51b6d6cfdf7cc6198ff84b7bc4b18cd96edfa9b18cad5bfdf1f967ba7"
+}

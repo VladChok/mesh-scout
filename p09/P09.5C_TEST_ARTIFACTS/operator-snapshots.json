@@ -1,0 +1,38 @@
+{
+  "provenance": "Owner executed the FRIDAY Python inspector manually in the current Maya; the separate reply and startup history agree. No GUI automation or code injection by Codex.",
+  "p095c_output_lines_in_supplied_history": 2,
+  "history_outputs_identical": true,
+  "snapshot": {
+    "busy": false,
+    "http_thread_alive": null,
+    "jobs": {},
+    "maya_version": "2026",
+    "modules": {
+      "maya": {
+        "basename": "mesh_scout_maya.py",
+        "disk_sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "loaded": true,
+        "root": "MAYA_USER_SCRIPTS"
+      },
+      "receiver": {
+        "basename": "mesh_scout_receiver.py",
+        "disk_sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "loaded": true,
+        "root": "MAYA_USER_SCRIPTS"
+      }
+    },
+    "pid": 88800,
+    "queued_count": null,
+    "receiver_present": false,
+    "scene": {
+      "meshes": 0,
+      "modified": false,
+      "named": false
+    },
+    "server_port": null,
+    "socket_open": null,
+    "ticks_if_available": null,
+    "timer_handle_present": false
+  },
+  "privacy": "Only supplied aggregate JSON retained. Raw startup history, private paths, layout names, scene contents, tokens and UUID lists excluded."
+}

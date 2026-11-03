@@ -1,0 +1,15 @@
+{
+  "take": 0,
+  "http_requests": 0,
+  "gui_actions": 0,
+  "model_sends": 0,
+  "bridge_import_reload_start_stop_calls": 0,
+  "agent_dcc_launches_or_restarts": 0,
+  "deployments": 0,
+  "backups_created": 0,
+  "six_installed_scripts_and_userSetup_sha_metadata_unchanged": true,
+  "default_pair_sha_metadata_unchanged": true,
+  "maya_pid_creation_unchanged_between_current_os_snapshots": true,
+  "scene_preservation": "NOT_PROVEN_ONLY_METADATA_QUERIES_NO_MATRIX_BASELINE",
+  "user_script_and_preferences_contents_published": false
+}

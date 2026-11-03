@@ -1,0 +1,29 @@
+{
+  "classification": "BRIDGE_NOT_STARTED_OR_FAILED",
+  "runtime_inactive_confirmed": true,
+  "startup_not_loaded": false,
+  "late_or_transient_start_observed": false,
+  "pid_correlated": true,
+  "current_runtime_pid": 88800,
+  "receiver_object_absent": true,
+  "timer_handle_absent": true,
+  "port_17556_listener_absent_at_both_current_os_observations": true,
+  "current_receiver_queue_empty_proven": false,
+  "queue_note": "queued_count=null and jobs={} with no receiver are absence/unavailability, not a verified idle running receiver",
+  "underlying_cause": "UNRESOLVED",
+  "missing_default_pair_file_supported": false,
+  "historical_bind_failure_supported": false,
+  "timer_registration_failure_supported": false,
+  "startup_hook_execution_or_skip_proven": false,
+  "legacy_caught_error_status_available": false,
+  "candidate_disk_hash_match": false,
+  "in_memory_bytecode_hash_measured": false,
+  "scene": {
+    "meshes": 0,
+    "modified": false,
+    "named": false
+  },
+  "current_scene_backup_ready": "NOT_VERIFIED",
+  "go_for_controlled_update": "HOLD_NO",
+  "product_release": "HOLD"
+}

@@ -1,0 +1,121 @@
+{
+  "files": {
+    "installed_A": {
+      "mesh_scout_maya.py": {
+        "exists": true,
+        "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "size": 13024,
+        "mtime_ns": 1793718367517566900
+      },
+      "mesh_scout_receiver.py": {
+        "exists": true,
+        "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "size": 24560,
+        "mtime_ns": 1793718121842735100
+      },
+      "maya_convert.py": {
+        "exists": true,
+        "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+        "size": 5114,
+        "mtime_ns": 1793717487921737100
+      }
+    },
+    "installed_B_default_scripts": {
+      "mesh_scout_maya.py": {
+        "exists": true,
+        "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "size": 13024,
+        "mtime_ns": 1793718367517566900
+      },
+      "mesh_scout_receiver.py": {
+        "exists": true,
+        "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "size": 24560,
+        "mtime_ns": 1793718121842735100
+      },
+      "maya_convert.py": {
+        "exists": true,
+        "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+        "size": 5114,
+        "mtime_ns": 1793717488002749800
+      }
+    },
+    "p094_candidate": {
+      "mesh_scout_maya.py": {
+        "exists": true,
+        "sha256": "ee353f9d861c0aaa57d76f5b4e3c6043c306deb66416b26b12f736d6bef3327d",
+        "size": 20968,
+        "mtime_ns": 1793730897913071300
+      },
+      "mesh_scout_receiver.py": {
+        "exists": true,
+        "sha256": "e8fd849a2558afcb1a78a06a004c18987e8813108ac0dfcb8c77b0d62c6a6821",
+        "size": 24721,
+        "mtime_ns": 1793721960375186400
+      },
+      "maya_convert.py": {
+        "exists": true,
+        "sha256": "4d2a31c62081ee0b9302c7581c899aa2f15440945cc93d99f51b1d9056ce9a1a",
+        "size": 8592,
+        "mtime_ns": 1793730924571571500
+      }
+    }
+  },
+  "userSetup": {
+    "exists": true,
+    "sha256": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500",
+    "size": 312,
+    "mtime_ns": 1793717488003749300
+  },
+  "userSetup_static": {
+    "syntax_ok": true,
+    "p09_deferred_start_literal_present": true,
+    "raw_source_published": false,
+    "execution_attempted": false
+  },
+  "legacy_start_static_audit": {
+    "old_start_line": 251,
+    "module_initializes_receiver_timer_to_None": true,
+    "start_assigns_receiver_and_timer_after_both_created": true,
+    "start_handles_missing_pair_with_status_panel_and_return": true,
+    "start_catches_receiver_or_timer_failure_clears_state_and_shows_panel": true,
+    "json_read_before_receiver_timer_try": true,
+    "failure_phase_recording_available": false,
+    "none_receiver_timer_is_compatible_with": [
+      "not_started",
+      "caught_start_failure",
+      "missing_pair_return",
+      "stopped_or_legacy_reload_reset"
+    ],
+    "actual_branch_observed": "NOT_PROVEN",
+    "runtime_status_string_collected": false
+  },
+  "default_config_audit": {
+    "default_pair_file": {
+      "exists": true,
+      "sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168",
+      "size": 128,
+      "mtime_ns": 1793717487936735500
+    },
+    "contents_published": false,
+    "actual_Maya_PAIR_path_or_config_not_queried": true,
+    "default_pair_shape_valid": true,
+    "default_pair_consistency": true
+  },
+  "source_code_executed": false,
+  "startup_prefs_on_disk": {
+    "source": "DEFAULT_USER_PREFS_ON_DISK",
+    "metadata": {
+      "exists": true,
+      "sha256": "ec3d450ee276192492d2cd56176cd5bd7b2d3f5c78a9754ebf847cb86e266756",
+      "size": 149969,
+      "mtime_ns": 1793735904019923400
+    },
+    "runtime_values_queried": false,
+    "writes": 0,
+    "startup_option_values": {
+      "SafeModeExecUserSetupScript": [],
+      "SafeModeUserSetupHashOption": []
+    }
+  }
+}
