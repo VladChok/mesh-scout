@@ -107,6 +107,31 @@ const DirectBridge = (() => {
     const blob=MeshZip.makeZip(entries);if(blob.size>LIMIT)throw Error('Пакет больше 32 MiB');
     return {blob,kind:'zip'};
   }
+  /* P09.3: Fidelity warnings do not imply missing images. This is also
+   * compatible with old installed Maya bridges that report missing_assets
+   * as warnings.length until their addon is upgraded. */
+  function missingWarningsCount(warnings){
+    const prefixes=/^(?:missing texture:|missing material:|NO_ORIGINAL_IMAGE_BYTES:|INVALID_TEXTURE:)/i;
+    return new Set(warnings.map(w=>String(w).trim()).filter(w=>prefixes.test(w))).size;
+  }
+  function formatReceipt(receipt,target='blender'){
+    const warnings=Array.isArray(receipt?.warnings)?receipt.warnings:[];
+    const isMaya=target==='maya';
+    const missing=isMaya ? missingWarningsCount(warnings)
+      : Number.isSafeInteger(receipt?.missing_assets) && receipt.missing_assets>0 ? receipt.missing_assets : 0;
+    const partial=receipt?.result==='PARTIAL';
+    const heading=partial && isMaya ? 'Импортировано в Maya · FBX: частичная точность'
+      : partial ? 'Импортировано частично'
+      : warnings.length ? 'Импортировано с предупреждениями' : 'Импортировано';
+    const lines=[heading,
+      'Мешей: '+(receipt?.meshes??0),
+      'UV: '+(receipt?.uv_layers??receipt?.uv??0),
+      'Текстур: '+(receipt?.images??0),
+      'Привязано: '+(receipt?.linked_images??0)];
+    if(missing>0)lines.push('Отсутствует файлов: '+missing);
+    if(warnings.length)lines.push('Предупреждений: '+warnings.length);
+    return lines.join(' · ');
+  }
   async function upload(blob,kind,host){
     let reader;
     if(typeof blob==='string'){
@@ -140,7 +165,7 @@ const DirectBridge = (() => {
     for(let i=0;i<180;i++){
       const receipt=await request('/jobs/'+id);
       if(receipt.status==='done'){
-        await status({text:`Импортировано${receipt.warnings?.length?' частично':''}. Мешей: ${receipt.meshes} · UV: ${receipt.uv} · Текстур: ${receipt.images} · Привязано: ${receipt.linked_images} · Не удалось: ${receipt.missing_assets||0} · Предупреждений: ${receipt.warnings?.length||0}`,receipt});return receipt;
+        await status({text:formatReceipt(receipt,running?.target||'blender'),receipt});return receipt;
       }
       if(['error','cancelled'].includes(receipt.status))throw Error(receipt.error||'Отменено');
       await new Promise(r=>setTimeout(r,600));
@@ -213,5 +238,5 @@ const DirectBridge = (() => {
     }
     await status({text:'Отменено'});
   }
-  return {start,cancel,chunk,request,bootstrap,busy:()=>!!running};
+  return {start,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};
 })();
