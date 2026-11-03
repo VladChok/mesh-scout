@@ -1,0 +1,25 @@
+{
+  "format": "maya-fbx-bridge-v1",
+  "source": "payload.glb",
+  "generated_fbx": "import.fbx",
+  "source_sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+  "images": [
+    {
+      "name": "f98da5e423d2134c6aefb635.png",
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "size": 77
+    }
+  ],
+  "materials": [
+    {
+      "name": "P09_Albedo",
+      "textures": {
+        "baseColor": "f98da5e423d2134c6aefb635.png"
+      }
+    }
+  ],
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed"
+  ],
+  "conversion": "PARTIAL"
+}

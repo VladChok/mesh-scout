@@ -1,0 +1,39 @@
+[
+  {
+    "at": "2026-11-03T17:23:52.771041+00:00",
+    "phase": "watch_started",
+    "baseline_jobs": [],
+    "health_http": 200,
+    "health_running": true
+  },
+  {
+    "at": "2026-11-03T17:25:43.831275+00:00",
+    "phase": "fixture_job_observed",
+    "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b"
+  },
+  {
+    "at": "2026-11-03T17:25:43.831556+00:00",
+    "phase": "job_state",
+    "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b",
+    "status": "queued"
+  },
+  {
+    "at": "2026-11-03T17:25:44.086356+00:00",
+    "phase": "job_state",
+    "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b",
+    "status": "converting"
+  },
+  {
+    "at": "2026-11-03T17:25:45.662964+00:00",
+    "phase": "job_state",
+    "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b",
+    "status": "done"
+  },
+  {
+    "at": "2026-11-03T17:25:45.663566+00:00",
+    "phase": "terminal",
+    "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b",
+    "status": "done",
+    "receipt_on_disk": true
+  }
+]
