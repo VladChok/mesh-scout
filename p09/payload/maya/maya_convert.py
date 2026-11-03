@@ -88,6 +88,18 @@ def material_maps(mat):
     return mapping
 
 
+def fbx_material_alias(index, source_name):
+    """Lossless manifest identity: ASCII-only FBX-safe name for this material slot.
+
+    Do not rely on FBX's locale/version-specific FBXASC escape sequences.
+    The original user-facing material name is retained separately in the sidecar.
+    """
+    if index < 0 or index > 9999:
+        raise ValueError('FBX material slot count outside supported range')
+    digest = hashlib.sha256(source_name.encode('utf-8')).hexdigest()[:12].upper()
+    return f'MSMATP09{index:04d}{digest}'
+
+
 def main():
     src, output = options(sys.argv)
     import bpy
@@ -101,13 +113,25 @@ def main():
     warnings = []
     mats = []
     saved = {}
-    for mat in bpy.data.materials:
+    # Allocate aliases before renaming anything so pre-existing material names
+    # cannot collide with new names. This process runs only in headless Blender.
+    originals = [(mat, mat.name) for mat in bpy.data.materials]
+    occupied = {name for _, name in originals}
+    aliases = []
+    for index, (_mat, original_name) in enumerate(originals):
+        alias = fbx_material_alias(index, original_name)
+        # Collision is unlikely, but exact user material names take precedence.
+        while alias in occupied:
+            alias = fbx_material_alias(index, original_name + '#' + alias)
+        occupied.add(alias)
+        aliases.append(alias)
+    for (mat, original_name), alias in zip(originals, aliases):
         links = {}
         for role, img in material_maps(mat).items():
             raw = image_bytes(img)
             ext = encoded_format(raw) if raw else None
             if not ext:
-                warnings.append(f'NO_ORIGINAL_IMAGE_BYTES: {mat.name} / {role}')
+                warnings.append(f'NO_ORIGINAL_IMAGE_BYTES: {original_name} / {role}')
                 continue
             sha = hashlib.sha256(raw).hexdigest()
             file = textures / (sha[:24] + ext)
@@ -115,13 +139,19 @@ def main():
                 file.write_bytes(raw)
             saved[sha] = {'name': file.name, 'sha256': sha, 'size': len(raw)}
             links[role] = file.name
-        mats.append({'name': mat.name, 'textures': links})
+        mats.append({'name': original_name, 'fbx_name': alias, 'textures': links})
+    # Stable temporary FBX labels preserve the exact sidecar map even for
+    # Unicode, spaces, Maya-reserved characters, or FBXASC escape sequences.
+    for (mat, _original_name), alias in zip(originals, aliases):
+        mat.name = alias
+        if mat.name != alias:
+            raise RuntimeError('FBX material alias collision: cannot remap safely')
     fbx = output / 'import.fbx'
     bpy.ops.export_scene.fbx(filepath=str(fbx), use_selection=False, path_mode='STRIP',
                              embed_textures=False, add_leaf_bones=False, bake_anim=False,
                              use_mesh_modifiers=True)
     result = {
-        'format': 'maya-fbx-bridge-v1', 'source': src.name, 'generated_fbx': fbx.name,
+        'format': 'maya-fbx-bridge-v2', 'source': src.name, 'generated_fbx': fbx.name,
         'source_sha256': hashlib.sha256(src.read_bytes()).hexdigest(),
         'images': list(saved.values()), 'materials': mats,
         'warnings': ['FBX intermediary: topology/shader fidelity not guaranteed'] + warnings,
