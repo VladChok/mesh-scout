@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-04T02:57:59.6377649+07:00",
+  "processes": [
+    {
+      "name": "maya.exe",
+      "pid": 22148,
+      "creation": "2026-11-04T00:17:07.901671+07:00",
+      "version": "26.3.0.3310"
+    }
+  ],
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "State": 2,
+      "OwningProcess": 22148
+    }
+  ],
+  "http_requests": 0,
+  "gui_actions": 0
+}

@@ -1,0 +1,12 @@
+{
+  "old_pid": 22148,
+  "new_pid": 88800,
+  "new_creation": "2026-11-04T02:58:27.329804+07:00",
+  "owner_confirmation": "Owner stated they restarted Maya",
+  "restart_by_codex": false,
+  "listener_17556_in_end_os_snapshot": false,
+  "subsequent_runtime_probes": 0,
+  "cause_of_no_listener": "UNRESOLVED_NOT_DIAGNOSED",
+  "snapshot_timestamps_and_pid_not_emitted": true,
+  "effect": "Earlier live snapshot does not prove readiness of the replacement process"
+}
