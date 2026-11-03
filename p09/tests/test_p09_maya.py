@@ -64,7 +64,7 @@ class P09MayaBridgeTest(unittest.TestCase):
             server=receiver.Receiver(a,'b'*40,port=0,import_root=d)
             try:
                 self.assertEqual(server.server.server_address[0],'127.0.0.1')
-                self.assertEqual(server.import_root,Path(d))
+                self.assertTrue(server.import_root.samefile(Path(d)), 'Receiver must use the same physical temp directory')
                 self.assertFalse(server.queue.qsize())
             finally:server.close()
     def test_original_image_bytes_are_copied_without_reencode(self):
@@ -83,7 +83,7 @@ class P09MayaBridgeTest(unittest.TestCase):
             file=folder/'example.glb'
             file.write_bytes(b'glTF')
             a,b=maya_convert.options(['blender','--',str(file),str(folder/'converted')])
-            self.assertEqual(a,file)
+            self.assertTrue(a.samefile(file), 'CLI must resolve to the same real GLB file')
             self.assertTrue(b.is_dir())
             with self.assertRaises(ValueError):maya_convert.options(['blender','--','none'])
             with self.assertRaises(ValueError):maya_convert.options(['blender','--',str(folder/'malicious.exe'),str(b)])
