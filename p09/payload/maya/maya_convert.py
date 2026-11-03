@@ -100,12 +100,51 @@ def fbx_material_alias(index, source_name):
     return f'MSMATP09{index:04d}{digest}'
 
 
+def import_gltf_material_identities(bpy, src):
+    """Capture glTF slot/label before Blender uniquifies duplicate/long names.
+
+    Use the glTF importer's material hook, not a guess from Blender's '.001'
+    suffix. The transient hook registration lives only in this headless process;
+    no preferences are saved and registration is removed even if import fails.
+    """
+    import types
+    identities = {}
+
+    class MaterialIdentity:
+        is_critical = True
+
+        def gather_import_material_after_hook(self, source, vertex_color, material, gltf):
+            index = next(i for i, item in enumerate(gltf.data.materials) if item is source)
+            identities[material.as_pointer()] = {
+                'name': source.name if source.name is not None else material.name,
+                'source_material_index': index, 'blender_name': material.name,
+            }
+
+    key = '_mesh_scout_material_identity'
+    if key in sys.modules or key in bpy.context.preferences.addons:
+        raise RuntimeError('Material identity hook already registered')
+    module = types.ModuleType(key)
+    module.glTF2ImportUserExtension = MaterialIdentity
+    sys.modules[key] = module
+    addon = None
+    try:
+        addon = bpy.context.preferences.addons.new()
+        addon.module = key
+        bpy.ops.import_scene.gltf(filepath=str(src), import_pack_images=True)
+    finally:
+        if addon is not None:
+            bpy.context.preferences.addons.remove(addon)
+        sys.modules.pop(key, None)
+    return identities
+
+
 def main():
     src, output = options(sys.argv)
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    identities = {}
     if src.suffix.lower() in ('.glb', '.gltf'):
-        bpy.ops.import_scene.gltf(filepath=str(src), import_pack_images=True)
+        identities = import_gltf_material_identities(bpy, src)
     else:
         bpy.ops.wm.obj_import(filepath=str(src))
     textures = output / 'textures'
@@ -115,8 +154,9 @@ def main():
     saved = {}
     # Allocate aliases before renaming anything so pre-existing material names
     # cannot collide with new names. This process runs only in headless Blender.
-    originals = [(mat, mat.name) for mat in bpy.data.materials]
-    occupied = {name for _, name in originals}
+    originals = [(mat, identities.get(mat.as_pointer(), {}).get('name', mat.name))
+                 for mat in bpy.data.materials]
+    occupied = {mat.name for mat, _ in originals}
     aliases = []
     for index, (_mat, original_name) in enumerate(originals):
         alias = fbx_material_alias(index, original_name)
@@ -139,7 +179,9 @@ def main():
                 file.write_bytes(raw)
             saved[sha] = {'name': file.name, 'sha256': sha, 'size': len(raw)}
             links[role] = file.name
-        mats.append({'name': original_name, 'fbx_name': alias, 'textures': links})
+        item = {'name': original_name, 'fbx_name': alias, 'textures': links}
+        item.update(identities.get(mat.as_pointer(), {}))
+        mats.append(item)
     # Stable temporary FBX labels preserve the exact sidecar map even for
     # Unicode, spaces, Maya-reserved characters, or FBXASC escape sequences.
     for (mat, _original_name), alias in zip(originals, aliases):

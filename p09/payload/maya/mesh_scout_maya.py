@@ -164,8 +164,6 @@ def _match_imported_material(materials, namespace, item, already_used=None):
     """
     seen = already_used if already_used is not None else set()
     source = str(item.get('name', ''))
-    if not source:
-        return None
     scoped = [m for m in materials if m.startswith(namespace + ':') and m not in seen]
     alias = item.get('fbx_name')
     if alias is not None:
@@ -173,6 +171,8 @@ def _match_imported_material(materials, namespace, item, already_used=None):
             return None
         matched = [m for m in scoped if m.rsplit(':', 1)[-1] == alias]
         return matched[0] if len(matched) == 1 else None
+    if not source:
+        return None
     # Exact source spelling wins if the source itself contains literal FBXASC.
     exact = [m for m in scoped if m.rsplit(':', 1)[-1] == source]
     if exact:
