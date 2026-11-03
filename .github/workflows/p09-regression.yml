@@ -1,0 +1,38 @@
+name: Mesh Scout P09 regression (source only)
+
+on:
+  push:
+    branches:
+      - codex/p09-windows-qa-20261103
+
+permissions:
+  contents: read
+
+jobs:
+  p09-unit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python P09 tests (no Maya GUI)
+        shell: pwsh
+        run: |
+          python -m compileall -q p09/payload/maya
+          python -m unittest discover -s p09/tests -p 'test_*.py' -v
+      - name: JavaScript P09 tests and syntax (no Chrome GUI)
+        shell: pwsh
+        run: |
+          $jsFiles = Get-ChildItem p09/payload/extension -Recurse -Filter '*.js'
+          foreach ($file in $jsFiles) { node --check $file.FullName; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+          $tests = Get-ChildItem p09/tests -Filter '*.cjs' | ForEach-Object { $_.FullName }
+          node --test @tests
+      - name: Go native host tests
+        shell: pwsh
+        run: |
+          cd p09/native
+          go test ./...
