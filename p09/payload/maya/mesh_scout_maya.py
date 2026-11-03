@@ -147,6 +147,39 @@ def _missing_assets_from_warnings(warnings):
                 if str(w).strip().upper().startswith(prefixes)})
 
 
+
+def _decode_fbx_material_name(name):
+    """Legacy v1 manifest fallback; Maya FBX importer escapes ASCII as FBXASCddd."""
+    def decode(match):
+        code = int(match.group(1))
+        return chr(code) if 32 <= code <= 126 else match.group(0)
+    return re.sub(r'FBXASC([0-9]{3})', decode, name)
+
+
+def _match_imported_material(materials, namespace, item, already_used=None):
+    """Unique job-owned material match only. Never guess or touch another scene's shader.
+
+    New v2 conversion sidecars use exporter-created ASCII aliases. Old v1 sidecars
+    may have source names with FBXASC escape sequences introduced by Maya/FBX.
+    """
+    seen = already_used if already_used is not None else set()
+    source = str(item.get('name', ''))
+    if not source:
+        return None
+    scoped = [m for m in materials if m.startswith(namespace + ':') and m not in seen]
+    alias = item.get('fbx_name')
+    if alias is not None:
+        if not isinstance(alias, str) or not re.fullmatch(r'MSMATP09[0-9]{4}[A-F0-9]{12}', alias):
+            return None
+        matched = [m for m in scoped if m.rsplit(':', 1)[-1] == alias]
+        return matched[0] if len(matched) == 1 else None
+    # Exact source spelling wins if the source itself contains literal FBXASC.
+    exact = [m for m in scoped if m.rsplit(':', 1)[-1] == source]
+    if exact:
+        return exact[0] if len(exact) == 1 else None
+    decoded = [m for m in scoped if _decode_fbx_material_name(m.rsplit(':', 1)[-1]) == source]
+    return decoded[0] if len(decoded) == 1 else None
+
 def _import_maya(jid, fbx, meta):
     """Executed from MTimerMessage / Maya UI thread. Never from HTTP or converter thread."""
     import maya.cmds as cmds
@@ -184,12 +217,15 @@ def _import_maya(jid, fbx, meta):
             warnings.append('MATERIAL_QUERY_FAILED')
         linked = 0
         texture_dir = meta.parent / 'textures'
+        used_materials = set()
         for item in doc.get('materials', []):
-            name = item.get('name', '')
-            # Require one unambiguous material match; do not reassign unrelated Maya materials.
-            matches = [m for m in mats if m.startswith(namespace + ':') and m.split(':')[-1] == name]
-            if len(matches) == 1:
-                linked += _add_texture_nodes(matches[0], item.get('textures', {}), texture_dir, warnings)
+            name = str(item.get('name', ''))
+            # Require a unique material inside this job's namespace.
+            # v2 uses stable exporter aliases; v1 can decode Maya's FBXASCddd.
+            match = _match_imported_material(mats, namespace, item, used_materials)
+            if match:
+                used_materials.add(match)
+                linked += _add_texture_nodes(match, item.get('textures', {}), texture_dir, warnings)
             elif item.get('textures'):
                 warnings.append('MATERIAL_REMAP_AMBIGUOUS: ' + name[:70])
         vertices = sum(cmds.polyEvaluate(m, vertex=True) for m in meshes)
