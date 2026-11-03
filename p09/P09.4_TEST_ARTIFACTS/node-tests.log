@@ -1,0 +1,19 @@
+✔ stable extension id derived from public manifest key (1.2047ms)
+✔ Native Messaging bootstrap stores secret only in Chrome extension storage (1.3649ms)
+✔ no native host executable is supplied to webpages (0.4266ms)
+✔ old installed Maya: warning does not imply missing PNG (0.6558ms)
+✔ missing source files counted even with conversion warnings (0.1963ms)
+✔ Blender receipt keeps authoritative backend missing_assets count (0.1103ms)
+✔ full import without missing/warnings avoids noise (0.7107ms)
+✔ P09 compact UI retains exactly two main actions and Maya/Blender selector (5.5022ms)
+✔ P09 UI defaults to advanced Ripper, retains old inspector in settings (0.5048ms)
+✔ P09 target routing uses only two fixed loopback ports and requires explicit extension command (0.4653ms)
+✔ P09 stored DCC target, correct send action and fail-safe invalid target (0.2969ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.153

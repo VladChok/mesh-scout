@@ -1,0 +1,30 @@
+{
+  "status": "PASS_BUILD_ONLY",
+  "executed": false,
+  "exe": "MeshScout-Setup-P09.exe",
+  "size": 6949376,
+  "sha256": "551313cc31e39d5088559c066cdc2419747cbdb9cad80ca5dcb510063057c39a",
+  "pe_magic_valid": true,
+  "payload_zip_sha256": "a3e870beae37b88132a6b98a91b1a49d8cce6fc26c5b1f78bcc17ff3fbb65c68",
+  "payload_zip_crc_pass": true,
+  "exact_payload_zip_embedded_in_exe": true,
+  "maya_payload": [
+    {
+      "file": "maya/maya_convert.py",
+      "sha256": "4d2a31c62081ee0b9302c7581c899aa2f15440945cc93d99f51b1d9056ce9a1a",
+      "embedded_bytes_equal": true
+    },
+    {
+      "file": "maya/mesh_scout_maya.py",
+      "sha256": "ee353f9d861c0aaa57d76f5b4e3c6043c306deb66416b26b12f736d6bef3327d",
+      "embedded_bytes_equal": true
+    },
+    {
+      "file": "maya/mesh_scout_receiver.py",
+      "sha256": "e8fd849a2558afcb1a78a06a004c18987e8813108ac0dfcb8c77b0d62c6a6821",
+      "embedded_bytes_equal": true
+    }
+  ],
+  "signed": false,
+  "note": "Candidate build only. No installation, uninstallation, signing or release."
+}

@@ -1,0 +1,62 @@
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: glTF import finished in 0.06s
+
+FBX export starting... '$QA_ROOT\\converted\\sample-scene.gltf\\import.fbx'
+export finished in 0.0031 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+
+FBX export starting... '$QA_ROOT\\converted\\sample-triangle.obj\\import.fbx'
+export finished in 0.0027 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: Blender create Mesh node 1
+01:35:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\spaces-unicode.gltf\\import.fbx'
+export finished in 0.0039 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: Blender create Mesh node 1
+01:35:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\literal-escape.gltf\\import.fbx'
+export finished in 0.0026 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: Blender create Mesh node 1
+01:35:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\duplicate-label.gltf\\import.fbx'
+export finished in 0.0027 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: Blender create Mesh node 1
+01:35:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\alias-collision.gltf\\import.fbx'
+export finished in 0.0035 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\p09.gltf\\import.fbx'
+export finished in 0.0023 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+01:35:26 | INFO: Data are loaded, start creating Blender stuff
+01:35:26 | INFO: Blender create Mesh node 0
+01:35:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\p09.glb\\import.fbx'
+export finished in 0.0024 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+P094_BLENDER_PASS
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+OBJ import of 'sample-triangle.obj' took 0.61 ms
+
+Blender quit
