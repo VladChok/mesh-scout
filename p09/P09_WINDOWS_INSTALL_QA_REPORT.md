@@ -45,7 +45,7 @@
 - Windows: реальная локальная Windows x64; точная сборка ОС зафиксирована в `P09_TEST_ARTIFACTS/environment.json`.
 - В PATH отсутствовали Python/Go. Python-тесты выполнены настоящим bundled Python Blender. Go загружен в рабочую папку с [официального источника](https://go.dev/dl/?mode=json), SHA проверен; системная установка Go не выполнялась.
 - Архив P09 не был опубликован в исходном репозитории. Его исходники добавлены отдельно в `p09/`, поверх неизменённой базовой ветки `baseline/p05-v13`.
-- Рабочая ветка: `codex/p09-windows-qa-20261103`. P06 PR #1 и P07 PR #3 не изменялись. Merge и release не выполнялись.
+- Рабочая ветка: `codex/p09-windows-qa-20261103`. Draft PR: [#6](https://github.com/VladChok/mesh-scout/pull/6). P06 PR #1 и P07 PR #3 не изменялись. Merge и release не выполнялись.
 
 | Файл | SHA-256 |
 |---|---|
