@@ -80,10 +80,10 @@ func atomicWrite(path string, data []byte) error {
     if err:=os.MkdirAll(filepath.Dir(path),0700);err!=nil{return err}
     temp:=path+".tmp-setup"
     if err:=os.WriteFile(temp,data,0600);err!=nil{return err}
-    if err:=os.Rename(temp,path);err!=nil{
-        _=os.Remove(path)
-        if err2:=os.Rename(temp,path);err2!=nil{return fmt.Errorf("writing %s: %w",path,err2)}
-    }
+    // Persist the expected candidate hash before mutation. An interrupted
+    // install must remain conditionally reversible without finishRollback.
+    if err:=recordWriteIntent(path,data);err!=nil{_ = os.Remove(temp);return err}
+    if err:=os.Rename(temp,path);err!=nil{_ = os.Remove(temp);return fmt.Errorf("writing %s: %w",path,err)}
     return nil
 }
 func unpack(base string, archive []byte) error {

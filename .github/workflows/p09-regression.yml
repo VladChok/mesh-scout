@@ -31,6 +31,14 @@ jobs:
           foreach ($file in $jsFiles) { node --check $file.FullName; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
           $tests = Get-ChildItem p09/tests -Filter '*.cjs' | ForEach-Object { $_.FullName }
           node --test @tests
+      # Independent older suites catch regressions outside the P09 payload.
+      - name: Legacy P06/P07 and extractor regression
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $tests = Get-ChildItem tests -Filter '*.test.cjs' | ForEach-Object { $_.FullName }
+          node --test @tests
       - name: Go native host tests
         shell: pwsh
         run: |

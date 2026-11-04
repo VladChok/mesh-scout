@@ -224,8 +224,8 @@ class ConvertTest(unittest.TestCase):
             else:sys.modules['bpy.props']=prior_props
 
     def test_blender_addon_and_extension_files_exist(self):
-        self.assertIn('--disable-autoexec', (BASE/'blender'/'mesh_scout_bridge'/'__init__.py').read_text())
-        self.assertIn('CAPTURE FRAME', (BASE/'extension'/'popup.html').read_text())
+        self.assertIn('--disable-autoexec', (BASE/'blender'/'mesh_scout_bridge'/'__init__.py').read_text(encoding='utf-8'))
+        self.assertIn('CAPTURE FRAME', (BASE/'extension'/'popup.html').read_text(encoding='utf-8'))
         self.assertTrue((BASE/'CONVERT-IN-BLENDER.cmd').is_file())
 
 

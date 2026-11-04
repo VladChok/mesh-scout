@@ -147,6 +147,26 @@ func captureBefore(path string) error {
 	rollback.Files[key] = entry
 	return saveRollback()
 }
+func recordWriteIntent(path string, raw []byte) error {
+	if rollback == nil {
+		return nil
+	}
+	absolute, err := filepath.Abs(path)
+	if err != nil {
+		return err
+	}
+	entry := rollback.Files[strings.ToLower(absolute)]
+	if entry == nil {
+		return fmt.Errorf("write was not captured before mutation")
+	}
+	previous := entry.InstalledSHA
+	entry.InstalledSHA = hashBytes(raw)
+	if err = saveRollback(); err != nil {
+		entry.InstalledSHA = previous
+		return err
+	}
+	return nil
+}
 func finishRollback() error {
 	if rollback == nil {
 		return nil
@@ -154,6 +174,14 @@ func finishRollback() error {
 	for _, entry := range rollback.Files {
 		raw, err := os.ReadFile(entry.Path)
 		if err == nil {
+			if entry.InstalledSHA != "" && hashBytes(raw) != entry.InstalledSHA {
+				// Startup repair owns only its exact hook, never the owner's
+				// surrounding Python. Keep the original hash, not the new bytes.
+				if strings.EqualFold(filepath.Base(entry.Path), "userSetup.py") && bytes.Count(raw, []byte(mayaHook)) == 1 {
+					continue
+				}
+				return fmt.Errorf("file changed after installer write; preserve external edit")
+			}
 			entry.InstalledSHA = hashBytes(raw)
 		} else if !os.IsNotExist(err) {
 			return err
