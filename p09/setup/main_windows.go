@@ -158,7 +158,8 @@ func blenderInstall(root string) (bool,string){
     pkg:=filepath.Join(root,"blender","mesh_scout_blender_bridge_addon.zip")
     // The extension CLI also updates user preferences. Snapshot only the files
     // this package owns plus the preferences file before invoking it.
-    for _,path:=range []string{filepath.Join(configDir(),"userpref.blend")} {
+    externalPaths:=[]string{filepath.Join(configDir(),"userpref.blend")}
+    for _,path:=range externalPaths {
         if err:=captureBefore(path);err!=nil{return false,"Cannot preserve Blender config: "+err.Error()}
     }
     if archive,err:=zip.OpenReader(pkg);err==nil {
@@ -168,13 +169,38 @@ func blenderInstall(root string) (bool,string){
                 filepath.Join(os.Getenv("APPDATA"),"Blender Foundation","Blender","5.2","extensions","user_default","mesh_scout_bridge"),
                 filepath.Join(os.Getenv("APPDATA"),"Blender Foundation","Blender","5.2","scripts","addons","mesh_scout_bridge"),
             } {
-                if err:=captureBefore(filepath.Join(base,filepath.FromSlash(entry.Name)));err!=nil{archive.Close();return false,"Cannot preserve Blender addon: "+err.Error()}
+                dest:=filepath.Join(base,filepath.FromSlash(entry.Name))
+                externalPaths=append(externalPaths,dest)
+                if err:=captureBefore(dest);err!=nil{archive.Close();return false,"Cannot preserve Blender addon: "+err.Error()}
             }
         }
         archive.Close()
     }
-    output,err:=runHidden(ctx,blender,"--command","extension","install-file","-r","user_default","-e",pkg)
-    if err==nil{return true,"Blender addon installed/enabled by official Blender extension CLI."}
+    // Fresh Blender profiles may contain only the read-only system repository.
+    // Add our local install target only when a successful listing proves it is
+    // absent. Never clear repositories or change an existing target.
+    repos,repoErr:=runHidden(ctx,blender,"--background","--disable-autoexec","--command","extension","repo-list")
+    if repoErr==nil && !regexp.MustCompile(`(?m)^user_default:\s*$`).MatchString(repos) {
+        directory:=filepath.Join(os.Getenv("APPDATA"),"Blender Foundation","Blender","5.2","extensions","user_default")
+        _,repoErr=runHidden(ctx,blender,"--background","--disable-autoexec","--command","extension","repo-add","user_default","--name","User Default","--directory",directory)
+    }
+    var output string
+    var err error
+    if repoErr!=nil {err=fmt.Errorf("cannot establish local Blender repository: %w",repoErr)} else {
+        output,err=runHidden(ctx,blender,"--background","--disable-autoexec","--command","extension","install-file","-r","user_default","-e",pkg)
+    }
+    if err==nil{
+        // The official CLI, unlike atomicWrite, writes preferences/package
+        // files itself. Commit only its bounded, previously captured targets;
+        // finishRollback must not adopt changes to other installer writes.
+        for _,path:=range externalPaths {
+            raw,readErr:=os.ReadFile(path)
+            if os.IsNotExist(readErr){continue}
+            if readErr!=nil{return false,"Cannot verify Blender CLI output"}
+            if writeErr:=recordWriteIntent(path,raw);writeErr!=nil{return false,"Cannot journal Blender CLI output"}
+        }
+        return true,"Blender addon installed/enabled by official Blender extension CLI."
+    }
     if ctx.Err()!=nil {logf("Blender CLI timeout: %v",ctx.Err())} else {logf("Blender CLI error: %v; output: %s",err,strings.TrimSpace(output)[:min(len(strings.TrimSpace(output)),400)])}
     // Fallback does not alter existing unsaved projects or user preferences.
     legacy:=filepath.Join(os.Getenv("APPDATA"),"Blender Foundation","Blender","5.2","scripts","addons","mesh_scout_bridge")
