@@ -1,0 +1,192 @@
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node AmbiguousOverlap
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\ambiguous\\import.fbx'
+export finished in 0.0032 sec.
+INFO Draco is available, use library at $BLENDER\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at $BLENDER\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: AmbiguousOverlap
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.002642393112182617 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\cube-advanced-off\\import.fbx'
+export finished in 0.0036 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0018305778503417969 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\cube-advanced-on\\import.fbx'
+export finished in 0.0032 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0017321109771728516 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\cube-basic\\import.fbx'
+export finished in 0.0036 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0016574859619140625 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node HardCylinder
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\cylinder\\import.fbx'
+export finished in 0.0047 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.001711130142211914 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\face-materials\\import.fbx'
+export finished in 0.0097 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.002267122268676758 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\missing-image\\import.fbx'
+export finished in 0.0073 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0024023056030273438 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 0, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\missing-normals\\import.fbx'
+export finished in 0.0038 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: UVSeamCube
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0020513534545898438 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node UVSeamCube
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\missing-uv\\import.fbx'
+export finished in 0.0031 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: UVSeamCube
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0019412040710449219 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node NonManifold
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\nonmanifold\\import.fbx'
+export finished in 0.0028 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: NonManifold
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0012574195861816406 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node Offset
+21:06:37 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\offset\\import.fbx'
+export finished in 0.0030 sec.
+21:06:37 | INFO: Starting glTF 2.0 export
+21:06:37 | INFO: Extracting primitive: MeshScoutWorking
+21:06:37 | INFO: Primitives created: 1
+21:06:37 | INFO: Finished glTF 2.0 export in 0.0017485618591308594 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:37 | INFO: Data are loaded, start creating Blender stuff
+21:06:37 | INFO: Blender create Mesh node Stress100
+21:06:37 | INFO: glTF import finished in 0.01s
+
+FBX export starting... '$QA_ROOT\\converted\\stress-100\\import.fbx'
+export finished in 0.0041 sec.
+21:06:38 | INFO: Starting glTF 2.0 export
+21:06:38 | INFO: Extracting primitive: MeshScoutWorking
+21:06:38 | INFO: Primitives created: 1
+21:06:38 | INFO: Finished glTF 2.0 export in 0.003062725067138672 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+21:06:38 | INFO: Data are loaded, start creating Blender stuff
+21:06:38 | INFO: Blender create Mesh node PartA
+21:06:38 | INFO: Blender create Mesh node PartB
+21:06:38 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\touching\\import.fbx'
+export finished in 0.0038 sec.
+21:06:38 | INFO: Starting glTF 2.0 export
+21:06:38 | INFO: Extracting primitive: MeshScoutWorking
+21:06:38 | INFO: Primitives created: 1
+21:06:38 | INFO: Extracting primitive: MeshScoutWorking.001
+21:06:38 | INFO: Primitives created: 1
+21:06:38 | INFO: Finished glTF 2.0 export in 0.0023543834686279297 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+21:06:38 | INFO: Data are loaded, start creating Blender stuff
+21:06:38 | INFO: Blender create Mesh node PartA
+21:06:38 | INFO: Blender create Mesh node PartB
+21:06:38 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\two-textures\\import.fbx'
+export finished in 0.0038 sec.
+21:06:38 | INFO: Starting glTF 2.0 export
+21:06:38 | INFO: Extracting primitive: MeshScoutWorking
+21:06:38 | INFO: Primitives created: 1
+21:06:38 | INFO: Extracting primitive: MeshScoutWorking.001
+21:06:38 | INFO: Primitives created: 1
+21:06:38 | INFO: Finished glTF 2.0 export in 0.0021677017211914062 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+21:06:38 | INFO: Data are loaded, start creating Blender stuff
+21:06:38 | INFO: Blender create Mesh node UVSeamCube
+21:06:38 | INFO: glTF import finished in 0.00s
+
+FBX export starting... '$QA_ROOT\\converted\\with-camera\\import.fbx'
+export finished in 0.0030 sec.
+21:06:38 | INFO: Starting glTF 2.0 export
+21:06:38 | INFO: Extracting primitive: MeshScoutWorking
+21:06:38 | INFO: Primitives created: 1
+21:06:38 | INFO: Finished glTF 2.0 export in 0.0016443729400634766 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+P096_BLENDER_QA_PASS 15
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

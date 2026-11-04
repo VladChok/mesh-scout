@@ -1,0 +1,88 @@
+Failed opening file $USERPROFILE\AppData\Local\Autodesk\CER\89a0b52a77f25bb518a8a6b2acca20ca97c74ac7\cer.log for writing: permission denied
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.29 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0093 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0088 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0089 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0085 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0096 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0091 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0092 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0084 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.011 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.013 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "$QA_ROOT\maya-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0092 seconds.
+Traceback (most recent call last):
+  File "$SOURCE_ROOT\p09\tests\real_p096c_rollback_qa.py", line 206, in <module>
+    run(parser.parse_args().work.resolve())
+  File "$SOURCE_ROOT\p09\tests\real_p096c_rollback_qa.py", line 179, in run
+    with urlopen(request,timeout=4) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "$MAYA\Python\Lib\urllib\request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\urllib\request.py", line 1352, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "$MAYA\Python\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\http\client.py", line 286, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$MAYA\Python\Lib\socket.py", line 706, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] ��������� ���� ������������� �������� ������������ �����������

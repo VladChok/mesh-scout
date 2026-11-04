@@ -1,0 +1,18 @@
+[
+  {
+    "path": "p09/tests/real_p096_clean_qa.py",
+    "sha256": "79ad26b5d113acadfb24ff98f672071aedad719a441868c9cf5413459704f363"
+  },
+  {
+    "path": "p09/tests/real_p096c_rollback_qa.py",
+    "sha256": "444133832524cacc6bae13da22a9bf1d75bdf9d1f7399b49d8924bc3d120a20b"
+  },
+  {
+    "path": "p09/tests/real_p094_material_qa.py",
+    "sha256": "9479db389a5b186feee998d33ff33e9f1d6a6887a88c62ebf4d657adedc66488"
+  },
+  {
+    "path": "p09/tests/p096_fixtures.js",
+    "sha256": "1ba398cc1f8024c1bbf2ee5b53837640423df1122241a909ea04e1821128c044"
+  }
+]

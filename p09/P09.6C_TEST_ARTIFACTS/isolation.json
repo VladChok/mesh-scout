@@ -1,0 +1,13 @@
+{
+  "gui_calls": 0,
+  "live_bridge_http_calls": 0,
+  "installed_file_writes": 0,
+  "owner_maya_scene_queries_or_mutations": 0,
+  "installer_or_uninstaller_executable_runs": 0,
+  "live_bridge_start_stop_reload": 0,
+  "qa_receiver_port": "OS-assigned ephemeral, never 17556",
+  "dcc_profiles": "workspace-only MAYA_APP_DIR / BLENDER_USER_RESOURCES; MAYA_SKIP_USERSETUP_PY=1",
+  "go_setup_tests": "t.TempDir and dummy HKCU Software/MeshScoutP09QA namespace; actual NativeMessaging registration is not used",
+  "p095e": "NOT_RUN",
+  "product_release": "HOLD"
+}

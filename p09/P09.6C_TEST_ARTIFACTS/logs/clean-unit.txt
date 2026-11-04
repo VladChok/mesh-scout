@@ -1,0 +1,17 @@
+test_authenticated_metadata_default_and_optin_are_bounded (test_p096_clean.CleanReceiverOptionsTest.test_authenticated_metadata_default_and_optin_are_bounded) ... ok
+test_clean_cli_option_is_explicit_and_duplicate_rejected (test_p096_clean.CleanTopologyTest.test_clean_cli_option_is_explicit_and_duplicate_rejected) ... ok
+test_coincident_closed_components_are_not_globally_welded (test_p096_clean.CleanTopologyTest.test_coincident_closed_components_are_not_globally_welded) ... ok
+test_isolated_triangle_is_noop_not_joined_by_position (test_p096_clean.CleanTopologyTest.test_isolated_triangle_is_noop_not_joined_by_position) ... ok
+test_missing_source_uv_or_normals_cannot_claim_fidelity (test_p096_clean.CleanTopologyTest.test_missing_source_uv_or_normals_cannot_claim_fidelity) ... ok
+test_modern_mix_walk_requires_one_unique_encoded_image (test_p096_clean.CleanTopologyTest.test_modern_mix_walk_requires_one_unique_encoded_image) ... ok
+test_nonmanifold_degenerate_and_nonfinite_hold (test_p096_clean.CleanTopologyTest.test_nonmanifold_degenerate_and_nonfinite_hold) ... ok
+test_overlapping_seamed_surfaces_hold_without_partial_remap (test_p096_clean.CleanTopologyTest.test_overlapping_seamed_surfaces_hold_without_partial_remap) ... ok
+test_six_shell_cube_welds_to_eight_positions_without_face_changes (test_p096_clean.CleanTopologyTest.test_six_shell_cube_welds_to_eight_positions_without_face_changes) ... ok
+test_size_guard_runs_before_edge_allocation (test_p096_clean.CleanTopologyTest.test_size_guard_runs_before_edge_allocation) ... ok
+test_touching_open_parts_with_insufficient_provenance_hold (test_p096_clean.CleanTopologyTest.test_touching_open_parts_with_insufficient_provenance_hold) ... ok
+test_untrusted_labels_are_only_sanitized_names (test_p096_clean.CleanTopologyTest.test_untrusted_labels_are_only_sanitized_names) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.568s
+
+OK

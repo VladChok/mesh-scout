@@ -32,6 +32,7 @@ def run(root):
     cases=[('after-fbx','after_fbx_import','CLEAN_ERROR'),
         ('after-shader','after_shader','CLEAN_ERROR'),('after-sg','after_sg','CLEAN_ERROR'),
         ('after-file','after_file','CLEAN_ERROR'),('partial-source-cleanup','source_cleanup_delete','CLEAN_ERROR'),
+        ('face-material-native-fault','after_rename','CLEAN_ERROR'),
         ('after-rename','after_rename','CLEAN_ERROR'),('rename-exception','rename','CLEAN_ERROR'),
         ('rollback-fault','after_shader','CLEAN_ROLLBACK_HOLD'),
         ('partial-rollback-fault','after_shader','CLEAN_ROLLBACK_HOLD'),
@@ -73,7 +74,7 @@ def run(root):
             if name=='axis-z':cmds.upAxis(axis='z')
             if name=='modified-flag-not-reset':cmds.file(modified=False) # synthetic test setup only
             mel.eval('FBXImportMode -v "merge";')
-            before=scene_snapshot();reference=dict(before);foreign={};journals=[];fired=[]
+            before=scene_snapshot();reference=dict(before);foreign={};journals=[];fired=[];native_before_fault=[]
             folder=root/'fault-receipts'/jid;folder.mkdir(parents=True)
             shutil.copyfile(root/'fixtures/cube-basic.glb',folder/'source.glb')
             rec.jobs[jid]={'status':'queued','clean_maya':True,'asset_name':'CapturedAsset','warnings':[],
@@ -99,6 +100,10 @@ def run(root):
                     fired.append(at);raise RuntimeError('TEST_PRIVATE_PATH_TOKEN_NEVER_PUBLISH')
                 if at!=stage or fired:return
                 fired.append(at)
+                native_before_fault.extend({'uuid':u,'type':cmds.nodeType(clean._node(u))} for u in journal.owned
+                    if clean._node(u) and cmds.nodeType(clean._node(u)) in ('materialInfo','groupId'))
+                if name=='face-material-native-fault':
+                    assert sum(x['type']=='groupId' for x in native_before_fault)==2
                 if name=='foreign-independent':
                     n=cmds.polyCube(name=':ConcurrentForeignCube')[0];cmds.setAttr(n+'.translate',7,8,9)
                     foreign_reference()
@@ -163,7 +168,7 @@ def run(root):
                     bridge._STATE['ready'].put((jid,None,None,'TEST_PRIVATE_PATH_TOKEN_NEVER_PUBLISH'))
                     bridge._tick(0,0)
                 else:
-                    fixture='ambiguous' if name=='hold-then-good' else 'cube-basic'
+                    fixture='ambiguous' if name=='hold-then-good' else 'face-materials' if name=='face-material-native-fault' else 'cube-basic'
                     out=root/'converted'/fixture
                     bridge._import_maya(jid,out/'import.fbx',out/'material_manifest.json')
             job=rec.jobs[jid];after=scene_snapshot()
@@ -201,8 +206,9 @@ def run(root):
                 assert second['clean_maya_receipt']['asset_name']=='CapturedAsset_002'
             rows.append({'case':name,'expected':expected,'receipt':disk,'http_receipt_matches_disk':True,
                 'before':before,'after_old':{u:after[u] for u in before},'after_inventory':{u:{'name':v['name'],'type':v['type']} for u,v in after.items()},
-                'injected_reference_old':reference,'foreign_before_after':foreign,'foreign_preserved':True,
-                'faults':fired,'callbacks_removed':True,'second_attempt':second})
+                'injected_reference_old':reference,'foreign_before':foreign,
+                'foreign_after':{u:after[u] for u in foreign},'foreign_preserved':True,
+                'faults':fired,'native_before_fault':native_before_fault,'callbacks_removed':True,'second_attempt':second})
         assert all(sha(p)==digest for p,digest in protected.items())
         write(root/'rollback-qa.json',{'maya_api':cmds.about(apiVersion=True),'fbx':cmds.pluginInfo('fbxmaya',q=True,version=True),
             'cases':rows,'source_glb_png_sha_unchanged':True,'source_file_count':len(protected),'gui':'NOT_RUN','product_release':'HOLD'})
