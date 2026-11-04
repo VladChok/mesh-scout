@@ -93,6 +93,7 @@ function paint(state){
   setText('format-num',current.requests.length);
   el('stop').disabled=!state.enabled;
   const advanced=state.engine==='ripper';
+  setText('gpu-engine-label',advanced?'ADVANCED':'BASIC');
   el('gpu-engine').value=advanced?'ripper':'basic';
   el('gpu').disabled=!state.enabled||advanced;
   el('gpu').hidden=advanced;
@@ -102,12 +103,12 @@ function paint(state){
   const g=state.gpu||{status:'idle'};
   const m=el('gpu-summary'),r=state.ripper||{status:'idle'};
   m.dataset.status=advanced?r.status||'idle':g.status||'idle';
-  if(advanced)m.textContent=`Advanced Ripper: ${r.status||'ожидание'} · ${r.text||'Нажми «В Blender» или «Предпросмотр». Для статичной сцены подвигай камеру.'}${r.meshes?' · мешей: '+r.meshes:''}${r.textures?' · текстур: '+r.textures:''}${r.failedTextures?' · потеряно: '+r.failedTextures:''}`;
+  if(advanced)m.textContent=`Advanced Ripper: ${r.status||'ожидание'} · ${r.text||'Нажми «Отправить» или «Предпросмотр GLB». Для статичной сцены подвигай камеру.'}${r.meshes?' · мешей: '+r.meshes:''}${r.textures?' · текстур: '+r.textures:''}${r.failedTextures?' · потеряно: '+r.failedTextures:''}`;
   else if(g.status==='saved')m.textContent=`🟢 ${g.filename} · ${g.meshes||0} мешей · ${g.triangles||0} треугольников · ${formatSize(g.bytes)}`;
   else if(g.status==='armed')m.textContent='🟡 Жду WebGL-отрисовку... подвигай модель или камеру.';
   else if(g.status==='empty')m.textContent='🟠 Геометрия не найдена. Двигай сцену, либо используй WebGL Ripper.';
   else if(g.status==='error')m.textContent=`🔴 ${g.message||'Ошибка WebGL-захвата'}`;
-  else m.textContent=state.enabled?'🔵 Готов: нажми Capture Frame при открытой 3D-сцене.':'Включи захват и дождись перезагрузки 3D-страницы.';
+  else m.textContent=state.enabled?'🔵 Готов: нажми «Сохранить текущий WebGL-кадр» при открытой 3D-сцене.':'Включи захват и дождись перезагрузки 3D-страницы.';
   el('download-all').disabled=!state.models.length;
   el('download-all').hidden=view==='requests';
   el('candidates-wrap').hidden=view!=='requests';
@@ -197,8 +198,16 @@ function attachActions(){
         const active=type===id;
         el(`tab-${id}`).classList.toggle('active',active);
         el(`tab-${id}`).setAttribute('aria-selected',String(active));
+        el(`tab-${id}`).tabIndex=active?0:-1;
       }
+      el('items').setAttribute('aria-labelledby','tab-'+type);
       if(current)paint(current);
+    });
+    el(`tab-${type}`).addEventListener('keydown',event=>{
+      const tabs=['models','resources','requests'],index=tabs.indexOf(type);
+      const next={ArrowRight:(index+1)%3,ArrowLeft:(index+2)%3,Home:0,End:2}[event.key];
+      if(next===undefined)return;
+      event.preventDefault();const tab=el('tab-'+tabs[next]);tab.focus();tab.click();
     });
   }
   el('download-all').addEventListener('click',async()=>{

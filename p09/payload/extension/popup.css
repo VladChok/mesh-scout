@@ -46,3 +46,30 @@ body{width:370px}
 .tool-group>.small-actions{margin:0 9px 11px}
 .tool-group>.bridge-panel{padding-top:2px}
 .tool-group>.assets-section .section-heading{padding-top:6px}
+
+/* P01 polish: fit the closed artist flow within Chrome's 600px popup. */
+body{width:370px;max-width:100%}
+.app{padding:10px 16px}
+.masthead{margin-bottom:10px}
+.mark{width:34px;height:34px}
+.domain-row{padding:6px 12px}
+.quick-flow{padding:12px;margin-top:8px}
+.flow-head.spaced{margin-top:8px}
+.field-label{margin-top:6px}
+.filter{min-width:0;max-width:100%;padding:9px;font-size:12px}
+.main-button{padding:9px}
+.quick-flow .main-button{margin-top:10px}
+.clean-options{padding:7px 10px;margin-top:10px}
+.clean-options p{margin-top:4px}
+.asset-name-options{margin-top:5px}
+.connection-status{max-height:76px;font-size:11px}
+.advanced{margin-top:10px}
+.advanced>summary{padding:10px;justify-content:flex-start;flex-wrap:wrap;line-height:1.4}
+.advanced>summary::before{content:'▸';color:#a7f7d6}
+.advanced[open]>summary::before{content:'▾'}
+.advanced summary span{color:#94b0ba}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #8ff8c7;outline-offset:2px}
+.filter:focus-visible{outline-offset:2px}
+.format-select{max-width:100%;background:#142630;color:#eef7f6;border:1px solid #3c5c63;border-radius:5px}
+input.filter,select.filter,.format-select,.secondary,.quiet{border-color:#648b91}
+footer{flex-wrap:wrap;gap:6px;margin-top:8px;color:#94acb5}

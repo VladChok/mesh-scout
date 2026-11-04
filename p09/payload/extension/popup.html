@@ -40,7 +40,7 @@
     </div>
 
     <button id="direct-send" class="main-button">⬢ Отправить в Maya</button>
-    <div id="direct-status" role="status" aria-live="polite" class="connection-status">Ожидание подключения…</div>
+    <div id="direct-status" role="status" aria-live="polite" tabindex="0" aria-label="Статус отправки" class="connection-status">Ожидание подключения…</div>
   </section>
 
   <details class="advanced" id="advanced-settings">
@@ -49,7 +49,7 @@
       <details class="tool-group">
         <summary>Режимы WebGL-захвата</summary>
         <section class="gpu-panel" aria-label="Режим WebGL">
-          <div class="gpu-head"><strong>Захват WebGL</strong><span class="gpu-chip">ADVANCED</span></div>
+          <div class="gpu-head"><strong>Захват WebGL</strong><span class="gpu-chip" id="gpu-engine-label">ADVANCED</span></div>
           <select id="gpu-engine" class="filter" aria-label="Движок захвата">
             <option value="ripper">WebGL Ripper · Лучше для текстур</option>
             <option value="basic">Basic GPU · Простой захват</option>
@@ -73,13 +73,13 @@
         <section class="assets-section">
           <div class="section-heading"><h2>Файлы страницы</h2><button id="export" class="text-button">INDEX.JSON</button></div>
           <div class="tabs" role="tablist" aria-label="Данные страницы">
-            <button id="tab-models" class="tab active" role="tab" aria-selected="true">Модели</button>
-            <button id="tab-resources" class="tab" role="tab" aria-selected="false">Текстуры</button>
-            <button id="tab-requests" class="tab" role="tab" aria-selected="false">Network</button>
+            <button id="tab-models" class="tab active" role="tab" aria-controls="items" aria-selected="true">Модели</button>
+            <button id="tab-resources" class="tab" role="tab" aria-controls="items" tabindex="-1" aria-selected="false">Текстуры</button>
+            <button id="tab-requests" class="tab" role="tab" aria-controls="items" tabindex="-1" aria-selected="false">Network</button>
           </div>
           <input id="query" class="filter" type="search" placeholder="Поиск по файлам" aria-label="Поиск">
           <label id="candidates-wrap" class="candidate-switch"><input id="candidates" type="checkbox" checked> Только 3D-кандидаты</label>
-          <div id="items" class="items"><p class="empty">Запусти поиск, чтобы увидеть файлы</p></div>
+          <div id="items" class="items" role="tabpanel" aria-labelledby="tab-models"><p class="empty">Запусти поиск, чтобы увидеть файлы</p></div>
           <button id="download-all" class="download-all" disabled>Скачать модели</button>
         </section>
       </details>
@@ -90,7 +90,7 @@
           <p>Blender: 127.0.0.1:17553 · Maya: 127.0.0.1:17556. Ключ после установки обычно не нужен.</p>
           <details><summary>Ручное сопряжение</summary>
             <p>ID расширения: <code id="extension-id"></code></p>
-            <input id="pair-token" class="filter" type="password" placeholder="Ключ" autocomplete="off">
+            <input id="pair-token" class="filter" type="password" placeholder="Ключ" aria-label="Ключ ручного сопряжения" autocomplete="off" spellcheck="false">
             <button id="pair-save" class="secondary">Сохранить ключ</button>
           </details>
           <input id="allowed-origins" class="filter" placeholder="Разрешённые CDN origins (HTTPS, до 8)" aria-label="Дополнительные источники CDN">
