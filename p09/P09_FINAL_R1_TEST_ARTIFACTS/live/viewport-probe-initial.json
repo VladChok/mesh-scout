@@ -1,0 +1,207 @@
+{
+  "pid": 34592,
+  "time": 1793815328.2507973,
+  "flags": {
+    "rendererName": "vp2Renderer",
+    "useDefaultMaterial": false,
+    "displayTextures": true,
+    "displayAppearance": "smoothShaded",
+    "displayLights": "default",
+    "textureDisplay": "modulate"
+  },
+  "files": [
+    {
+      "node": "MS_1bbb344c6bd4422bb584e819c98229ac:base_color_texture",
+      "path_private": "$QA_ROOT\\imports\\1bbb344c-6bd4-422b-b584-e819c98229ac\\maya-adapter\\materials_001_sample-triangle.mtl_001_albedo.png",
+      "exists": false,
+      "sha256": null,
+      "colorspace": "sRGB Encoded Rec.709 (sRGB)",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": null,
+      "uv_links": [],
+      "outputs": []
+    },
+    {
+      "node": "MS_6b862a4203e249d7854ce556663a874e:base_color_texture",
+      "path_private": "$QA_ROOT\\imports\\6b862a42-03e2-49d7-854c-e556663a874e\\maya-adapter\\002_albedo.png",
+      "exists": false,
+      "sha256": null,
+      "colorspace": "sRGB Encoded Rec.709 (sRGB)",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": null,
+      "uv_links": [],
+      "outputs": []
+    },
+    {
+      "node": "MeshScout_baseColor_file1",
+      "path_private": "$QA_ROOT\\imports\\6b862a42-03e2-49d7-854c-e556663a874e\\maya-adapter\\textures\\f98da5e423d2134c6aefb635.png",
+      "exists": true,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "colorspace": "sRGB",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": [
+        107,
+        206,
+        153,
+        255
+      ],
+      "uv_links": [
+        "MS_6b862a4203e249d7854ce556663a874e:Mesh_0Shape.uvSet[0].uvSetName"
+      ],
+      "outputs": [
+        "MS_6b862a4203e249d7854ce556663a874e:MSMATP09000019B1F3663BA6.color"
+      ]
+    },
+    {
+      "node": "MeshScout_baseColor_file2",
+      "path_private": "$QA_ROOT\\imports\\1bbb344c-6bd4-422b-b584-e819c98229ac\\maya-adapter\\textures\\f98da5e423d2134c6aefb635.png",
+      "exists": true,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "colorspace": "sRGB",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": [
+        107,
+        206,
+        153,
+        255
+      ],
+      "uv_links": [
+        "MS_1bbb344c6bd4422bb584e819c98229ac:DemoTriangleShape.uvSet[0].uvSetName"
+      ],
+      "outputs": [
+        "MS_1bbb344c6bd4422bb584e819c98229ac:MSMATP0900008A2CC0673B1C.color"
+      ]
+    },
+    {
+      "node": "R1_AdvancedCube_BaseColor_FILE",
+      "path_private": "$QA_ROOT\\imports\\45cd6c3a-dbf2-4e1a-91f1-ae701ecffc01\\maya-adapter\\textures\\7d676548230a1511b73f2c54.png",
+      "exists": true,
+      "sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+      "colorspace": "sRGB",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": [
+        255,
+        128,
+        64,
+        255
+      ],
+      "uv_links": [
+        "R1_AdvancedCube_GEOShape.uvSet[0].uvSetName"
+      ],
+      "outputs": [
+        "R1_AdvancedCube_MAT.baseColor"
+      ]
+    },
+    {
+      "node": "R1_BasicCube_BaseColor_FILE",
+      "path_private": "$QA_ROOT\\imports\\8fdf386a-e764-4fc9-8585-219c3acf16a7\\maya-adapter\\textures\\58e1f55af364fb4977c255a0.png",
+      "exists": true,
+      "sha256": "58e1f55af364fb4977c255a0e64083597fad9255125fb24a8256621c9bb102f6",
+      "colorspace": "sRGB",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": [
+        255,
+        128,
+        64,
+        255
+      ],
+      "uv_links": [
+        "R1_BasicCube_GEOShape.uvSet[0].uvSetName"
+      ],
+      "outputs": [
+        "R1_BasicCube_MAT.baseColor"
+      ]
+    },
+    {
+      "node": "R1_TwoParts_01_BaseColor_FILE",
+      "path_private": "$QA_ROOT\\imports\\cd7fe6b5-999b-45ec-8fed-46b4ad362d87\\maya-adapter\\textures\\7d676548230a1511b73f2c54.png",
+      "exists": true,
+      "sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+      "colorspace": "sRGB",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": [
+        255,
+        128,
+        64,
+        255
+      ],
+      "uv_links": [
+        "R1_TwoParts_Part01_GEOShape.uvSet[0].uvSetName"
+      ],
+      "outputs": [
+        "R1_TwoParts_01_MAT.baseColor"
+      ]
+    },
+    {
+      "node": "R1_TwoParts_02_BaseColor_FILE",
+      "path_private": "$QA_ROOT\\imports\\cd7fe6b5-999b-45ec-8fed-46b4ad362d87\\maya-adapter\\textures\\b9eeadb0f25fd531cd796c96.png",
+      "exists": true,
+      "sha256": "b9eeadb0f25fd531cd796c967d1501acab130103ca8cbb7492f78e9e15abf6f0",
+      "colorspace": "sRGB",
+      "outColor": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rgba": [
+        64,
+        160,
+        255,
+        255
+      ],
+      "uv_links": [
+        "R1_TwoParts_Part02_GEOShape.uvSet[0].uvSetName"
+      ],
+      "outputs": [
+        "R1_TwoParts_02_MAT.baseColor"
+      ]
+    }
+  ],
+  "autosave_enabled": false,
+  "workspace_is_qa": true,
+  "workspace_private": "$QA_ROOT\\maya-profile\\projects\\default"
+}

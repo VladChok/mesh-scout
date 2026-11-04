@@ -1,6 +1,6 @@
 {
   "pid": 34592,
-  "time": 1793814922.4043968,
+  "time": 1793815635.0189679,
   "diagnostics": {
     "version": "0.9.1",
     "generation": 1,
@@ -15,8 +15,8 @@
     "timer_handle_present": true,
     "timer_callback_owned": true,
     "dispatch_enabled": true,
-    "ticks": 5632,
-    "last_tick_age": 0.14099999994505197,
+    "ticks": 7385,
+    "last_tick_age": 0.3910000000614673,
     "cleanup_pending": false,
     "last_error": null,
     "events": [

@@ -1,0 +1,23 @@
+{
+  "pid": 34592,
+  "time": 1793815474.2986405,
+  "jobs": 7,
+  "new_nodes_by_probe_or_capture": 0,
+  "intentional_changed_node": "|QA_CAPTURE_CAMERA1",
+  "old_baseline_preserved": false,
+  "old_baseline_failure_explained_exactly_by_owned_camera": true,
+  "other_106_nodes_unchanged": true,
+  "current_baseline_replaced": false,
+  "autosave_enabled": false,
+  "workspace_is_qa": true,
+  "clean_png_rgba_verified": true,
+  "clean_png_count": 4,
+  "actual_gui_maya_native_capture": true,
+  "capture_sha256": "fcda704e46c029e46241e9c8b3d293b3c578455d0b7fe0baeb197f4041f497d5",
+  "scene_unchanged_by_capture": true,
+  "visual_scope": "Actual orange and blue imported geometry visible. Multiple earlier QA imports remain simultaneously at origin; not an isolated per-job beauty comparison.",
+  "primary_maya_touched": false,
+  "new_chrome_sends": 0,
+  "bridge_reload": false,
+  "result": "PASS_WITH_DOCUMENTED_VISUAL_LIMIT"
+}

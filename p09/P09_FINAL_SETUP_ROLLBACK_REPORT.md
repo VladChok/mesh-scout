@@ -1,8 +1,8 @@
 # R1 setup / preservation update
 
-2026-11-05 +07. [R1 report](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md). Existing primary installation remains unchanged:38 file hashes+7 absences, native registration unchanged, no installer/uninstaller executable launched. R1 opt-in Go setup engine integration again PASS with real Blender5.2.3 CLI, disposable profiles and dummy HKCU, alongside six setup unit groups/native tests. Installer dialog remains NOT_RUN. This is engine/build acceptance, not installed-product or release acceptance.
+2026-11-05 +07. [R1 report](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md): bounded R1 continuation READY_FOR_OWNER_REVIEW; product RELEASE HOLD. Primary installation unchanged:38 file hashes+7 absences, native registration unchanged, no installer/uninstaller executable launched. Real Blender5.2.3 CLI setup-engine install/repair/rollback integration in disposable profiles/dummy HKCU PASS, alongside six setup unit groups/native tests. Installer dialog NOT_RUN.
 
-One SHA-guarded file update affected only the QA extension gpu-hook.js for the Basic baseColor sampler correction. QA Chrome closed/reopened normally; all six running QA Maya module bytes unchanged, zero Maya reload. R1 unsigned candidate PE/payload/CRC checked, SHA0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876. Private backup retained; no primary restore needed. RELEASE HOLD. Historical evidence below remains valid for its earlier source/candidate; use the separate R1 evidence/candidate for current bytes.
+Only QA gpu-hook.js was atomically SHA-guard updated for the Basic baseColor correction; all six Maya modules remained unchanged, zero Maya reload. Unsigned R1 candidate PE/payload/CRC PASS, SHA0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876. Private backups retained; no primary restore needed. Owner-enabled viewport verification confirms autosave disabled, QA workspace, and exactly one intentional QA-camera delta while106 other nodes remain unchanged. No extra Send/restart/save occurred. Historical candidate bytes/evidence below are distinct from R1.
 
 ## Historical FINAL setup report — 2026-11-04
 

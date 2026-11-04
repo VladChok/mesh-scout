@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-05T00:49:40.7856302+07:00",
+  "at": "2026-11-05T01:07:14.8634614+07:00",
   "processes": [
     {
       "pid": 88800,
@@ -19,7 +19,7 @@
       "qa_controller_invocation": true,
       "has_window": true,
       "responding": true,
-      "thread_count": 114
+      "thread_count": 113
     }
   ],
   "listeners": [
