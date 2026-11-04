@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-05T02:00:54.2940914+07:00",
+  "registration_exists": true,
+  "matches_previous_pointer": true,
+  "pointer_sha256": "637efb69cf5be222ae16ef9140bc01bf3cd02db9dcde993e6ec78a21ae8e3bf1",
+  "registered_manifest_exists": true,
+  "registered_manifest_sha256": "055b99555abd53d8c68d5507e20d1bca895ac70f464d82c1f9f108e6a9709945",
+  "writes": 0,
+  "contents_parsed": false
+}

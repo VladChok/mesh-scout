@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-05T02:02:33.3191977+07:00",
+  "pid": 74268,
+  "created": "2026-11-05T01:47:22.4721800+07:00",
+  "main_has_window": true,
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "OwningProcess": 74268
+    }
+  ],
+  "other_maya_pids": []
+}
