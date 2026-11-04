@@ -1,0 +1,9 @@
+{
+  "method": "actual GUI Maya playblast offscreen viewport; native Qt Outliner grab",
+  "pid": 34592,
+  "viewport_png": "delayed-material-check-viewport.png",
+  "viewport_sha256": "2b3918be8236185f9d95d4906a0fc2d51072574d1710a127db0339b52e8ba063",
+  "outliner_captured": true,
+  "scene_unchanged_by_capture": true,
+  "returned_private": "$QA_ROOT/r1/cold-b/delayed-material-check-viewport.png"
+}

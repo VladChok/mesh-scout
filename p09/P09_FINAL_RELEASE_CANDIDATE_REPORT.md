@@ -1,3 +1,13 @@
+# Current result — FINAL R1 / BLOCKED_WITH_EVIDENCE
+
+2026-11-05 +07. [Authoritative R1 report](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md) supersedes the runtime/transfer/candidate status of the historical FINAL report below. Production source49230729b91027947137b1f5c85141d7b43d15fb; [Windows CI41878580206 SUCCESS](https://github.com/VladChok/mesh-scout/actions/runs/41878580206).
+
+Cold restart now PASS: prior78448 already absent, QA38880 exited normally with OS confirmation, QA34592 restarted and owns only127.0.0.1:17556. Real headed Chrome Advanced, corrected Basic and two-part/two-PNG Clean deliveries pass native Maya topology/UV/normal/material/PNG/origin/Outliner/old-object checks. Direct GLTF and OBJ also delivered within legacy FBX limits. Two live negative jobs correctly HOLD and roll back with no new nodes. Source Basic sampler fix adds exact baseColor to the guarded single-sampler allowlist.
+
+Remaining HOLD: native Maya playblast currently frames the sentinel, not imported assets. OS capture times out; one guarded owner-assisted QA viewport probe is pending. No imported-asset visual PASS is claimed. Primary88800 untouched;45 installed paths/native registration unchanged. Regressions, real installer-engine checks and rebuilt unsigned R1 candidate PASS within documented limits; installer dialog NOT_RUN, RELEASE HOLD. R1 candidate SHA0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876,6,972,416bytes; see separate P09_FINAL_R1_CANDIDATE, not the historical candidate below.
+
+## Historical FINAL report — 2026-11-04 observations retained
+
 # Mesh Scout FINAL · BLOCKED_WITH_EVIDENCE
 
 2026-11-04, +07. [FRIDAY task](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6634630842), existing Draft PR #6. Reviewed starting HEAD: `ede76dd735b3606a77c594ef08f0b93a370ac228`. Final production-source commit: **`c6138fa717d7b41477c2b5ea8db34b85bbdeca31`**. Subsequent commits change legacy test portability and evidence/reports only. **PRODUCT RELEASE HOLD. No merge or public release.**

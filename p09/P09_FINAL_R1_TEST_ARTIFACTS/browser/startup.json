@@ -1,0 +1,28 @@
+{
+  "time": 1793812750.4251316,
+  "version": "155.0.8059.85",
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "native": {
+    "ok": true,
+    "result": {
+      "paired": true,
+      "source": "native"
+    }
+  },
+  "native_token_matches_qa_only": true,
+  "headless": false,
+  "base_url": "http://127.0.0.1:56066",
+  "tab_id": 1025359660,
+  "fixtures": {
+    "cube.html": "2ee27822d64549211f958b18487b241e70fc8952c1799a8aaa25e34f20b6fc46",
+    "direct.html": "336148aafd3aa36a9b51ac4d4da2c4c0d591960d912e7033315d3f57131f6e4a",
+    "mesh.bin": "5176db4fc13eeee738ccf33cd2ac88ca7039398d3144858f8b5a8f9c1e169583",
+    "missing-image.glb": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+    "sample-scene.gltf": "0072386876262d0047259fd84fb85596a6647eb04f85a906e413304f1eb82694",
+    "sample-triangle.mtl": "3c9b0fcc8150a14664f1626c03f01be86e44d6ed7132e9f2d2e08266431ddac5",
+    "sample-triangle.obj": "419e2c54ab8b0c21cdd3b5e85ff2584f317d6f6562e14f9d58c9fb2c6c560ba6",
+    "two-parts.html": "e8c10942006050b610ec797da8e0e65d6af9b7800bb403af32f2e611a3344769",
+    "albedo.png": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+    "gpu-albedo.png": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6"
+  }
+}

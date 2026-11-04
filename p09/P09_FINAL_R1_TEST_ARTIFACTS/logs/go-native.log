@@ -1,0 +1,8 @@
+=== RUN   TestBootstrapAuthorized
+--- PASS: TestBootstrapAuthorized (0.00s)
+=== RUN   TestRefuseWebsiteAndOtherCommands
+--- PASS: TestRefuseWebsiteAndOtherCommands (0.00s)
+=== RUN   TestMessageBounds
+--- PASS: TestMessageBounds (0.00s)
+PASS
+ok  	meshscout/nativehost	(cached)

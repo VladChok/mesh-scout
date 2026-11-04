@@ -1,0 +1,216 @@
+{
+  "id": "advanced-status-1",
+  "ok": true,
+  "time": 1793812841.05972,
+  "text": "Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: 1 · Привязано карт: 1",
+  "state": {
+    "catalog": {
+      "ok": true,
+      "result": {
+        "tabId": 1025359660,
+        "enabled": true,
+        "engine": "ripper",
+        "pageUrl": "http://127.0.0.1:56066/cube.html",
+        "startedAt": null,
+        "models": [],
+        "resources": [],
+        "requests": [],
+        "gpu": {
+          "status": "ready"
+        },
+        "ripper": {
+          "status": "done",
+          "text": "Saved 1 mesh and 1 texture.",
+          "meshes": 1,
+          "textures": 1,
+          "failedTextures": 0
+        }
+      }
+    },
+    "direct": {
+      "cleanRequested": true,
+      "error": false,
+      "receipt": {
+        "asset_name": "R1_AdvancedCube",
+        "clean_delivered": true,
+        "clean_maya": true,
+        "clean_maya_receipt": {
+          "TRS": {
+            "rotate": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "translate": [
+              0,
+              0,
+              0
+            ]
+          },
+          "asset_name": "R1_AdvancedCube",
+          "basecolor": "PASS",
+          "deleted_job_owned_debris_count": 7,
+          "full_pbr": "PARTIAL",
+          "job_owned_cleanup": true,
+          "materials": [
+            {
+              "color_space": "sRGB",
+              "file": ":R1_AdvancedCube_BaseColor_FILE",
+              "place": ":R1_AdvancedCube_BaseColor_UV",
+              "png_exists": true,
+              "png_sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+              "sg": ":R1_AdvancedCube_SG",
+              "shader": ":R1_AdvancedCube_MAT",
+              "source_material": "mat_000"
+            }
+          ],
+          "meshes": [
+            {
+              "boundary_edges": 0,
+              "color_sets": [],
+              "connected_components": 1,
+              "face_corner_data_sha256": "c5853b23f38922a04d431f6f3690924e2b666864099e31c3d26a81ccb52e84b0",
+              "faces": 12,
+              "hard_edges": 12,
+              "hard_normal_vertices": 8,
+              "name": "|R1_AdvancedCube_GEO|R1_AdvancedCube_GEOShape",
+              "nonmanifold_edges": 0,
+              "triangles": 12,
+              "uv_sets": [
+                "UVMap"
+              ],
+              "uv_shells": 6,
+              "vertices": 8
+            }
+          ],
+          "native_shading_support": [
+            ":R1_AdvancedCube_MaterialInfo_01"
+          ],
+          "normalization_mode": "bottom_center_static_cm_Y_up",
+          "normalization_offset_cm": [
+            0,
+            -100.00001629206665,
+            0
+          ],
+          "old_uuid_matrix_preserved": true,
+          "original_bbox": [
+            -100,
+            -100.00001629206665,
+            -100.00001629206665,
+            100,
+            100.00001629206665,
+            100.00001629206665
+          ],
+          "resulting_bbox": [
+            -100,
+            0,
+            -100.00001525878906,
+            100,
+            200.00003051757812,
+            100.00001525878906
+          ],
+          "root": "|R1_AdvancedCube_GEO",
+          "rotatePivot": [
+            0,
+            0,
+            0
+          ],
+          "scalePivot": [
+            0,
+            0,
+            0
+          ],
+          "source_asset_sha256": "1f1a09502adf836c56c8e29011036dedfaff84a653310bec5f374f7ecf3be4ab",
+          "source_glb_sha256": "1f1a09502adf836c56c8e29011036dedfaff84a653310bec5f374f7ecf3be4ab",
+          "status": "SOURCE_QA_PASS",
+          "warnings": [
+            "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+          ],
+          "working_glb_sha256": "1656e3563ad8395d3ac7750211a8025e9377bccc8dd4625ce0c203a503aa5196",
+          "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed",
+          "world_origin": [
+            0,
+            0,
+            0
+          ]
+        },
+        "clean_reason": "CLEAN_OK",
+        "clean_status": "CLEAN_PASS",
+        "fbx_fidelity": "PARTIAL",
+        "files": [
+          {
+            "path": "payload.glb",
+            "sha256": "1f1a09502adf836c56c8e29011036dedfaff84a653310bec5f374f7ecf3be4ab",
+            "size": 2336
+          }
+        ],
+        "images": 1,
+        "job_id": "45cd6c3a-dbf2-4e1a-91f1-ae701ecffc01",
+        "linked_images": 1,
+        "materials": 1,
+        "maya_namespace": "MS_45cd6c3adbf24e1a91f1ae701ecffc01",
+        "meshes": 1,
+        "missing_assets": 0,
+        "model_path": "$QA_ROOT\\imports\\45cd6c3a-dbf2-4e1a-91f1-ae701ecffc01\\payload.glb",
+        "originals_dir": "$QA_ROOT\\imports\\45cd6c3a-dbf2-4e1a-91f1-ae701ecffc01",
+        "payload_sha256": "1f1a09502adf836c56c8e29011036dedfaff84a653310bec5f374f7ecf3be4ab",
+        "result": "PARTIAL",
+        "rollback": {
+          "status": "NOT_REQUIRED"
+        },
+        "source_host": "127.0.0.1",
+        "status": "done",
+        "transaction_journal": {
+          "deleted_uuids": [
+            "0E0E4317-4203-685F-7310-F48493275078",
+            "5D4B26BA-4292-0722-53CF-E6AEAFF41A8A",
+            "61454BB7-4095-4AF2-F4FC-07AD2C23EFA2",
+            "78C744F5-4F2D-96A5-D91E-A886013DC753",
+            "A89514AA-416C-4973-B98A-57ACCD9DE2C1",
+            "D5A82450-4384-E154-3783-B188D32F041C"
+          ],
+          "job_id": "45cd6c3a-dbf2-4e1a-91f1-ae701ecffc01",
+          "namespace": "MS_45cd6c3adbf24e1a91f1ae701ecffc01",
+          "outside_dependencies": [],
+          "owned": {
+            "0E0E4317-4203-685F-7310-F48493275078": "fbx_return_new_nodes",
+            "118A6F6E-4DF3-2151-16F5-1D9DDB955674": "explicit_build_return",
+            "5C6DFD3A-4F0C-55FF-634B-D5912AFF4A56": "native_shading_association",
+            "5D4B26BA-4292-0722-53CF-E6AEAFF41A8A": "fbx_return_new_nodes",
+            "61454BB7-4095-4AF2-F4FC-07AD2C23EFA2": "fbx_return_new_nodes",
+            "76DAA7E6-41C7-574B-48BC-BE9FD26D3A93": "explicit_build_return",
+            "78C744F5-4F2D-96A5-D91E-A886013DC753": "fbx_return_new_nodes",
+            "8146A1EC-4182-ABA5-2B9A-4E88CD3B83D3": "explicit_build_return",
+            "91CEC09B-4F5B-E2B3-1A51-F09C73ABAD5B": "fbx_return_new_nodes",
+            "A89514AA-416C-4973-B98A-57ACCD9DE2C1": "fbx_return_new_nodes",
+            "B2F9D79A-456F-8D87-894E-60A6F41D19E3": "explicit_build_return",
+            "D0644FDF-4036-37C3-B5C3-0F8C331240BE": "explicit_build_return",
+            "D5A82450-4384-E154-3783-B188D32F041C": "fbx_return_new_nodes",
+            "E5F013DF-4615-4AB7-4DC0-59AB914BCF9D": "explicit_build_return"
+          }
+        },
+        "uv": 1,
+        "uv_coordinates": 24,
+        "uv_layers": 1,
+        "vertices": 8,
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed",
+          "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+        ]
+      },
+      "target": "maya",
+      "text": "Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: 1 · Привязано карт: 1"
+    }
+  },
+  "model_options": "Текущая 3D-сцена",
+  "gpu": {
+    "draws": 5558,
+    "hook": false,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  }
+}

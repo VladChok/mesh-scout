@@ -1,0 +1,195 @@
+{
+  "production_source_commit": "49230729b91027947137b1f5c85141d7b43d15fb",
+  "collected_at_head": "49230729b91027947137b1f5c85141d7b43d15fb",
+  "unsigned": true,
+  "version": "0.9.0",
+  "pe_signature_valid": true,
+  "payload_exactly_embedded": true,
+  "payload_zip_crc": "PASS",
+  "payload_sha256": "6b7bd0ea459c9902fcaf7abebbd3f8ec2e6e63f689d8ff15f75e05f5de411405",
+  "payload_files": [
+    {
+      "path": "extension/background.js",
+      "sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b",
+      "size": 22133
+    },
+    {
+      "path": "extension/blender-guide.html",
+      "sha256": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d",
+      "size": 6443
+    },
+    {
+      "path": "extension/blob-bridge.js",
+      "sha256": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02",
+      "size": 322
+    },
+    {
+      "path": "extension/blob-hook.js",
+      "sha256": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85",
+      "size": 3684
+    },
+    {
+      "path": "extension/collector.html",
+      "sha256": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb",
+      "size": 3063
+    },
+    {
+      "path": "extension/collector.js",
+      "sha256": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f",
+      "size": 7090
+    },
+    {
+      "path": "extension/detector.js",
+      "sha256": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35",
+      "size": 6230
+    },
+    {
+      "path": "extension/direct-bridge.js",
+      "sha256": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388",
+      "size": 19399
+    },
+    {
+      "path": "extension/direct-page-bridge.js",
+      "sha256": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634",
+      "size": 1549
+    },
+    {
+      "path": "extension/direct-popup.js",
+      "sha256": "2ab676fc2b34cb8686bb0b62dd5ec84cc9e2bede531b7939a50f35446955aa98",
+      "size": 4872
+    },
+    {
+      "path": "extension/gpu-bridge.js",
+      "sha256": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2",
+      "size": 562
+    },
+    {
+      "path": "extension/gpu-glb.js",
+      "sha256": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4",
+      "size": 7094
+    },
+    {
+      "path": "extension/gpu-hook.js",
+      "sha256": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+      "size": 25030
+    },
+    {
+      "path": "extension/LICENSE",
+      "sha256": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c",
+      "size": 1080
+    },
+    {
+      "path": "extension/manifest.json",
+      "sha256": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+      "size": 1057
+    },
+    {
+      "path": "extension/mesh_scout_blender_bridge_addon.zip",
+      "sha256": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+      "size": 21972
+    },
+    {
+      "path": "extension/package-core.js",
+      "sha256": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029",
+      "size": 3801
+    },
+    {
+      "path": "extension/popup.css",
+      "sha256": "a842b458d35d394ecd558e1308911a34b4901fd0917b1c53eeba8ca563f5d532",
+      "size": 5618
+    },
+    {
+      "path": "extension/popup.html",
+      "sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822",
+      "size": 6644
+    },
+    {
+      "path": "extension/popup.js",
+      "sha256": "daebc567594a168d6a01d69ab44767d2104c5b6abb083c4ffd5d567aa72e0ba7",
+      "size": 13122
+    },
+    {
+      "path": "extension/ripper-bridge.js",
+      "sha256": "e94b5398f4e1c6bbbe4c206b0fcc3440b3ae23003ed3ba006bd13cff5e376ea3",
+      "size": 2881
+    },
+    {
+      "path": "extension/sha256.js",
+      "sha256": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17",
+      "size": 2437
+    },
+    {
+      "path": "extension/source-policy.js",
+      "sha256": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5",
+      "size": 2504
+    },
+    {
+      "path": "extension/vendor/webglripper/INTEGRATION.md",
+      "sha256": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c",
+      "size": 1727
+    },
+    {
+      "path": "extension/vendor/webglripper/LICENSE",
+      "sha256": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c",
+      "size": 1066
+    },
+    {
+      "path": "extension/vendor/webglripper/viewer.js",
+      "sha256": "32133d98118c851b9296f6870df284e577844a138242f83257f023d28ec37568",
+      "size": 46410
+    },
+    {
+      "path": "extension/vendor/webglripper/webglripper.js",
+      "sha256": "42f79a569d55175119c296813be159c7f672e54eeafca09d1e41c359df381cab",
+      "size": 194262
+    },
+    {
+      "path": "extension/zip-store.js",
+      "sha256": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2",
+      "size": 3140
+    },
+    {
+      "path": "maya/maya_convert.py",
+      "sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "size": 12066
+    },
+    {
+      "path": "maya/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "size": 4026
+    },
+    {
+      "path": "maya/mesh_scout_clean_maya.py",
+      "sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+      "size": 29692
+    },
+    {
+      "path": "maya/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "size": 8338
+    },
+    {
+      "path": "maya/mesh_scout_maya.py",
+      "sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+      "size": 26547
+    },
+    {
+      "path": "maya/mesh_scout_receiver.py",
+      "sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "size": 25387
+    }
+  ],
+  "installer": {
+    "name": "P09_FINAL_R1_CANDIDATE/MeshScout-Setup-P09-R1-QA.exe",
+    "bytes": 6972416,
+    "sha256": "0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876"
+  },
+  "extension_zip": {
+    "name": "MeshScout-P09-R1-QA-extension.zip",
+    "bytes": 153855,
+    "sha256": "91e0b291cbc04704304c9c542df3caf63b0b41b205bac35789580b2b7a7c2798"
+  },
+  "installer_dialog_qa": "NOT_RUN",
+  "engine_qa": "PASS real Blender CLI + disposable profiles + dummy HKCU",
+  "release": "HOLD"
+}

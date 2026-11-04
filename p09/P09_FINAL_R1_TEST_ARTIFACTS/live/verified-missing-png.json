@@ -1,0 +1,21 @@
+{
+  "case": "missing-png",
+  "job_id": "a0cf5b74-3320-4760-9cf1-9b02ae03f529",
+  "time": 1793814501.1048043,
+  "pid": 34592,
+  "receipt_status": "error",
+  "clean_status": "CLEAN_HOLD",
+  "old_scene_preserved": true,
+  "old_uuid_count": 107,
+  "new_node_count": 0,
+  "scene_named": false,
+  "actual_http_and_disk_receipt_equal": true,
+  "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+  "gpu_source_images": [],
+  "linked_images": 0,
+  "meshes": [],
+  "graphs": [],
+  "result": "PASS",
+  "mode": "expected-HOLD",
+  "raw_gpu_corner_check": null
+}

@@ -1,0 +1,223 @@
+{
+  "status": "done",
+  "job_id": "cd7fe6b5-999b-45ec-8fed-46b4ad362d87",
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed",
+    "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+  ],
+  "payload_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+  "originals_dir": "$QA_ROOT\\imports\\cd7fe6b5-999b-45ec-8fed-46b4ad362d87",
+  "model_path": "$QA_ROOT\\imports\\cd7fe6b5-999b-45ec-8fed-46b4ad362d87\\payload.glb",
+  "source_host": "127.0.0.1",
+  "files": [
+    {
+      "path": "payload.glb",
+      "size": 4236,
+      "sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70"
+    }
+  ],
+  "clean_maya": true,
+  "asset_name": "R1_TwoParts",
+  "result": "PARTIAL",
+  "clean_status": "CLEAN_PASS",
+  "clean_delivered": true,
+  "clean_reason": "CLEAN_OK",
+  "fbx_fidelity": "PARTIAL",
+  "clean_maya_receipt": {
+    "status": "SOURCE_QA_PASS",
+    "asset_name": "R1_TwoParts",
+    "normalization_mode": "bottom_center_static_cm_Y_up",
+    "source_glb_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+    "source_asset_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+    "working_glb_sha256": "2658315279a71f76ce466fce3ba942cde6565ddb9d03b177f205d7374e2c4936",
+    "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed",
+    "original_bbox": [
+      -100.0,
+      -100.00001629206665,
+      -100.00001629206665,
+      400.0,
+      100.00001629206665,
+      100.00001629206665
+    ],
+    "resulting_bbox": [
+      -250.0,
+      0.0,
+      -100.00001525878906,
+      250.0,
+      200.00003051757812,
+      100.00001525878906
+    ],
+    "normalization_offset_cm": [
+      150.0,
+      -100.00001629206665,
+      0.0
+    ],
+    "world_origin": [
+      0,
+      0,
+      0
+    ],
+    "root": "|R1_TwoParts_GRP",
+    "rotatePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scalePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "TRS": {
+      "translate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "meshes": [
+      {
+        "name": "|R1_TwoParts_GRP|R1_TwoParts_Part01_GEO|R1_TwoParts_Part01_GEOShape",
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6,
+        "uv_sets": [
+          "UVMap"
+        ],
+        "hard_normal_vertices": 8,
+        "color_sets": [],
+        "hard_edges": 12,
+        "face_corner_data_sha256": "81d025456ea5a8473767230a7f3d41a21a8ebac4c4a9afdb8cfbf3993547f4d0"
+      },
+      {
+        "name": "|R1_TwoParts_GRP|R1_TwoParts_Part02_GEO|R1_TwoParts_Part02_GEOShape",
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6,
+        "uv_sets": [
+          "UVMap"
+        ],
+        "hard_normal_vertices": 8,
+        "color_sets": [],
+        "hard_edges": 12,
+        "face_corner_data_sha256": "aac004e0ad3a265cbee4be04513bd92886296c6030e1092fbc7eaccdcabbbb0c"
+      }
+    ],
+    "materials": [
+      {
+        "png_sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+        "png_exists": true,
+        "color_space": "sRGB",
+        "source_material": "mat_000",
+        "shader": ":R1_TwoParts_01_MAT",
+        "sg": ":R1_TwoParts_01_SG",
+        "file": ":R1_TwoParts_01_BaseColor_FILE",
+        "place": ":R1_TwoParts_01_BaseColor_UV"
+      },
+      {
+        "png_sha256": "b9eeadb0f25fd531cd796c967d1501acab130103ca8cbb7492f78e9e15abf6f0",
+        "png_exists": true,
+        "color_space": "sRGB",
+        "source_material": "mat_001",
+        "shader": ":R1_TwoParts_02_MAT",
+        "sg": ":R1_TwoParts_02_SG",
+        "file": ":R1_TwoParts_02_BaseColor_FILE",
+        "place": ":R1_TwoParts_02_BaseColor_UV"
+      }
+    ],
+    "deleted_job_owned_debris_count": 14,
+    "native_shading_support": [
+      ":R1_TwoParts_MaterialInfo_01",
+      ":R1_TwoParts_MaterialInfo_02"
+    ],
+    "job_owned_cleanup": true,
+    "basecolor": "PASS",
+    "full_pbr": "PARTIAL",
+    "warnings": [
+      "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+    ],
+    "old_uuid_matrix_preserved": true
+  },
+  "rollback": {
+    "status": "NOT_REQUIRED"
+  },
+  "meshes": 2,
+  "vertices": 16,
+  "uv_layers": 2,
+  "uv": 2,
+  "uv_coordinates": 48,
+  "materials": 2,
+  "images": 2,
+  "linked_images": 2,
+  "missing_assets": 0,
+  "maya_namespace": "MS_cd7fe6b5999b45ec8fed46b4ad362d87",
+  "transaction_journal": {
+    "job_id": "cd7fe6b5-999b-45ec-8fed-46b4ad362d87",
+    "namespace": "MS_cd7fe6b5999b45ec8fed46b4ad362d87",
+    "owned": {
+      "D404C8AB-4BEC-69AB-37BE-7F92C801F275": "fbx_return_new_nodes",
+      "8819936E-4BF5-73A1-0FBD-C0AFABB53C6B": "fbx_return_new_nodes",
+      "16C98582-472B-9FF5-E016-609D82D8B987": "fbx_return_new_nodes",
+      "C1EC0190-4F99-1232-2619-15AA649693A1": "fbx_return_new_nodes",
+      "ECA57DB1-4CDE-87A5-CC8E-0B897A59529D": "fbx_return_new_nodes",
+      "8019D551-4396-52DD-2A37-F7BB1407B10A": "fbx_return_new_nodes",
+      "752613E3-4737-9088-7F13-8CACF4B984B9": "fbx_return_new_nodes",
+      "CBF7DDB8-4BA8-DDA1-7389-C7B76AD89F9D": "fbx_return_new_nodes",
+      "0E913C7E-41DE-EB01-45F4-02AD046BC924": "fbx_return_new_nodes",
+      "18871AE4-4578-5093-EDCC-1C85384597CD": "fbx_return_new_nodes",
+      "B8C6EF45-4974-3C19-7434-1BAAA0DB64D9": "fbx_return_new_nodes",
+      "0FA7A334-4B8F-6BF6-73F2-B497BF56EC15": "fbx_return_new_nodes",
+      "DD7209E4-49D1-C0F5-EF56-DC865552AD75": "fbx_return_new_nodes",
+      "2C223F70-4B7E-9760-1DD3-DB8850AB6F6D": "fbx_return_new_nodes",
+      "70F1E3D3-458F-9E3C-410C-989735029913": "explicit_build_return",
+      "C531CC3E-449F-A509-AA6E-158EEC5EDA38": "explicit_build_return",
+      "78351244-4885-78DC-2986-8092D847F454": "explicit_build_return",
+      "DADC0AB9-4DBA-BC28-E4FC-CDBE8520E351": "explicit_build_return",
+      "8DFE7D8F-47D2-C5CB-EBB9-B388FB49921C": "explicit_build_return",
+      "11BC5B74-4512-4CCE-30E5-5AA93A32AC03": "explicit_build_return",
+      "7ECF5CF0-412D-AE0B-B987-01A753EA5FE2": "explicit_build_return",
+      "7278BD7E-466C-9095-9A52-969170B7F4F5": "explicit_build_return",
+      "732630FB-49CA-6F05-1CD5-BF96783BFA76": "explicit_build_return",
+      "31CD3FDA-4E82-D280-D3B9-2AAFE51F7A6E": "explicit_build_return",
+      "2FC02FF8-4DCF-4D99-30D2-C29704821592": "explicit_build_return",
+      "4FBE2AB3-45B6-E5DF-7ECD-EDACA1870D17": "explicit_build_return",
+      "CE7D8F6C-4C4F-8DC2-111A-B5A88DA2CED1": "explicit_build_return",
+      "42701934-40E3-6294-5A18-69A061CF22C4": "native_shading_association",
+      "10708FE7-4060-B6DF-7CF3-1294CCA15A91": "native_shading_association"
+    },
+    "deleted_uuids": [
+      "0E913C7E-41DE-EB01-45F4-02AD046BC924",
+      "0FA7A334-4B8F-6BF6-73F2-B497BF56EC15",
+      "16C98582-472B-9FF5-E016-609D82D8B987",
+      "18871AE4-4578-5093-EDCC-1C85384597CD",
+      "2C223F70-4B7E-9760-1DD3-DB8850AB6F6D",
+      "752613E3-4737-9088-7F13-8CACF4B984B9",
+      "8819936E-4BF5-73A1-0FBD-C0AFABB53C6B",
+      "B8C6EF45-4974-3C19-7434-1BAAA0DB64D9",
+      "C1EC0190-4F99-1232-2619-15AA649693A1",
+      "CBF7DDB8-4BA8-DDA1-7389-C7B76AD89F9D",
+      "D404C8AB-4BEC-69AB-37BE-7F92C801F275",
+      "DD7209E4-49D1-C0F5-EF56-DC865552AD75",
+      "ECA57DB1-4CDE-87A5-CC8E-0B897A59529D"
+    ],
+    "outside_dependencies": []
+  }
+}

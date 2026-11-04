@@ -1,3 +1,11 @@
+# R1 setup / preservation update
+
+2026-11-05 +07. [R1 report](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md). Existing primary installation remains unchanged:38 file hashes+7 absences, native registration unchanged, no installer/uninstaller executable launched. R1 opt-in Go setup engine integration again PASS with real Blender5.2.3 CLI, disposable profiles and dummy HKCU, alongside six setup unit groups/native tests. Installer dialog remains NOT_RUN. This is engine/build acceptance, not installed-product or release acceptance.
+
+One SHA-guarded file update affected only the QA extension gpu-hook.js for the Basic baseColor sampler correction. QA Chrome closed/reopened normally; all six running QA Maya module bytes unchanged, zero Maya reload. R1 unsigned candidate PE/payload/CRC checked, SHA0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876. Private backup retained; no primary restore needed. RELEASE HOLD. Historical evidence below remains valid for its earlier source/candidate; use the separate R1 evidence/candidate for current bytes.
+
+## Historical FINAL setup report — 2026-11-04
+
 # FINAL · Setup / backup / rollback · PARTIAL
 
 2026-11-04, +07. Runtime source `c6138fa717d7b41477c2b5ea8db34b85bbdeca31`. **Installer engine QA PASS; installer dialog/product deployment acceptance HOLD.** The installed primary environment was not upgraded.

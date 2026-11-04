@@ -1,0 +1,31 @@
+{
+  "pid": 38880,
+  "time": 1793812591.2169373,
+  "diagnostics": {
+    "version": "0.9.1",
+    "generation": 2,
+    "status": "Остановлен",
+    "receiver_present": false,
+    "socket_open": false,
+    "http_thread_alive": false,
+    "listener": null,
+    "timer_handle_present": false,
+    "timer_callback_owned": false,
+    "dispatch_enabled": false,
+    "ticks": 293,
+    "last_tick_age": 0.5940000000409782,
+    "cleanup_pending": false,
+    "last_error": null,
+    "events": [
+      {
+        "phase": "started",
+        "at": 947390.187
+      },
+      {
+        "phase": "stopped",
+        "at": 947510.64
+      }
+    ]
+  },
+  "mechanism": "Maya executeDeferred after Qt timer disconnect/stop; no OS terminate"
+}

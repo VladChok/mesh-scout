@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-05T00:49:40.7856302+07:00",
+  "processes": [
+    {
+      "pid": 88800,
+      "created": "2026-11-04T02:58:27.3298040+07:00",
+      "parent": 13024,
+      "exe_sha256": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95",
+      "qa_controller_invocation": false,
+      "has_window": true,
+      "responding": true,
+      "thread_count": 137
+    },
+    {
+      "pid": 34592,
+      "created": "2026-11-05T00:17:06.5272330+07:00",
+      "parent": 3776,
+      "exe_sha256": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95",
+      "qa_controller_invocation": true,
+      "has_window": true,
+      "responding": true,
+      "thread_count": 114
+    }
+  ],
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "OwningProcess": 34592
+    }
+  ]
+}

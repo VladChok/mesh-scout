@@ -1,3 +1,11 @@
+# Current E2E result — FINAL R1
+
+2026-11-05 +07. [R1 report and seven real job IDs](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md) supersede the earlier NOT_RUN transfer state below. Actual GUI Maya34592 receives real headed Chrome155 captures. Advanced cube, corrected Basic cube and Advanced two-part/two-PNG are CLEAN_PASS/done/PARTIAL with native standardSurface+sRGB source PNG SHA,8v/12tri/1component/6UVshell/12hardedge cubes, zeroed transforms/pivots and retained existing scene. Exact GLB accessor-to-native Maya position/UV/normal corner checks pass. Direct GLTF/BIN/PNG and OBJ/MTL/PNG deliver in legacy mode; Basic before correction and missing-PNG negative cases safely HOLD, zero debris.
+
+Browser DOM/screenshots and native Maya Qt Outliner capture PASS. Native viewport capture exists but shows the wrong-camera sentinel, so imported-asset appearance HOLD. One guarded owner-executed QA viewport probe pending; primary Maya not touched, no blind GUI input. Full result BLOCKED_WITH_EVIDENCE until that visual gate is completed. Real cold restart and auth/timer/port PASS. See [R1 evidence](P09_FINAL_R1_TEST_ARTIFACTS/README.md).
+
+## Historical FINAL E2E report — 2026-11-04 observations retained
+
 # FINAL · Chrome / WebGL / Maya · PARTIAL, E2E HOLD
 
 2026-11-04, +07. Source `c6138fa717d7b41477c2b5ea8db34b85bbdeca31`, Draft PR #6. **No Chrome→Maya model Send was executed. There are no live model job IDs/receipts or final imported-asset screenshots to claim.**

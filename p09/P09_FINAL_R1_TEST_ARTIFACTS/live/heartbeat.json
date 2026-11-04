@@ -1,0 +1,29 @@
+{
+  "pid": 34592,
+  "time": 1793814922.4043968,
+  "diagnostics": {
+    "version": "0.9.1",
+    "generation": 1,
+    "status": "Clean Maya Import не выполнен",
+    "receiver_present": true,
+    "socket_open": true,
+    "http_thread_alive": true,
+    "listener": [
+      "127.0.0.1",
+      17556
+    ],
+    "timer_handle_present": true,
+    "timer_callback_owned": true,
+    "dispatch_enabled": true,
+    "ticks": 5632,
+    "last_tick_age": 0.14099999994505197,
+    "cleanup_pending": false,
+    "last_error": null,
+    "events": [
+      {
+        "phase": "started",
+        "at": 947552.609
+      }
+    ]
+  }
+}

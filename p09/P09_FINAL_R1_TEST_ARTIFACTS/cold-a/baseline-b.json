@@ -1,0 +1,842 @@
+{
+  "time": 1793812590.048516,
+  "scene": {
+    "18C54C42-419C-7229-29E1-5EA8B8D6058B": {
+      "name": "time1",
+      "type": "time"
+    },
+    "2FF93861-445F-2AFA-DA65-0C931AF6F2EF": {
+      "name": "sequenceManager1",
+      "type": "sequenceManager"
+    },
+    "F68625F8-42DB-C786-D2DD-E79E8BEA9443": {
+      "name": "hardwareRenderingGlobals",
+      "type": "hardwareRenderingGlobals"
+    },
+    "864D4291-4C38-7BFA-8A92-6083B09DBF80": {
+      "name": "renderPartition",
+      "type": "partition"
+    },
+    "1C57E538-4DCC-D3C5-E4BB-C28DCA5A8766": {
+      "name": "renderGlobalsList1",
+      "type": "renderGlobalsList"
+    },
+    "99BC4DE5-40A0-3E41-B34A-5191F489E2DD": {
+      "name": "defaultLightList1",
+      "type": "defaultLightList"
+    },
+    "2B824741-4A5A-6E6A-66CA-968C3D828343": {
+      "name": "defaultShaderList1",
+      "type": "defaultShaderList"
+    },
+    "F3076A21-4F38-AEE6-B606-678AD3C95BC6": {
+      "name": "postProcessList1",
+      "type": "postProcessList"
+    },
+    "EE6B2675-47C1-ECC0-CCA1-E882E3063998": {
+      "name": "defaultRenderUtilityList1",
+      "type": "defaultRenderUtilityList"
+    },
+    "E69185F3-4D3F-78F9-EE02-35A60FD952FD": {
+      "name": "defaultRenderingList1",
+      "type": "defaultRenderingList"
+    },
+    "DA3FB125-4609-F6FF-74D6-7ABBFC5ADBF3": {
+      "name": "lightList1",
+      "type": "lightList"
+    },
+    "04C3FCF9-400B-7829-AC36-8AAFF5067AC7": {
+      "name": "defaultTextureList1",
+      "type": "defaultTextureList"
+    },
+    "C9164E48-4D4F-9C21-BBD5-92875A2030CE": {
+      "name": "lambert1",
+      "type": "lambert",
+      "color": [
+        [
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "inputs": []
+    },
+    "CDF487C7-48B7-6B9F-D27F-A5AD52080021": {
+      "name": "standardSurface1",
+      "type": "standardSurface",
+      "color": [
+        [
+          0.4000000059604645,
+          0.4000000059604645,
+          0.4000000059604645
+        ]
+      ],
+      "inputs": []
+    },
+    "9E7CDBDB-4350-2D4D-CE90-25A795F85A72": {
+      "name": "openPBR_shader1",
+      "type": "openPBRSurface"
+    },
+    "A14CC786-4906-3786-6050-36ADD45A7C65": {
+      "name": "particleCloud1",
+      "type": "particleCloud"
+    },
+    "2D5F29C1-4EC4-0F88-7013-BB9BA80AEE1B": {
+      "name": "initialShadingGroup",
+      "type": "shadingEngine",
+      "members": []
+    },
+    "D0D4907F-4AEC-2986-218B-2F86992154C4": {
+      "name": "initialParticleSE",
+      "type": "shadingEngine",
+      "members": []
+    },
+    "C0D7C105-46D5-A08A-2964-7C96023787E4": {
+      "name": "initialMaterialInfo",
+      "type": "materialInfo",
+      "material": [
+        "openPBR_shader1.message"
+      ],
+      "shadingGroup": [
+        "initialShadingGroup.message"
+      ]
+    },
+    "343A0C1F-41FD-2533-F2D6-DC937A49678B": {
+      "name": "shaderGlow1",
+      "type": "shaderGlow"
+    },
+    "D02C02DE-4B53-5DD4-0B89-CCB73B2A04A1": {
+      "name": "dof1",
+      "type": "dof"
+    },
+    "3B17C411-4169-4EF2-6340-CE9C7C751147": {
+      "name": "defaultRenderGlobals",
+      "type": "renderGlobals"
+    },
+    "F26B320F-4BB8-D794-7B75-54B3256521F1": {
+      "name": "defaultRenderQuality",
+      "type": "renderQuality"
+    },
+    "7F618EA6-41B8-0F82-A1FD-77837E4E5ADE": {
+      "name": "defaultResolution",
+      "type": "resolution"
+    },
+    "7E18A058-4D31-70AB-CADC-D29A9A569037": {
+      "name": "defaultLightSet",
+      "type": "objectSet"
+    },
+    "03B868F9-4210-8012-686B-7B9DECDA84C5": {
+      "name": "defaultObjectSet",
+      "type": "objectSet"
+    },
+    "B37935DF-4EE3-3880-C4C7-B4BCDFFA00B8": {
+      "name": "defaultViewColorManager",
+      "type": "viewColorManager"
+    },
+    "70281220-4EA9-865E-CBE2-DBA77E912A5D": {
+      "name": "defaultColorMgtGlobals",
+      "type": "colorManagementGlobals"
+    },
+    "864DECA0-4FC9-2175-BCF3-2F838B491947": {
+      "name": "hardwareRenderGlobals",
+      "type": "hardwareRenderGlobals"
+    },
+    "F1D55753-4204-E940-B9E0-EA9E8EE89126": {
+      "name": "characterPartition",
+      "type": "partition"
+    },
+    "ED503DE8-46C0-2C34-3074-74BA1ED190E6": {
+      "name": "defaultHardwareRenderGlobals",
+      "type": "hwRenderGlobals"
+    },
+    "224F6B36-4BBC-EE99-D83B-45BBBC5A63CE": {
+      "name": "ikSystem",
+      "type": "ikSystem"
+    },
+    "3F7A0BDC-436C-3F5C-F14E-8CB5CF8077E9": {
+      "name": "hyperGraphInfo",
+      "type": "hyperGraphInfo"
+    },
+    "AF07E8BC-4C17-933A-40F0-C6B0EC1B29F0": {
+      "name": "hyperGraphLayout",
+      "type": "hyperLayout"
+    },
+    "EE9EC93B-4C85-A222-E5F1-1B937FAB081C": {
+      "name": "globalCacheControl",
+      "type": "globalCacheControl"
+    },
+    "70081395-48BA-22C9-D68E-D1B8166AD465": {
+      "name": "strokeGlobals",
+      "type": "strokeGlobals"
+    },
+    "A2CB3C5C-49E1-1935-8B60-9FB85E76F3AE": {
+      "name": "dynController1",
+      "type": "dynController"
+    },
+    "5CE2A6DB-4A3A-CF2E-CE4E-178574488BB1": {
+      "name": "lightLinker1",
+      "type": "lightLinker"
+    },
+    "18C555E2-45FF-1172-F95E-E0A0AF2EBE0B": {
+      "name": "|persp",
+      "type": "transform",
+      "local": [
+        0.7071067811865479,
+        0.0,
+        -0.7071067811865471,
+        0.0,
+        -0.3312945782245397,
+        0.8834522085987722,
+        -0.33129457822454006,
+        0.0,
+        0.6246950475544238,
+        0.4685212856658185,
+        0.6246950475544244,
+        0.0,
+        28.0,
+        21.0,
+        28.0,
+        1.0
+      ],
+      "world": [
+        0.7071067811865479,
+        0.0,
+        -0.7071067811865471,
+        0.0,
+        -0.3312945782245397,
+        0.8834522085987722,
+        -0.33129457822454006,
+        0.0,
+        0.6246950475544238,
+        0.4685212856658185,
+        0.6246950475544244,
+        0.0,
+        28.0,
+        21.0,
+        28.0,
+        1.0
+      ],
+      "parent": []
+    },
+    "E2150DEE-4BC2-039D-250D-D0817EA4045E": {
+      "name": "|persp|perspShape",
+      "type": "camera",
+      "focalLength": 34.99999999999999
+    },
+    "2FB3F623-46A8-D743-1C9E-9D8623C26887": {
+      "name": "|top",
+      "type": "transform",
+      "local": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1000.1,
+        0.0,
+        1.0
+      ],
+      "world": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1000.1,
+        0.0,
+        1.0
+      ],
+      "parent": []
+    },
+    "7DE6AA97-4DF3-7C04-3E7B-62B6784C2373": {
+      "name": "|top|topShape",
+      "type": "camera",
+      "focalLength": 35.0
+    },
+    "2E06D491-4970-CE88-194E-1C9D560A33C6": {
+      "name": "|front",
+      "type": "transform",
+      "local": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1000.1,
+        1.0
+      ],
+      "world": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1000.1,
+        1.0
+      ],
+      "parent": []
+    },
+    "676ABCB5-4BCE-7A19-C4AB-D388CECC03C3": {
+      "name": "|front|frontShape",
+      "type": "camera",
+      "focalLength": 35.0
+    },
+    "63B9E4E1-43CA-2583-9FC6-7D942777D8D3": {
+      "name": "|side",
+      "type": "transform",
+      "local": [
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1000.1,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "world": [
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1000.1,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parent": []
+    },
+    "395E6F8A-4CF3-55EA-6799-D49D467E28AE": {
+      "name": "|side|sideShape",
+      "type": "camera",
+      "focalLength": 35.0
+    },
+    "F0B41609-4EF7-98FE-666B-FAA4511126D1": {
+      "name": "layerManager",
+      "type": "displayLayerManager"
+    },
+    "4F70C56B-454A-6A37-2706-19917EF6CC87": {
+      "name": "defaultLayer",
+      "type": "displayLayer"
+    },
+    "43FEFB28-4BF3-830E-3CD9-9BA9324871FA": {
+      "name": "renderLayerManager",
+      "type": "renderLayerManager"
+    },
+    "D72F1781-4366-8BA6-488B-8A89178B9FAD": {
+      "name": "defaultRenderLayer",
+      "type": "renderLayer"
+    },
+    "9615EBDE-46AC-22B5-B615-3CA7BD0AD8F1": {
+      "name": "shapeEditorManager",
+      "type": "shapeEditorManager"
+    },
+    "B9092D19-42CD-484A-69F9-859EC0EDC2F2": {
+      "name": "poseInterpolatorManager",
+      "type": "poseInterpolatorManager"
+    },
+    "A6EBD04B-43F4-C6C3-7374-AEA45AE1CB29": {
+      "name": "polyCube1",
+      "type": "polyCube"
+    },
+    "C9173525-4AA7-8D48-28EA-74A76346E335": {
+      "name": "|QA_EXISTING_SENTINEL",
+      "type": "transform",
+      "local": [
+        0.9563047559630354,
+        0.0,
+        -0.29237170472273677,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.29237170472273677,
+        0.0,
+        0.9563047559630354,
+        0.0,
+        -400.0,
+        10.0,
+        -100.0,
+        1.0
+      ],
+      "world": [
+        0.9563047559630354,
+        0.0,
+        -0.29237170472273677,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.29237170472273677,
+        0.0,
+        0.9563047559630354,
+        0.0,
+        -400.0,
+        10.0,
+        -100.0,
+        1.0
+      ],
+      "parent": []
+    },
+    "03CEC58E-454E-172D-E44C-629AA3ADEE6B": {
+      "name": "|QA_EXISTING_SENTINEL|QA_EXISTING_SENTINELShape",
+      "type": "mesh",
+      "mesh": {
+        "points": [
+          [
+            -400.33196652562015,
+            9.5,
+            -99.37566176965711
+          ],
+          [
+            -399.3756617696571,
+            9.5,
+            -99.66803347437985
+          ],
+          [
+            -400.33196652562015,
+            10.5,
+            -99.37566176965711
+          ],
+          [
+            -399.3756617696571,
+            10.5,
+            -99.66803347437985
+          ],
+          [
+            -400.6243382303429,
+            10.5,
+            -100.33196652562015
+          ],
+          [
+            -399.66803347437985,
+            10.5,
+            -100.62433823034289
+          ],
+          [
+            -400.6243382303429,
+            9.5,
+            -100.33196652562015
+          ],
+          [
+            -399.66803347437985,
+            9.5,
+            -100.62433823034289
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            7,
+            6
+          ],
+          [
+            6,
+            7,
+            1,
+            0
+          ],
+          [
+            1,
+            7,
+            5,
+            3
+          ],
+          [
+            6,
+            0,
+            2,
+            4
+          ]
+        ],
+        "counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "indices": [
+          0,
+          1,
+          3,
+          2,
+          2,
+          3,
+          5,
+          4,
+          4,
+          5,
+          7,
+          6,
+          6,
+          7,
+          1,
+          0,
+          1,
+          7,
+          5,
+          3,
+          6,
+          0,
+          2,
+          4
+        ],
+        "uvs": {
+          "map1": {
+            "u": [
+              0.33000001311302185,
+              0.6633333563804626,
+              0.33000001311302185,
+              0.6633333563804626,
+              0.33000001311302185,
+              0.6633333563804626,
+              0.33000001311302185,
+              0.6633333563804626,
+              0.33000001311302185,
+              0.6633333563804626,
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v": [
+              0.0,
+              0.0,
+              0.25,
+              0.25,
+              0.5,
+              0.5,
+              0.75,
+              0.75,
+              1.0,
+              1.0,
+              0.0,
+              0.25,
+              0.0,
+              0.25
+            ],
+            "counts": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "ids": [
+              0,
+              1,
+              3,
+              2,
+              2,
+              3,
+              5,
+              4,
+              4,
+              5,
+              7,
+              6,
+              6,
+              7,
+              9,
+              8,
+              1,
+              10,
+              11,
+              3,
+              12,
+              0,
+              2,
+              13
+            ]
+          }
+        },
+        "normals": [
+          [
+            0.2923717200756073,
+            0.0,
+            0.9563048481941223
+          ],
+          [
+            0.2923717200756073,
+            0.0,
+            0.9563048481941223
+          ],
+          [
+            0.2923717200756073,
+            0.0,
+            0.9563048481941223
+          ],
+          [
+            0.2923717200756073,
+            0.0,
+            0.9563048481941223
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.2923717200756073,
+            0.0,
+            -0.9563048481941223
+          ],
+          [
+            -0.2923717200756073,
+            0.0,
+            -0.9563048481941223
+          ],
+          [
+            -0.2923717200756073,
+            0.0,
+            -0.9563048481941223
+          ],
+          [
+            -0.2923717200756073,
+            0.0,
+            -0.9563048481941223
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.9563048481941223,
+            0.0,
+            -0.2923717200756073
+          ],
+          [
+            0.9563048481941223,
+            0.0,
+            -0.2923717200756073
+          ],
+          [
+            0.9563048481941223,
+            0.0,
+            -0.2923717200756073
+          ],
+          [
+            0.9563048481941223,
+            0.0,
+            -0.2923717200756073
+          ],
+          [
+            -0.9563048481941223,
+            0.0,
+            0.2923717200756073
+          ],
+          [
+            -0.9563048481941223,
+            0.0,
+            0.2923717200756073
+          ],
+          [
+            -0.9563048481941223,
+            0.0,
+            0.2923717200756073
+          ],
+          [
+            -0.9563048481941223,
+            0.0,
+            0.2923717200756073
+          ]
+        ],
+        "colors": {},
+        "metrics": {
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 6,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 1
+        },
+        "hard_edges": 12,
+        "hard_normal_vertices": 8
+      },
+      "assignments": [
+        "QA_EXISTING_SG",
+        "QA_EXISTING_SG",
+        "QA_EXISTING_SG",
+        "QA_EXISTING_SG",
+        "QA_EXISTING_SG",
+        "QA_EXISTING_SG"
+      ]
+    },
+    "DDDB264A-4B78-99E2-6E3D-AFB3CFAA80FF": {
+      "name": "QA_EXISTING_MAT",
+      "type": "standardSurface",
+      "color": [
+        [
+          0.800000011920929,
+          0.800000011920929,
+          0.800000011920929
+        ]
+      ],
+      "inputs": []
+    },
+    "E966823E-4699-9665-F9A1-DBBBB89B70AF": {
+      "name": "QA_EXISTING_SG",
+      "type": "shadingEngine",
+      "members": [
+        "QA_EXISTING_SENTINELShape"
+      ]
+    },
+    "C35A9977-40D7-0EE5-1961-C39AFE22B6BF": {
+      "name": "materialInfo1",
+      "type": "materialInfo",
+      "material": [
+        "QA_EXISTING_MAT.message"
+      ],
+      "shadingGroup": [
+        "QA_EXISTING_SG.message"
+      ]
+    },
+    "5B8C0A48-4AB8-6BA9-B756-5C8C717C026D": {
+      "name": "|QA_CAPTURE_CAMERA1",
+      "type": "transform",
+      "local": [
+        0.7071067811865475,
+        0.0,
+        -0.7071067811865476,
+        0.0,
+        -0.29883623873011983,
+        0.9063077870366499,
+        -0.29883623873011983,
+        0.0,
+        0.6408563820557885,
+        0.42261826174069944,
+        0.6408563820557885,
+        0.0,
+        450.0,
+        300.0,
+        450.0,
+        1.0
+      ],
+      "world": [
+        0.7071067811865475,
+        0.0,
+        -0.7071067811865476,
+        0.0,
+        -0.29883623873011983,
+        0.9063077870366499,
+        -0.29883623873011983,
+        0.0,
+        0.6408563820557885,
+        0.42261826174069944,
+        0.6408563820557885,
+        0.0,
+        450.0,
+        300.0,
+        450.0,
+        1.0
+      ],
+      "parent": []
+    },
+    "CB5414A0-4F7C-A1F3-DBC8-2AB8E06A6491": {
+      "name": "|QA_CAPTURE_CAMERA1|QA_CAPTURE_CAMERAShape1",
+      "type": "camera",
+      "focalLength": 35.0
+    }
+  },
+  "fingerprint": "c9a94ad17a21153deec15c5462bebc23c1a1689a97390db0c0c6b0d691403751"
+}

@@ -1,0 +1,20 @@
+{
+  "chrome_sends": 7,
+  "positive_live_jobs": 5,
+  "expected_clean_holds": 2,
+  "live_qa_pid": 34592,
+  "owner_pid_untouched": 88800,
+  "cold_a_pid": 38880,
+  "cold_a_exit_confirmed": true,
+  "old_qa_pid78448_absent": true,
+  "os_force_termination_calls": 0,
+  "main_installation_changes": 0,
+  "maya_source_reload_calls": 0,
+  "qa_extension_file_updates": 1,
+  "gui_route": "headed Chrome DOM + native GUI Maya API/Qt/playblast; OS capture unavailable",
+  "primary_scene_content_exported": false,
+  "historical_autostart_cause": "UNKNOWN",
+  "product_release": "HOLD",
+  "merge": false,
+  "public_release": false
+}
