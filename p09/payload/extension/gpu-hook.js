@@ -192,7 +192,7 @@
       if(u?.type===gl.SAMPLER_2D)samplers.push(u);
     }
     if(!samplers.length)return null;
-    if(samplers.length!==1||samplers[0].size!==1||!/^(?:u_?)?(?:albedo|baseColorTexture|diffuseMap|map)$/i.test(samplers[0].name))return {warning:'Unverified sampler semantics; texture not assigned.'};
+    if(samplers.length!==1||samplers[0].size!==1||!/^(?:u_?)?(?:albedo|baseColor|baseColorTexture|diffuseMap|map)$/i.test(samplers[0].name))return {warning:'Unverified sampler semantics; texture not assigned.'};
     const loc=gl.getUniformLocation(s.program,samplers[0].name);
     const unit=gl.getUniform(s.program,loc),tex=s.textures.get(unit);
     if(!tex)return {warning:'Sampler texture unavailable.'};
