@@ -1,0 +1,11 @@
+{
+  "pid": 116340,
+  "method": "actual GUI Maya playblast and native Qt Outliner, not OS screenshot",
+  "existing_scene_preserved": true,
+  "temporary_own_camera_nodes_created_removed": 2,
+  "original_camera_restored": true,
+  "viewport_flags_restored": true,
+  "selection_restored": true,
+  "outliner": true,
+  "viewport_sha256": "c4a23487c7dea86cb4fa954b7661f8f017cf218dabe815568b12830e5aacfdec"
+}

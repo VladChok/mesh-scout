@@ -1,3 +1,9 @@
+# Current P09.7 — controlled primary-file adoption completed
+
+2026-11-05 +07. [Actual cutover report](P09_WORKING_MAYA_CUTOVER_AND_E2E_REPORT.md): new restricted38-file/7absence backup and two copy-only rollback rehearsals PASS; real old primary normal exit, free17556, exactly18atomic SHA-journaled file changes, six coherent modules in both roots/matching extension, same primary profile restart and one real E2E PASS. No installer/old uninstaller, registry/pair/userSetup/Blender configuration changes.22extension files already matched and stayed untouched.579opaque scripts/prefs exact across cold transaction and through cleanup;16Maya-owned normal shutdown preference rewrites disclosed separately. Actual rollback NOT_REQUIRED; future restore requires full Maya exit and candidate SHA guards, preserves intervening edits. PRODUCT RELEASE HOLD; candidate/dialog acceptance remains distinct from this file cutover.
+
+## Historical R1/FINAL engine and backup reports follow
+
 # R1 setup / preservation update
 
 2026-11-05 +07. [R1 report](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md): bounded R1 continuation READY_FOR_OWNER_REVIEW; product RELEASE HOLD. Primary installation unchanged:38 file hashes+7 absences, native registration unchanged, no installer/uninstaller executable launched. Real Blender5.2.3 CLI setup-engine install/repair/rollback integration in disposable profiles/dummy HKCU PASS, alongside six setup unit groups/native tests. Installer dialog NOT_RUN.

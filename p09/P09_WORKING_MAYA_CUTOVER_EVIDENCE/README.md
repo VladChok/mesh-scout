@@ -1,13 +1,15 @@
-# P09.7 Gate B — pre-cutover blocker evidence
+# P09.7 actual primary cutover and one genuine E2E
 
-Owner authorization exists. Read [the actual status report](../P09_WORKING_MAYA_CUTOVER_AND_E2E_REPORT.md). This attempt has **not** reached backup, process close, installation, restart or a Chrome Send. No installation/runtime PASS is inferred from prepared code or previous R1 QA jobs.
+Current: WORKING_MAYA_ACCEPT_WITH_LIMITS, release HOLD. Read [the report](../P09_WORKING_MAYA_CUTOVER_AND_E2E_REPORT.md). Initial pre-cutover blockers were resolved by the owner's manual guards; earlier timestamps remain historical.
 
-- `os-before.json`: current PID/creation/window/listener inventory, without private command lines or paths.
-- `files-fresh.json`: all45 old/absent states still match;18 Windows candidate SHA match the exact pinned R1 binary payload. Five role differences from Git LF blobs are demonstrated CRLF normalization only, not a change to approved Windows bytes.
-- `gui-observations.json`: Maya input geometry failure and browser review/URL-policy rejections. No full UIA history, unrelated browser window titles, URLs or user script contents are exported.
-- `server*.json`: only the owned cube's HTTP availability/SHA. Agent GET is not Chrome model capture or delivery.
-- `scope.json`: explicit zero primary writes/lifecycle/Sends and unperformed backup/rehearsal.
-- Python files: **audit copies of prepared control/transaction code**, not an executable installer release. Only the read-only `validate` branch has run against all45states,18pinned payload SHA and native pointer; backup/arm/apply/rollback remain unexecuted. The controller has an unresolved workspace marker; original private config/current PID guards and owner inputs are prerequisites. Transaction functions must never run in this evidence directory or from stale PID assumptions. Source syntax checked; actual Maya guard, backup rehearsal and cold transaction NOT_RUN.
-- `artifact-sha256.json`: exact exported-byte hashes; `.gitattributes` preserves Windows line endings.
+- applied-18-manifest / journal-redacted / backup-summary: actual 18 cold writes, new private backup with 38 files and 7 absences, copy-only rollback/foreign-edit rehearsals. Backup paths and bytes excluded.
+- OS/launch/runtime-summary: old74268 exited; new116340 uses the same main profile, workspace and 65-plugin set, solely owns17556, and has increasing ticks. No QA profile, Bridge hot reload or force-ending Maya.
+- actual-receipt / captured GLB / PNG / verified-primary-import / native-owned-import-nodes: real Chrome WebGL Ripper1.3.2 job931cad50-73ec-4573-add8-80d61daf76b8. HTTP/disk/native equality and original GPU corners/PNG SHA checked. Only 7 owned new node records exported; old user scene remains private.
+- viewport/outliner/native-capture: actual GUI playblast/Qt, not OS screenshots. Own temporary camera removed; current user view restored, all63 records unchanged by capture.
+- startup owner consent / camera navigation / normal roundoff: dirty startup scene expressly approved without reset; all56 old records exact at terminal, owner later moved persp. Tiny4.77e-7cm point /1.19e-9 normal differences retained; independent source-reference checks pass. No rebaseline or second Send.
+- final-preservation: all579 opaque scripts/prefs exact across cold-before to after import.16 normal Maya shutdown preference rewrites before that fence separately disclosed; no whole-cycle byte-identity claim.
+- diagnostics-detached: observer removed, same Bridge keeps ticking; no future scene snapshots. Server stop targets only the own static helper, never Maya.
+- files-fresh / server availability / GUI history: initial guards, tool failures and manual resolution. An availability GET is not E2E evidence.
+- Python files are audit copies, not a public installer or blind recovery recipe. Original private config, fresh identity and owner-scene guards are required. Templates intentionally contain unresolved workspace markers. Never rerun stale PID-bound code.
 
-No private backups, pairing/config values, actual source roots, launcher details, Maya scene data or unrestricted browser state are included. Current blocker requires the already-requested manual Maya guard and confirmation of the exact primary extension path, **not new Gate B permission**. Do not work around browser protocol/privacy policy with a different automation surface. PRODUCT RELEASE HOLD; no merge/public release.
+The SHA manifest and .gitattributes bind exact exported bytes. Full PBR PARTIAL; primary Basic/two-part, installer-dialog/live-quarantine NOT_RUN. No merge/public release.

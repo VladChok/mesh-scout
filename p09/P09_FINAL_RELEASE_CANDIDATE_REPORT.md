@@ -1,3 +1,11 @@
+# Current P09.7 result — WORKING_MAYA_ACCEPT_WITH_LIMITS
+
+2026-11-05 +07. [Primary cutover/E2E report](P09_WORKING_MAYA_CUTOVER_AND_E2E_REPORT.md) is now authoritative for installed runtime. The actual personalized main Maya116340 has the reviewed six-module cohort in both roots and matching extension, with65prior plugins/profile/workspace preserved. Exactly18cold installed changes, new private backup and copy-only rollback rehearsals, normal old74268exit/restart, genuine one Chrome WebGL Ripper cube job931cad50-73ec-4573-add8-80d61daf76b8 CLEAN_PASS. Native8v/12tri/1component/6UVshells, standardSurface/sRGB/source PNG SHA, origin/pivots/TRS and old56terminal records PASS. Actual GUI native viewport/Outliner attached; diagnostic observer detached, Bridge keeps ticking.
+
+PRODUCT RELEASE HOLD. Full PBR PARTIAL; primary Basic/two-part, installer dialog/live-quarantine NOT_RUN.16normal Maya shutdown preference rewrites are separately disclosed;579opaque scripts/prefs exactly unchanged during cold writes and thereafter through cleanup. userSetup/pair/native untouched. R1 was QA-only; P09.7 now proves actual primary adoption. No merge/release.
+
+## Historical R1/FINAL reports follow
+
 # Current result — FINAL R1 / READY_FOR_OWNER_REVIEW
 
 2026-11-05 +07. [Authoritative R1 report](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md). R1 cold restart, real headed Chrome Advanced/Basic/two-part/direct-format transfer, actual native Maya numeric QA and native GUI capture now PASS within documented limits. The owner executed the guarded probe once; changing only QA_CAPTURE_CAMERA1 produced a real orange/blue textured-import viewport capture. All106 other nodes unchanged; old baseline retains its explained camera-only mismatch, never silently replaced. Autosave disabled, QA workspace confirmed. No new Send/reload/restart needed to resolve the prior visual blocker.

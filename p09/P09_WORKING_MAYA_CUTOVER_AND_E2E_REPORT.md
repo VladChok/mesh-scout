@@ -1,60 +1,89 @@
-# P09.7 GATE B — BLOCKED_WITH_EVIDENCE
+# P09.7 — WORKING_MAYA_ACCEPT_WITH_LIMITS
 
-2026-11-05, +07. Ветка codex/p09-windows-qa-20261103, существующий Draft PR #6. **Разрешение владельца на GATE B получено**: текущий запрос EXECUTE и [FRIDAY6640217862](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6640217862). Полностью прочитаны это разрешение, [Gate A review](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6640113677), [контракт основной Maya](docs/P09_WORKING_MAYA_ADOPTION_TASK.md), [preflight](P09_WORKING_MAYA_PREFLIGHT_REPORT.md) и план18 операций. Исходный HEADf2195808edf4b9a47ebbec3ad2364194f40cc19c; runtime source49230729b91027947137b1f5c85141d7b43d15fb не менялся.
+2026-11-05, +07. Existing Draft PR #6, codex/p09-windows-qa-20261103. [FRIDAY owner authorization](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6640217862), текущий GATE B EXECUTE, [контракт](docs/P09_WORKING_MAYA_ADOPTION_TASK.md), [Gate A](P09_WORKING_MAYA_PREFLIGHT_REPORT.md) и18 операционный план прочитаны. Runtime49230729b91027947137b1f5c85141d7b43d15fb не исправлялся. **PRODUCT RELEASE HOLD; no merge/public release.**
 
-**Остановка до закрытия Maya и до первой записи в установленную версию. Причина не в отсутствии разрешения.** Не удалось автоматически получить обязательный свежий снимок текущей сцены/очередей; Maya UIA доступна для чтения, но нажатие выполнения вернуло `coordinate input geometry is unavailable`. Время старого runtime JSON не обновилось, поэтому его нельзя выдавать за свежий guard. Также не подтверждён фактический загруженный путь Mesh Scout в обычном Chrome: browser automation не допускает chrome://extensions. Владельцу отправлен один технический запрос на защищённый Maya guard и подтверждение папки расширения. На момент этой записи их результаты ещё не получены.
+**Mesh Scout теперь установлен и реально проверен в основной персонализированной Maya2026.3 владельца, не в QA-профиле.** Прежняя основная74268 штатно завершена после свежего guard и нового backup. Новый основной процесс **116340**, creation **2026-11-05T03:29:08.1536350+07**, использует тот же userAppDir/scripts/prefs/workspace и прежний набор65 плагинов. Автостартовавший Bridge один владеет127.0.0.1:17556. Владелец перезагрузил только Mesh Scout в обычном Chrome и выполнил **один** настоящий Advanced WebGL Ripper Send своего UV-cube.
 
-**Новая резервная копия, закрытие, замена18 файлов, restart, reload расширения и тестовый Send НЕ ВЫПОЛНЕНЫ.** Отдельный R1 QA PASS по-прежнему не является primary-profile deployment PASS. `PRIMARY_CLEAN_IMPORT=NOT_RUN`; `PRODUCT_RELEASE=HOLD`; merge/public release не выполнялись.
+Фактический job **931cad50-73ec-4573-add8-80d61daf76b8**: done / CLEAN_PASS / clean_delivered=true / fbx_fidelity=PARTIAL. Root **|CapturedAsset_GEO**,8v/12tri/1component/6UVshells/12hardedges, standardSurface/SG, существующая sRGB PNG с точным captured GPU SHA. Имя осталось стандартным CapturedAsset; оно не подменяется предложенным в инструкции P097B_MainCube.
 
-## Что подтверждено заново
+## Итоговые gates
 
-| Проверка | Статус | Факт / предел доказательства |
+| Gate | Статус | Доказательство / предел |
 |---|---|---|
-| Процесс и creation | PASS | В02:44:16.9959286+07 единственная Maya —74268, creation2026-11-05T01:47:22.4721800+07, окно есть, процесс отвечает. Exe SHA681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95. Прежние88800/34592 отсутствуют. |
-| Listener | PASS — OS | Только127.0.0.1:17556, владелец74268. Listener не останавливался и не перехватывался. |
-| Текущая сцена, очереди и профиль | **HOLD — свежий runtime guard отсутствует** | В Gate A74268 был подтверждён как PRIMARY_EXPECTED с65 плагинами, пустой немодифицированной сценой/нулевыми очередями. Это история, не разрешение закрыть текущую сцену. Новое выполнение инспектора GUI-инструментом не подтверждено. |
-| Установленные файлы | PASS | Повторно проверены все45 состояний:38 существующих файлов и7 отсутствий совпадают с рассмотренными old SHA/ABSENT. Никаких записей в установленные пути. |
-| Кандидат и18 операций | PASS — только проверка байтов | Все18 ожидаемых candidate SHA совпали с source-файлами и payload утверждённого R1 EXE. EXE SHA0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876; payload действительно внутри него. |
-| Git/source discrepancy | Объяснено, не source conflict | В5 роль-операциях raw Git blob отличается только CRLF/LF: bridge и converter в двух корнях, direct-bridge.js. Утверждённые Windows SHA и байты встроенного payload совпадают точно. Нормализация при установке не допускается; фактических конфликтов с18 разрешёнными SHA нет. |
-| Загруженный Chrome extension | **HOLD — путь/ID runtime не подтверждены** | На диске ID/manifest и old SHA прежние. Обычный загруженный extension должен быть включён и указывать на собственный установленный каталог, а не QA. Автоматическая проверка этой страницы заблокирована инструментом; подтверждение владельца ещё ожидается. |
-| Fresh private backup/rehearsal | NOT_RUN | Подготовлен код новой приватной копии45 состояний и проверки на отдельных копиях, но он не запускался до live guards. Старый backup сохранён; его нельзя выдавать за новую копию. |
-| Normal quit / cold18writes / restart | NOT_RUN | Команда закрытия не разрешена локальным close-arm: файла arm нет. Нормальный quit только после проверенного нового backup и scene guard; ни quit, ни force-kill, ни hot reload не выполнялись. |
-| Main Bridge/Receiver/ticks после обновления | NOT_RUN | Обновления и нового процесса не было. Присутствие старого listener не подтверждает новый Clean-комплект. |
-| Owned UV-cube | PASS — доступность только | Подготовлен HTTP-сервер127.0.0.1 с единственным собственным R1 cube. HTTP200 и SHA2ee27822d64549211f958b18487b241e70fc8952c1799a8aaa25e34f20b6fc46 проверены. Сайт не открывался автоматически в Chrome, модель не отправлялась. |
-| Реальный primary Clean E2E | NOT_RUN | Нет нового job ID/receipt/импортированной геометрии или primary viewport proof. Старые R1 job IDs не используются как замена. |
+| Fresh old-primary guard | PASS | Owner-run74268 PID+creation/profile guard; unnamed,modified=false,0mesh/refs/unknown,56nodes,65plugins,queues/jobs/uploads empty; повторная проверка перед backup/quit. |
+| Extension source | PASS — owner confirmation | Enabled ID phnlbpccdjaoiekeaideeabkmfjpmlmi, собственная установленная папка в обычном Chrome. Browser protocol/privacy policy не обходилась. |
+| Новый private backup | PASS |38 файлов+7ABSENT, повторное SHA-чтение, ACL только владелец/SYSTEM; старый backup оставлен независимо. Байты/пути/токены не публикуются. |
+| Rollback rehearsal | PASS — отдельные копии |18 операций exact roundtrip,6helper absences restored; чужая внесённая правка в отдельной копии сохранена с HOLD. Фактический rollback основной установки не понадобился. |
+| Normal quit / exit | PASS |executeDeferred cmds.quit(force=False), без save/reset/dirty clear/Bridge stop/reload. OS03:27:19.6639553+07: Maya processes=[],17556listeners=[]. Force-kill Maya0. |
+|18cold installed changes | PASS |6 старых Python replacements+6helper creations в двух корнях,6own-extension replacements,22extension files unchanged. Все guards до записи, same-volume stage, atomic replace, fsync-журнал, после-SHA проверены. |
+| Защищённые файлы | PASS с разграничением фаз |579opaque scripts/prefs точно равны cold-before/cold-after/final-after-import;27 нетронутых ролей45-role inventory сохранены.16 нормальных Maya shutdown prefs rewrites до этой границы выделены ниже, не скрыты. |
+| Тот же профиль и startup | PASS |Те же scripts/prefs/workspace, прежние65plugin names совпали множеством. UserSetup неизменен. QA profile/env/disabled plugins не использовались. Вся функциональность65 плагинов не сертифицируется. |
+| Шесть actual loaded modules | PASS |Все6 __file__ в основном userScriptDir, SHA ниже; тот же комплект в app Maya-root. Cold process, не hot reload. |
+| Receiver / thread / real ticks | PASS |Bridge auto-start через существующий startup; manual Bridge.start0. Ticks6→150→839→841→2467, auth health200; единственный17556=P116340. |
+| Startup dirty checkpoint | PASS после решения владельца |Послеautoload30→65plugins/52→56nodes возникли4default IK/HIK solver иmodified=true. Send остановлен до отдельного owner approval именно этой пустой scene. Флаг не сброшен, save/reset0. |
+| Settled baselines | PASS |03:35:22.358214 и03:35:23.107723+07: все56records точны, ticks839→841, jobs/queues empty; SHA d7266ed0fccc0580918f25cfac6525834ce77b345fa5a8b983b139bbb6fa2a75. |
+| Real Chrome→main Send | PASS |Один user Send, один настоящий job, generator WebGL Ripper1.3.2. Никакого HTTP-upload/mock/mayapy substitute или повторной отправки. |
+| Receipt | PASS |Actual authenticated HTTP, disk receipt.json и native terminal job равны; CLEAN_PASS/delivered=true/rollback NOT_REQUIRED. |
+| Native geometry/UV/normals | PASS |8v/12tris/1connected component/6UVshells/12hardedges; boundary/nonmanifold0.36actual GPU GLB corners→native Maya independently checked. |
+| Origin/pivot/TRS | PASS |BBox≈[-100,0,-100.0000153,100,200.0000305,100.0000153]cm;minY/centerXZ0,TR0/S1,pivots0,root local/world identity, безкомпенсационной группы. |
+| StandardSurface/BaseColor | PASS;Full PBR PARTIAL |CapturedAsset_MAT+assignedSG;file.outColor→baseColor;sRGB;PNG exists/exact captured SHA. |
+| Existing scene preservation | PASS на границе импорта |Все56records/UUID/matrix/graph exact в terminal. Через51.6365 сек владелец сам изменилpersp и подтвердил это;55 остальных старых records exact. Не rebaseline и не reset камеры. |
+| Clean scene | PASS |7new nodes:transform,mesh,standardSurface,SG,file,place2dTexture,materialInfo.0 лишних cameras/namespace/FBX,7import-owned debris deleted. |
+| Actual GUI native capture | PASS |Playblast/Qt Outliner,неOS screenshot. Временная camera2nodes создана/удалена поUUID; все63records до/послеcapture exact; текущий пользовательский view/selection/viewport flags восстановлены. |
+| Observer cleanup | PASS |Отключён только diagnostic Qt observer Codex; module removed, Bridge Receiver/timer те же. Послеdetach ticks3314→3318. Будущие сцены не снимаются наблюдателем. |
+| Main left usable | PASS |Maya116340/Bridge/куб оставлены открыты; повторногоclose/restart/rollback не было. Только собственный stateless HTTP helper остановлен послетеста. |
 
-## GUI и browser evidence
+## Actual source and installed cohort
 
-1. Возвращённое окно основной Maya выбрано однозначно через computer-use по текущему приложению/окну. Запрошено только его UIA-состояние. В Script Editor виден предыдущий read-only инспектор; выбрана штатная кнопка Execute All, которая могла выполнить только этот видимый диагностический текст.
-2. Вызов клика вернул `coordinate input geometry is unavailable`. Файл live-readonly.json остался со временем02:01:14+07; его возраст на проверке составлял около2659 секунд. Исполнение не считается состоявшимся. Повторный слепой ввод не выполнялся; старые координаты не использовались. Значения свежих scene_modified/refs/jobs не угаданы по заголовку окна.
-3. Общий CUA state browser inventory отклонён автоматической проверкой: риск раскрыть посторонние приватные окна/вкладки. Никакие чужие страницы не управлялись; их названия/содержимое не публикуются.
-4. Более узкое открытие только `chrome://extensions/?id=phnlbpccdjaoiekeaideeabkmfjpmlmi` тоже отклонено политикой URL: разрешены http/https. Обход через raw CDP, скрытую запись Chrome Preferences, другой автоматизатор или переустановку расширения **не выполнялся**.
-5. Минимальный ручной обход уже подготовлен локально: `P09_GATE_B_MAIN_GUARD.py` проверяет PID **и creation**, фактический основной userScriptDir/LOCALAPPDATA, unnamed/unmodified/0mesh/0refs/0unknown,56 узлов,65 плагинов, только стандартные4camera assemblies, пустые очереди/jobs/uploads. При любом несоответствии останавливается до закрытия или изменения файлов. Он не делает start/stop/reload Bridge. Временная диагностика имеет только фиксированные действия; quit отключён до проверенного нового backup и точного extension path.
+Оба основных корня проверены, actual loaded root — MAYA_USER_SCRIPTS, не QA. Реальные пути остаются приватными. ID/key/manifest расширения прежние; одинаковая version-label0.9.0 не заменяет SHA.
 
-Guard ещё не выполнен — наличие подготовленного скрипта не является доказательством безопасной сцены. Скрипт с привязкой к74268 нельзя выполнять после смены процесса/профиля без новой идентификации. Публично приложен только обезличенный шаблон для аудита; рабочая конфигурация и пути остаются приватными.
+| Module | Windows SHA256 |
+|---|---|
+| mesh_scout_maya.py | 581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949 |
+| mesh_scout_receiver.py | 0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1 |
+| maya_convert.py | abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd |
+| mesh_scout_clean_topology.py | a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59 |
+| mesh_scout_clean_blender.py | d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099 |
+| mesh_scout_clean_maya.py | a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef |
 
-## Подготовленная реализация транзакции — ещё не запускалась
+[Actual18 manifest](P09_WORKING_MAYA_CUTOVER_EVIDENCE/applied-18-manifest.json), [fsync journal](P09_WORKING_MAYA_CUTOVER_EVIDENCE/journal-redacted.json), [backup/rehearsal](P09_WORKING_MAYA_CUTOVER_EVIDENCE/backup-summary.json), [profile/runtime](P09_WORKING_MAYA_CUTOVER_EVIDENCE/runtime-summary.json), [OS](P09_WORKING_MAYA_CUTOVER_EVIDENCE/main-final-os.json). Git blobs в5role-операциях отличаются CRLF/LF only; установлены **точные рассмотренные Windows bytes**, совпавшие с payload R1 PE SHA0dbbffafc4d3d07ef5824bd0a260873af143645e7bf724b6ba3761a3c865d876. Installer/uninstaller executable не запускались.
 
-Выполнена только её read-only ветка `validate`: фактический код заново сверил45old/ABSENT состояний,18 точных Windows candidate SHA/payload и неизменность native pointer. Ветки backup/arm/apply/rollback не запускались. Проверка не заменяет недостающий live scene guard.
+Запущен прежний Maya.exe/cwd/пользовательский профиль с одним дополнительным -command для delayed diagnostic observer. Он не вызывал Bridge.start, не менял userSetup/registry/environment settings и не отключал плагины. Ранний снимок52nodes/30plugins был до конца autoload; settled56/65 проверен отдельно. Observer теперь удалён, обычный запуск пользователя не зависит от Codex workspace/этого аргумента.
 
-- Кандидат ограничен исходным планом:12module-операций в двух проверенных корнях и6 замен собственного extension;22 совпадающих extension-файла остаются без записи. Никакого installer/uninstaller или обновления Blender.
-- Новый timestamped backup должен содержать38 файлов и7 явных отсутствий, с ACL владельцу/SYSTEM и повторным SHA-чтением. Старая копия остаётся независимой. Проверка отката предусмотрена на отдельных собственных копиях: точный roundtrip18 операций и отказ перетирать одну внесённую в копию чужую правку. **Обе проверки пока NOT_RUN.**
-- Нормальный выход реализован только как Maya executeDeferred `cmds.quit(force=False)` после свежей сцены и сравнения её с приватным baseline, проверенных backup/extension и повторных SHA. Никакого `modified=False`, reset, сохранения, Bridge stop или force exit. Затем обязательны OS process-exit и свободный17556.
-- До первой установки проверяются все old SHA/ABSENT. Кандидаты проверяются по точным Windows байтам и R1 payload, а не по визуальной version0.9.0. На том же томе предусмотрены уникальные временные файлы, fsync, atomic os.replace и append/fsync-журнал до/после каждой операции. Запуск на частичном комплекте запрещён.
-- Условный rollback возможен только при полном отсутствии Maya и свободном порте. Восстановление старых файлов из проверенного backup и возврат6 хелперов к ABSENT — только при точном candidate SHA. Неизвестные изменения сохраняются с HOLD. Pair/native/userSetup не «чинятся» перезаписью. Эти функции подготовлены для разрешённого цикла, но фактического apply/rollback не было.
-- Не меняются пользовательские module paths, startup/prefs/полки/плагины, pair/token, native registry/manifest/binary и сторонние Chrome данные. Новая Maya должна использовать тот же персональный профиль. Диагностика не подменяет обязательную проверку реального автостарта и увеличения ticks.
+## Actual main job and independent measurements
 
-## Безопасное продолжение в рамках уже данного разрешения
+[Actual receipt](P09_WORKING_MAYA_CUTOVER_EVIDENCE/actual-receipt.json), [independent verification](P09_WORKING_MAYA_CUTOVER_EVIDENCE/verified-primary-import.json), [only owned new native nodes](P09_WORKING_MAYA_CUTOVER_EVIDENCE/native-owned-import-nodes.json). Terminal03:37:44.962553+07; существующие56records не публикуются целиком.
 
-Новая авторизация на GATE B не требуется. Нужны два недостающих **технических результата** из отправленного владельцу запроса:
+- Captured GLB SHA **0a18eb9a14492de5321f2c2137f6ab9c7de650c7f2984bd12685212666d1208f**, generator **WebGL Ripper 1.3.2**; geometry-only derivative **1656e3563ad8395d3ac7750211a8025e9377bccc8dd4625ce0c203a503aa5196**. Original GLB immutable, это genuine GPUcapture.
+- PNG SHA **7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a** одинаков в embedded GPU readback и существующем Maya fileTextureName. Это GPU-реконструированный BaseColor, не обещание оригинальной авторской PNG всех сайтов. Путь обычного MeshScoutImportsMaya, не QA-cache/HTTPсайт.
+- Независимо проверены36corners actual source GLB→final native mesh:position key tolerance0.001cm,UV1e-5/единыйformat V-flip,normal dot>0.9999; topology/hardedges/SG graph проверены отдельно.
+- Первичная строгая late-сверка выявила подтверждённую пользовательскую камеру и tiny float difference **нового** mesh:point max4.76837158203125e-7cm,normal max1.19209286886246e-9;normal dot min1. Faces/UV/metrics/hardedges/graph/root exact. Late native float comparison явно1e-6; независимый original-accessor oracle тоже PASS. Старые56records в terminal не получили tolerance-исключений. Сырые snapshots не переписывались, геометрия не исправлялась, повторных Send0.
+- Owner сообщил Chrome «готово отлично». Точный popup final text/Chrome screenshot **NOT_RECORDED**; chrome:// policy не обходилась. UI результат owner-reported; настоящий main receipt/GLB/native metrics/PNG доказаны независимо.
 
-1. Однократно выполнить подготовленный guard в актуальной74268 и получить `P097B_PRIMARY_GUARD` либо ошибку. При ошибке/новых данных — сохранить сцену без автоматических попыток закрыть её и разобрать конкретное расхождение.
-2. В обычном Chrome вручную подтвердить включённый Mesh Scout ID phnlbpccdjaoiekeaideeabkmfjpmlmi и собственную основную папку `%LOCALAPPDATA%/MeshScout/extension`. До замены файлов Reload/Send не нажимать. Протокольную блокировку инструмента автоматизацией не обходить.
+## Settings, startup and camera ownership
 
-После подтверждений продолжать весь ранее разрешённый цикл: новый backup и rehearsal, нормальный выход,18atomic changes, тот же профиль, проверка реального Receiver/thread/ticks/единственного listener, разрешённый ручной reload только Mesh Scout, две устойчивые численные baseline и **одна** ручная отправка собственного UV-cube. Если процесс/сцена/файлы за время ожидания изменились, нужны новые guards, а не слепое повторение команд.
+**Whole-cycle byte identity всехprefs не заявляется.** Сама Maya при штатном выходе пересохранила16 файлов до cold-before:mainWindowStates1,scriptEditorTemp1,shelves2,hotkeys9,pluginPrefs1,workspaces1,userPrefs1. Агент не вызывал savePrefs и не редактировал их. Во время18file writes и отcold-before доfinal-after-import все579opaque scripts/prefs точно равны,0non-MeshScout scripts changed. Generated .pyc/__pycache__ и reparse paths исключены из opaque-сверки. Каталоги сторонних plugin binaries рекурсивно не сканировались и не являлись целями18 операций. Не выполнялся restore поверх штатно сохранённых пользовательских настроек. [Summary](P09_WORKING_MAYA_CUTOVER_EVIDENCE/final-preservation-summary.json).
 
-Только фактический `done/CLEAN_PASS/clean_delivered=true` в новом основном PID и Maya-native8v/12tris/1component/6UVshells, hard normals, origin/pivots/TRS, native standardSurface/PNG SHA, сохранность прежних UUID/матриц/графов и native visual proof позволят изменить статус на WORKING_MAYA_ACCEPT_WITH_LIMITS. Полный PBR остаётся PARTIAL; merge/public release запрещены.
+userSetup SHA4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500 сохранён с чужойsys.path customization. Pair/native registry/manifest/binary и прочие27protected roles не менялись. Обновлённый Blender ZIP — только вложенный файл extension; Blender addon/prefs не устанавливались. Профиль не переносился в QA. Совпадение65loaded plugins/путей/наблюдаемойработы не сертифицирует всю функциональность XGen/V-Ray/прочегоtoolchain.
 
-Доказательства этой попытки: [каталог](P09_WORKING_MAYA_CUTOVER_EVIDENCE/README.md), [scope](P09_WORKING_MAYA_CUTOVER_EVIDENCE/scope.json), [свежие файлы](P09_WORKING_MAYA_CUTOVER_EVIDENCE/files-fresh.json), [OS](P09_WORKING_MAYA_CUTOVER_EVIDENCE/os-before.json), [SHA](P09_WORKING_MAYA_CUTOVER_EVIDENCE/artifact-sha256.json). Никакие приватные абсолютные пути, pairing data, содержимое пользовательских скриптов/сцены или полная история UIA не публикуются.
+Во время startup появились стандартныеikSCsolver,ikRPsolver,ikSplineSolver,hikSolver и восстановился вид. Name/type set нового56-node graph совпал с прежней пустой scene. **Точный setter dirty-флага UNKNOWN**, не заявляется исправление исторического P09.5E. До Send отдельно запрошено/получено: «эта сцена расходная; разрешаю один тест без сброса/сохранения». modified=true сохранён, filenameне задавался.
 
-**Итог на этой остановке: BLOCKED_WITH_EVIDENCE / PRE_CUTOVER_FRESH_GUARD_UNAVAILABLE + PRIMARY_EXTENSION_SOURCE_UNVERIFIED. Все18 установленных изменений, новый backup, restart и primary E2E остаются NOT_RUN.**
+Все56old records точно равны baseline при завершенииjob. Owner позже вращал/менялview и подтвердил это; это не списано на MeshScout и не замаскировано заменойbaseline. Сохранён уже текущий owner view. Нужная работа не закрывалась и не сохранялась агентом.
+
+## Visual proof and diagnostic cleanup
+
+[Actual primary viewport](P09_WORKING_MAYA_CUTOVER_EVIDENCE/primary-cube-proof-viewport.png), [native Outliner](P09_WORKING_MAYA_CUTOVER_EVIDENCE/primary-cube-proof-outliner.png), [capture invariants](P09_WORKING_MAYA_CUTOVER_EVIDENCE/native-capture.json). Actual GUI playblast/Qt, **неOS screenshots**. Один оранжевый куб,HUD8verts/12tris,CapturedAsset_GEO безмусора. PNG SHA **c4a23487c7dea86cb4fa954b7661f8f017cf218dabe815568b12830e5aacfdec**. Диагонали wireframe — существующий режимпоказа/треугольники; связность проверена MFnMesh, не картинкой.
+
+[Cleanup proof](P09_WORKING_MAYA_CUTOVER_EVIDENCE/diagnostics-detached-confirmed.json): owner-run guarded detach остановил только Qt observer Codex; Bridge Receiver/thread/MTimerMessage те же, ticksпродолжаютрасти. ВременныйHTTPhelper остановлен по проверенному script/port/PID, не Maya. Текстуры локальны и от него не зависят. Main оставлена открытой с кубом; дальнейших сцен этот diagnostic observer не записывает.
+
+## Usage, limits and recovery
+
+Дальше использовать прежнюю основную Maya и обычный Chrome: свой разрешённый3Dисточник→MeshScout→Maya2026/current3D→WebGL Ripper/Clean→Send. QA-профиль не нужен. Прежний userSetup обеспечивает startup; панель MeshScout показывает Bridge status. При нескольких Maya только один намеренный main должен владеть17556. Не переносить QA pairing, не hot reload и не старыйuninstaller.
+
+В этом цикле выполнен только один primary Advanced cube. Basic/two-parts/другиеUIтесты вmain **NOT_RUN**, отдельного разрешения не было. R1/backend tests не выдаются заmain. Full PBR/rig/animation PARTIAL; installer-dialog/live-quarantine остаются отдельнымиrelease gates. Авторская topology произвольногоGPUcapture не гарантируется.
+
+Новый приватный backup и условный журнал сохранены; прежняя копия тоже оставлена. Productionrollback NOT_REQUIRED. При будущем откате сначала отдельно защитить текущую сцену, штатно выйти и проверить свободный17556; возвращать только известные candidate-SHA файлы к backup bytes/ABSENT. Interveningчужиеправки→HOLD. Pair/userSetup/native/prefs не «чинить» перезаписью. Работающую Maya автоматически не закрывать.
+
+Runtime-код не менялся; принятые R1 DCC/source tests без причины не повторяли. [Previous report CI41903090682 SUCCESS](https://github.com/VladChok/mesh-scout/actions/runs/41903090682); final exact-head CI — в FRIDAYhandoff. [Artifact SHA](P09_WORKING_MAYA_CUTOVER_EVIDENCE/artifact-sha256.json). Backup/config bytes, ключи, приватные пути, полный env/sys.path, имена плагинов и старое содержимое сцены не публикуются.
+
+**WORKING_MAYA_ACCEPT_WITH_LIMITS: настоящий один Chrome→WebGL Ripper→Clean Maya Import в основной настроенной Maya подтверждён. RELEASE HOLD; Draft PR#6, no merge/public release.**

@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-05T03:53:22.6244355+07:00",
+  "pid": 120416,
+  "created": "2026-11-05T02:54:47.0131260+07:00",
+  "expected_script_verified": true,
+  "process_kind": "owned static localhost QA helper, not Maya",
+  "action": "stop owned stateless helper after capture; no user data"
+}

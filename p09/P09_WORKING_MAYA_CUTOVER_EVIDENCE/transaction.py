@@ -120,5 +120,6 @@ def rollback():
     event('ROLLBACK_COMPLETE',restored=len(restored));print('GUARDED_ROLLBACK_PASS; USER_SETUP_PAIR_NATIVE_UNCHANGED')
 def validate():
     rows,ops=build_plan();current_guard(rows);native_guard();print('READONLY_TRANSACTION_VALIDATION_PASS 45_OLD_STATES_18_WINDOWS_PAYLOAD_OPERATIONS; NO_WRITES')
-p=argparse.ArgumentParser();p.add_argument('action',choices=['validate','backup','arm','apply','rollback']);a=p.parse_args()
-{'validate':validate,'backup':backup,'arm':arm,'apply':apply,'rollback':rollback}[a.action]()
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['validate','backup','arm','apply','rollback']);a=p.parse_args()
+    {'validate':validate,'backup':backup,'arm':arm,'apply':apply,'rollback':rollback}[a.action]()

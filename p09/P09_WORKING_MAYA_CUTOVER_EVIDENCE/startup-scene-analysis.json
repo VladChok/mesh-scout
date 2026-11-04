@@ -1,0 +1,23 @@
+{
+  "initial_plugins": 30,
+  "settled_plugins": 65,
+  "initial_nodes": 52,
+  "settled_nodes": 56,
+  "new_startup_node_types": [
+    "ikSCsolver",
+    "ikRPsolver",
+    "ikSplineSolver",
+    "hikSolver"
+  ],
+  "new_startup_nodes_existed_by_same_name_type_in_old_clean_scene": true,
+  "all_settled_node_name_type_pairs_equal_old_clean_scene": true,
+  "unknown_extra_node_names_count": 0,
+  "missing_old_node_names_count": 0,
+  "plugin_startup_warning_scene_changes_present": false,
+  "modified": true,
+  "named": false,
+  "meshes": 0,
+  "refs": 0,
+  "unknown": 0,
+  "fresh_user_scene_reset_or_dirty_flag_clear": false
+}

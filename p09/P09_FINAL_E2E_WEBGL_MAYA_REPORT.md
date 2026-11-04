@@ -1,3 +1,9 @@
+# Current P09.7 E2E — actual main profile PASS within limits
+
+2026-11-05 +07. [Authoritative primary report](P09_WORKING_MAYA_CUTOVER_AND_E2E_REPORT.md). Main PID116340, creation03:29:08.1536350+07, same personalized profile/65plugins. One owner Chrome Advanced WebGL Ripper→main Maya job931cad50-73ec-4573-add8-80d61daf76b8 done/CLEAN_PASS/delivered=true/FBX PARTIAL. Native geometry/UV/hard normals/pivot/origin/standardSurface/PNG SHA and HTTP/disk/native receipts PASS;56old records exact at terminal. Later owner camera navigation is separately confirmed, not hidden by rebaseline. Native GUI viewport/Outliner and raw captured GLB published; no repeated Send. Startup dirty scene was separately owner-approved without reset/save. Codex observer removed while actual Bridge ticks continue. PRODUCT RELEASE HOLD; full limits in the primary report.
+
+## Historical isolated R1/FINAL E2E follows
+
 # Current E2E result — FINAL R1 / READY_FOR_OWNER_REVIEW
 
 2026-11-05 +07. [R1 report and seven actual jobs](P09_FINAL_R1_EXIT_AND_E2E_REPORT.md). Five successful real Chrome→GUI Maya imports: Advanced cube, corrected Basic cube, two-part/two-PNG Clean; direct GLTF/BIN/PNG and OBJ/MTL/PNG in legacy mode. Two safe actual CLEAN_HOLD jobs leave zero new nodes and truthful Chrome text. Native live topology/UV/normal/SG/PNG/SHA/TRS/pivots/origin and old-object preservation pass.

@@ -1,0 +1,10 @@
+{
+  "pid": 116340,
+  "created": "2026-11-05T03:29:08.1536350+07:00",
+  "at": 1793824148.4648132,
+  "normal_profile": true,
+  "cwd_matches_old": true,
+  "qa_environment_used": false,
+  "userSetup_or_plugins_disabled": false,
+  "only_extra_argument": "-command delayed diagnostic observer; no Bridge lifecycle calls"
+}
