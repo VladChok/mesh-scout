@@ -27,8 +27,8 @@
     },
     {
       "path": "ci-source-observation.json",
-      "sha256": "e0a8f8b98529646d154c84b2ebf03fc1d08ea44ab0c2d3549a88d2a575fdea5d",
-      "size": 465
+      "sha256": "d80194a23292aaa7417c0b2ecd666b3c674280fb8c344860a83b7ec201d3ddec",
+      "size": 636
     },
     {
       "path": "gui-observations.json",
@@ -126,6 +126,11 @@
       "size": 3538
     },
     {
+      "path": "logs/legacy-python-alias-fixed.log",
+      "sha256": "3e9eb3b729bc333df382076e9e19bbe910f9302eed291c8c2ccbf3dd179a3f26",
+      "size": 2278
+    },
+    {
       "path": "logs/legacy-python-fixed.log",
       "sha256": "6b4799d4f9fa5fdda32914b32e8208bdac31515b8bdf66d4d4b7e6762a60670a",
       "size": 2278
@@ -196,6 +201,11 @@
       "size": 1127
     },
     {
+      "path": "logs/windows-ci-legacy-alias-failure.log",
+      "sha256": "e392ac61ce71387cbeeea617878c487e39dfc78bce9c1e6d9d0d9c4cc149ec0d",
+      "size": 39694
+    },
+    {
       "path": "maya-clean.json",
       "sha256": "4fd1f99f90d179469d479b65fecd454ebfbf87ee0666ba04ba8c27ff180a03fc",
       "size": 392920
@@ -237,8 +247,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "27b2cf44cfc5bfb3dbd008a0db4edeaf074a8afa99a1ae498355c7e2a42af9cb",
-      "size": 2674
+      "sha256": "4369e95fb98d64668701518f79b3fd7cec97536ae09c84e7710187c22efa57b5",
+      "size": 2759
     },
     {
       "path": "scope.json",

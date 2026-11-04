@@ -1,6 +1,6 @@
 # Mesh Scout FINAL · BLOCKED_WITH_EVIDENCE
 
-2026-11-04, +07. [FRIDAY task](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6634630842), existing Draft PR #6. Reviewed starting HEAD: `ede76dd735b3606a77c594ef08f0b93a370ac228`. Final production-source commit: **`c6138fa717d7b41477c2b5ea8db34b85bbdeca31`**. Subsequent evidence/report commits do not change the tested runtime. **PRODUCT RELEASE HOLD. No merge or public release.**
+2026-11-04, +07. [FRIDAY task](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6634630842), existing Draft PR #6. Reviewed starting HEAD: `ede76dd735b3606a77c594ef08f0b93a370ac228`. Final production-source commit: **`c6138fa717d7b41477c2b5ea8db34b85bbdeca31`**. Subsequent commits change legacy test portability and evidence/reports only. **PRODUCT RELEASE HOLD. No merge or public release.**
 
 The task advanced through backup, source fixes, real isolated DCC regressions, installer-engine installation/repair/rollback and a live QA Maya Bridge start. It did **not** reach Chrome→Maya model delivery. The controlled QA quit closed its window and listener but left Maya PID78448 alive without a window. No force-kill or second overlapping QA Maya was used to bypass that state. Cold restart and all transfer gates remain HOLD.
 

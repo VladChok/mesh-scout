@@ -14,7 +14,7 @@ All detailed scene data here belongs to synthetic standalone QA, except a name-f
 - `logs/`: original failing checks, targeted diagnostics and final passing regressions. Later app shutdown/CI outcomes are also recorded in the report and final PR handoff.
 - `artifact-sha256.json`: hash index; generated after evidence assembly. Candidate archive hashes are in candidate-verification.
 - `os-runtime-final.json`, `installed-preservation-final.json`: passive final process/port checks and unchanged45 installed paths/native pointer.
-- `ci-source-observation.json`: run-level failure with queued unstarted job; no inference about code test results.
+- `ci-source-observation.json`: initial incomplete queued-job API observation, later real legacy failure log, samefile assertion fix and local retest. Final exact-head result is linked in PR handoff.
 - `harness/*.txt`: redacted workspace automation for review, not executable installation instructions. These are final workspace versions; the later baseline-controller branch and existing-extension discovery branch were added after their respective first executions and are NOT_RUN. Production source/harness regressions are separately committed under tests/.
 
 No genuine Advanced/Basic browser GLB, live model receipt or imported Maya GUI image exists for this task. Those gates are explicitly NOT_RUN. The isolated QA Chrome was closed; the no-window QA Maya was not force-killed. No merge/release.
