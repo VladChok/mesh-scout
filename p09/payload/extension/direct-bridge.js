@@ -18,7 +18,7 @@ const DirectBridge = (() => {
     return {paired:true,source:'native'};
   }
 
-  async function status(value){await chrome.storage.session.set({directStatus:{...value,target:running?.target||'blender'}});}
+  async function status(value){await chrome.storage.session.set({directStatus:{...value,target:running?.target||'blender',cleanRequested:running?.cleanMaya===true}});}
   async function request(path,options={}){
     let {bridgeToken}=await chrome.storage.local.get('bridgeToken');
     if(!bridgeToken){await bootstrap();bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;}
@@ -119,7 +119,7 @@ const DirectBridge = (() => {
       const code=receipt?.clean_status;
       if(code==='CLEAN_PASS'&&receipt?.clean_delivered===true&&receipt?.status==='done'&&receipt?.rollback?.status==='NOT_REQUIRED'){
         const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
-        return 'Clean Maya Import завершён · FBX: fidelity PARTIAL · Мешей: '+count(receipt.meshes)+' · Привязано карт: '+count(receipt.linked_images);
+        return 'Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: '+count(receipt.meshes)+' · Привязано карт: '+count(receipt.linked_images);
       }
       if(code==='CLEAN_ROLLBACK_HOLD'||receipt?.rollback?.status==='HOLD'){
         return 'Clean Maya Import не выполнен · Требуется ручная проверка · Очистка не подтверждена';

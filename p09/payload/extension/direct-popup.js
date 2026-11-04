@@ -1,4 +1,12 @@
 'use strict';
+function meshScoutStatusText(value){
+  const receipt=value?.receipt;
+  const clean=value?.cleanRequested===true||receipt?.clean_maya===true||Boolean(receipt?.clean_status);
+  const warnings=Array.isArray(receipt?.warnings)?receipt.warnings:[];
+  // Clean status is already localized and reason-allowlisted by the worker.
+  // Raw warnings can contain source names/paths; keep them out of clean UI.
+  return String(value?.text||'')+(!clean&&warnings.length?'\n'+warnings.join('\n'):'');
+}
 (() => {
   const $=id=>document.getElementById(id);let tabId,signature='';
   let target='maya';
@@ -38,7 +46,7 @@
       else if(items.length>1){const o=new Option('Выбери одну модель или текущий кадр','choose');sel.add(o,0);sel.value='choose';}
     }
     const {directStatus}=await chrome.storage.session.get('directStatus');
-    if(directStatus&&directStatus.target===target)$('direct-status').textContent=directStatus.text+(directStatus.receipt?.warnings?.length?'\n'+directStatus.receipt.warnings.join('\n'):'');
+    if(directStatus&&directStatus.target===target)$('direct-status').textContent=meshScoutStatusText(directStatus);
   }
   $('direct-send').onclick=async()=>{
     if(!tabId)return;

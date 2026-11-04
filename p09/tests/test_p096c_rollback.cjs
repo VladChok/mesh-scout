@@ -53,3 +53,12 @@ test('actual upload polling retains terminal error receipt, stops once, and mark
   if(receipt!==pass)assert.doesNotMatch(statuses.at(-1).text,/Импортировано|завершён/);
  }
 });
+test('actual popup renderer never appends raw warnings for clean or old-bridge clean requests',()=>{
+ const popup=fs.readFileSync(require.resolve('../payload/extension/direct-popup.js'),'utf8');
+ const render=vm.runInNewContext(popup.slice(0,popup.indexOf('(() => {'))+'\nmeshScoutStatusText;',{});
+ for(const value of [{cleanRequested:true,receipt:{}},{receipt:{clean_maya:true}},{receipt:{clean_status:'HOLD'}}]){
+  value.text='Безопасный статус';value.receipt.warnings=['PRIVATE_PATH_TOKEN'];
+  assert.equal(render(value),'Безопасный статус');
+ }
+ assert.equal(render({text:'Legacy',receipt:{warnings:['existing warning']}}),'Legacy\nexisting warning');
+});
