@@ -1,0 +1,21 @@
+{
+  "status": "done",
+  "result": "PARTIAL",
+  "job_id": "f6109fef-2afe-43b9-808b-91718cb2af03",
+  "payload_sha256": "4653b7ce598c2d5ae5346c9fbd5e221f5608a421c85487d8f42f12e94d043adf",
+  "source_host": "127.0.0.1",
+  "meshes": 1,
+  "vertices": 3,
+  "uv": 1,
+  "uv_layers": 1,
+  "uv_coordinates": 3,
+  "materials": 1,
+  "images": 1,
+  "linked_images": 0,
+  "missing_assets": 2,
+  "maya_namespace": "MS_f6109fef2afe43b9808b91718cb2af03",
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed",
+    "MATERIAL_REMAP_AMBIGUOUS: Fixture albedo"
+  ]
+}

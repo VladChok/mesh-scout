@@ -1,0 +1,117 @@
+{
+  "id": "basic-status-1",
+  "ok": true,
+  "time": 1793813378.242611,
+  "text": "Clean Maya Import не выполнен · Не подтверждены материал или текстура · Объекты этого импорта очищены",
+  "state": {
+    "catalog": {
+      "ok": true,
+      "result": {
+        "tabId": 1025359660,
+        "enabled": true,
+        "engine": "basic",
+        "pageUrl": "http://127.0.0.1:56066/cube.html",
+        "startedAt": null,
+        "models": [],
+        "resources": [],
+        "requests": [],
+        "gpu": {
+          "status": "saved",
+          "frameId": 0,
+          "message": "animation-frame",
+          "timestamp": "2026-11-04T17:29:05.774Z",
+          "filename": "direct.glb",
+          "meshes": 1,
+          "triangles": 12,
+          "vertices": 24,
+          "bytes": 2336,
+          "draws": 1,
+          "errors": 0,
+          "warnings": [
+            "Unverified sampler semantics; texture not assigned."
+          ]
+        },
+        "ripper": {
+          "status": "ready",
+          "text": "Перезагрузка страницы для раннего WebGL hook."
+        }
+      }
+    },
+    "direct": {
+      "cleanRequested": true,
+      "error": true,
+      "receipt": {
+        "asset_name": "R1_BasicCube",
+        "clean_delivered": false,
+        "clean_maya": true,
+        "clean_maya_receipt": {
+          "old_uuid_matrix_preserved": true,
+          "reason": "MATERIAL_HOLD",
+          "source_asset_sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0",
+          "status": "CLEAN_HOLD",
+          "working_glb_sha256": "f3384d1670bbcc52915df61d285962e49bc9d24d61b0e789bab9c4fec9011a1e"
+        },
+        "clean_reason": "MATERIAL_HOLD",
+        "clean_status": "CLEAN_HOLD",
+        "error": "Clean Maya Import не выполнен",
+        "fbx_fidelity": "PARTIAL",
+        "files": [
+          {
+            "path": "payload.glb",
+            "sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0",
+            "size": 2336
+          }
+        ],
+        "images": 0,
+        "job_id": "fb8fda10-7e78-4952-b9d9-64accf9f184c",
+        "linked_images": 0,
+        "materials": 0,
+        "maya_namespace": "MS_fb8fda107e784952b9d964accf9f184c",
+        "meshes": 0,
+        "model_path": "$QA_ROOT\\imports\\fb8fda10-7e78-4952-b9d9-64accf9f184c\\payload.glb",
+        "originals_dir": "$QA_ROOT\\imports\\fb8fda10-7e78-4952-b9d9-64accf9f184c",
+        "payload_sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0",
+        "result": "HOLD",
+        "rollback": {
+          "modified_flag_policy": "record_only_never_reset",
+          "namespace": "MS_fb8fda107e784952b9d964accf9f184c",
+          "old_uuid_matrix_preserved": true,
+          "quarantine_mode": null,
+          "reason": "CLEAN_ROLLBACK_OK",
+          "remaining_owned_uuids": [],
+          "scene_modified_after": true,
+          "scene_modified_before": true,
+          "status": "PASS",
+          "unattributed_command_count": 0,
+          "unattributed_namespace_count": 0,
+          "uncertain_return_count": 0
+        },
+        "source_host": "127.0.0.1",
+        "status": "error",
+        "transaction_journal": {
+          "deleted_uuids": [],
+          "job_id": "fb8fda10-7e78-4952-b9d9-64accf9f184c",
+          "namespace": "MS_fb8fda107e784952b9d964accf9f184c",
+          "outside_dependencies": [],
+          "owned": {}
+        },
+        "uv": 0,
+        "uv_coordinates": 0,
+        "uv_layers": 0,
+        "vertices": 0,
+        "warnings": [
+          "Experimental WebGL reconstruction: shader appearance, skin, animation, instancing and unknown textures are not preserved.",
+          "Unverified sampler semantics; texture not assigned."
+        ]
+      },
+      "target": "maya",
+      "text": "Clean Maya Import не выполнен · Не подтверждены материал или текстура · Объекты этого импорта очищены"
+    }
+  },
+  "model_options": "Текущая 3D-сцена",
+  "gpu": {
+    "draws": 4022,
+    "hook": true,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  }
+}

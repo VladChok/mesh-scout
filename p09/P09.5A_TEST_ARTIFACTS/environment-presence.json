@@ -1,0 +1,23 @@
+{
+  "presence_by_scope": {
+    "Process": {
+      "MAYA_APP_DIR": false,
+      "MAYA_SCRIPT_PATH": false,
+      "PYTHONPATH": false,
+      "BLENDER_USER_CONFIG": false
+    },
+    "User": {
+      "MAYA_APP_DIR": false,
+      "MAYA_SCRIPT_PATH": false,
+      "PYTHONPATH": false,
+      "BLENDER_USER_CONFIG": false
+    },
+    "Machine": {
+      "MAYA_APP_DIR": false,
+      "MAYA_SCRIPT_PATH": false,
+      "PYTHONPATH": false,
+      "BLENDER_USER_CONFIG": false
+    }
+  },
+  "scope_note": "Audit process and current persisted User/Machine variables, NOT the running Maya environment"
+}

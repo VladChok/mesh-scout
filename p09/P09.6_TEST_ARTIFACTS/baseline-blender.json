@@ -1,0 +1,157 @@
+[
+  {
+    "case": "cube-basic",
+    "meshes": [
+      {
+        "name": "UVSeamCube",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "cube-advanced-on",
+    "meshes": [
+      {
+        "name": "UVSeamCube",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "cube-advanced-off",
+    "meshes": [
+      {
+        "name": "UVSeamCube",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "cylinder",
+    "meshes": [
+      {
+        "name": "HardCylinder",
+        "vertices": 52,
+        "triangles": 48,
+        "faces": 48,
+        "connected_components": 3,
+        "boundary_edges": 50,
+        "nonmanifold_edges": 0,
+        "uv_shells": 3
+      }
+    ]
+  },
+  {
+    "case": "offset",
+    "meshes": [
+      {
+        "name": "Offset",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "touching",
+    "meshes": [
+      {
+        "name": "PartA",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      },
+      {
+        "name": "PartB",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "two-textures",
+    "meshes": [
+      {
+        "name": "PartA",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      },
+      {
+        "name": "PartB",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "face-materials",
+    "meshes": [
+      {
+        "name": "UVSeamCube",
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "ambiguous",
+    "meshes": [
+      {
+        "name": "AmbiguousOverlap",
+        "vertices": 48,
+        "triangles": 24,
+        "faces": 24,
+        "connected_components": 12,
+        "boundary_edges": 48,
+        "nonmanifold_edges": 0,
+        "uv_shells": 12
+      }
+    ]
+  }
+]

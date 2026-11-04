@@ -1,0 +1,39 @@
+{
+  "id": "basic-send",
+  "ok": true,
+  "time": 1793813345.7607484,
+  "text": "Подключение",
+  "state": {
+    "catalog": {
+      "ok": true,
+      "result": {
+        "tabId": 1025359660,
+        "enabled": true,
+        "engine": "basic",
+        "pageUrl": "http://127.0.0.1:56066/cube.html",
+        "startedAt": null,
+        "models": [],
+        "resources": [],
+        "requests": [],
+        "gpu": {
+          "status": "ready"
+        },
+        "ripper": {
+          "status": "ready",
+          "text": "Перезагрузка страницы для раннего WebGL hook."
+        }
+      }
+    },
+    "direct": {
+      "cleanRequested": true,
+      "target": "maya",
+      "text": "Подключение"
+    }
+  },
+  "model_options": "Текущая 3D-сцена",
+  "gpu": {
+    "draws": 132,
+    "hook": true,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  }
+}

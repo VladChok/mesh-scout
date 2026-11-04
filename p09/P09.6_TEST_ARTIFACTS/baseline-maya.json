@@ -1,0 +1,146 @@
+[
+  {
+    "case": "ambiguous",
+    "meshes": [
+      {
+        "vertices": 48,
+        "triangles": 24,
+        "faces": 24,
+        "connected_components": 12,
+        "boundary_edges": 48,
+        "nonmanifold_edges": 0,
+        "uv_shells": 12
+      }
+    ]
+  },
+  {
+    "case": "cube-advanced-off",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "cube-advanced-on",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "cube-basic",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "cylinder",
+    "meshes": [
+      {
+        "vertices": 52,
+        "triangles": 48,
+        "faces": 48,
+        "connected_components": 3,
+        "boundary_edges": 50,
+        "nonmanifold_edges": 0,
+        "uv_shells": 3
+      }
+    ]
+  },
+  {
+    "case": "face-materials",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "offset",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "touching",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      },
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  },
+  {
+    "case": "two-textures",
+    "meshes": [
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      },
+      {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      }
+    ]
+  }
+]

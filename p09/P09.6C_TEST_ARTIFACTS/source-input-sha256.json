@@ -1,0 +1,70 @@
+[
+  {
+    "path": "fixtures/ambiguous.glb",
+    "sha256": "4391dddaee5fe47aea0529255ebe0bf1b04c266dd63481f128b3819a63afd27a"
+  },
+  {
+    "path": "fixtures/cube-advanced-off.glb",
+    "sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a"
+  },
+  {
+    "path": "fixtures/cube-advanced-on.glb",
+    "sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a"
+  },
+  {
+    "path": "fixtures/cube-basic.glb",
+    "sha256": "34e3a6714a7838401ec43fb66b76f4b50472a995d5cbf0f579f894ab16a1d998"
+  },
+  {
+    "path": "fixtures/cylinder.glb",
+    "sha256": "44a03b2b73d0b2cb9cffe8eadd5fc2bebff59498ef236d6b6e5796e87969d6be"
+  },
+  {
+    "path": "fixtures/face-materials.glb",
+    "sha256": "58ed769540f5e48e7550f6e915d68e4dcb4dc023b68070d5a7552df8e8add238"
+  },
+  {
+    "path": "fixtures/missing-image.glb",
+    "sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca"
+  },
+  {
+    "path": "fixtures/missing-normals.glb",
+    "sha256": "b9b239116aa5740f48186aa413ece8e1683843756eb4c81c8a30ac21fdccc5d5"
+  },
+  {
+    "path": "fixtures/missing-uv.glb",
+    "sha256": "44316dcd99cb426c798066473137a43f65fb9ec51d0331f23ed94db35fe41e00"
+  },
+  {
+    "path": "fixtures/nonmanifold.glb",
+    "sha256": "f3f88b5dc2773cf76ba5d8233dab344451879edfec8000470b0af3e5f652ddfd"
+  },
+  {
+    "path": "fixtures/offset.glb",
+    "sha256": "8b6e628af766758d1aea0407610defb4912034b8e21295be5b9a8310ee533ea5"
+  },
+  {
+    "path": "fixtures/stress-100.glb",
+    "sha256": "1e62e53f290a8fcadf866e0912812edaaef68b90c9b333cfc3b86d075be99eef"
+  },
+  {
+    "path": "fixtures/touching.glb",
+    "sha256": "05c56131261d0588cf6917b7c578e7342fdfb555655a046c2cf74310709ce9db"
+  },
+  {
+    "path": "fixtures/two-textures.glb",
+    "sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465"
+  },
+  {
+    "path": "fixtures/with-camera.glb",
+    "sha256": "0eae43182909f0106a43ca923467ff08bb9995fcfab58b0d07ae98ad5605d1dc"
+  },
+  {
+    "path": "source_png_A",
+    "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+  },
+  {
+    "path": "source_png_B",
+    "sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6"
+  }
+]

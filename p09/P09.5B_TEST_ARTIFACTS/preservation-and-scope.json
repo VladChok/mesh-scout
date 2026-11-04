@@ -1,0 +1,15 @@
+{
+  "installed_three_scripts_in_both_roots_unchanged": true,
+  "userSetup_unchanged": true,
+  "http_requests_by_codex": 0,
+  "gui_actions_by_codex": 0,
+  "model_sends_by_codex": 0,
+  "dcc_launches_or_restarts_by_codex": 0,
+  "deployments": 0,
+  "backups_created": 0,
+  "take": 0,
+  "scene_preservation": "NOT_PROVEN_NO_NUMERIC_TRANSFORM_BASELINE_AND_OWNER_RESTART",
+  "two_readonly_scene_metadata_snapshots_match": true,
+  "maya_process_preserved": false,
+  "process_change_explained_by_owner": true
+}

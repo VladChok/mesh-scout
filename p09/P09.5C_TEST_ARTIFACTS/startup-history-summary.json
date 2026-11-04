@@ -1,0 +1,33 @@
+{
+  "source": "Owner supplied existing Script Editor startup history; full raw history deliberately not saved",
+  "mesh_scout_specific_traceback_visible_in_supplied_text": false,
+  "observed_messages": [
+    {
+      "component": "Maya commandPort",
+      "category": "NAME_ALREADY_IN_USE",
+      "public_command_port_name": "commandportDefault",
+      "mesh_scout_17556_causal_link": "NOT_ESTABLISHED"
+    },
+    {
+      "component": "modelingToolkit",
+      "category": "PLUGIN_MAY_CHANGE_SCENE_WARNING",
+      "mesh_scout_startup_causal_link": "NOT_ESTABLISHED"
+    },
+    {
+      "component": "Bifrost",
+      "category": "DEFAULT_PUBLISHING_LOCATION_MISSING",
+      "private_path_omitted": true,
+      "mesh_scout_startup_causal_link": "NOT_ESTABLISHED"
+    },
+    {
+      "component": "Phoenix/V-Ray",
+      "category": "SHADER_RESOURCE_FILES_NOT_FOUND",
+      "mesh_scout_startup_causal_link": "NOT_ESTABLISHED"
+    }
+  ],
+  "mesh_scout_panel_status": "NOT_OBTAINED",
+  "panel_presence": "NOT_CONFIRMED_OWNER_ASKED_WHERE_IT_IS_NO_PANEL_OPEN_REQUEST_EXECUTED",
+  "startup_trust_prompt_or_decision": "NOT_ESTABLISHED",
+  "commands_executed_from_supplied_history_by_codex": 0,
+  "full_user_paths_published": false
+}

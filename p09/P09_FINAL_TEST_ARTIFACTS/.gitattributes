@@ -1,0 +1,3 @@
+* -text whitespace=cr-at-eol
+logs/** -text whitespace=cr-at-eol
+harness/** -text whitespace=cr-at-eol

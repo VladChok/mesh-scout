@@ -1,0 +1,102 @@
+{
+  "provenance": "Operator pasted two MESHSCOUT_P095B JSON lines after manually running the supplied FRIDAY Script Editor inspector. No GUI automation or code injection by Codex.",
+  "snapshot_count": 2,
+  "timestamps_in_snapshot": false,
+  "snapshots": [
+    {
+      "busy": false,
+      "http_thread_alive": true,
+      "job_phase_counts": {
+        "done": 4
+      },
+      "modules": {
+        "converter_expected": {
+          "basename": "maya_convert.py",
+          "disk_sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+          "exists": true,
+          "loaded": true,
+          "root": "MAYA_USER_SCRIPTS"
+        },
+        "maya_bridge": {
+          "basename": "mesh_scout_maya.py",
+          "disk_sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+          "exists": true,
+          "loaded": true,
+          "root": "MAYA_USER_SCRIPTS"
+        },
+        "receiver": {
+          "basename": "mesh_scout_receiver.py",
+          "disk_sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+          "exists": true,
+          "loaded": true,
+          "root": "MAYA_USER_SCRIPTS"
+        }
+      },
+      "queue_size": 0,
+      "ready_size": 0,
+      "receiver_port": 17556,
+      "receiver_present": true,
+      "scene": {
+        "has_filename": true,
+        "mesh_count": 2,
+        "modified": true,
+        "node_count": 93,
+        "uuid_set_sha256_16": "e5c61f8c681987f1"
+      },
+      "ticks_if_available": null,
+      "timer_handle_present": true
+    },
+    {
+      "busy": false,
+      "http_thread_alive": true,
+      "job_phase_counts": {
+        "done": 4
+      },
+      "modules": {
+        "converter_expected": {
+          "basename": "maya_convert.py",
+          "disk_sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+          "exists": true,
+          "loaded": true,
+          "root": "MAYA_USER_SCRIPTS"
+        },
+        "maya_bridge": {
+          "basename": "mesh_scout_maya.py",
+          "disk_sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+          "exists": true,
+          "loaded": true,
+          "root": "MAYA_USER_SCRIPTS"
+        },
+        "receiver": {
+          "basename": "mesh_scout_receiver.py",
+          "disk_sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+          "exists": true,
+          "loaded": true,
+          "root": "MAYA_USER_SCRIPTS"
+        }
+      },
+      "queue_size": 0,
+      "ready_size": 0,
+      "receiver_port": 17556,
+      "receiver_present": true,
+      "scene": {
+        "has_filename": true,
+        "mesh_count": 2,
+        "modified": true,
+        "node_count": 93,
+        "uuid_set_sha256_16": "e5c61f8c681987f1"
+      },
+      "ticks_if_available": null,
+      "timer_handle_present": true
+    }
+  ],
+  "preceding_history_error": {
+    "message": "No translator found.",
+    "component": "performFileAction.mel",
+    "line": 64,
+    "source": "Operator-pasted Script Editor history, before the first inspector invocation",
+    "cause": "UNRESOLVED",
+    "attributed_to_inspector_or_mesh_scout": false,
+    "full_history_paths_omitted": true
+  }
+}

@@ -100,7 +100,11 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(watcher.poll(), [])
         new.write_bytes(b'GLB LONGER')  # simulate incomplete Chrome download
         self.assertEqual(watcher.poll(), [])
-        self.assertEqual(watcher.poll(), [new])
+        delivered = watcher.poll()
+        self.assertEqual(len(delivered), 1)
+        # Windows TEMP may use an 8.3 alias while discover() resolves the long
+        # path. Verify file identity without weakening the one-delivery check.
+        self.assertTrue(delivered[0].samefile(new))
         self.assertEqual(watcher.poll(), [])
         self.assertEqual(watcher.poll(), [])
 
@@ -224,8 +228,8 @@ class ConvertTest(unittest.TestCase):
             else:sys.modules['bpy.props']=prior_props
 
     def test_blender_addon_and_extension_files_exist(self):
-        self.assertIn('--disable-autoexec', (BASE/'blender'/'mesh_scout_bridge'/'__init__.py').read_text())
-        self.assertIn('CAPTURE FRAME', (BASE/'extension'/'popup.html').read_text())
+        self.assertIn('--disable-autoexec', (BASE/'blender'/'mesh_scout_bridge'/'__init__.py').read_text(encoding='utf-8'))
+        self.assertIn('CAPTURE FRAME', (BASE/'extension'/'popup.html').read_text(encoding='utf-8'))
         self.assertTrue((BASE/'CONVERT-IN-BLENDER.cmd').is_file())
 
 

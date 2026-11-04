@@ -1,0 +1,29 @@
+{
+  "mode": "READ_ONLY_LOCAL_SAVED_EVIDENCE",
+  "before_nodes": 63,
+  "after_nodes": 70,
+  "missing_old_uuids": 0,
+  "changed": [
+    {
+      "type": "transform",
+      "changed_fields": [
+        "matrix"
+      ],
+      "before_hashes": {
+        "matrix": "a1a0783b9d0d93ed4d2c494aae8944cb2cecff4f56a14bf246c808aa269259fd",
+        "type": "transform"
+      },
+      "after_hashes": {
+        "matrix": "bda4d5ca5d88f149623ebaf6439c4abc561202417f5cede9b409dde7e28af488",
+        "type": "transform"
+      }
+    }
+  ],
+  "changed_node_identity": "UNRESOLVED",
+  "camera_or_user_object": "UNRESOLVED",
+  "numeric_matrix_components": "NOT_RECORDED_CANNOT_RECOVER_FROM_SHA256",
+  "causal_attribution": "UNRESOLVED",
+  "scene_preservation_status": "HOLD",
+  "live_scene_inspected": false,
+  "note": "Private UUID keys, node names and scene paths are deliberately excluded."
+}

@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "mesh_scout_bridge"
+version = "0.9.0"
+name = "Mesh Scout Blender Bridge"
+tagline = "Import and convert captured web models locally"
+maintainer = "Mesh Scout Contributors"
+type = "add-on"
+tags = ["Import-Export"]
+blender_version_min = "4.2.0"
+license = ["SPDX:MIT"]
+
+[permissions]
+network = "Opt-in authenticated loopback receiver for Chrome extension"
+files = "Watch downloads and export converted models"

@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "conclusion": "success",
+  "run_id": 41847643933,
+  "job_id": 126635247388,
+  "head_sha": "f79b7464785bc733577467b7d49bf50efe2d9a2a",
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/41847643933",
+  "python": {
+    "passed": 54,
+    "failed": 0
+  },
+  "node": {
+    "passed": 23,
+    "failed": 0
+  },
+  "go_native": "PASS",
+  "go_setup": "PASS",
+  "javascript_syntax": "PASS",
+  "build": {
+    "status": "PASS",
+    "executed": false,
+    "size": 5528064,
+    "sha256": "070f3adc722e54ded1875c3af9a59047568a1f3a00eda718ab5a004fe8dd0ea0"
+  },
+  "preceding_backend_ci": {
+    "run_id": 41847356438,
+    "conclusion": "success",
+    "head_sha": "c877a2d37a0574b22f6703daf49b4bf133225b9d"
+  },
+  "dcc_tests_in_github_runner": false
+}

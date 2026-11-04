@@ -1,0 +1,8 @@
+{
+  "node": "v24.19.0",
+  "go": "go version go1.27.3 windows/amd64",
+  "maya_exe_version": "26.3.0.3310",
+  "mayapy": "3.11.9 (tags/v3.11.9-dirty:de54cf5be37, Oct 18 2024, 09:47:19) [MSC v.1938 64 bit (AMD64)]",
+  "test_python": "Python 3.13.13",
+  "time": "2026-11-04T01:38:19.0572204+07:00"
+}

@@ -1,0 +1,243 @@
+{
+  "at": 1793822397.2199104,
+  "states": [
+    {
+      "role": "installed_app/maya/mesh_scout_maya.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_receiver.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/maya/maya_convert.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_topology.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_blender.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_maya.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_maya.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_receiver.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "maya_user_scripts/maya_convert.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "maya_user_scripts/userSetup.py",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/config/pair.json",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/config/native-host.json",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/meshscout-native-host.exe",
+      "matches_reviewed_old_state": true,
+      "existed_before": false
+    },
+    {
+      "role": "installed_app/extension/background.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/blender-guide.html",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/blob-bridge.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/blob-hook.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/collector.html",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/collector.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/detector.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/direct-bridge.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/direct-page-bridge.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/direct-popup.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/gpu-bridge.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/gpu-glb.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/gpu-hook.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/LICENSE",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/manifest.json",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/package-core.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/popup.css",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/popup.html",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/popup.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/ripper-bridge.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/sha256.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/source-policy.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/INTEGRATION.md",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/LICENSE",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/viewer.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/webglripper.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/extension/zip-store.js",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    },
+    {
+      "role": "installed_app/bin/meshscout-native-host.exe",
+      "matches_reviewed_old_state": true,
+      "existed_before": true
+    }
+  ],
+  "state_count": 45,
+  "unchanged": 45,
+  "candidate_operations": 18,
+  "candidate_matches_pinned_windows_binary_payload": true,
+  "git_CRLF_only_roles": [
+    "installed_app/maya/mesh_scout_maya.py",
+    "installed_app/maya/maya_convert.py",
+    "maya_user_scripts/mesh_scout_maya.py",
+    "maya_user_scripts/maya_convert.py",
+    "installed_app/extension/direct-bridge.js"
+  ],
+  "actual_source_conflicts": 0,
+  "installed_writes": 0
+}

@@ -1,0 +1,14 @@
+{
+  "pid": 85884,
+  "bind": "127.0.0.1",
+  "port": 63876,
+  "page_url": "http://127.0.0.1:63876/",
+  "fixture_url": "http://127.0.0.1:63876/p09.glb",
+  "fixture_sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+  "size": 1180,
+  "allowed_files": [
+    "index.html",
+    "p09.glb"
+  ],
+  "read_only": true
+}

@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-04T02:18:27.5927785+07:00",
+  "dcc_processes": [
+    {
+      "Name": "maya.exe",
+      "ProcessId": 22148,
+      "ParentProcessId": 13024,
+      "CreationDate": "2026-11-04T00:17:07.901671+07:00",
+      "ExecutablePath": "$MAYA_EXE"
+    }
+  ],
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "State": 2,
+      "OwningProcess": 22148
+    }
+  ],
+  "registry_pointer_exists": true,
+  "registry_pointer_matches_manifest": true,
+  "registry_key": "HKCU/Software/Google/Chrome/NativeMessagingHosts/com.meshscout.bridge",
+  "registry_pointer": "%LOCALAPPDATA%/MeshScout/config/native-host.json"
+}

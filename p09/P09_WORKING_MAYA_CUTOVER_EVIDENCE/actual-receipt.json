@@ -1,0 +1,174 @@
+{
+  "status": "done",
+  "job_id": "931cad50-73ec-4573-add8-80d61daf76b8",
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed",
+    "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+  ],
+  "payload_sha256": "0a18eb9a14492de5321f2c2137f6ab9c7de650c7f2984bd12685212666d1208f",
+  "originals_dir": "$IMPORT_ROOT\\931cad50-73ec-4573-add8-80d61daf76b8",
+  "model_path": "$IMPORT_ROOT\\931cad50-73ec-4573-add8-80d61daf76b8\\payload.glb",
+  "source_host": "127.0.0.1",
+  "files": [
+    {
+      "path": "payload.glb",
+      "size": 2336,
+      "sha256": "0a18eb9a14492de5321f2c2137f6ab9c7de650c7f2984bd12685212666d1208f"
+    }
+  ],
+  "clean_maya": true,
+  "asset_name": "CapturedAsset",
+  "result": "PARTIAL",
+  "clean_status": "CLEAN_PASS",
+  "clean_delivered": true,
+  "clean_reason": "CLEAN_OK",
+  "fbx_fidelity": "PARTIAL",
+  "clean_maya_receipt": {
+    "status": "SOURCE_QA_PASS",
+    "asset_name": "CapturedAsset",
+    "normalization_mode": "bottom_center_static_cm_Y_up",
+    "source_glb_sha256": "0a18eb9a14492de5321f2c2137f6ab9c7de650c7f2984bd12685212666d1208f",
+    "source_asset_sha256": "0a18eb9a14492de5321f2c2137f6ab9c7de650c7f2984bd12685212666d1208f",
+    "working_glb_sha256": "1656e3563ad8395d3ac7750211a8025e9377bccc8dd4625ce0c203a503aa5196",
+    "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed",
+    "original_bbox": [
+      -100.0,
+      -100.00001629206665,
+      -100.00001629206665,
+      100.0,
+      100.00001629206665,
+      100.00001629206665
+    ],
+    "resulting_bbox": [
+      -100.0,
+      0.0,
+      -100.00001525878906,
+      100.0,
+      200.00003051757812,
+      100.00001525878906
+    ],
+    "normalization_offset_cm": [
+      0.0,
+      -100.00001629206665,
+      0.0
+    ],
+    "world_origin": [
+      0,
+      0,
+      0
+    ],
+    "root": "|CapturedAsset_GEO",
+    "rotatePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scalePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "TRS": {
+      "translate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "meshes": [
+      {
+        "name": "|CapturedAsset_GEO|CapturedAsset_GEOShape",
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6,
+        "uv_sets": [
+          "UVMap"
+        ],
+        "hard_normal_vertices": 8,
+        "color_sets": [],
+        "hard_edges": 12,
+        "face_corner_data_sha256": "c5853b23f38922a04d431f6f3690924e2b666864099e31c3d26a81ccb52e84b0"
+      }
+    ],
+    "materials": [
+      {
+        "png_sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+        "png_exists": true,
+        "color_space": "sRGB",
+        "source_material": "mat_000",
+        "shader": ":CapturedAsset_MAT",
+        "sg": ":CapturedAsset_SG",
+        "file": ":CapturedAsset_BaseColor_FILE",
+        "place": ":CapturedAsset_BaseColor_UV"
+      }
+    ],
+    "deleted_job_owned_debris_count": 7,
+    "native_shading_support": [
+      ":CapturedAsset_MaterialInfo_01"
+    ],
+    "job_owned_cleanup": true,
+    "basecolor": "PASS",
+    "full_pbr": "PARTIAL",
+    "warnings": [
+      "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+    ],
+    "old_uuid_matrix_preserved": true
+  },
+  "rollback": {
+    "status": "NOT_REQUIRED"
+  },
+  "meshes": 1,
+  "vertices": 8,
+  "uv_layers": 1,
+  "uv": 1,
+  "uv_coordinates": 24,
+  "materials": 1,
+  "images": 1,
+  "linked_images": 1,
+  "missing_assets": 0,
+  "maya_namespace": "MS_931cad5073ec4573add880d61daf76b8",
+  "transaction_journal": {
+    "job_id": "931cad50-73ec-4573-add8-80d61daf76b8",
+    "namespace": "MS_931cad5073ec4573add880d61daf76b8",
+    "owned": {
+      "F403BC74-4328-9D7A-1BA5-309BDCE8C229": "fbx_return_new_nodes",
+      "41672751-480D-CFC6-9CC1-E68D1C214466": "fbx_return_new_nodes",
+      "2FE27AAF-4598-BF2E-5402-AD90E8D7D3A5": "fbx_return_new_nodes",
+      "135D7BCF-4554-64C2-537D-17A162F565E0": "fbx_return_new_nodes",
+      "662F7B5B-488D-3C03-22CB-38AF27467897": "fbx_return_new_nodes",
+      "AEA83D05-4CC3-FC9F-1D8D-FD9732C27E00": "fbx_return_new_nodes",
+      "F71341CE-4FDD-6072-551E-31A78E7C6364": "fbx_return_new_nodes",
+      "69DF59CE-4E93-5AE9-E0E8-5F8415455969": "explicit_build_return",
+      "9F979B5E-4FC8-4041-F91F-BABEA1AD8D17": "explicit_build_return",
+      "A31B0D07-4ABA-168B-66B3-9B9D93A4500F": "explicit_build_return",
+      "C0F78953-4F70-FD60-320A-209C868A6A52": "explicit_build_return",
+      "2F7A7EAA-49AC-A095-25C1-AFB176948D79": "explicit_build_return",
+      "5EF09190-40B2-0F4E-9AD7-649EA7BE42E7": "explicit_build_return",
+      "46385C9F-4108-A4D8-E143-4DA418BD700F": "native_shading_association"
+    },
+    "deleted_uuids": [
+      "135D7BCF-4554-64C2-537D-17A162F565E0",
+      "2FE27AAF-4598-BF2E-5402-AD90E8D7D3A5",
+      "41672751-480D-CFC6-9CC1-E68D1C214466",
+      "662F7B5B-488D-3C03-22CB-38AF27467897",
+      "AEA83D05-4CC3-FC9F-1D8D-FD9732C27E00",
+      "F403BC74-4328-9D7A-1BA5-309BDCE8C229",
+      "F71341CE-4FDD-6072-551E-31A78E7C6364"
+    ],
+    "outside_dependencies": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "job_id": "f6109fef-2afe-43b9-808b-91718cb2af03",
+  "transport_done": true,
+  "one_new_triangle": true,
+  "UV_pass": true,
+  "source_files_all_SHA_preserved": true,
+  "actual_missing_source_files": 0,
+  "legacy_missing_assets_field": 2,
+  "legacy_field_used_to_infer_missing_files": false,
+  "rewritten_dependency_paths": [
+    {
+      "kind": "buffers",
+      "uri": "assets/001_mesh.bin",
+      "exists": true,
+      "sha256": "5176db4fc13eeee738ccf33cd2ac88ca7039398d3144858f8b5a8f9c1e169583"
+    },
+    {
+      "kind": "images",
+      "uri": "assets/002_albedo.png",
+      "exists": true,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+    }
+  ],
+  "all_rewritten_dependencies_exist": true,
+  "expected_albedo_linked_and_resolvable": false,
+  "preservation": {
+    "baseline": "before_gltf",
+    "old_nodes": 63,
+    "old_uuid_missing": 0,
+    "old_fingerprints_changed": 1,
+    "changed_types": [
+      "transform"
+    ],
+    "all_old_uuids_preserved": true,
+    "all_old_fingerprints_preserved": false,
+    "same_scene_path": true,
+    "new_nodes": 7
+  },
+  "scene_still_unsaved": true,
+  "GLTF_material_acceptance": "HOLD",
+  "OBJ_gate": "HOLD_NOT_EXECUTED",
+  "user_GLTF_sends": 1,
+  "agent_model_uploads": 0,
+  "agent_GUI_actions": 0
+}

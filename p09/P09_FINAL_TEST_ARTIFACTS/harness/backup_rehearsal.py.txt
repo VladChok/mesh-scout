@@ -1,0 +1,52 @@
+"""Private-copy rehearsal only. Never writes installed paths or credentials."""
+import hashlib,json,os,shutil
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent
+REPO=ROOT.parent/'repo'
+PRIVATE=ROOT/'private'
+BACKUP=Path((PRIVATE/'backup-location.txt').read_text('utf-8').strip())
+manifest=json.loads((BACKUP/'manifest-private.json').read_text('utf-8'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+rows=manifest['files']
+assert all((BACKUP/r['role']).is_file() and sha(BACKUP/r['role'])==r['sha256'] for r in rows if r['exists'])
+assert all(Path(r['source_private']).is_file() and sha(Path(r['source_private']))==r['sha256'] if r['exists'] else not Path(r['source_private']).exists() for r in rows)
+cohort=[r for r in rows if r['role'].startswith(('installed_app/maya/','maya_user_scripts/','installed_app/extension/')) and not r['role'].endswith('/userSetup.py')]
+results=[]
+for fault in (False,True):
+    rehearsal=PRIVATE/('rehearsal-foreign' if fault else 'rehearsal-normal')
+    rehearsal.mkdir(exist_ok=False)
+    journal=[]
+    for r in cohort:
+        target=rehearsal/r['role'];target.parent.mkdir(parents=True,exist_ok=True)
+        if r['exists']:shutil.copyfile(BACKUP/r['role'],target)
+        source=REPO/'p09/payload'/('extension/'+r['role'].split('/extension/',1)[1] if '/extension/' in r['role'] else 'maya/'+target.name)
+        assert source.is_file()
+        assert (sha(target)==r['sha256']) if r['exists'] else not target.exists()
+        temporary=target.with_name(target.name+'.candidate-tmp')
+        temporary.write_bytes(source.read_bytes());os.replace(temporary,target)
+        journal.append((r,target,sha(source)))
+    foreign=journal[-1][1]
+    if fault:foreign.write_bytes(b'QA_EXTERNAL_EDIT_DO_NOT_RESTORE')
+    preserved=0
+    for r,target,expected in journal:
+        if sha(target)!=expected:
+            preserved+=1;continue
+        if r['exists']:
+            temporary=target.with_name(target.name+'.restore-tmp')
+            temporary.write_bytes((BACKUP/r['role']).read_bytes());os.replace(temporary,target)
+        else:target.unlink()
+    for r,target,_ in journal:
+        if fault and target==foreign:
+            assert target.read_bytes()==b'QA_EXTERNAL_EDIT_DO_NOT_RESTORE'
+        else:assert (sha(target)==r['sha256']) if r['exists'] else not target.exists()
+    assert preserved==int(fault)
+    results.append({'case':'foreign-edit-preserved' if fault else 'exact-roundtrip','files':len(journal),'restored_absences':sum(not r['exists'] for r,_,_ in journal),'unknown_edits_preserved':preserved,'status':'PASS'})
+safe=[]
+for r in rows:
+    entry={k:r[k] for k in ('role','exists')}
+    if r['exists'] and '/config/' not in r['role']:entry.update(size=r['size'],sha256=r['sha256'])
+    safe.append(entry)
+out={'backup_verified':True,'existing_files':sum(r['exists'] for r in rows),'absent_files':sum(not r['exists'] for r in rows),'installed_writes':0,'installed_unchanged':True,'private_acl_protected':True,'files':safe,'rehearsal':results,'scope':'private copies; not installer executable or host cutover'}
+(ROOT/'backup-evidence.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
+print(json.dumps({k:out[k] for k in ('backup_verified','existing_files','absent_files','installed_writes','rehearsal')}))

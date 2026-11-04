@@ -1,0 +1,52 @@
+[
+  {
+    "path": "assets/assets/001_mesh.bin",
+    "size": 68,
+    "sha256": "5176db4fc13eeee738ccf33cd2ac88ca7039398d3144858f8b5a8f9c1e169583"
+  },
+  {
+    "path": "assets/assets/002_albedo.png",
+    "size": 77,
+    "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+  },
+  {
+    "path": "assets/mesh-scout-manifest.json",
+    "size": 454,
+    "sha256": "2ffef789489cb550788f283b42c81f907e89f70cf1bde8ee4c8eaab5b2bb28d6"
+  },
+  {
+    "path": "assets/originals/model.source",
+    "size": 1838,
+    "sha256": "0072386876262d0047259fd84fb85596a6647eb04f85a906e413304f1eb82694"
+  },
+  {
+    "path": "assets/scene.gltf",
+    "size": 1734,
+    "sha256": "a2a7d41786908d7be2db47783eb90192dcfd09397d5075e1b1f7e7eea9a03614"
+  },
+  {
+    "path": "maya-adapter/import.fbx",
+    "size": 18412,
+    "sha256": "b84239ce84b2e7eba7193ee0dca7d3a89df3c6c97104145d1134ae94036c0cf6"
+  },
+  {
+    "path": "maya-adapter/material_manifest.json",
+    "size": 642,
+    "sha256": "0bc6ce47e61e0e41a4fe3a48df037378efe25fdf3b549ffab008e1b421a9c927"
+  },
+  {
+    "path": "maya-adapter/textures/f98da5e423d2134c6aefb635.png",
+    "size": 77,
+    "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+  },
+  {
+    "path": "payload.zip",
+    "size": 4765,
+    "sha256": "4653b7ce598c2d5ae5346c9fbd5e221f5608a421c85487d8f42f12e94d043adf"
+  },
+  {
+    "path": "receipt.json",
+    "size": 1820,
+    "sha256": "491b36d6a2f4807bfc0a61aedb0e76270afc52abf6a436761a037bc4bf87ab3b"
+  }
+]

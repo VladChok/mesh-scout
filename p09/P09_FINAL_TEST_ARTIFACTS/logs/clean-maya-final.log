@@ -1,0 +1,25 @@
+Failed opening file $USERPROFILE\AppData\Local\Autodesk\CER\89a0b52a77f25bb518a8a6b2acca20ca97c74ac7\cer.log for writing: permission denied
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.3 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0094 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0096 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.012 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.014 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.014 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.012 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.01 seconds.
+Logfile: "$QA_ROOT\mayapy-profile\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.013 seconds.
+Warning: Y-axis is already the Up-axis
+P096_MAYA_QA_PASS 16

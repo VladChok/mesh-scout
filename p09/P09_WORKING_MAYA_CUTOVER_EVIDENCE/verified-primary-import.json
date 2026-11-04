@@ -1,0 +1,99 @@
+{
+  "at": 1793825171.5985074,
+  "result": "PASS",
+  "pid": 116340,
+  "job_id": "931cad50-73ec-4573-add8-80d61daf76b8",
+  "receipt_http_disk_native_equal": true,
+  "status": "done",
+  "clean_status": "CLEAN_PASS",
+  "clean_delivered": true,
+  "fbx_fidelity": "PARTIAL",
+  "asset_name": "CapturedAsset",
+  "mesh_metrics": {
+    "vertices": 8,
+    "triangles": 12,
+    "faces": 12,
+    "connected_components": 1,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "uv_shells": 6
+  },
+  "hard_edges": 12,
+  "hard_normal_vertices": 8,
+  "bbox_cm": [
+    -100.0,
+    0.0,
+    -100.00001525878906,
+    100.0,
+    200.00003051757812,
+    100.00001525878906
+  ],
+  "TRS": {
+    "translate": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "rotatePivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scalePivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root": "|CapturedAsset_GEO",
+  "shader_type": "standardSurface",
+  "shader": "CapturedAsset_MAT",
+  "assigned_sg": ":CapturedAsset_SG",
+  "basecolor_connected": true,
+  "png_exists": true,
+  "png_sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+  "color_space": "sRGB",
+  "captured_glb_sha256": "0a18eb9a14492de5321f2c2137f6ab9c7de650c7f2984bd12685212666d1208f",
+  "working_glb_sha256": "1656e3563ad8395d3ac7750211a8025e9377bccc8dd4625ce0c203a503aa5196",
+  "source_generator": "WebGL Ripper 1.3.2",
+  "old_nodes_preserved_count": 56,
+  "old_numeric_graph_sha256_before": "d7266ed0fccc0580918f25cfac6525834ce77b345fa5a8b983b139bbb6fa2a75",
+  "old_numeric_graph_sha256_after": "d7266ed0fccc0580918f25cfac6525834ce77b345fa5a8b983b139bbb6fa2a75",
+  "terminal_old_56_records_exactly_preserved": true,
+  "delayed_old_preserved_except_owner_navigation_count": 55,
+  "delayed_owner_camera_navigation_confirmed": true,
+  "later_camera_move_seconds_after_terminal": 51.63653826713562,
+  "original_baseline_replaced_or_camera_reset": false,
+  "new_node_count": 7,
+  "no_new_camera_namespace_or_FBX_debris": true,
+  "deleted_job_owned_debris_count": 7,
+  "new_mesh_late_numeric_delta": {
+    "points": 4.76837158203125e-07,
+    "normals": 1.19209286886246e-09
+  },
+  "new_mesh_late_comparison_tolerance": 1e-06,
+  "topology_UV_graphs_exact_between_terminal_and_delayed": true,
+  "raw_gpu_to_native_corners_checked": 36,
+  "raw_gpu_normal_dot_gt": 0.9999,
+  "raw_gpu_uv_tolerance": 1e-05,
+  "uv_conventions": [
+    "v_flipped"
+  ],
+  "scene_named": false,
+  "startup_modified_flag_retained": true,
+  "plugin_set_equal_old": true,
+  "plugin_count": 65,
+  "model_job_count": 1,
+  "no_repeat_send": true,
+  "full_pbr": "PARTIAL"
+}

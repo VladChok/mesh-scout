@@ -1,0 +1,37 @@
+=== RUN   TestOwnedProfileInstallRepairRollback
+=== RUN   TestOwnedProfileInstallRepairRollback/fresh-repair-restore
+    integration_windows_test.go:89: 23:08:12 Install root: $QA_SETUP_ROOT\local\MeshScout
+    integration_windows_test.go:89: 23:08:12 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:89: 23:08:12 Maya: Maya 2026 Bridge staged with auto-start; localhost 17556
+    integration_windows_test.go:89: 23:08:12 Found Blender executable: $BLENDER\blender.exe
+    integration_windows_test.go:89: 23:08:14 Blender CLI enabled: true; note: Blender addon installed/enabled by official Blender extension CLI.
+=== RUN   TestOwnedProfileInstallRepairRollback/interrupted-maya-stage
+    integration_windows_test.go:89: 23:08:14 Install root: $QA_ROOT\temp\TestOwnedProfileInstallRepairRollbackfresh-repair-restore2632932900\001\local\MeshScout
+    integration_windows_test.go:89: 23:08:14 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:89: 23:08:14 Maya: Maya 2026 Bridge staged with auto-start; localhost 17556
+    integration_windows_test.go:89: 23:08:14 Found Blender executable: $BLENDER\blender.exe
+    integration_windows_test.go:89: 23:08:16 Blender CLI enabled: true; note: Blender addon installed/enabled by official Blender extension CLI.
+    integration_windows_test.go:89: 23:08:16 Install root: $QA_SETUP_ROOT\local\MeshScout
+    integration_windows_test.go:89: 23:08:16 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:89: 23:08:16 Maya setup: mkdir $QA_SETUP_ROOT\maya-profile: The system cannot find the path specified.
+--- PASS: TestOwnedProfileInstallRepairRollback (5.05s)
+    --- PASS: TestOwnedProfileInstallRepairRollback/fresh-repair-restore (4.94s)
+    --- PASS: TestOwnedProfileInstallRepairRollback/interrupted-maya-stage (0.10s)
+=== RUN   TestNativeRegistrationAndRollbackOnRealWindowsHKCU
+=== RUN   TestNativeRegistrationAndRollbackOnRealWindowsHKCU/new-install
+=== RUN   TestNativeRegistrationAndRollbackOnRealWindowsHKCU/existing-P08
+--- PASS: TestNativeRegistrationAndRollbackOnRealWindowsHKCU (0.10s)
+    --- PASS: TestNativeRegistrationAndRollbackOnRealWindowsHKCU/new-install (0.05s)
+    --- PASS: TestNativeRegistrationAndRollbackOnRealWindowsHKCU/existing-P08 (0.05s)
+=== RUN   TestRepairRetainsOriginalAndUninstallPreservesUserEdits
+--- PASS: TestRepairRetainsOriginalAndUninstallPreservesUserEdits (0.01s)
+=== RUN   TestNewOwnedFileRemovedAndMayaDeclineUnchanged
+--- PASS: TestNewOwnedFileRemovedAndMayaDeclineUnchanged (0.00s)
+=== RUN   TestMayaOptInRepairAndUninstallRetainsOutsideBytes
+--- PASS: TestMayaOptInRepairAndUninstallRetainsOutsideBytes (0.02s)
+=== RUN   TestInterruptedInstallHasGuardedRollbackBeforeFinish
+--- PASS: TestInterruptedInstallHasGuardedRollbackBeforeFinish (0.01s)
+=== RUN   TestFinishDoesNotAdoptExternalEdit
+--- PASS: TestFinishDoesNotAdoptExternalEdit (0.00s)
+PASS
+ok  	meshscout/installer	5.751s

@@ -1,0 +1,15 @@
+test_autostart_binds_to_existing_127_bridge_only (test_blender_addon.AddonStaticTest.test_autostart_binds_to_existing_127_bridge_only) ... ok
+test_no_auto_save (test_blender_addon.AddonStaticTest.test_no_auto_save) ... ok
+test_cancelled_queued_job_never_starts_conversion (test_p09_maya.P09MayaBridgeTest.test_cancelled_queued_job_never_starts_conversion) ... ok
+test_cli_validates_source_and_destination (test_p09_maya.P09MayaBridgeTest.test_cli_validates_source_and_destination) ... ok
+test_maya_import_only_on_timer_and_fixed_port (test_p09_maya.P09MayaBridgeTest.test_maya_import_only_on_timer_and_fixed_port) ... ok
+test_old_conversion_does_not_clear_new_busy_job (test_p09_maya.P09MayaBridgeTest.test_old_conversion_does_not_clear_new_busy_job) ... ok
+test_original_image_bytes_are_copied_without_reencode (test_p09_maya.P09MayaBridgeTest.test_original_image_bytes_are_copied_without_reencode) ... ok
+test_receiver_is_origin_and_token_guarded_and_explicit_local (test_p09_maya.P09MayaBridgeTest.test_receiver_is_origin_and_token_guarded_and_explicit_local) ... ok
+test_unrecognized_encoded_images_are_not_faked (test_p09_maya.P09MayaBridgeTest.test_unrecognized_encoded_images_are_not_faked) ... ok
+test_health_rejects_website_and_wrong_token (test_p09_maya.P09ReceiverHTTPTest.test_health_rejects_website_and_wrong_token) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.069s
+
+OK

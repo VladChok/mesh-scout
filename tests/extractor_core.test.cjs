@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-require('../extension/bridge-core.js');
+require('../extractor-extension/bridge-core.js');
 const bridge=globalThis.ExtractorBridge;
 const enc=new TextEncoder();
 const json=u=>enc.encode(JSON.stringify(u));

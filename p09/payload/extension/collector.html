@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesh Scout — Пакет сцены</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Segoe UI,system-ui,sans-serif;color:#e5f2eb;background:#10151d}
+*{box-sizing:border-box}body{margin:0;padding:40px 22px;background:radial-gradient(ellipse at top left,#1b2b33,transparent 55%) fixed,#10151d}
+main{max-width:780px;margin:auto}h1{font-size:31px;letter-spacing:-.8px;margin:6px 0 12px}.kicker{font-size:12px;color:#80dcb2;letter-spacing:2px;font-weight:700}
+.panel{background:#18212b;border:1px solid #34444b;border-radius:16px;padding:24px;margin:18px 0}.muted{color:#9baeb9;font-size:14px;line-height:1.6}code{word-break:break-word;color:#bdebd5}
+button{background:#7ae4ae;border:none;color:#10281b;border-radius:9px;padding:12px 20px;font-weight:800;cursor:pointer}button:disabled{opacity:.45}input{accent-color:#7ae4ae}
+label{display:block;color:#e5efe8;margin:9px 0;font-size:14px}.log{height:220px;overflow-y:auto;white-space:pre-wrap;color:#9eb3bf;background:#0e151d;border-radius:8px;padding:15px;font:12px/1.7 ui-monospace,Consolas,monospace}
+#status{font-weight:700;color:#8fefbf}#note{color:#a9c4bc}#fail{color:#ffbaa9}header{display:flex;align-items:center;gap:12px}.logo{font-size:34px;color:#9ce0bc}
+</style></head><body><main>
+<header><div class="logo">⬡</div><div><div class="kicker">MESH SCOUT / SCENE COLLECTOR</div><h1>Собрать пакет сцены</h1></div></header>
+<p class="muted">Собираем модель и связанные файлы в один ZIP для Blender. URL остаются в браузере; токены не попадут в архив.</p>
+<section class="panel"><p id="name">Читаем модель...</p><p class="muted">Источник: <code id="source">—</code></p>
+<label><input type="checkbox" id="external"> Разрешить зависимости с других доменов (CDN)</label>
+<label><input type="checkbox" id="cookies"> Использовать существующую авторизацию браузера при запросах (cookies)</label>
+<p class="muted">Без этих опций собираются только доступные файлы с того же домена. Сторонние домены могут принадлежать другим владельцам.</p>
+<button id="start" disabled>⇩ Собрать ZIP</button> <span id="status"></span><p id="fail"></p></section>
+<section class="panel"><h3>Журнал</h3><div id="log" class="log" role="log" aria-live="polite">Готовимся...</div></section>
+<p id="note" class="muted">Поддержка: GLTF 2.0 + BIN + текстуры; OBJ + MTL + текстуры; GLB сохраняется без изменений. Лимит 150 файлов / 250 МБ.</p>
+</main><script src="detector.js"></script><script src="package-core.js"></script><script src="zip-store.js"></script><script src="collector.js"></script></body></html>

@@ -1,0 +1,95 @@
+{
+  "kind": "pure algorithm, traced Python heap only; not whole DCC RSS",
+  "cases": [
+    {
+      "cubes": 1,
+      "input_vertices": 24,
+      "triangles": 12,
+      "elapsed_seconds_under_tracemalloc": 0.007390200044028461,
+      "python_peak_bytes": 75280,
+      "report": {
+        "algorithm": "unique_opposite_closed_boundary_cover_v1",
+        "before": {
+          "vertices": 24,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 6,
+          "boundary_edges": 24,
+          "nonmanifold_edges": 0
+        },
+        "local_position_tolerance": 3.4641016151377545e-07,
+        "status": "PASS",
+        "merges": 16,
+        "paired_edges": 12,
+        "after": {
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        }
+      }
+    },
+    {
+      "cubes": 100,
+      "input_vertices": 2400,
+      "triangles": 1200,
+      "elapsed_seconds_under_tracemalloc": 0.7584705000044778,
+      "python_peak_bytes": 2810084,
+      "report": {
+        "algorithm": "unique_opposite_closed_boundary_cover_v1",
+        "before": {
+          "vertices": 2400,
+          "triangles": 1200,
+          "faces": 1200,
+          "connected_components": 600,
+          "boundary_edges": 2400,
+          "nonmanifold_edges": 0
+        },
+        "local_position_tolerance": 2.9901337762715563e-05,
+        "status": "PASS",
+        "merges": 1600,
+        "paired_edges": 1200,
+        "after": {
+          "vertices": 800,
+          "triangles": 1200,
+          "faces": 1200,
+          "connected_components": 100,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        }
+      }
+    },
+    {
+      "cubes": 1000,
+      "input_vertices": 24000,
+      "triangles": 12000,
+      "elapsed_seconds_under_tracemalloc": 7.4242794999154285,
+      "python_peak_bytes": 26404704,
+      "report": {
+        "algorithm": "unique_opposite_closed_boundary_cover_v1",
+        "before": {
+          "vertices": 24000,
+          "triangles": 12000,
+          "faces": 12000,
+          "connected_components": 6000,
+          "boundary_edges": 24000,
+          "nonmanifold_edges": 0
+        },
+        "local_position_tolerance": 0.00029990013337776296,
+        "status": "PASS",
+        "merges": 16000,
+        "paired_edges": 12000,
+        "after": {
+          "vertices": 8000,
+          "triangles": 12000,
+          "faces": 12000,
+          "connected_components": 1000,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0
+        }
+      }
+    }
+  ]
+}

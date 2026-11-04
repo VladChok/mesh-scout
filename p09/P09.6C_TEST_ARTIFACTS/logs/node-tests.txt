@@ -1,0 +1,31 @@
+✔ stable extension id derived from public manifest key (0.7526ms)
+✔ Native Messaging bootstrap stores secret only in Chrome extension storage (1.4186ms)
+✔ no native host executable is supplied to webpages (10.5503ms)
+✔ old installed Maya: warning does not imply missing PNG (0.8237ms)
+✔ missing source files counted even with conversion warnings (0.165ms)
+✔ Blender receipt keeps authoritative backend missing_assets count (0.1123ms)
+✔ full import without missing/warnings avoids noise (0.6224ms)
+✔ Basic writer retains separate draw identities and UV/normal split indices (1.2912ms)
+✔ Clean is explicit Maya-only metadata, with no default enable or vendor patch (1.2827ms)
+✔ Clean HOLD is visible and cannot be confused with clean success (0.9179ms)
+✔ clean PASS says delivered with separate FBX fidelity caveat (0.9669ms)
+✔ expected HOLD reports no import and only verified rollback cleanup (0.1413ms)
+✔ unexpected clean error never reports material success (0.0762ms)
+✔ incomplete rollback requires manual review, never clean-scene success (0.0713ms)
+✔ old receiver cannot silently satisfy a requested clean import (0.1209ms)
+✔ legacy non-clean Maya and Blender receipt headings are preserved (0.093ms)
+✔ hostile reasons and contradictory delivery flags cannot leak or turn green (0.1036ms)
+✔ actual upload polling retains terminal error receipt, stops once, and marks failed UI (9.4065ms)
+✔ actual popup renderer never appends raw warnings for clean or old-bridge clean requests (0.8365ms)
+✔ P09 compact UI retains exactly two main actions and Maya/Blender selector (3.5682ms)
+✔ P09 UI defaults to advanced Ripper, retains old inspector in settings (8.1574ms)
+✔ P09 target routing uses only two fixed loopback ports and requires explicit extension command (0.4229ms)
+✔ P09 stored DCC target, correct send action and fail-safe invalid target (0.2689ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.8364

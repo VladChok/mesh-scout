@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-03",
+  "timezone": "Asia/Krasnoyarsk",
+  "os_version": "Microsoft Windows NT 10.0.19045.0",
+  "edition": "Professional",
+  "display_version": "22H2",
+  "build": "19045",
+  "ubr": 4957,
+  "architecture": "AMD64",
+  "chrome": "155.0.8059.85",
+  "maya": "26.3.0.3310",
+  "blender": "5.2.3 LTS",
+  "gui_capture": "HOLD",
+  "ui_stop": "User physical Escape"
+}

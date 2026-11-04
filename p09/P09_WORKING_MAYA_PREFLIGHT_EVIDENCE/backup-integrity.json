@@ -1,0 +1,8 @@
+{
+  "existing_backup_files_rehashed": 38,
+  "explicit_absences_checked": 7,
+  "backup_integrity": "PASS",
+  "fresh_gate_B_backup_created": false,
+  "prior_copy_only_rehearsal": "PASS in FINAL; no repeat or primary restore performed",
+  "private_paths_or_contents_exported": false
+}

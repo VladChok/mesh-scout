@@ -1,0 +1,66 @@
+{
+  "case": "advanced",
+  "job_id": "45cd6c3a-dbf2-4e1a-91f1-ae701ecffc01",
+  "time": 1793814261.4746299,
+  "pid": 34592,
+  "receipt_status": "done",
+  "clean_status": "CLEAN_PASS",
+  "old_scene_preserved": true,
+  "old_uuid_count": 60,
+  "new_node_count": 7,
+  "scene_named": false,
+  "actual_http_and_disk_receipt_equal": true,
+  "source_sha256": "1f1a09502adf836c56c8e29011036dedfaff84a653310bec5f374f7ecf3be4ab",
+  "gpu_source_images": [
+    {
+      "sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+      "bytes": 69,
+      "mime": "image/png"
+    }
+  ],
+  "linked_images": 1,
+  "meshes": [
+    {
+      "name": "|R1_AdvancedCube_GEO|R1_AdvancedCube_GEOShape",
+      "vertices": 8,
+      "triangles": 12,
+      "faces": 12,
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_shells": 6,
+      "uv_sets": [
+        "UVMap"
+      ],
+      "hard_normal_vertices": 8,
+      "color_sets": [],
+      "hard_edges": 12,
+      "face_corner_data_sha256": "c5853b23f38922a04d431f6f3690924e2b666864099e31c3d26a81ccb52e84b0"
+    }
+  ],
+  "graphs": [
+    {
+      "png_sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+      "png_exists": true,
+      "color_space": "sRGB",
+      "source_material": "mat_000",
+      "shader": ":R1_AdvancedCube_MAT",
+      "sg": ":R1_AdvancedCube_SG",
+      "file": ":R1_AdvancedCube_BaseColor_FILE",
+      "place": ":R1_AdvancedCube_BaseColor_UV"
+    }
+  ],
+  "result": "PASS",
+  "mode": "real-GPU-clean",
+  "raw_gpu_corner_check": {
+    "corners": 36,
+    "triangles": 12,
+    "normals_dot_gt": 0.9999,
+    "uv_tolerance": 1e-05,
+    "uv_convention": [
+      "v_flipped"
+    ],
+    "position_tolerance_cm": 0.001,
+    "reference": "actual captured GLB accessors -> final GUI Maya mesh, no Blender snapshot dependency"
+  }
+}

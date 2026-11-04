@@ -1,0 +1,188 @@
+{
+  "kind": "PLAN_ONLY_NOT_AN_EXECUTABLE_INSTALLER",
+  "approval": "NOT_GRANTED; Gate A only",
+  "pinned_runtime_source": "49230729b91027947137b1f5c85141d7b43d15fb",
+  "operations": [
+    {
+      "role": "installed_app/maya/mesh_scout_maya.py",
+      "operation": "REPLACE_EXPECTED_OLD_SHA",
+      "expected_before": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+      "candidate_sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_receiver.py",
+      "operation": "REPLACE_EXPECTED_OLD_SHA",
+      "expected_before": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+      "candidate_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "installed_app/maya/maya_convert.py",
+      "operation": "REPLACE_EXPECTED_OLD_SHA",
+      "expected_before": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+      "candidate_sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_topology.py",
+      "operation": "CREATE_IF_STILL_ABSENT",
+      "expected_before": null,
+      "candidate_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "rollback": "REMOVE_OWN_CREATED_FILE_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_blender.py",
+      "operation": "CREATE_IF_STILL_ABSENT",
+      "expected_before": null,
+      "candidate_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "rollback": "REMOVE_OWN_CREATED_FILE_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_maya.py",
+      "operation": "CREATE_IF_STILL_ABSENT",
+      "expected_before": null,
+      "candidate_sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+      "rollback": "REMOVE_OWN_CREATED_FILE_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_maya.py",
+      "operation": "REPLACE_EXPECTED_OLD_SHA",
+      "expected_before": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+      "candidate_sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_receiver.py",
+      "operation": "REPLACE_EXPECTED_OLD_SHA",
+      "expected_before": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+      "candidate_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "maya_user_scripts/maya_convert.py",
+      "operation": "REPLACE_EXPECTED_OLD_SHA",
+      "expected_before": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+      "candidate_sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py",
+      "operation": "CREATE_IF_STILL_ABSENT",
+      "expected_before": null,
+      "candidate_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "rollback": "REMOVE_OWN_CREATED_FILE_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py",
+      "operation": "CREATE_IF_STILL_ABSENT",
+      "expected_before": null,
+      "candidate_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "rollback": "REMOVE_OWN_CREATED_FILE_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py",
+      "operation": "CREATE_IF_STILL_ABSENT",
+      "expected_before": null,
+      "candidate_sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+      "rollback": "REMOVE_OWN_CREATED_FILE_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "requires_both_maya_processes_exited": true,
+      "authorized_now": false
+    },
+    {
+      "role": "installed_app/extension/background.js",
+      "operation": "REPLACE",
+      "expected_before": "bef6cce7aa3b2ee2dc69b17e5f3a94e83f0b9ce499ea601c56d41cbc008e7b98",
+      "candidate_sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "authorized_now": false,
+      "requires_owner_approved_extension_reload": true
+    },
+    {
+      "role": "installed_app/extension/direct-bridge.js",
+      "operation": "REPLACE",
+      "expected_before": "021a693e69bd8dd941814121482d8eb8d2c7028c19ebd945df0031e04fce9acc",
+      "candidate_sha256": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "authorized_now": false,
+      "requires_owner_approved_extension_reload": true
+    },
+    {
+      "role": "installed_app/extension/direct-popup.js",
+      "operation": "REPLACE",
+      "expected_before": "04b2b2a95dfd7378e5a2ddfaabe0905ebf0cfb24cd48cbedad48d222e12a7406",
+      "candidate_sha256": "2ab676fc2b34cb8686bb0b62dd5ec84cc9e2bede531b7939a50f35446955aa98",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "authorized_now": false,
+      "requires_owner_approved_extension_reload": true
+    },
+    {
+      "role": "installed_app/extension/gpu-hook.js",
+      "operation": "REPLACE",
+      "expected_before": "bd7dce58f7dc2bd09696acaf17ae6579ec5e766b3000a3ff63f62a9db4ee8cbf",
+      "candidate_sha256": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "authorized_now": false,
+      "requires_owner_approved_extension_reload": true
+    },
+    {
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip",
+      "operation": "REPLACE",
+      "expected_before": "bc9ba8f1d51f19080b12d9e496ddde090649df6abf6793daab42e24dc3e10d6d",
+      "candidate_sha256": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "authorized_now": false,
+      "requires_owner_approved_extension_reload": true
+    },
+    {
+      "role": "installed_app/extension/popup.html",
+      "operation": "REPLACE",
+      "expected_before": "d6d466765b034cd6f6c458261e72c796fa92a06aace154d0d3ae6e2bdeeebc6b",
+      "candidate_sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822",
+      "rollback": "RESTORE_VERIFIED_BACKUP_ONLY_IF_CURRENT_EQUALS_CANDIDATE",
+      "authorized_now": false,
+      "requires_owner_approved_extension_reload": true
+    }
+  ],
+  "transaction_states": [
+    "PREFLIGHT_ONLY",
+    "OWNER_APPROVED",
+    "FRESH_BACKUP_VERIFIED",
+    "BOTH_TARGET_INSTANCES_EXITED_AND_PORT_FREE",
+    "GUARD_ALL_OLD_HASHES_OR_ABSENCES",
+    "PREPARED_SAME_VOLUME_FILES",
+    "ATOMIC_PER_FILE_REPLACEMENTS_JOURNALED",
+    "COHORT_VERIFIED",
+    "PRIMARY_PROFILE_RESTARTED",
+    "ACTUAL_TARGET_VERIFIED",
+    "OWNER_APPROVED_SEND",
+    "ACCEPT_OR_HOLD"
+  ],
+  "rollback_requires_full_main_exit": true,
+  "intervening_foreign_edit": "HOLD; never overwrite",
+  "absent_helper_restore": "delete only own-created helper at exact candidate SHA",
+  "registry_pair_userSetup_other_scripts_settings_writes_allowed": false,
+  "old_uninstaller_allowed": false
+}

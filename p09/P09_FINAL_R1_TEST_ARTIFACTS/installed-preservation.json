@@ -1,0 +1,238 @@
+{
+  "paths": [
+    {
+      "role": "installed_app/maya/mesh_scout_maya.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_receiver.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/maya/maya_convert.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_topology.py",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_blender.py",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_maya.py",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_maya.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_receiver.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/maya_convert.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "maya_user_scripts/userSetup.py",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/config/pair.json",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/config/native-host.json",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/meshscout-native-host.exe",
+      "existed_before": false,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/background.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/blender-guide.html",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/blob-bridge.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/blob-hook.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/collector.html",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/collector.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/detector.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/direct-bridge.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/direct-page-bridge.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/direct-popup.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/gpu-bridge.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/gpu-glb.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/gpu-hook.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/LICENSE",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/manifest.json",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/package-core.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/popup.css",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/popup.html",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/popup.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/ripper-bridge.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/sha256.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/source-policy.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/INTEGRATION.md",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/LICENSE",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/viewer.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/webglripper.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/extension/zip-store.js",
+      "existed_before": true,
+      "unchanged": true
+    },
+    {
+      "role": "installed_app/bin/meshscout-native-host.exe",
+      "existed_before": true,
+      "unchanged": true
+    }
+  ],
+  "path_count": 45,
+  "changed": 0,
+  "primary_installed_writes": 0,
+  "main_native_registration_unchanged": true,
+  "backup_verified_before_launch": true,
+  "owner_process_identity_unchanged": true,
+  "owner_scene_api_read_or_write_in_R1": false,
+  "owner_scene_numeric_reverification": "NOT_RUN; primary Maya deliberately untouched",
+  "owner_scene_save_or_reset": false
+}

@@ -1,0 +1,66 @@
+{
+  "case": "basic",
+  "job_id": "8fdf386a-e764-4fc9-8585-219c3acf16a7",
+  "time": 1793814261.6193283,
+  "pid": 34592,
+  "receipt_status": "done",
+  "clean_status": "CLEAN_PASS",
+  "old_scene_preserved": true,
+  "old_uuid_count": 67,
+  "new_node_count": 7,
+  "scene_named": false,
+  "actual_http_and_disk_receipt_equal": true,
+  "source_sha256": "cd1be9e8022147c2a38c4d517f5a9615b58003ba2b508acd3e5fd51cd1a52b09",
+  "gpu_source_images": [
+    {
+      "sha256": "58e1f55af364fb4977c255a0e64083597fad9255125fb24a8256621c9bb102f6",
+      "bytes": 88,
+      "mime": "image/png"
+    }
+  ],
+  "linked_images": 1,
+  "meshes": [
+    {
+      "name": "|R1_BasicCube_GEO|R1_BasicCube_GEOShape",
+      "vertices": 8,
+      "triangles": 12,
+      "faces": 12,
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_shells": 6,
+      "uv_sets": [
+        "UVMap"
+      ],
+      "hard_normal_vertices": 8,
+      "color_sets": [],
+      "hard_edges": 12,
+      "face_corner_data_sha256": "46e698d7a49304c9aae5f69a8a02f69bad6046ee7dc840935402ac51e47b624d"
+    }
+  ],
+  "graphs": [
+    {
+      "png_sha256": "58e1f55af364fb4977c255a0e64083597fad9255125fb24a8256621c9bb102f6",
+      "png_exists": true,
+      "color_space": "sRGB",
+      "source_material": "webgl_color_1",
+      "shader": ":R1_BasicCube_MAT",
+      "sg": ":R1_BasicCube_SG",
+      "file": ":R1_BasicCube_BaseColor_FILE",
+      "place": ":R1_BasicCube_BaseColor_UV"
+    }
+  ],
+  "result": "PASS",
+  "mode": "real-GPU-clean",
+  "raw_gpu_corner_check": {
+    "corners": 36,
+    "triangles": 12,
+    "normals_dot_gt": 0.9999,
+    "uv_tolerance": 1e-05,
+    "uv_convention": [
+      "v_flipped"
+    ],
+    "position_tolerance_cm": 0.001,
+    "reference": "actual captured GLB accessors -> final GUI Maya mesh, no Blender snapshot dependency"
+  }
+}

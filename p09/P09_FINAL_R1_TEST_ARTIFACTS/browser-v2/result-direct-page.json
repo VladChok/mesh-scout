@@ -1,0 +1,337 @@
+{
+  "id": "direct-page",
+  "ok": true,
+  "time": 1793813887.995766,
+  "text": "Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: 2 · Привязано карт: 2",
+  "state": {
+    "catalog": {
+      "ok": true,
+      "result": {
+        "tabId": 1025359725,
+        "enabled": true,
+        "engine": "ripper",
+        "pageUrl": "http://127.0.0.1:63594/direct.html",
+        "startedAt": null,
+        "models": [
+          {
+            "url": "http://127.0.0.1:63594/sample-scene.gltf",
+            "filename": "sample-scene.gltf",
+            "format": "GLTF",
+            "role": "model",
+            "mime": "application/octet-stream",
+            "bytes": 1838,
+            "source": "network",
+            "discoveredAt": "2026-11-04T17:38:04.739Z"
+          },
+          {
+            "url": "http://127.0.0.1:63594/sample-triangle.obj",
+            "filename": "sample-triangle.obj",
+            "format": "OBJ",
+            "role": "model",
+            "mime": "application/octet-stream",
+            "bytes": 123,
+            "source": "network",
+            "discoveredAt": "2026-11-04T17:38:04.740Z"
+          },
+          {
+            "url": "http://127.0.0.1:63594/missing-image.glb",
+            "filename": "missing-image.glb",
+            "format": "GLB",
+            "role": "model",
+            "mime": "application/octet-stream",
+            "bytes": 2916,
+            "source": "network",
+            "discoveredAt": "2026-11-04T17:38:04.740Z"
+          }
+        ],
+        "resources": [],
+        "requests": [
+          {
+            "url": "http://127.0.0.1:63594/sample-scene.gltf",
+            "name": "sample-scene.gltf",
+            "mime": "application/octet-stream",
+            "bytes": 1838,
+            "method": "GET",
+            "status": 200,
+            "type": "xmlhttprequest",
+            "candidate": true,
+            "role": "model",
+            "format": "GLTF",
+            "discoveredAt": "2026-11-04T17:38:04.739Z"
+          },
+          {
+            "url": "http://127.0.0.1:63594/sample-triangle.obj",
+            "name": "sample-triangle.obj",
+            "mime": "application/octet-stream",
+            "bytes": 123,
+            "method": "GET",
+            "status": 200,
+            "type": "xmlhttprequest",
+            "candidate": true,
+            "role": "model",
+            "format": "OBJ",
+            "discoveredAt": "2026-11-04T17:38:04.740Z"
+          },
+          {
+            "url": "http://127.0.0.1:63594/missing-image.glb",
+            "name": "missing-image.glb",
+            "mime": "application/octet-stream",
+            "bytes": 2916,
+            "method": "GET",
+            "status": 200,
+            "type": "xmlhttprequest",
+            "candidate": true,
+            "role": "model",
+            "format": "GLB",
+            "discoveredAt": "2026-11-04T17:38:04.740Z"
+          }
+        ],
+        "gpu": {
+          "status": "ready"
+        },
+        "ripper": {
+          "status": "idle",
+          "text": "",
+          "meshes": 0,
+          "textures": 0,
+          "failedTextures": 0
+        }
+      }
+    },
+    "direct": {
+      "cleanRequested": true,
+      "error": false,
+      "receipt": {
+        "asset_name": "R1_TwoParts",
+        "clean_delivered": true,
+        "clean_maya": true,
+        "clean_maya_receipt": {
+          "TRS": {
+            "rotate": [
+              0,
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "translate": [
+              0,
+              0,
+              0
+            ]
+          },
+          "asset_name": "R1_TwoParts",
+          "basecolor": "PASS",
+          "deleted_job_owned_debris_count": 14,
+          "full_pbr": "PARTIAL",
+          "job_owned_cleanup": true,
+          "materials": [
+            {
+              "color_space": "sRGB",
+              "file": ":R1_TwoParts_01_BaseColor_FILE",
+              "place": ":R1_TwoParts_01_BaseColor_UV",
+              "png_exists": true,
+              "png_sha256": "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+              "sg": ":R1_TwoParts_01_SG",
+              "shader": ":R1_TwoParts_01_MAT",
+              "source_material": "mat_000"
+            },
+            {
+              "color_space": "sRGB",
+              "file": ":R1_TwoParts_02_BaseColor_FILE",
+              "place": ":R1_TwoParts_02_BaseColor_UV",
+              "png_exists": true,
+              "png_sha256": "b9eeadb0f25fd531cd796c967d1501acab130103ca8cbb7492f78e9e15abf6f0",
+              "sg": ":R1_TwoParts_02_SG",
+              "shader": ":R1_TwoParts_02_MAT",
+              "source_material": "mat_001"
+            }
+          ],
+          "meshes": [
+            {
+              "boundary_edges": 0,
+              "color_sets": [],
+              "connected_components": 1,
+              "face_corner_data_sha256": "81d025456ea5a8473767230a7f3d41a21a8ebac4c4a9afdb8cfbf3993547f4d0",
+              "faces": 12,
+              "hard_edges": 12,
+              "hard_normal_vertices": 8,
+              "name": "|R1_TwoParts_GRP|R1_TwoParts_Part01_GEO|R1_TwoParts_Part01_GEOShape",
+              "nonmanifold_edges": 0,
+              "triangles": 12,
+              "uv_sets": [
+                "UVMap"
+              ],
+              "uv_shells": 6,
+              "vertices": 8
+            },
+            {
+              "boundary_edges": 0,
+              "color_sets": [],
+              "connected_components": 1,
+              "face_corner_data_sha256": "aac004e0ad3a265cbee4be04513bd92886296c6030e1092fbc7eaccdcabbbb0c",
+              "faces": 12,
+              "hard_edges": 12,
+              "hard_normal_vertices": 8,
+              "name": "|R1_TwoParts_GRP|R1_TwoParts_Part02_GEO|R1_TwoParts_Part02_GEOShape",
+              "nonmanifold_edges": 0,
+              "triangles": 12,
+              "uv_sets": [
+                "UVMap"
+              ],
+              "uv_shells": 6,
+              "vertices": 8
+            }
+          ],
+          "native_shading_support": [
+            ":R1_TwoParts_MaterialInfo_01",
+            ":R1_TwoParts_MaterialInfo_02"
+          ],
+          "normalization_mode": "bottom_center_static_cm_Y_up",
+          "normalization_offset_cm": [
+            150,
+            -100.00001629206665,
+            0
+          ],
+          "old_uuid_matrix_preserved": true,
+          "original_bbox": [
+            -100,
+            -100.00001629206665,
+            -100.00001629206665,
+            400,
+            100.00001629206665,
+            100.00001629206665
+          ],
+          "resulting_bbox": [
+            -250,
+            0,
+            -100.00001525878906,
+            250,
+            200.00003051757812,
+            100.00001525878906
+          ],
+          "root": "|R1_TwoParts_GRP",
+          "rotatePivot": [
+            0,
+            0,
+            0
+          ],
+          "scalePivot": [
+            0,
+            0,
+            0
+          ],
+          "source_asset_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+          "source_glb_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+          "status": "SOURCE_QA_PASS",
+          "warnings": [
+            "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+          ],
+          "working_glb_sha256": "2658315279a71f76ce466fce3ba942cde6565ddb9d03b177f205d7374e2c4936",
+          "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed",
+          "world_origin": [
+            0,
+            0,
+            0
+          ]
+        },
+        "clean_reason": "CLEAN_OK",
+        "clean_status": "CLEAN_PASS",
+        "fbx_fidelity": "PARTIAL",
+        "files": [
+          {
+            "path": "payload.glb",
+            "sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+            "size": 4236
+          }
+        ],
+        "images": 2,
+        "job_id": "cd7fe6b5-999b-45ec-8fed-46b4ad362d87",
+        "linked_images": 2,
+        "materials": 2,
+        "maya_namespace": "MS_cd7fe6b5999b45ec8fed46b4ad362d87",
+        "meshes": 2,
+        "missing_assets": 0,
+        "model_path": "$QA_ROOT\\imports\\cd7fe6b5-999b-45ec-8fed-46b4ad362d87\\payload.glb",
+        "originals_dir": "$QA_ROOT\\imports\\cd7fe6b5-999b-45ec-8fed-46b4ad362d87",
+        "payload_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+        "result": "PARTIAL",
+        "rollback": {
+          "status": "NOT_REQUIRED"
+        },
+        "source_host": "127.0.0.1",
+        "status": "done",
+        "transaction_journal": {
+          "deleted_uuids": [
+            "0E913C7E-41DE-EB01-45F4-02AD046BC924",
+            "0FA7A334-4B8F-6BF6-73F2-B497BF56EC15",
+            "16C98582-472B-9FF5-E016-609D82D8B987",
+            "18871AE4-4578-5093-EDCC-1C85384597CD",
+            "2C223F70-4B7E-9760-1DD3-DB8850AB6F6D",
+            "752613E3-4737-9088-7F13-8CACF4B984B9",
+            "8819936E-4BF5-73A1-0FBD-C0AFABB53C6B",
+            "B8C6EF45-4974-3C19-7434-1BAAA0DB64D9",
+            "C1EC0190-4F99-1232-2619-15AA649693A1",
+            "CBF7DDB8-4BA8-DDA1-7389-C7B76AD89F9D",
+            "D404C8AB-4BEC-69AB-37BE-7F92C801F275",
+            "DD7209E4-49D1-C0F5-EF56-DC865552AD75",
+            "ECA57DB1-4CDE-87A5-CC8E-0B897A59529D"
+          ],
+          "job_id": "cd7fe6b5-999b-45ec-8fed-46b4ad362d87",
+          "namespace": "MS_cd7fe6b5999b45ec8fed46b4ad362d87",
+          "outside_dependencies": [],
+          "owned": {
+            "0E913C7E-41DE-EB01-45F4-02AD046BC924": "fbx_return_new_nodes",
+            "0FA7A334-4B8F-6BF6-73F2-B497BF56EC15": "fbx_return_new_nodes",
+            "10708FE7-4060-B6DF-7CF3-1294CCA15A91": "native_shading_association",
+            "11BC5B74-4512-4CCE-30E5-5AA93A32AC03": "explicit_build_return",
+            "16C98582-472B-9FF5-E016-609D82D8B987": "fbx_return_new_nodes",
+            "18871AE4-4578-5093-EDCC-1C85384597CD": "fbx_return_new_nodes",
+            "2C223F70-4B7E-9760-1DD3-DB8850AB6F6D": "fbx_return_new_nodes",
+            "2FC02FF8-4DCF-4D99-30D2-C29704821592": "explicit_build_return",
+            "31CD3FDA-4E82-D280-D3B9-2AAFE51F7A6E": "explicit_build_return",
+            "42701934-40E3-6294-5A18-69A061CF22C4": "native_shading_association",
+            "4FBE2AB3-45B6-E5DF-7ECD-EDACA1870D17": "explicit_build_return",
+            "70F1E3D3-458F-9E3C-410C-989735029913": "explicit_build_return",
+            "7278BD7E-466C-9095-9A52-969170B7F4F5": "explicit_build_return",
+            "732630FB-49CA-6F05-1CD5-BF96783BFA76": "explicit_build_return",
+            "752613E3-4737-9088-7F13-8CACF4B984B9": "fbx_return_new_nodes",
+            "78351244-4885-78DC-2986-8092D847F454": "explicit_build_return",
+            "7ECF5CF0-412D-AE0B-B987-01A753EA5FE2": "explicit_build_return",
+            "8019D551-4396-52DD-2A37-F7BB1407B10A": "fbx_return_new_nodes",
+            "8819936E-4BF5-73A1-0FBD-C0AFABB53C6B": "fbx_return_new_nodes",
+            "8DFE7D8F-47D2-C5CB-EBB9-B388FB49921C": "explicit_build_return",
+            "B8C6EF45-4974-3C19-7434-1BAAA0DB64D9": "fbx_return_new_nodes",
+            "C1EC0190-4F99-1232-2619-15AA649693A1": "fbx_return_new_nodes",
+            "C531CC3E-449F-A509-AA6E-158EEC5EDA38": "explicit_build_return",
+            "CBF7DDB8-4BA8-DDA1-7389-C7B76AD89F9D": "fbx_return_new_nodes",
+            "CE7D8F6C-4C4F-8DC2-111A-B5A88DA2CED1": "explicit_build_return",
+            "D404C8AB-4BEC-69AB-37BE-7F92C801F275": "fbx_return_new_nodes",
+            "DADC0AB9-4DBA-BC28-E4FC-CDBE8520E351": "explicit_build_return",
+            "DD7209E4-49D1-C0F5-EF56-DC865552AD75": "fbx_return_new_nodes",
+            "ECA57DB1-4CDE-87A5-CC8E-0B897A59529D": "fbx_return_new_nodes"
+          }
+        },
+        "uv": 2,
+        "uv_coordinates": 48,
+        "uv_layers": 2,
+        "vertices": 16,
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed",
+          "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+        ]
+      },
+      "target": "maya",
+      "text": "Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: 2 · Привязано карт: 2"
+    }
+  },
+  "model_options": "Выбери одну модель или текущий кадр\nТекущая WebGL-сцена (весь кадр)\nsample-scene.gltf · GLTF\nsample-triangle.obj · OBJ\nmissing-image.glb · GLB",
+  "gpu": {
+    "draws": 0,
+    "hook": false,
+    "renderer": null
+  }
+}

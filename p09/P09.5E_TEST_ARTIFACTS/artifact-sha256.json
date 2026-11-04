@@ -1,0 +1,42 @@
+[
+  {
+    "file": ".gitattributes",
+    "size": 30,
+    "sha256": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8"
+  },
+  {
+    "file": "assessment.json",
+    "size": 1096,
+    "sha256": "330566ef4c52316a32cb638dcdd45e9a6e12418de2a4b40771c39ccbce2c592a"
+  },
+  {
+    "file": "operator-result.json",
+    "size": 1251,
+    "sha256": "3ce84e87fa3cc13128e7af7a11cacf199a151c91d79fd6fd1919c69e04cd6d23"
+  },
+  {
+    "file": "os-postcheck.json",
+    "size": 248,
+    "sha256": "dc73b5aa11b26aff90adf5ab68501095ba9d819c096f9b2d560b7dfb204117fe"
+  },
+  {
+    "file": "os-preflight.json",
+    "size": 248,
+    "sha256": "fcd81fa1c7ae50274c8828f2e3e90855c7e9eb4a5508df96b6dd09f2adede3c0"
+  },
+  {
+    "file": "P09.5E_OWNER_ONE_START.py",
+    "size": 4259,
+    "sha256": "20939a0ce272b09a4ade0887eb4a68dfbab0d511c1ccd30942e37fec4b8dd106"
+  },
+  {
+    "file": "README.md",
+    "size": 1141,
+    "sha256": "7cb8b3fc8c0fd9efddec78f5911a0586cf62ecee165d1e6e37f4d6bed93d6cdc"
+  },
+  {
+    "file": "script-provenance.json",
+    "size": 549,
+    "sha256": "a96767360afd1b5144e1e108b148cbcb012f3bb506f920a3bcf28f434a1742fe"
+  }
+]

@@ -1,0 +1,17 @@
+import json,time
+from pathlib import Path
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+ROOT=Path(__file__).resolve().parent;QA=ROOT/'private/live-qa'
+pair=json.loads((QA/'local/MeshScout/config/pair.json').read_text('utf-8'))
+rows=[]
+for label,origin,token,expected in [('authorized',pair['origin'],pair['token'],200),('bad-token',pair['origin'],'invalid',403),('website-origin','http://127.0.0.1',pair['token'],403)]:
+    req=Request('http://127.0.0.1:17556/v1/health',method='POST',headers={'Origin':origin,'Authorization':'Bearer '+token})
+    try:
+        with urlopen(req,timeout=5) as r:code=r.status;body=json.load(r)
+    except HTTPError as e:code=e.code;body=None
+    assert code==expected,(label,code)
+    rows.append({'case':label,'http_status':code,'expected':expected})
+out={'time':time.time(),'checks':rows,'pid':json.loads((QA/'heartbeat.json').read_text('utf-8'))['pid']}
+(QA/('health-'+str(out['pid'])+'.json')).write_text(json.dumps(out,indent=2),encoding='utf-8')
+print(json.dumps(out))

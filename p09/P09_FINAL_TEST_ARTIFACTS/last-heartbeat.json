@@ -1,0 +1,29 @@
+{
+  "pid": 78448,
+  "time": 1793808913.6789815,
+  "diagnostics": {
+    "version": "0.9.1",
+    "generation": 1,
+    "status": "Подключено · готово к приёму в Maya",
+    "receiver_present": true,
+    "socket_open": true,
+    "http_thread_alive": true,
+    "listener": [
+      "127.0.0.1",
+      17556
+    ],
+    "timer_handle_present": true,
+    "timer_callback_owned": true,
+    "dispatch_enabled": true,
+    "ticks": 192,
+    "last_tick_age": 0.1559999999590218,
+    "cleanup_pending": false,
+    "last_error": null,
+    "events": [
+      {
+        "phase": "started",
+        "at": 943752.078
+      }
+    ]
+  }
+}

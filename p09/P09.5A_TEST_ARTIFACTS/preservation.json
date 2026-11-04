@@ -1,0 +1,15 @@
+{
+  "installed_script_metadata_and_sha_unchanged": true,
+  "userSetup_unchanged": true,
+  "pair_autostart_native_manifest_unchanged": true,
+  "extension_files_unchanged": true,
+  "native_host_binary_unchanged": true,
+  "registry_pointer_unchanged": true,
+  "maya_process_identity_unchanged": true,
+  "listener_owner_unchanged": true,
+  "scene_inspected": false,
+  "backup_created": false,
+  "deployed": false,
+  "take": 0,
+  "note": "No application-state preservation claim; no GUI or Maya API access occurred"
+}

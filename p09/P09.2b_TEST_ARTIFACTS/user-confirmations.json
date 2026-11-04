@@ -1,0 +1,11 @@
+{
+  "source": "User manual Chrome action",
+  "send_clicks": 1,
+  "source_after": "User manual read-only Maya script and visible confirmation",
+  "triangle_visible": true,
+  "browser_status_text": "not captured; supplied text is Maya Script Editor log",
+  "baseline_scene_modified": false,
+  "baseline_meshes": 0,
+  "after_scene_modified": true,
+  "after_meshes": 1
+}

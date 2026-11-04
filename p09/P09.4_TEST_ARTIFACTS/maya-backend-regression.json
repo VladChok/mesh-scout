@@ -1,0 +1,178 @@
+[
+  {
+    "source": "p09.glb",
+    "maya_version": "2026",
+    "units": "cm",
+    "up_axis": "y",
+    "baseline_preserved": true,
+    "receipt": {
+      "status": "done",
+      "originals_dir": "$QA_ROOT\\meshscout-maya-backend-xnhhe0rp\\89d29926-907a-4d3a-a95a-412f11e009da",
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "result": "PARTIAL",
+      "meshes": 1,
+      "vertices": 3,
+      "uv_layers": 1,
+      "uv": 1,
+      "uv_coordinates": 3,
+      "materials": 1,
+      "images": 1,
+      "linked_images": 1,
+      "missing_assets": 0,
+      "maya_namespace": "MS_89d29926907a4d3aa95a412f11e009da"
+    },
+    "meshes": [
+      {
+        "name": "|MS_89d29926907a4d3aa95a412f11e009da:P09_Triangle|MS_89d29926907a4d3aa95a412f11e009da:P09_TriangleShape",
+        "bbox_cm": [
+          100.0,
+          200.0,
+          299.999983707932,
+          200.0,
+          299.9999999999987,
+          300.0
+        ],
+        "uv_coordinates": 3
+      }
+    ],
+    "texture_nodes": [
+      {
+        "node": "MeshScout_baseColor_file1",
+        "colorspace": "sRGB",
+        "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "outputs": [
+          "MS_89d29926907a4d3aa95a412f11e009da:MSMATP0900005EB498E487D3.color"
+        ]
+      }
+    ]
+  },
+  {
+    "source": "p09.gltf",
+    "maya_version": "2026",
+    "units": "cm",
+    "up_axis": "y",
+    "baseline_preserved": true,
+    "receipt": {
+      "status": "done",
+      "originals_dir": "$QA_ROOT\\meshscout-maya-backend-xnhhe0rp\\7f9649d9-a45b-40d1-9272-ac056b30c296",
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "result": "PARTIAL",
+      "meshes": 1,
+      "vertices": 3,
+      "uv_layers": 1,
+      "uv": 1,
+      "uv_coordinates": 3,
+      "materials": 1,
+      "images": 1,
+      "linked_images": 1,
+      "missing_assets": 0,
+      "maya_namespace": "MS_7f9649d9a45b40d19272ac056b30c296"
+    },
+    "meshes": [
+      {
+        "name": "|MS_7f9649d9a45b40d19272ac056b30c296:P09_Triangle|MS_7f9649d9a45b40d19272ac056b30c296:P09_TriangleShape",
+        "bbox_cm": [
+          100.0,
+          200.0,
+          299.999983707932,
+          200.0,
+          299.9999999999987,
+          300.0
+        ],
+        "uv_coordinates": 3
+      }
+    ],
+    "texture_nodes": [
+      {
+        "node": "MeshScout_baseColor_file1",
+        "colorspace": "sRGB",
+        "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "outputs": [
+          "MS_89d29926907a4d3aa95a412f11e009da:MSMATP0900005EB498E487D3.color"
+        ]
+      },
+      {
+        "node": "MeshScout_baseColor_file2",
+        "colorspace": "sRGB",
+        "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "outputs": [
+          "MS_7f9649d9a45b40d19272ac056b30c296:MSMATP0900005EB498E487D3.color"
+        ]
+      }
+    ]
+  },
+  {
+    "source": "sample-triangle.obj",
+    "maya_version": "2026",
+    "units": "cm",
+    "up_axis": "y",
+    "baseline_preserved": true,
+    "receipt": {
+      "status": "done",
+      "originals_dir": "$QA_ROOT\\meshscout-maya-backend-xnhhe0rp\\adde188b-3a38-4d8e-b8d2-8556eabb41c0",
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "result": "PARTIAL",
+      "meshes": 1,
+      "vertices": 3,
+      "uv_layers": 1,
+      "uv": 1,
+      "uv_coordinates": 3,
+      "materials": 1,
+      "images": 1,
+      "linked_images": 1,
+      "missing_assets": 0,
+      "maya_namespace": "MS_adde188b3a384d8eb8d28556eabb41c0"
+    },
+    "meshes": [
+      {
+        "name": "|MS_adde188b3a384d8eb8d28556eabb41c0:DemoTriangle|MS_adde188b3a384d8eb8d28556eabb41c0:DemoTriangleShape",
+        "bbox_cm": [
+          0.0,
+          0.0,
+          -7.549790126404325e-06,
+          100.0,
+          99.99999999999972,
+          0.0
+        ],
+        "uv_coordinates": 3
+      }
+    ],
+    "texture_nodes": [
+      {
+        "node": "MeshScout_baseColor_file1",
+        "colorspace": "sRGB",
+        "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "outputs": [
+          "MS_89d29926907a4d3aa95a412f11e009da:MSMATP0900005EB498E487D3.color"
+        ]
+      },
+      {
+        "node": "MeshScout_baseColor_file2",
+        "colorspace": "sRGB",
+        "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "outputs": [
+          "MS_7f9649d9a45b40d19272ac056b30c296:MSMATP0900005EB498E487D3.color"
+        ]
+      },
+      {
+        "node": "MeshScout_baseColor_file3",
+        "colorspace": "sRGB",
+        "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "outputs": [
+          "MS_adde188b3a384d8eb8d28556eabb41c0:MSMATP0900008A2CC0673B1C.color"
+        ]
+      }
+    ]
+  },
+  {
+    "injected_import_failure_rolled_back": true,
+    "same_name_transform_and_material_preserved": true,
+    "fbx_import_setting_restored": true
+  }
+]

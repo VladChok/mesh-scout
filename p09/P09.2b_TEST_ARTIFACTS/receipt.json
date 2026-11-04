@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "result": "PARTIAL",
+  "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b",
+  "payload_sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+  "source_host": "127.0.0.1",
+  "meshes": 1,
+  "vertices": 3,
+  "uv": 1,
+  "uv_layers": 1,
+  "uv_coordinates": 3,
+  "materials": 1,
+  "images": 1,
+  "linked_images": 1,
+  "missing_assets": 1,
+  "maya_namespace": "MS_1f8b1ea2caa742279c15f4b33cdb317b",
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed"
+  ]
+}

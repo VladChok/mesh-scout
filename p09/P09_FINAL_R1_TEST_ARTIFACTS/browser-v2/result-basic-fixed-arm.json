@@ -1,0 +1,35 @@
+{
+  "id": "basic-fixed-arm",
+  "ok": true,
+  "time": 1793813667.2518728,
+  "text": "🟢 Автосопряжение готово. Запусти Maya.",
+  "state": {
+    "catalog": {
+      "ok": true,
+      "result": {
+        "tabId": 1025359725,
+        "enabled": true,
+        "engine": "basic",
+        "pageUrl": "http://127.0.0.1:63594/cube.html",
+        "startedAt": null,
+        "models": [],
+        "resources": [],
+        "requests": [],
+        "gpu": {
+          "status": "ready"
+        },
+        "ripper": {
+          "status": "ready",
+          "text": "Перезагрузка страницы для раннего WebGL hook."
+        }
+      }
+    },
+    "direct": null
+  },
+  "model_options": "Текущая 3D-сцена",
+  "gpu": {
+    "draws": 98,
+    "hook": true,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  }
+}

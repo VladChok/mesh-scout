@@ -1,0 +1,18 @@
+=== RUN   TestNativeRegistrationAndRollbackOnRealWindowsHKCU
+=== RUN   TestNativeRegistrationAndRollbackOnRealWindowsHKCU/new-install
+=== RUN   TestNativeRegistrationAndRollbackOnRealWindowsHKCU/existing-P08
+--- PASS: TestNativeRegistrationAndRollbackOnRealWindowsHKCU (0.19s)
+    --- PASS: TestNativeRegistrationAndRollbackOnRealWindowsHKCU/new-install (0.07s)
+    --- PASS: TestNativeRegistrationAndRollbackOnRealWindowsHKCU/existing-P08 (0.12s)
+=== RUN   TestRepairRetainsOriginalAndUninstallPreservesUserEdits
+--- PASS: TestRepairRetainsOriginalAndUninstallPreservesUserEdits (0.09s)
+=== RUN   TestNewOwnedFileRemovedAndMayaDeclineUnchanged
+--- PASS: TestNewOwnedFileRemovedAndMayaDeclineUnchanged (0.00s)
+=== RUN   TestMayaOptInRepairAndUninstallRetainsOutsideBytes
+--- PASS: TestMayaOptInRepairAndUninstallRetainsOutsideBytes (0.02s)
+=== RUN   TestInterruptedInstallHasGuardedRollbackBeforeFinish
+--- PASS: TestInterruptedInstallHasGuardedRollbackBeforeFinish (0.01s)
+=== RUN   TestFinishDoesNotAdoptExternalEdit
+--- PASS: TestFinishDoesNotAdoptExternalEdit (0.02s)
+PASS
+ok  	meshscout/installer	0.744s

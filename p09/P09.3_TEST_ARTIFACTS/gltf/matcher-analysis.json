@@ -1,0 +1,15 @@
+{
+  "source": "Actual after snapshot + actual converter manifest; evaluate installed comparison only, no scene edits",
+  "rows": [
+    {
+      "source_material": "Fixture albedo",
+      "actual_Maya_materials": [
+        "MS_f6109fef2afe43b9808b91718cb2af03:FixtureFBXASC032albedo"
+      ],
+      "installed_exact_comparison_matches": [],
+      "FBX_ASC_decoded_suffixes": [
+        "Fixture albedo"
+      ]
+    }
+  ]
+}

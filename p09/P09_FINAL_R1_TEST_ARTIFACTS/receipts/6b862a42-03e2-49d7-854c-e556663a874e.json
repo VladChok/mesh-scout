@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "job_id": "6b862a42-03e2-49d7-854c-e556663a874e",
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed"
+  ],
+  "payload_sha256": "4653b7ce598c2d5ae5346c9fbd5e221f5608a421c85487d8f42f12e94d043adf",
+  "originals_dir": "$QA_ROOT\\imports\\6b862a42-03e2-49d7-854c-e556663a874e",
+  "model_path": "$QA_ROOT\\imports\\6b862a42-03e2-49d7-854c-e556663a874e\\assets\\scene.gltf",
+  "source_host": "127.0.0.1",
+  "files": [
+    {
+      "path": "assets/assets/001_mesh.bin",
+      "size": 68,
+      "sha256": "5176db4fc13eeee738ccf33cd2ac88ca7039398d3144858f8b5a8f9c1e169583"
+    },
+    {
+      "path": "assets/assets/002_albedo.png",
+      "size": 77,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+    },
+    {
+      "path": "assets/mesh-scout-manifest.json",
+      "size": 454,
+      "sha256": "2ffef789489cb550788f283b42c81f907e89f70cf1bde8ee4c8eaab5b2bb28d6"
+    },
+    {
+      "path": "assets/originals/model.source",
+      "size": 1838,
+      "sha256": "0072386876262d0047259fd84fb85596a6647eb04f85a906e413304f1eb82694"
+    },
+    {
+      "path": "assets/scene.gltf",
+      "size": 1734,
+      "sha256": "a2a7d41786908d7be2db47783eb90192dcfd09397d5075e1b1f7e7eea9a03614"
+    },
+    {
+      "path": "payload.zip",
+      "size": 4765,
+      "sha256": "4653b7ce598c2d5ae5346c9fbd5e221f5608a421c85487d8f42f12e94d043adf"
+    }
+  ],
+  "result": "PARTIAL",
+  "meshes": 1,
+  "vertices": 3,
+  "uv_layers": 1,
+  "uv": 1,
+  "uv_coordinates": 3,
+  "materials": 1,
+  "images": 1,
+  "linked_images": 1,
+  "missing_assets": 0,
+  "maya_namespace": "MS_6b862a4203e249d7854ce556663a874e"
+}

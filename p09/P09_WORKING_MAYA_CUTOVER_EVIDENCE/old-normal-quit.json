@@ -1,0 +1,6 @@
+{
+  "pid": 74268,
+  "at": 1793824028.378163,
+  "guard_pass": true,
+  "mechanism": "Maya executeDeferred cmds.quit(force=False); no force, no Bridge stop/reload"
+}

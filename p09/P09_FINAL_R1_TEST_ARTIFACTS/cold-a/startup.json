@@ -1,0 +1,39 @@
+{
+  "pid": 38880,
+  "time": 1793812470.7682197,
+  "gui": true,
+  "root_checks": true,
+  "diagnostics": {
+    "version": "0.9.1",
+    "generation": 1,
+    "status": "Подключено · готово к приёму в Maya",
+    "receiver_present": true,
+    "socket_open": true,
+    "http_thread_alive": true,
+    "listener": [
+      "127.0.0.1",
+      17556
+    ],
+    "timer_handle_present": true,
+    "timer_callback_owned": true,
+    "dispatch_enabled": true,
+    "ticks": 0,
+    "last_tick_age": null,
+    "cleanup_pending": false,
+    "last_error": null,
+    "events": [
+      {
+        "phase": "started",
+        "at": 947390.187
+      }
+    ]
+  },
+  "modules": {
+    "mesh_scout_maya": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+    "mesh_scout_receiver": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+    "maya_convert": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+    "mesh_scout_clean_topology": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+    "mesh_scout_clean_blender": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+    "mesh_scout_clean_maya": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef"
+  }
+}

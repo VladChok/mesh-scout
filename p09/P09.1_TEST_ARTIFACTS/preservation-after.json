@@ -1,0 +1,25 @@
+{
+  "installed_files": {
+    "userSetup": {
+      "sha256": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500",
+      "unchanged": true
+    },
+    "installed_maya": {
+      "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+      "unchanged": true
+    },
+    "installed_receiver": {
+      "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+      "unchanged": true
+    },
+    "staged_maya": {
+      "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+      "unchanged": true
+    }
+  },
+  "all_unchanged": true,
+  "gui_automation": false,
+  "Maya_Blender_launch_or_restart": false,
+  "scene_commands": false,
+  "uninstaller": false
+}

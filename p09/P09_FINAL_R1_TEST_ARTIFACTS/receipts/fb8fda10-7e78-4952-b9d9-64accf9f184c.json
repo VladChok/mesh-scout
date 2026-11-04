@@ -1,0 +1,64 @@
+{
+  "status": "error",
+  "job_id": "fb8fda10-7e78-4952-b9d9-64accf9f184c",
+  "warnings": [
+    "Experimental WebGL reconstruction: shader appearance, skin, animation, instancing and unknown textures are not preserved.",
+    "Unverified sampler semantics; texture not assigned."
+  ],
+  "payload_sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0",
+  "originals_dir": "$QA_ROOT\\imports\\fb8fda10-7e78-4952-b9d9-64accf9f184c",
+  "model_path": "$QA_ROOT\\imports\\fb8fda10-7e78-4952-b9d9-64accf9f184c\\payload.glb",
+  "source_host": "127.0.0.1",
+  "files": [
+    {
+      "path": "payload.glb",
+      "size": 2336,
+      "sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0"
+    }
+  ],
+  "clean_maya": true,
+  "asset_name": "R1_BasicCube",
+  "result": "HOLD",
+  "clean_status": "CLEAN_HOLD",
+  "clean_delivered": false,
+  "clean_reason": "MATERIAL_HOLD",
+  "fbx_fidelity": "PARTIAL",
+  "rollback": {
+    "status": "PASS",
+    "reason": "CLEAN_ROLLBACK_OK",
+    "remaining_owned_uuids": [],
+    "unattributed_namespace_count": 0,
+    "uncertain_return_count": 0,
+    "unattributed_command_count": 0,
+    "quarantine_mode": null,
+    "namespace": "MS_fb8fda107e784952b9d964accf9f184c",
+    "old_uuid_matrix_preserved": true,
+    "scene_modified_before": true,
+    "scene_modified_after": true,
+    "modified_flag_policy": "record_only_never_reset"
+  },
+  "linked_images": 0,
+  "meshes": 0,
+  "vertices": 0,
+  "uv_layers": 0,
+  "uv": 0,
+  "uv_coordinates": 0,
+  "materials": 0,
+  "images": 0,
+  "error": "Clean Maya Import не выполнен",
+  "maya_namespace": "MS_fb8fda107e784952b9d964accf9f184c",
+  "clean_maya_receipt": {
+    "status": "CLEAN_HOLD",
+    "reason": "MATERIAL_HOLD",
+    "old_uuid_matrix_preserved": true,
+    "source_asset_sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0",
+    "working_glb_sha256": "f3384d1670bbcc52915df61d285962e49bc9d24d61b0e789bab9c4fec9011a1e"
+  },
+  "transaction_journal": {
+    "job_id": "fb8fda10-7e78-4952-b9d9-64accf9f184c",
+    "namespace": "MS_fb8fda107e784952b9d964accf9f184c",
+    "owned": {},
+    "deleted_uuids": [],
+    "outside_dependencies": []
+  }
+}

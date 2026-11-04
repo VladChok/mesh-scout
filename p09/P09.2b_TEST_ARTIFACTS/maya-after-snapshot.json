@@ -1,0 +1,60 @@
+{
+  "pid": 22148,
+  "module_loaded": true,
+  "receiver": true,
+  "timer": true,
+  "thread_alive": true,
+  "ticks": null,
+  "scene_modified": true,
+  "meshes_total": 1,
+  "scene_has_filename": false,
+  "job_id": "1f8b1ea2-caa7-4227-9c15-f4b33cdb317b",
+  "namespace": "MS_1f8b1ea2caa742279c15f4b33cdb317b",
+  "meshes": [
+    {
+      "name": "|MS_1f8b1ea2caa742279c15f4b33cdb317b:P09_Triangle|MS_1f8b1ea2caa742279c15f4b33cdb317b:P09_TriangleShape",
+      "uuid": "3C5180DC-4934-F4D9-084E-8D8950F9B3B3",
+      "vertices": 3,
+      "triangles": 1,
+      "uv_sets": [
+        "UVMap"
+      ],
+      "uv_coordinates": 3,
+      "bbox_cm": [
+        100.0,
+        200.0,
+        299.999983707932,
+        200.0,
+        299.9999999999987,
+        300.0
+      ],
+      "shading_groups": [
+        "MS_1f8b1ea2caa742279c15f4b33cdb317b:P09_TriangleSG"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "MS_1f8b1ea2caa742279c15f4b33cdb317b:P09_Albedo",
+      "type": "phong",
+      "inputs": {
+        "color": [
+          "MeshScout_baseColor_file1.outColor"
+        ],
+        "incandescence": []
+      },
+      "files": [
+        {
+          "node": "MeshScout_baseColor_file1",
+          "filename": "f98da5e423d2134c6aefb635.png",
+          "exists": true,
+          "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "outputs": [
+            "MS_1f8b1ea2caa742279c15f4b33cdb317b:P09_Albedo.color"
+          ]
+        }
+      ]
+    }
+  ]
+}

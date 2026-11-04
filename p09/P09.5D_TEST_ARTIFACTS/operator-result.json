@@ -1,0 +1,37 @@
+{
+  "provenance": "Owner manually executed the FRIDAY print-only status inspector and pasted one MESHSCOUT_P095D JSON result. No execution in Maya by Codex.",
+  "snapshot": {
+    "pid": 88800,
+    "module_loaded": true,
+    "status_flags": {
+      "empty": false,
+      "stopped": true,
+      "connected": false,
+      "error": false,
+      "port_conflict": false,
+      "connection_refused": false,
+      "config": false,
+      "timer": false
+    },
+    "status_char_count": 10,
+    "panel_exists": true,
+    "panel_status_flags": {
+      "empty": false,
+      "stopped": true,
+      "connected": false,
+      "error": false,
+      "port_conflict": false,
+      "connection_refused": false,
+      "config": false,
+      "timer": false
+    },
+    "pair_file_exists_at_loaded_module_path": true,
+    "receiver_present": false,
+    "timer_handle_present": false,
+    "scene_modified": false,
+    "scene_named": false
+  },
+  "raw_status_recorded": false,
+  "raw_panel_label_recorded": false,
+  "credentials_paths_or_scene_contents_recorded": false
+}

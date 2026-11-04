@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Mesh Scout · 3D Asset Catcher",
+  "short_name": "Mesh Scout",
+  "description": "Mesh Scout: поиск 3D, WebGL Ripper, One Click в Blender и Maya 2026.",
+  "version": "0.9.0",
+  "minimum_chrome_version": "121",
+  "action": {
+    "default_title": "Mesh Scout · 3D-модели на странице",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "webRequest",
+    "downloads",
+    "storage",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAucS42c5ND0L/4dEKd5R3HXyM6ReNLSHrRN5gpDtF2GDftdXnGnL7omAowHn6eL5msmLZy6GzT2YEWmQqrvMtDXiWPOSN1h8Zj9TPUXhd+et0zNBvS++FSeh/OhC98zS1LiIKzH5nBuGQPlyenSa36dlUnuqehZE0kpchlGyodLvYFzi9nd6DefBmmdQiSYrsUE6icPHwhz5u+8u1mg8ZDTfCerSl6f93RD5LLMkasM0sSQW9LMhjp9K0MiW81iOZQntx9FJ2GmwtiUJ+wyFSWKvUlW2dHw7NpDG95qkHp9oO0KmaKI0jJTOmOaR4/S14jgtovonZG9B/lSsAinSF8wIDAQAB"
+}

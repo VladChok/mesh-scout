@@ -1,0 +1,110 @@
+{
+  "runtime_dcc_commit": "94bfd3ec5779fb62ad31603aeff7cfbaeeff30b1",
+  "ci_commit": "81cc81c9cfd4f143a8efdc920e04548c02b233f7",
+  "base_commit": "8452aa34dcfef6aa92dbde0d8cae7124d1d578d1",
+  "runtime_unchanged_since_dcc_commit": true,
+  "files": [
+    {
+      "path": ".github/workflows/p09-regression.yml",
+      "worktree_sha256": "cd22be1fa9c5d352c7dde2832fb0135e956ca191d558b8a1091687a479db7ceb",
+      "committed_content_sha256": "8f6a29b10ca3079db35c5b3fdc2d869fbeacd32e1051903b1bd01cf07b5e0791",
+      "size": 1627
+    },
+    {
+      "path": "p09/payload/extension/background.js",
+      "worktree_sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b",
+      "committed_content_sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b",
+      "size": 22133
+    },
+    {
+      "path": "p09/payload/extension/direct-bridge.js",
+      "worktree_sha256": "73ce2d8519149b3331fcc267d0e9b0ac374bce000eff799c62e95dc3125a255c",
+      "committed_content_sha256": "162fff69cc636e992397b614d2ac6b911c6fe4edab5f8951ac1699245b40b911",
+      "size": 16616
+    },
+    {
+      "path": "p09/payload/extension/direct-popup.js",
+      "worktree_sha256": "2d37c42dbcd5a46bc97bbb29ede426905afed891d3f334d89f8fa525fcf90d8c",
+      "committed_content_sha256": "2d37c42dbcd5a46bc97bbb29ede426905afed891d3f334d89f8fa525fcf90d8c",
+      "size": 4458
+    },
+    {
+      "path": "p09/payload/extension/popup.html",
+      "worktree_sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822",
+      "committed_content_sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822",
+      "size": 6644
+    },
+    {
+      "path": "p09/payload/maya/maya_convert.py",
+      "worktree_sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "committed_content_sha256": "812a218812a2bb282a13ce161488b60f9664f8c303f14cd2847d43222c2ffcef",
+      "size": 12066
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_blender.py",
+      "worktree_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "committed_content_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "size": 4026
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_maya.py",
+      "worktree_sha256": "c30af28cc0e37a2bd25798a3709b442b8287aecd3f53152ed6b2e0f2b06664f4",
+      "committed_content_sha256": "c30af28cc0e37a2bd25798a3709b442b8287aecd3f53152ed6b2e0f2b06664f4",
+      "size": 16443
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_topology.py",
+      "worktree_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "committed_content_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "size": 8338
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_maya.py",
+      "worktree_sha256": "2416456b1b8f1526903d8d4aa1ecd0c26b2956156bc93b5884c0439d9dfc98e8",
+      "committed_content_sha256": "dc7dccbd6969a5c375f2278301823d420b134a322c1388d2a85542e0f3035093",
+      "size": 23117
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_receiver.py",
+      "worktree_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "committed_content_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "size": 25387
+    },
+    {
+      "path": "p09/setup/main_windows.go",
+      "worktree_sha256": "363fccfdfbf3a906d6a992e2eeb85e766be23782cc8bfec659b511bf11e9b44c",
+      "committed_content_sha256": "363fccfdfbf3a906d6a992e2eeb85e766be23782cc8bfec659b511bf11e9b44c",
+      "size": 18475
+    },
+    {
+      "path": "p09/setup/rollback_windows_test.go",
+      "worktree_sha256": "2fb0d0920ce292cd2c253c44eb6e862b5525ff67a97e97bc8b8a73b03805d4d8",
+      "committed_content_sha256": "2fb0d0920ce292cd2c253c44eb6e862b5525ff67a97e97bc8b8a73b03805d4d8",
+      "size": 4290
+    },
+    {
+      "path": "p09/tests/p096_fixtures.js",
+      "worktree_sha256": "1ba398cc1f8024c1bbf2ee5b53837640423df1122241a909ea04e1821128c044",
+      "committed_content_sha256": "1ba398cc1f8024c1bbf2ee5b53837640423df1122241a909ea04e1821128c044",
+      "size": 10596
+    },
+    {
+      "path": "p09/tests/real_p096_clean_qa.py",
+      "worktree_sha256": "982186215c8026c77494c3fd106eae05dd1020e1c3711cb387b39aa51c4eb54d",
+      "committed_content_sha256": "982186215c8026c77494c3fd106eae05dd1020e1c3711cb387b39aa51c4eb54d",
+      "size": 18372
+    },
+    {
+      "path": "p09/tests/test_p096_clean.cjs",
+      "worktree_sha256": "bbe8f4e3afa731bb5dfea17cc50cd035137ba32b63313eb0851e6347df74838e",
+      "committed_content_sha256": "bbe8f4e3afa731bb5dfea17cc50cd035137ba32b63313eb0851e6347df74838e",
+      "size": 1597
+    },
+    {
+      "path": "p09/tests/test_p096_clean.py",
+      "worktree_sha256": "be2ae94906ce61664cff3c68bb6a3a501aaa541eead3e57d11ce189d03ba7845",
+      "committed_content_sha256": "be2ae94906ce61664cff3c68bb6a3a501aaa541eead3e57d11ce189d03ba7845",
+      "size": 6839
+    }
+  ]
+}

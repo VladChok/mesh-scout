@@ -1,0 +1,97 @@
+{
+  "pid": 74268,
+  "created_matches_os": true,
+  "time": 1793818874.9300165,
+  "maya_version": "2026",
+  "maya_api": 20260300,
+  "profile": "PRIMARY_EXPECTED",
+  "user_script_dir_matches_expected": true,
+  "modules": {
+    "mesh_scout_maya": {
+      "loaded": true,
+      "root": "MAYA_USER_SCRIPTS",
+      "basename": "mesh_scout_maya.py",
+      "disk_sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+      "source_in_memory_equals_disk": "NOT_PROVEN_BY_DISK_HASH"
+    },
+    "mesh_scout_receiver": {
+      "loaded": true,
+      "root": "MAYA_USER_SCRIPTS",
+      "basename": "mesh_scout_receiver.py",
+      "disk_sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+      "source_in_memory_equals_disk": "NOT_PROVEN_BY_DISK_HASH"
+    },
+    "maya_convert": {
+      "loaded": false,
+      "root": null,
+      "basename": null,
+      "disk_sha256": null,
+      "source_in_memory_equals_disk": "NOT_PROVEN_BY_DISK_HASH"
+    },
+    "mesh_scout_clean_topology": {
+      "loaded": false,
+      "root": null,
+      "basename": null,
+      "disk_sha256": null,
+      "source_in_memory_equals_disk": "NOT_PROVEN_BY_DISK_HASH"
+    },
+    "mesh_scout_clean_blender": {
+      "loaded": false,
+      "root": null,
+      "basename": null,
+      "disk_sha256": null,
+      "source_in_memory_equals_disk": "NOT_PROVEN_BY_DISK_HASH"
+    },
+    "mesh_scout_clean_maya": {
+      "loaded": false,
+      "root": null,
+      "basename": null,
+      "disk_sha256": null,
+      "source_in_memory_equals_disk": "NOT_PROVEN_BY_DISK_HASH"
+    }
+  },
+  "module_candidates": [
+    {
+      "sys_path_index": 40,
+      "module": "mesh_scout_maya",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280"
+    },
+    {
+      "sys_path_index": 40,
+      "module": "mesh_scout_receiver",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf"
+    },
+    {
+      "sys_path_index": 40,
+      "module": "maya_convert",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7"
+    }
+  ],
+  "sys_path_entries_skipped": 0,
+  "receiver_present": true,
+  "server_port": 17556,
+  "http_thread_alive": true,
+  "timer_handle_present": true,
+  "ticks_if_available": null,
+  "busy": false,
+  "queue_size": 0,
+  "ready_size": 0,
+  "job_phase_counts": {},
+  "upload_count": 0,
+  "scene": {
+    "named": false,
+    "modified": false,
+    "reference_count": 0,
+    "mesh_count": 0,
+    "node_count": 56,
+    "unknown_node_count": 0
+  },
+  "loaded_plugin_count": 65,
+  "autosave_enabled": false,
+  "mesh_scout_import_performed": false,
+  "bridge_lifecycle_calls": 0,
+  "scene_save_reset_modified_calls": 0
+}

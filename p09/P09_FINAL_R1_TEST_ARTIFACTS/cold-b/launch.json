@@ -1,0 +1,9 @@
+{
+  "pid": 34592,
+  "time": 1793812626.5340476,
+  "source_head": "f0dfcb8a9fb50708b4fdc057da64d6441298a73a",
+  "controller_sha256": "12ca6e30384464028486b08244cb0e6ca5f21c27ef5c6f944a7603a0ea808fab",
+  "cohort_verified": true,
+  "installed_paths_unchanged": true,
+  "old_qa_absent": true
+}

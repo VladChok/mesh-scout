@@ -1,0 +1,87 @@
+test_addon_mock_bpy_registration (test_blender_bridge.ConvertTest.test_addon_mock_bpy_registration) ... ERROR
+test_allowed_formats (test_blender_bridge.ConvertTest.test_allowed_formats) ... ok
+test_blender_addon_and_extension_files_exist (test_blender_bridge.ConvertTest.test_blender_addon_and_extension_files_exist) ... ERROR
+test_glb_roundtrip_orchestration (test_blender_bridge.ConvertTest.test_glb_roundtrip_orchestration) ... ok
+test_input_not_modified_and_unique_outputs (test_blender_bridge.ConvertTest.test_input_not_modified_and_unique_outputs) ... ok
+test_zip_package_extract_dependencies (test_blender_bridge.ConvertTest.test_zip_package_extract_dependencies) ... ok
+test_zip_traversal_and_absolute_and_symlink_rejected (test_blender_bridge.ConvertTest.test_zip_traversal_and_absolute_and_symlink_rejected) ... ok
+test_zip_without_model_fails (test_blender_bridge.ConvertTest.test_zip_without_model_fails) ... ok
+test_only_meshscout_paths_and_extensions (test_blender_bridge.WatchTest.test_only_meshscout_paths_and_extensions) ... ok
+test_priming_stability_no_double_processing (test_blender_bridge.WatchTest.test_priming_stability_no_double_processing) ... ok
+test_slug_safe (test_blender_bridge.WatchTest.test_slug_safe) ... ok
+test_expiry_queue_and_port_release (test_direct_receiver.SecurityTest.test_expiry_queue_and_port_release) ... ok
+test_graph_and_decoded_image_budgets (test_direct_receiver.SecurityTest.test_graph_and_decoded_image_budgets) ... ok
+test_malformed_glb (test_direct_receiver.SecurityTest.test_malformed_glb) ... ok
+test_metadata_cannot_control_paths_and_cancel (test_direct_receiver.SecurityTest.test_metadata_cannot_control_paths_and_cancel) ... ok
+test_pairing_origin_and_csrf (test_direct_receiver.SecurityTest.test_pairing_origin_and_csrf) ... ok
+test_size_offsets_and_chunk_limit (test_direct_receiver.SecurityTest.test_size_offsets_and_chunk_limit) ... ERROR
+test_valid_glb_duplicate_and_checksum (test_direct_receiver.SecurityTest.test_valid_glb_duplicate_and_checksum) ... ok
+test_zip_traversal_symlink_ratio_and_external_uri (test_direct_receiver.SecurityTest.test_zip_traversal_symlink_ratio_and_external_uri) ... ok
+test_accessors_cannot_read_past_declared_view (test_p06_receiver.P06ReceiverTest.test_accessors_cannot_read_past_declared_view) ... ok
+test_compressed_codecs_are_explicit_hold (test_p06_receiver.P06ReceiverTest.test_compressed_codecs_are_explicit_hold) ... ok
+test_encoded_windows_paths_are_rejected (test_p06_receiver.P06ReceiverTest.test_encoded_windows_paths_are_rejected) ... ok
+test_originals_survive_receiver_shutdown_and_have_hash_receipt (test_p06_receiver.P06ReceiverTest.test_originals_survive_receiver_shutdown_and_have_hash_receipt) ... ok
+test_second_receiver_cannot_steal_same_port (test_p06_receiver.P06ReceiverTest.test_second_receiver_cannot_steal_same_port) ... ok
+test_only_ripper_glb_is_discovered (test_p07_watcher.WebGLRipperWatcherTest.test_only_ripper_glb_is_discovered) ... ok
+test_ripper_legacy_preview_stays_opt_in (test_p07_watcher.WebGLRipperWatcherTest.test_ripper_legacy_preview_stays_opt_in) ... ok
+
+======================================================================
+ERROR: test_addon_mock_bpy_registration (test_blender_bridge.ConvertTest.test_addon_mock_bpy_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\test_blender_bridge.py", line 212, in test_addon_mock_bpy_registration
+    module.register()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\blender\mesh_scout_bridge\__init__.py", line 592, in register
+    if _autostart_config() and not bpy.app.timers.is_registered(_autostart_receiver):
+       ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\blender\mesh_scout_bridge\__init__.py", line 59, in _autostart_config
+    path = Path(bpy.utils.user_resource('CONFIG')) / 'mesh-scout-autostart.json'
+                ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'user_resource'
+
+======================================================================
+ERROR: test_blender_addon_and_extension_files_exist (test_blender_bridge.ConvertTest.test_blender_addon_and_extension_files_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\test_blender_bridge.py", line 227, in test_blender_addon_and_extension_files_exist
+    self.assertIn('--disable-autoexec', (BASE/'blender'/'mesh_scout_bridge'/'__init__.py').read_text())
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\pathlib\_abc.py", line 633, in read_text
+    return f.read()
+           ~~~~~~^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\encodings\cp1251.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 6694: character maps to <undefined>
+
+======================================================================
+ERROR: test_size_offsets_and_chunk_limit (test_direct_receiver.SecurityTest.test_size_offsets_and_chunk_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\test_direct_receiver.py", line 92, in test_size_offsets_and_chunk_limit
+    self.assertEqual(self.http('uploads/' + jid, b'x' * (receiver.CHUNK + 1), {'X-Offset': '0'}, 'PUT')[0], 400)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vladek\Documents\Codex\2026-11-03\codex-task-mesh-scout-p09-windows\work\p07-regression\tests\test_direct_receiver.py", line 38, in http
+    res = conn.getresponse()
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "E:\apps\steam\steamapps\common\Blender\5.2\python\Lib\socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] ��������� ���� ������������� �������� ������������ �����������
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.875s
+
+FAILED (errors=3)

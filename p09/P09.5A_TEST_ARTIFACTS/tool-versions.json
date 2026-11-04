@@ -1,0 +1,20 @@
+[
+  {
+    "software": "Maya",
+    "file_version": "26.3.0.3310",
+    "product_version": "26.3.0.3310",
+    "file_exists": true
+  },
+  {
+    "software": "Blender",
+    "file_version": "5.2",
+    "product_version": "5.2",
+    "file_exists": true
+  },
+  {
+    "software": "Google Chrome",
+    "file_version": "155.0.8059.85",
+    "product_version": "155.0.8059.85",
+    "file_exists": true
+  }
+]

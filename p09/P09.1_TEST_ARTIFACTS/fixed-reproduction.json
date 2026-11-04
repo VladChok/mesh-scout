@@ -1,0 +1,36 @@
+{
+  "scope": "Real Windows ephemeral sockets; Maya callback registry is a unit-test double; no GUI/no actual Maya API",
+  "plain_reload": {
+    "before_health": 200,
+    "state_handles_lost": false,
+    "old_http_thread_alive": true,
+    "old_timer_still_registered": true,
+    "after_health": 200,
+    "receiver_present_after_start": true,
+    "receiver_is_original": true,
+    "status": "Подключено · готово к приёму в Maya"
+  },
+  "stop_reload_start": [
+    {
+      "cycle": 1,
+      "port": 63352,
+      "before_health": 200,
+      "restart_running": true,
+      "status": "Подключено · готово к приёму в Maya"
+    },
+    {
+      "cycle": 2,
+      "port": 63361,
+      "before_health": 200,
+      "restart_running": true,
+      "status": "Подключено · готово к приёму в Maya"
+    },
+    {
+      "cycle": 3,
+      "port": 63541,
+      "before_health": 200,
+      "restart_running": true,
+      "status": "Подключено · готово к приёму в Maya"
+    }
+  ]
+}

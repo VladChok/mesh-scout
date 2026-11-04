@@ -1,0 +1,59 @@
+{
+  "status": "done",
+  "job_id": "1bbb344c-6bd4-422b-b584-e819c98229ac",
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed"
+  ],
+  "payload_sha256": "8a0d8573a5c8854c36a7d698caac90c61434392553ee733b04c492141537bec3",
+  "originals_dir": "$QA_ROOT\\imports\\1bbb344c-6bd4-422b-b584-e819c98229ac",
+  "model_path": "$QA_ROOT\\imports\\1bbb344c-6bd4-422b-b584-e819c98229ac\\assets\\scene.obj",
+  "source_host": "127.0.0.1",
+  "files": [
+    {
+      "path": "assets/materials/001_sample-triangle.mtl",
+      "size": 101,
+      "sha256": "7c4064e87c82d4e015a588e818c00354ced878787d35579bae893ba0a6e551c0"
+    },
+    {
+      "path": "assets/mesh-scout-manifest.json",
+      "size": 354,
+      "sha256": "1ec534b2be6e408e866851da80ba692d522e8f5e1b07acf2e011e681d90d7f2d"
+    },
+    {
+      "path": "assets/originals/materials_001_sample-triangle.mtl.source",
+      "size": 63,
+      "sha256": "3c9b0fcc8150a14664f1626c03f01be86e44d6ed7132e9f2d2e08266431ddac5"
+    },
+    {
+      "path": "assets/originals/model.source",
+      "size": 123,
+      "sha256": "419e2c54ab8b0c21cdd3b5e85ff2584f317d6f6562e14f9d58c9fb2c6c560ba6"
+    },
+    {
+      "path": "assets/scene.obj",
+      "size": 137,
+      "sha256": "af8096d57284ef86a04c11db07a42c92b3c74a292fd6480b707fb32fd6cf7db7"
+    },
+    {
+      "path": "assets/textures/materials_001_sample-triangle.mtl_001_albedo.png",
+      "size": 77,
+      "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+    },
+    {
+      "path": "payload.zip",
+      "size": 1723,
+      "sha256": "8a0d8573a5c8854c36a7d698caac90c61434392553ee733b04c492141537bec3"
+    }
+  ],
+  "result": "PARTIAL",
+  "meshes": 1,
+  "vertices": 3,
+  "uv_layers": 1,
+  "uv": 1,
+  "uv_coordinates": 3,
+  "materials": 1,
+  "images": 1,
+  "linked_images": 1,
+  "missing_assets": 0,
+  "maya_namespace": "MS_1bbb344c6bd4422bb584e819c98229ac"
+}

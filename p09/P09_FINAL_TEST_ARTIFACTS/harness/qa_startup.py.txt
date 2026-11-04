@@ -1,0 +1,95 @@
+"""Trusted startup/controller only for this newly launched disposable QA Maya."""
+import hashlib,json,os,sys,time,traceback
+from pathlib import Path
+ROOT=Path(r'$QA_ROOT')
+PRIVATE=ROOT/'private'
+QA=PRIVATE/'live-qa'
+(QA/'bootstrap-entry.json').write_text(json.dumps({'pid':os.getpid(),'env_private':{k:os.environ.get(k) for k in ('MAYA_APP_DIR','LOCALAPPDATA','MESHSCOUT_MAYA_IMPORT_ROOT')}},indent=2),encoding='utf-8')
+assert Path(os.environ['MAYA_APP_DIR']).resolve()==(QA/'maya-profile').resolve()
+assert Path(os.environ['LOCALAPPDATA']).resolve()==(QA/'local').resolve()
+assert Path(os.environ['MESHSCOUT_MAYA_IMPORT_ROOT']).resolve()==(QA/'imports').resolve()
+sys.path.insert(0,str(QA/'local/MeshScout/maya'))
+sys.path.insert(1,str(ROOT.parent/'repo/p09/tests'))
+import maya.cmds as cmds
+import maya.utils
+from PySide6 import QtCore
+
+def write(path,value):
+    raw=json.dumps(value,ensure_ascii=False,indent=2,default=str)
+    tmp=path.with_suffix('.tmp');tmp.write_text(raw,encoding='utf-8');os.replace(tmp,path)
+
+def initialize():
+    global bridge,baseline,timer,last_command,seen
+    try:
+        assert not cmds.file(q=True,sceneName=True) and not cmds.file(q=True,reference=True)
+        assert not cmds.ls(type='mesh') and not cmds.ls(type='unknown')
+        cmds.window('MayaWindow',edit=True,title='Mesh Scout OWNED QA · PID '+str(os.getpid()))
+        cmds.loadPlugin('fbxmaya',quiet=True)
+        cmds.currentUnit(linear='cm');cmds.upAxis(axis='y')
+        import mesh_scout_maya as bridge
+        from real_p096_clean_qa import scene_snapshot
+        sentinel=cmds.polyCube(name='QA_EXISTING_SENTINEL')[0]
+        cmds.setAttr(sentinel+'.translateX',-400)
+        cmds.setAttr(sentinel+'.rotateY',17)
+        cmds.select(clear=True)
+        baseline=scene_snapshot()
+        write(QA/'baseline.json',baseline)
+        result=bridge.start(show_ui=False)
+        write(QA/'startup.json',{'pid':os.getpid(),'time':time.time(),'diagnostics':result,
+             'modules':{name:hashlib.sha256(Path(__import__(name).__file__).read_bytes()).hexdigest()
+                for name in ('mesh_scout_maya','mesh_scout_receiver','maya_convert','mesh_scout_clean_topology','mesh_scout_clean_blender','mesh_scout_clean_maya')},
+             'profile_isolated':True,'asset_root_isolated':True})
+        assert result['receiver_present'] and result['timer_handle_present'],result
+        seen=set();last_command=None
+        timer=QtCore.QTimer();timer.setInterval(750);timer.timeout.connect(observe);timer.start()
+    except Exception:
+        (QA/'startup-error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+
+def snapshot(label):
+    from real_p096_clean_qa import scene_snapshot
+    import mesh_scout_clean_maya as clean
+    current=scene_snapshot()
+    preserved={u:current.get(u)==v for u,v in baseline.items()}
+    mesh=[]
+    for node in cmds.ls(type='mesh',long=True) or []:
+        state=clean.mesh_snapshot(node)
+        fn=clean._fn(node)
+        info=state['metrics']
+        mesh.append({'name':node,'metrics':info,'state':state,'bbox':cmds.exactWorldBoundingBox(node)})
+    data={'pid':os.getpid(),'label':label,'time':time.time(),'diagnostics':bridge.diagnostics(),
+          'scene_named':bool(cmds.file(q=True,sceneName=True)),'scene_modified':bool(cmds.file(q=True,modified=True)),
+          'baseline_preserved':all(preserved.values()),'changed_baseline_ids':[u for u,v in preserved.items() if not v],
+          'scene':current,'meshes':mesh,'jobs':bridge._STATE['receiver'].jobs}
+    write(QA/(label+'.json'),data)
+    return data
+
+def observe():
+    global last_command,baseline
+    try:
+        write(QA/'heartbeat.json',{'pid':os.getpid(),'time':time.time(),'diagnostics':bridge.diagnostics()})
+        rec=bridge._STATE['receiver']
+        for jid,job in list(rec.jobs.items()):
+            if job.get('status') in ('done','error','cancelled') and jid not in seen:
+                snapshot('job-'+jid);seen.add(jid)
+        path=QA/'command.json'
+        if not path.is_file():return
+        command=json.loads(path.read_text('utf-8'))
+        if command['id']==last_command:return
+        last_command=command['id']
+        action=command['action']
+        if action=='snapshot':snapshot('requested-'+str(last_command))
+        elif action=='baseline':
+            from real_p096_clean_qa import scene_snapshot
+            assert not rec.jobs and not bridge._STATE['busy']
+            baseline=scene_snapshot();write(QA/'baseline-settled.json',baseline)
+            snapshot('requested-'+str(last_command))
+        elif action=='quit':
+            assert not cmds.file(q=True,sceneName=True) and not cmds.file(q=True,reference=True)
+            assert not bridge._STATE['busy'] and bridge._STATE['ready'].empty()
+            assert all(j.get('status') in ('done','error','cancelled') for j in rec.jobs.values())
+            snapshot('before-qa-quit');bridge.stop(show_ui=False);timer.stop();cmds.quit(force=True)
+        else:raise ValueError('unsupported QA command')
+    except Exception:
+        (QA/'observer-error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+
+maya.utils.executeDeferred(initialize)

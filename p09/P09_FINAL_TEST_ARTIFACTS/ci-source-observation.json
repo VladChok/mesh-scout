@@ -1,0 +1,10 @@
+{
+  "failed_run": "https://github.com/VladChok/mesh-scout/actions/runs/41867170403",
+  "failed_head": "0be1ed302a8f40e44e5b74aa7b5c5f86676d2684",
+  "initial_api_snapshot": "incomplete: run failure while job queued/no logs",
+  "later_available_job_log": "P09 Python56/Node23 PASS; legacy watcher Path equality FAIL",
+  "cause": "same Windows file returned as canonical runneradmin path while fixture expected RUNNER~1 alias",
+  "fix": "one delivered file + Path.samefile; keep subsequent no-duplicate assertions; production watcher unchanged",
+  "local_retest": "legacy Python19 PASS",
+  "final_head_ci": "See final handoff"
+}

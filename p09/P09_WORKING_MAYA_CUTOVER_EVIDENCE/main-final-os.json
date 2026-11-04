@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-05T03:48:32.5196727+07:00",
+  "processes": [
+    {
+      "ProcessId": 116340,
+      "created": "2026-11-05T03:29:08.1536350+07:00"
+    }
+  ],
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "OwningProcess": 116340
+    }
+  ]
+}

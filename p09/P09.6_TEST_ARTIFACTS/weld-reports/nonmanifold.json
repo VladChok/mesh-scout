@@ -1,0 +1,20 @@
+{
+  "status": "HOLD",
+  "meshes": [
+    {
+      "algorithm": "unique_opposite_closed_boundary_cover_v1",
+      "status": "HOLD",
+      "merges": 0,
+      "reason": "TOPOLOGY_WELD_HOLD: SOURCE_NONMANIFOLD_EDGE",
+      "after": {},
+      "source_object": "NonManifold"
+    }
+  ],
+  "warnings": [
+    "TOPOLOGY_WELD_HOLD: SOURCE_NONMANIFOLD_EDGE"
+  ],
+  "source_asset_sha256": "f3f88b5dc2773cf76ba5d8233dab344451879edfec8000470b0af3e5f652ddfd",
+  "source_glb_sha256": "f3f88b5dc2773cf76ba5d8233dab344451879edfec8000470b0af3e5f652ddfd",
+  "working_glb_sha256": "8cd9dc0cf72878a65c7b893fee49f3a629b3edb4e2db3a866f050e8eeead0e9e",
+  "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed"
+}

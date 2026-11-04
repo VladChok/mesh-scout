@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "meshes": [
+    {
+      "algorithm": "unique_opposite_closed_boundary_cover_v1",
+      "before": {
+        "vertices": 2400,
+        "triangles": 1200,
+        "faces": 1200,
+        "connected_components": 600,
+        "boundary_edges": 2400,
+        "nonmanifold_edges": 0
+      },
+      "local_position_tolerance": 2.9901337762715563e-05,
+      "status": "PASS",
+      "merges": 1600,
+      "paired_edges": 1200,
+      "after": {
+        "vertices": 800,
+        "triangles": 1200,
+        "faces": 1200,
+        "connected_components": 100,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 600
+      },
+      "source_object": "Stress100",
+      "corner_uv_materials_preserved": true,
+      "corner_normals_preserved": true,
+      "color_sets": [
+        "Color"
+      ],
+      "source_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "working_mesh_sha256": "f1ec68b6c36a50c945315c6c9ff6aa4b731331a2ad9d4493a5bf98cdcfe59bf6"
+    }
+  ],
+  "warnings": [],
+  "source_asset_sha256": "1e62e53f290a8fcadf866e0912812edaaef68b90c9b333cfc3b86d075be99eef",
+  "source_glb_sha256": "1e62e53f290a8fcadf866e0912812edaaef68b90c9b333cfc3b86d075be99eef",
+  "working_glb_sha256": "1d8ffad0a0ba303d40b951b473fec81dbab0ac931c0a78b4ec2a4a317eb627b2",
+  "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed"
+}

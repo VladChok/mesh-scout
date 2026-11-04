@@ -1,0 +1,252 @@
+{
+  "fresh": true,
+  "backup_verified": true,
+  "existing_files": 38,
+  "explicit_absences": 7,
+  "acl_owner_and_system_only_checked": true,
+  "rehearsal": [
+    {
+      "case": "exact-roundtrip",
+      "operations": 18,
+      "restored_absences": 6,
+      "foreign_edits_held": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "foreign-edit-preserved",
+      "operations": 18,
+      "restored_absences": 6,
+      "foreign_edits_held": 1,
+      "result": "PASS"
+    }
+  ],
+  "prior_backup_retained": true,
+  "backup_paths_and_bytes_exported": false,
+  "backup_role_hashes": [
+    {
+      "role": "installed_app/maya/mesh_scout_maya.py",
+      "existed": true,
+      "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280"
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_receiver.py",
+      "existed": true,
+      "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf"
+    },
+    {
+      "role": "installed_app/maya/maya_convert.py",
+      "existed": true,
+      "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7"
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_topology.py",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_blender.py",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "installed_app/maya/mesh_scout_clean_maya.py",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_maya.py",
+      "existed": true,
+      "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280"
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_receiver.py",
+      "existed": true,
+      "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf"
+    },
+    {
+      "role": "maya_user_scripts/maya_convert.py",
+      "existed": true,
+      "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7"
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "maya_user_scripts/userSetup.py",
+      "existed": true,
+      "sha256": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500"
+    },
+    {
+      "role": "installed_app/config/pair.json",
+      "existed": true,
+      "sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168"
+    },
+    {
+      "role": "installed_app/config/native-host.json",
+      "existed": true,
+      "sha256": "055b99555abd53d8c68d5507e20d1bca895ac70f464d82c1f9f108e6a9709945"
+    },
+    {
+      "role": "installed_app/meshscout-native-host.exe",
+      "existed": false,
+      "sha256": null
+    },
+    {
+      "role": "installed_app/extension/background.js",
+      "existed": true,
+      "sha256": "bef6cce7aa3b2ee2dc69b17e5f3a94e83f0b9ce499ea601c56d41cbc008e7b98"
+    },
+    {
+      "role": "installed_app/extension/blender-guide.html",
+      "existed": true,
+      "sha256": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d"
+    },
+    {
+      "role": "installed_app/extension/blob-bridge.js",
+      "existed": true,
+      "sha256": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02"
+    },
+    {
+      "role": "installed_app/extension/blob-hook.js",
+      "existed": true,
+      "sha256": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85"
+    },
+    {
+      "role": "installed_app/extension/collector.html",
+      "existed": true,
+      "sha256": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb"
+    },
+    {
+      "role": "installed_app/extension/collector.js",
+      "existed": true,
+      "sha256": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f"
+    },
+    {
+      "role": "installed_app/extension/detector.js",
+      "existed": true,
+      "sha256": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35"
+    },
+    {
+      "role": "installed_app/extension/direct-bridge.js",
+      "existed": true,
+      "sha256": "021a693e69bd8dd941814121482d8eb8d2c7028c19ebd945df0031e04fce9acc"
+    },
+    {
+      "role": "installed_app/extension/direct-page-bridge.js",
+      "existed": true,
+      "sha256": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634"
+    },
+    {
+      "role": "installed_app/extension/direct-popup.js",
+      "existed": true,
+      "sha256": "04b2b2a95dfd7378e5a2ddfaabe0905ebf0cfb24cd48cbedad48d222e12a7406"
+    },
+    {
+      "role": "installed_app/extension/gpu-bridge.js",
+      "existed": true,
+      "sha256": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2"
+    },
+    {
+      "role": "installed_app/extension/gpu-glb.js",
+      "existed": true,
+      "sha256": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4"
+    },
+    {
+      "role": "installed_app/extension/gpu-hook.js",
+      "existed": true,
+      "sha256": "bd7dce58f7dc2bd09696acaf17ae6579ec5e766b3000a3ff63f62a9db4ee8cbf"
+    },
+    {
+      "role": "installed_app/extension/LICENSE",
+      "existed": true,
+      "sha256": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c"
+    },
+    {
+      "role": "installed_app/extension/manifest.json",
+      "existed": true,
+      "sha256": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687"
+    },
+    {
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip",
+      "existed": true,
+      "sha256": "bc9ba8f1d51f19080b12d9e496ddde090649df6abf6793daab42e24dc3e10d6d"
+    },
+    {
+      "role": "installed_app/extension/package-core.js",
+      "existed": true,
+      "sha256": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029"
+    },
+    {
+      "role": "installed_app/extension/popup.css",
+      "existed": true,
+      "sha256": "a842b458d35d394ecd558e1308911a34b4901fd0917b1c53eeba8ca563f5d532"
+    },
+    {
+      "role": "installed_app/extension/popup.html",
+      "existed": true,
+      "sha256": "d6d466765b034cd6f6c458261e72c796fa92a06aace154d0d3ae6e2bdeeebc6b"
+    },
+    {
+      "role": "installed_app/extension/popup.js",
+      "existed": true,
+      "sha256": "daebc567594a168d6a01d69ab44767d2104c5b6abb083c4ffd5d567aa72e0ba7"
+    },
+    {
+      "role": "installed_app/extension/ripper-bridge.js",
+      "existed": true,
+      "sha256": "e94b5398f4e1c6bbbe4c206b0fcc3440b3ae23003ed3ba006bd13cff5e376ea3"
+    },
+    {
+      "role": "installed_app/extension/sha256.js",
+      "existed": true,
+      "sha256": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17"
+    },
+    {
+      "role": "installed_app/extension/source-policy.js",
+      "existed": true,
+      "sha256": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5"
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/INTEGRATION.md",
+      "existed": true,
+      "sha256": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c"
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/LICENSE",
+      "existed": true,
+      "sha256": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c"
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/viewer.js",
+      "existed": true,
+      "sha256": "32133d98118c851b9296f6870df284e577844a138242f83257f023d28ec37568"
+    },
+    {
+      "role": "installed_app/extension/vendor/webglripper/webglripper.js",
+      "existed": true,
+      "sha256": "42f79a569d55175119c296813be159c7f672e54eeafca09d1e41c359df381cab"
+    },
+    {
+      "role": "installed_app/extension/zip-store.js",
+      "existed": true,
+      "sha256": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2"
+    },
+    {
+      "role": "installed_app/bin/meshscout-native-host.exe",
+      "existed": true,
+      "sha256": "43e220202c6f804ff0ac143f0be2f2f8653003f6f3d32cffc5fa0da4643d6b1b"
+    }
+  ]
+}

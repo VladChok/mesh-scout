@@ -1,0 +1,17 @@
+{
+  "gate": "A",
+  "window_id": 16130552,
+  "maya_window": "untitled* - Autodesk MAYA 2026.3: untitled",
+  "screenshot_error": "no screenshot targets found for process:E:\\apps\\Maya_2026\\Maya2026\\bin\\maya.exe",
+  "accessible_script_editor_button": 140,
+  "open_attempt_1": "coordinate input geometry is unavailable",
+  "recovery": "fresh window binding and observed Raise secondary action",
+  "open_attempt_2": "coordinate input geometry is unavailable",
+  "result": "STOP before Send",
+  "script_execution": false,
+  "scene_snapshot_available": false,
+  "timer_state_available": false,
+  "send_clicks": 0,
+  "model_uploads": 0,
+  "gui_stopped_after_recovery": true
+}

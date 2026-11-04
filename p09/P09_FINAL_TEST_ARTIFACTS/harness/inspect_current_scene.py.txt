@@ -1,0 +1,14 @@
+import os,sys,json,hashlib
+from pathlib import Path
+import maya.cmds as cmds
+m=sys.modules.get('mesh_scout_maya');state=getattr(m,'_STATE',{}) if m else {}
+all_nodes=cmds.ls(long=True) or [];defaults=set(cmds.ls(defaultNodes=True,long=True) or []);dag=cmds.ls(dag=True,long=True) or []
+rows=[{'name':n,'type':cmds.nodeType(n),'default':n in defaults} for n in all_nodes]
+refs=cmds.file(query=True,reference=True) or []
+source=Path(m.__file__).resolve() if m and getattr(m,'__file__',None) else None
+rec=state.get('receiver');ready=state.get('ready')
+try:ready_size=ready.qsize() if ready is not None else None
+except Exception:ready_size=None
+result={'pid':os.getpid(),'scene_named':bool(cmds.file(query=True,sceneName=True)), 'scene_modified':bool(cmds.file(query=True,modified=True)), 'mesh_count':len(cmds.ls(type='mesh') or []),'reference_count':len(refs),'nodes':rows,'dag':dag,'default_count':len(defaults),'loaded_bridge':m is not None,'bridge_sha256':hashlib.sha256(source.read_bytes()).hexdigest() if source and source.is_file() else None,'bridge_path':str(source) if source else None,'receiver':rec is not None,'timer':state.get('timer') is not None,'timer_callback':state.get('timer_callback') is not None,'pending_receiver':state.get('pending_receiver') is not None,'busy':state.get('busy') is not None,'ready_queue':ready_size}
+Path(r'$QA_ROOT/private/current-scene.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+print('MESHSCOUT_FINAL_SCENE_PROBE',json.dumps({k:v for k,v in result.items() if k not in ('nodes','dag','bridge_path')},sort_keys=True))

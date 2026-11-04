@@ -1,0 +1,39 @@
+{
+  "case": "obj",
+  "job_id": "1bbb344c-6bd4-422b-b584-e819c98229ac",
+  "time": 1793814537.1835957,
+  "pid": 34592,
+  "receipt_status": "done",
+  "clean_status": null,
+  "old_scene_preserved": true,
+  "old_uuid_count": 98,
+  "new_node_count": 9,
+  "scene_named": false,
+  "actual_http_and_disk_receipt_equal": true,
+  "source_sha256": "af8096d57284ef86a04c11db07a42c92b3c74a292fd6480b707fb32fd6cf7db7",
+  "gpu_source_images": [],
+  "linked_images": 1,
+  "meshes": [
+    {
+      "name": "|MS_1bbb344c6bd4422bb584e819c98229ac:DemoTriangle|MS_1bbb344c6bd4422bb584e819c98229ac:DemoTriangleShape",
+      "vertices": 3,
+      "triangles": 1,
+      "faces": 1,
+      "connected_components": 1,
+      "boundary_edges": 3,
+      "nonmanifold_edges": 0,
+      "uv_shells": 1
+    }
+  ],
+  "graphs": [
+    {
+      "shader": "MS_1bbb344c6bd4422bb584e819c98229ac:MSMATP0900008A2CC0673B1C",
+      "file": "MeshScout_baseColor_file2",
+      "png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "color_space": "sRGB"
+    }
+  ],
+  "result": "PASS",
+  "mode": "legacy-direct",
+  "raw_gpu_corner_check": null
+}

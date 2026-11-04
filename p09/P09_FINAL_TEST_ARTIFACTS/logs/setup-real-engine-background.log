@@ -1,0 +1,19 @@
+=== RUN   TestOwnedProfileInstallRepairRollback
+=== RUN   TestOwnedProfileInstallRepairRollback/fresh-repair-restore
+    integration_windows_test.go:75: 23:05:41 Install root: $QA_SETUP_ROOT\local\MeshScout
+    integration_windows_test.go:75: 23:05:42 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:75: 23:05:42 Maya: Maya 2026 Bridge staged with auto-start; localhost 17556
+    integration_windows_test.go:75: 23:05:42 Found Blender executable: $BLENDER\blender.exe
+    integration_windows_test.go:75: 23:05:42 Blender CLI error: exit status 1; output: Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+    integration_windows_test.go:75: 23:05:42 Blender CLI enabled: false; note: Blender CLI install failed; addon staged at $QA_SETUP_ROOT\roaming\Blender Foundation\Blender\5.2\scripts\addons\mesh_scout_bridge. Enable it under Preferences → Add-ons, then restart Blender.
+    integration_windows_test.go:88: real Blender CLI did not install: Blender CLI install failed; addon staged at $QA_ROOT\temp\TestOwnedProfileInstallRepairRollbackfresh-repair-restore2768459986\001\roaming\Blender Foundation\Blender\5.2\scripts\addons\mesh_scout_bridge. Enable it under Preferences → Add-ons, then restart Blender.
+=== RUN   TestOwnedProfileInstallRepairRollback/interrupted-maya-stage
+    integration_windows_test.go:75: 23:05:42 Install root: $QA_SETUP_ROOT\local\MeshScout
+    integration_windows_test.go:75: 23:05:42 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:75: 23:05:43 Maya setup: mkdir $QA_SETUP_ROOT\maya-profile: The system cannot find the path specified.
+--- FAIL: TestOwnedProfileInstallRepairRollback (1.13s)
+    --- FAIL: TestOwnedProfileInstallRepairRollback/fresh-repair-restore (0.99s)
+    --- PASS: TestOwnedProfileInstallRepairRollback/interrupted-maya-stage (0.14s)
+FAIL
+FAIL	meshscout/installer	1.673s
+FAIL

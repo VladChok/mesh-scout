@@ -1,0 +1,51 @@
+[
+  {
+    "case": "cube-basic",
+    "baseline_source_glb_sha256": "34e3a6714a7838401ec43fb66b76f4b50472a995d5cbf0f579f894ab16a1d998",
+    "current_fixture_sha256": "34e3a6714a7838401ec43fb66b76f4b50472a995d5cbf0f579f894ab16a1d998",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "3bb96653c447ae3d76d00f92e2254305aa48663e87d77d58e3c725974675f5b3"
+  },
+  {
+    "case": "cube-advanced-on",
+    "baseline_source_glb_sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a",
+    "current_fixture_sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "d2cab1293081b21c69496163b3b0205669a45f0190226afafb990b991168cda2"
+  },
+  {
+    "case": "cube-advanced-off",
+    "baseline_source_glb_sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a",
+    "current_fixture_sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "ec7c0264682e22297751d19550090ea686b88b8123f87b0d5e451fc49f26ccaa"
+  },
+  {
+    "case": "cylinder",
+    "baseline_source_glb_sha256": "44a03b2b73d0b2cb9cffe8eadd5fc2bebff59498ef236d6b6e5796e87969d6be",
+    "current_fixture_sha256": "44a03b2b73d0b2cb9cffe8eadd5fc2bebff59498ef236d6b6e5796e87969d6be",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "93fdd919d133e4a38158e259793df1a7310695772dafee492829f1f21a093844"
+  },
+  {
+    "case": "offset",
+    "baseline_source_glb_sha256": "8b6e628af766758d1aea0407610defb4912034b8e21295be5b9a8310ee533ea5",
+    "current_fixture_sha256": "8b6e628af766758d1aea0407610defb4912034b8e21295be5b9a8310ee533ea5",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "f815f4719523b42aa3e2b2faff8865b7960bc79fc6c7eb55132bada0c19cc008"
+  },
+  {
+    "case": "touching",
+    "baseline_source_glb_sha256": "05c56131261d0588cf6917b7c578e7342fdfb555655a046c2cf74310709ce9db",
+    "current_fixture_sha256": "05c56131261d0588cf6917b7c578e7342fdfb555655a046c2cf74310709ce9db",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "ab53f8e3a7921fcf31a2421cda94c9b862d555b095b3bb3b6f01bf54b7160cde"
+  },
+  {
+    "case": "two-textures",
+    "baseline_source_glb_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+    "current_fixture_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+    "current_fixture_matches_baseline_source": true,
+    "baseline_fbx_sha256": "a3de2af28ea1697072df904ed6b15670dbbae003d788d0b6b079e057e54521e9"
+  }
+]

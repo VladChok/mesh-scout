@@ -1,0 +1,11 @@
+{
+  "source": "User manual read-only Maya snapshot",
+  "module_loaded": true,
+  "receiver": true,
+  "timer": true,
+  "thread_alive": true,
+  "scene_modified": false,
+  "meshes": 0,
+  "actual_idle_callback_execution": "not yet proven",
+  "received_date": "2026-11-04"
+}

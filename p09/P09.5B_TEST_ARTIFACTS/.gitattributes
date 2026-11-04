@@ -1,0 +1,3 @@
+* -text whitespace=cr-at-eol
+# Preserve the exact inspector bytes executed by the operator.
+P09.5B_READONLY_SNAPSHOT.py whitespace=cr-at-eol,-blank-at-eof

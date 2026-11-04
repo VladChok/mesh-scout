@@ -1,0 +1,20 @@
+{
+  "case": "basic-before-fix",
+  "job_id": "fb8fda10-7e78-4952-b9d9-64accf9f184c",
+  "time": 1793813665.3543537,
+  "pid": 34592,
+  "receipt_status": "error",
+  "clean_status": "CLEAN_HOLD",
+  "old_scene_preserved": true,
+  "old_uuid_count": 67,
+  "new_node_count": 0,
+  "scene_named": false,
+  "actual_http_and_disk_receipt_equal": true,
+  "source_sha256": "ad25b9a487739f4838df61d065f2af7dfeabaa294064292b0b9c08a5ca34eff0",
+  "gpu_source_images": [],
+  "linked_images": 0,
+  "meshes": [],
+  "graphs": [],
+  "result": "PASS",
+  "mode": "expected-HOLD"
+}

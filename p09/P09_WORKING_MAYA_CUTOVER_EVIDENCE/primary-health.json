@@ -1,0 +1,12 @@
+{
+  "at": 1793824522.7384427,
+  "pid_expected": 116340,
+  "authenticated_http_status": 200,
+  "health": {
+    "version": "0.6.0",
+    "running": true,
+    "protocol": "mesh-scout/v1"
+  },
+  "pair_sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168",
+  "tokens_or_headers_logged": false
+}

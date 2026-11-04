@@ -1,0 +1,13 @@
+{
+  "scanned_files": 7,
+  "note": "Saved input text is not an execution trace or exception log",
+  "matches": [
+    {
+      "file": "commandExecuter-5",
+      "sha256": "222780cded3ff867286006ef298311c6b71914a0ea31bb74752fbf3138d71449",
+      "relevant_saved_input_lines": [
+        "mesh_scout_maya.start()"
+      ]
+    }
+  ]
+}

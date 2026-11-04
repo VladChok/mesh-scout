@@ -1,0 +1,18 @@
+{
+  "installed_file_writes": 0,
+  "owner_scene_transition": 0,
+  "owner_scene_save": 0,
+  "live_qa_bridge_starts": 1,
+  "live_qa_bridge_stop": 1,
+  "chrome_send_count": 0,
+  "actual_webgl_capture": "NOT_RUN",
+  "headless_dcc_regressions": "PASS",
+  "installer_main_or_old_uninstaller_executable_runs": 0,
+  "new_installer_engine_qa": "PASS",
+  "qa_registry_scope": "HKCU/Software/MeshScoutP09QA/<temporary-test-key> only; cleaned by tests",
+  "main_native_registration_writes": 0,
+  "product_release": "HOLD",
+  "merge": false,
+  "public_release": false,
+  "historical_autostart_cause": "UNKNOWN"
+}

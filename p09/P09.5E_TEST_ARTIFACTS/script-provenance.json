@@ -1,0 +1,12 @@
+{
+  "document_commit": "0b309765e0b12c8dc7de5623bc7a2bf7aa34f98c",
+  "document": "p09/docs/P09.5E_ONE_CONTROLLED_START.md",
+  "extracted_without_semantic_edits": true,
+  "script_sha256": "20939a0ce272b09a4ade0887eb4a68dfbab0d511c1ccd30942e37fec4b8dd106",
+  "static_initializer_call_sites": 1,
+  "bridge_import_or_reload": false,
+  "validation": "Agent AST + compile only; no script execution by agent",
+  "agent_initializer_invocations": 0,
+  "operator_guard_script_invocations_reported": 1,
+  "operator_initializer_calls_reported": 0
+}

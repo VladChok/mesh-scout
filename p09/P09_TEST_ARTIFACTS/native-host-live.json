@@ -1,0 +1,10 @@
+{
+  "pair_origin": "chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "prior_pair_reused": true,
+  "authorized_bootstrap_ok": true,
+  "authorized_token_matches": true,
+  "wrong_extension_rejected": true,
+  "website_rejected": true,
+  "unsupported_command_rejected": true,
+  "host_sha256": "43e220202c6f804ff0ac143f0be2f2f8653003f6f3d32cffc5fa0da4643d6b1b"
+}

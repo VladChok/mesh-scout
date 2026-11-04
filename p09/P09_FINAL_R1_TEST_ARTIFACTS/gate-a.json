@@ -1,0 +1,14 @@
+{
+  "initial_at": "2026-11-05T00:10:31.6258855+07:00",
+  "expected_old_pid": 78448,
+  "expected_old_created": "2026-11-04T23:13:45.909877+07:00",
+  "old_pid_present_at_initial_check": false,
+  "fresh_supplement_at": "2026-11-05T00:15:48.2783529+07:00",
+  "old_pid_present_now": false,
+  "old_children": [],
+  "historical_roots_correlated": true,
+  "initial_port_listeners": [],
+  "owner_pid": 88800,
+  "owner_created": "2026-11-04T02:58:27.3298040+07:00",
+  "gate": "OLD_QA_EXIT_CONFIRMED"
+}

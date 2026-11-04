@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-11-03T20:01:09.454594+00:00",
+  "files": {
+    "installed_payload": {
+      "mesh_scout_maya.py": {
+        "exists": true,
+        "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "size": 13024,
+        "mtime_ns": 1793718367517566900
+      },
+      "mesh_scout_receiver.py": {
+        "exists": true,
+        "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "size": 24560,
+        "mtime_ns": 1793718121842735100
+      },
+      "maya_convert.py": {
+        "exists": true,
+        "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+        "size": 5114,
+        "mtime_ns": 1793717487921737100
+      }
+    },
+    "default_user_scripts": {
+      "mesh_scout_maya.py": {
+        "exists": true,
+        "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "size": 13024,
+        "mtime_ns": 1793718367517566900
+      },
+      "mesh_scout_receiver.py": {
+        "exists": true,
+        "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "size": 24560,
+        "mtime_ns": 1793718121842735100
+      },
+      "maya_convert.py": {
+        "exists": true,
+        "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+        "size": 5114,
+        "mtime_ns": 1793717488002749800
+      }
+    },
+    "candidate": {
+      "mesh_scout_maya.py": {
+        "exists": true,
+        "sha256": "ee353f9d861c0aaa57d76f5b4e3c6043c306deb66416b26b12f736d6bef3327d",
+        "size": 20968,
+        "mtime_ns": 1793730897913071300
+      },
+      "mesh_scout_receiver.py": {
+        "exists": true,
+        "sha256": "e8fd849a2558afcb1a78a06a004c18987e8813108ac0dfcb8c77b0d62c6a6821",
+        "size": 24721,
+        "mtime_ns": 1793721960375186400
+      },
+      "maya_convert.py": {
+        "exists": true,
+        "sha256": "4d2a31c62081ee0b9302c7581c899aa2f15440945cc93d99f51b1d9056ce9a1a",
+        "size": 8592,
+        "mtime_ns": 1793730924571571500
+      }
+    }
+  },
+  "userSetup": {
+    "sha256": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500",
+    "size": 312,
+    "mtime_ns": 1793717488003749300
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "changed_mesh_fields": [
+    "points",
+    "normals"
+  ],
+  "all_outer_fields_equal": true,
+  "points_max_abs_delta": 4.76837158203125e-07,
+  "normals_max_abs_delta": 1.19209286886246e-09,
+  "normal_dot_min": 1.0
+}

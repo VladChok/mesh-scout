@@ -1,0 +1,901 @@
+{
+  "version": "5.2.3 LTS",
+  "build_hash": "e13b728c6880",
+  "cases": [
+    {
+      "case": "sample-scene.gltf",
+      "source_names": [
+        "Fixture albedo"
+      ],
+      "meshes": [
+        {
+          "name": "Mesh_0",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP09000019B1F3663BA6"
+          ],
+          "polygon_materials": [
+            "MSMATP09000019B1F3663BA6"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "sample-scene.gltf",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "0072386876262d0047259fd84fb85596a6647eb04f85a906e413304f1eb82694",
+        "source_format": ".gltf",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          }
+        ],
+        "materials": [
+          {
+            "name": "Fixture albedo",
+            "fbx_name": "MSMATP09000019B1F3663BA6",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "Fixture albedo"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "sample-triangle.obj",
+      "source_names": [
+        "Demo"
+      ],
+      "meshes": [
+        {
+          "name": "DemoTriangle",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              7.549790126404332e-08,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP0900008A2CC0673B1C"
+          ],
+          "polygon_materials": [
+            "MSMATP0900008A2CC0673B1C"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "sample-triangle.obj",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "419e2c54ab8b0c21cdd3b5e85ff2584f317d6f6562e14f9d58c9fb2c6c560ba6",
+        "source_format": ".obj",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          }
+        ],
+        "materials": [
+          {
+            "name": "Demo",
+            "fbx_name": "MSMATP0900008A2CC0673B1C",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            }
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "spaces-unicode.gltf",
+      "source_names": [
+        "Fixture albedo",
+        "Ткань 漢字:01"
+      ],
+      "meshes": [
+        {
+          "name": "P094_Left",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP09000019B1F3663BA6"
+          ],
+          "polygon_materials": [
+            "MSMATP09000019B1F3663BA6"
+          ]
+        },
+        {
+          "name": "P094_Right",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP0900017EF167BF7716"
+          ],
+          "polygon_materials": [
+            "MSMATP0900017EF167BF7716"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "spaces-unicode.gltf",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "f3c23c26716a70dd3f06a01cc8aa75afa501fc1123629563049e3a9f9ea5ddc3",
+        "source_format": ".gltf",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          },
+          {
+            "name": "0e8d261b5685adf0124b6667.png",
+            "sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+            "size": 93
+          }
+        ],
+        "materials": [
+          {
+            "name": "Fixture albedo",
+            "fbx_name": "MSMATP09000019B1F3663BA6",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "Fixture albedo"
+          },
+          {
+            "name": "Ткань 漢字:01",
+            "fbx_name": "MSMATP0900017EF167BF7716",
+            "textures": {
+              "baseColor": "0e8d261b5685adf0124b6667.png"
+            },
+            "source_material_index": 1,
+            "blender_name": "Ткань 漢字:01"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "literal-escape.gltf",
+      "source_names": [
+        "MatFBXASC032A",
+        "Mat A"
+      ],
+      "meshes": [
+        {
+          "name": "P094_Left",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP090001D35BBBED9EDD"
+          ],
+          "polygon_materials": [
+            "MSMATP090001D35BBBED9EDD"
+          ]
+        },
+        {
+          "name": "P094_Right",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP0900002CFC3D302FB4"
+          ],
+          "polygon_materials": [
+            "MSMATP0900002CFC3D302FB4"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "literal-escape.gltf",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "55aace124e0272e1313f569358987db5e6c63c5fd593e564f2d35d2db7d62e9b",
+        "source_format": ".gltf",
+        "images": [
+          {
+            "name": "0e8d261b5685adf0124b6667.png",
+            "sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+            "size": 93
+          },
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          }
+        ],
+        "materials": [
+          {
+            "name": "Mat A",
+            "fbx_name": "MSMATP0900002CFC3D302FB4",
+            "textures": {
+              "baseColor": "0e8d261b5685adf0124b6667.png"
+            },
+            "source_material_index": 1,
+            "blender_name": "Mat A"
+          },
+          {
+            "name": "MatFBXASC032A",
+            "fbx_name": "MSMATP090001D35BBBED9EDD",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "MatFBXASC032A"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "duplicate-label.gltf",
+      "source_names": [
+        "Repeated",
+        "Repeated"
+      ],
+      "meshes": [
+        {
+          "name": "P094_Left",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP090000CBFB5FB3C5B7"
+          ],
+          "polygon_materials": [
+            "MSMATP090000CBFB5FB3C5B7"
+          ]
+        },
+        {
+          "name": "P094_Right",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP090001CBFB5FB3C5B7"
+          ],
+          "polygon_materials": [
+            "MSMATP090001CBFB5FB3C5B7"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "duplicate-label.gltf",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "cdb48b846a3e0f5c36a57e4c9766028217b9be1f5ac98aa851897248aacf5784",
+        "source_format": ".gltf",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          },
+          {
+            "name": "0e8d261b5685adf0124b6667.png",
+            "sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+            "size": 93
+          }
+        ],
+        "materials": [
+          {
+            "name": "Repeated",
+            "fbx_name": "MSMATP090000CBFB5FB3C5B7",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "Repeated"
+          },
+          {
+            "name": "Repeated",
+            "fbx_name": "MSMATP090001CBFB5FB3C5B7",
+            "textures": {
+              "baseColor": "0e8d261b5685adf0124b6667.png"
+            },
+            "source_material_index": 1,
+            "blender_name": "Repeated.001"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "alias-collision.gltf",
+      "source_names": [
+        "A",
+        "MSMATP090000559AEAD08264"
+      ],
+      "meshes": [
+        {
+          "name": "P094_Left",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP09000085EF615345C1"
+          ],
+          "polygon_materials": [
+            "MSMATP09000085EF615345C1"
+          ]
+        },
+        {
+          "name": "P094_Right",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              2.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0,
+              0.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "slots": [
+            "MSMATP090001D0A8C7666FAE"
+          ],
+          "polygon_materials": [
+            "MSMATP090001D0A8C7666FAE"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "alias-collision.gltf",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "c9466b18ca5123aeb64b174f9453dc802f63d27c83d3d6efbbcb0c8d3c2db534",
+        "source_format": ".gltf",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          },
+          {
+            "name": "0e8d261b5685adf0124b6667.png",
+            "sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+            "size": 93
+          }
+        ],
+        "materials": [
+          {
+            "name": "A",
+            "fbx_name": "MSMATP09000085EF615345C1",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "A"
+          },
+          {
+            "name": "MSMATP090000559AEAD08264",
+            "fbx_name": "MSMATP090001D0A8C7666FAE",
+            "textures": {
+              "baseColor": "0e8d261b5685adf0124b6667.png"
+            },
+            "source_material_index": 1,
+            "blender_name": "MSMATP090000559AEAD08264"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "p09.gltf",
+      "source_names": [
+        "P09_Albedo"
+      ],
+      "meshes": [
+        {
+          "name": "P09_Triangle",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              1.0,
+              -3.0,
+              2.0
+            ],
+            [
+              2.0,
+              -3.0,
+              2.0
+            ],
+            [
+              1.0,
+              -3.0,
+              3.0
+            ]
+          ],
+          "slots": [
+            "MSMATP0900005EB498E487D3"
+          ],
+          "polygon_materials": [
+            "MSMATP0900005EB498E487D3"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "p09.gltf",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "f4d9986635f969f6852c14fee093da5a95d98eea46c89ba4d3c5da12328f0e15",
+        "source_format": ".gltf",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          }
+        ],
+        "materials": [
+          {
+            "name": "P09_Albedo",
+            "fbx_name": "MSMATP0900005EB498E487D3",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "P09_Albedo"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    },
+    {
+      "case": "p09.glb",
+      "source_names": [
+        "P09_Albedo"
+      ],
+      "meshes": [
+        {
+          "name": "P09_Triangle",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "world_vertices_m": [
+            [
+              1.0,
+              -3.0,
+              2.0
+            ],
+            [
+              2.0,
+              -3.0,
+              2.0
+            ],
+            [
+              1.0,
+              -3.0,
+              3.0
+            ]
+          ],
+          "slots": [
+            "MSMATP0900005EB498E487D3"
+          ],
+          "polygon_materials": [
+            "MSMATP0900005EB498E487D3"
+          ]
+        }
+      ],
+      "manifest": {
+        "format": "maya-fbx-bridge-v2",
+        "source": "p09.glb",
+        "generated_fbx": "import.fbx",
+        "source_sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+        "source_format": ".glb",
+        "images": [
+          {
+            "name": "f98da5e423d2134c6aefb635.png",
+            "sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+            "size": 77
+          }
+        ],
+        "materials": [
+          {
+            "name": "P09_Albedo",
+            "fbx_name": "MSMATP0900005EB498E487D3",
+            "textures": {
+              "baseColor": "f98da5e423d2134c6aefb635.png"
+            },
+            "source_material_index": 0,
+            "blender_name": "P09_Albedo"
+          }
+        ],
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "conversion": "PARTIAL"
+      }
+    }
+  ],
+  "input_bytes_unchanged": true
+}

@@ -1,0 +1,343 @@
+{
+  "events": [
+    {
+      "at": 1793823989.1833565,
+      "kind": "BACKUP_VERIFIED",
+      "files": 38,
+      "absences": 7,
+      "rehearsal": [
+        {
+          "case": "exact-roundtrip",
+          "operations": 18,
+          "restored_absences": 6,
+          "foreign_edits_held": 0,
+          "result": "PASS"
+        },
+        {
+          "case": "foreign-edit-preserved",
+          "operations": 18,
+          "restored_absences": 6,
+          "foreign_edits_held": 1,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "at": 1793824027.700595,
+      "kind": "NORMAL_QUIT_ARMED",
+      "pid": 74268
+    },
+    {
+      "at": 1793824071.332575,
+      "kind": "STAGED",
+      "role": "installed_app/maya/mesh_scout_maya.py",
+      "sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949"
+    },
+    {
+      "at": 1793824071.3391426,
+      "kind": "STAGED",
+      "role": "installed_app/maya/mesh_scout_receiver.py",
+      "sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1"
+    },
+    {
+      "at": 1793824071.3454766,
+      "kind": "STAGED",
+      "role": "installed_app/maya/maya_convert.py",
+      "sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd"
+    },
+    {
+      "at": 1793824071.351692,
+      "kind": "STAGED",
+      "role": "installed_app/maya/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59"
+    },
+    {
+      "at": 1793824071.3579829,
+      "kind": "STAGED",
+      "role": "installed_app/maya/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099"
+    },
+    {
+      "at": 1793824071.3644235,
+      "kind": "STAGED",
+      "role": "installed_app/maya/mesh_scout_clean_maya.py",
+      "sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef"
+    },
+    {
+      "at": 1793824071.3706834,
+      "kind": "STAGED",
+      "role": "maya_user_scripts/mesh_scout_maya.py",
+      "sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949"
+    },
+    {
+      "at": 1793824071.376891,
+      "kind": "STAGED",
+      "role": "maya_user_scripts/mesh_scout_receiver.py",
+      "sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1"
+    },
+    {
+      "at": 1793824071.3828857,
+      "kind": "STAGED",
+      "role": "maya_user_scripts/maya_convert.py",
+      "sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd"
+    },
+    {
+      "at": 1793824071.3887756,
+      "kind": "STAGED",
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59"
+    },
+    {
+      "at": 1793824071.395213,
+      "kind": "STAGED",
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099"
+    },
+    {
+      "at": 1793824071.401618,
+      "kind": "STAGED",
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py",
+      "sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef"
+    },
+    {
+      "at": 1793824071.4080534,
+      "kind": "STAGED",
+      "role": "installed_app/extension/background.js",
+      "sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b"
+    },
+    {
+      "at": 1793824071.4186106,
+      "kind": "STAGED",
+      "role": "installed_app/extension/direct-bridge.js",
+      "sha256": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388"
+    },
+    {
+      "at": 1793824071.4245842,
+      "kind": "STAGED",
+      "role": "installed_app/extension/direct-popup.js",
+      "sha256": "2ab676fc2b34cb8686bb0b62dd5ec84cc9e2bede531b7939a50f35446955aa98"
+    },
+    {
+      "at": 1793824071.4308417,
+      "kind": "STAGED",
+      "role": "installed_app/extension/gpu-hook.js",
+      "sha256": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de"
+    },
+    {
+      "at": 1793824071.4371736,
+      "kind": "STAGED",
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip",
+      "sha256": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45"
+    },
+    {
+      "at": 1793824071.4431152,
+      "kind": "STAGED",
+      "role": "installed_app/extension/popup.html",
+      "sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822"
+    },
+    {
+      "at": 1793824072.446755,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/maya/mesh_scout_maya.py"
+    },
+    {
+      "at": 1793824072.450492,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/maya/mesh_scout_maya.py",
+      "sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949"
+    },
+    {
+      "at": 1793824073.5373223,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/maya/mesh_scout_receiver.py"
+    },
+    {
+      "at": 1793824073.5407112,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/maya/mesh_scout_receiver.py",
+      "sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1"
+    },
+    {
+      "at": 1793824074.6550329,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/maya/maya_convert.py"
+    },
+    {
+      "at": 1793824074.658452,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/maya/maya_convert.py",
+      "sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd"
+    },
+    {
+      "at": 1793824075.6744492,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/maya/mesh_scout_clean_topology.py"
+    },
+    {
+      "at": 1793824075.677584,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/maya/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59"
+    },
+    {
+      "at": 1793824076.705645,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/maya/mesh_scout_clean_blender.py"
+    },
+    {
+      "at": 1793824076.7089248,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/maya/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099"
+    },
+    {
+      "at": 1793824077.7081213,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/maya/mesh_scout_clean_maya.py"
+    },
+    {
+      "at": 1793824077.7114856,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/maya/mesh_scout_clean_maya.py",
+      "sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef"
+    },
+    {
+      "at": 1793824078.6950052,
+      "kind": "BEFORE_REPLACE",
+      "role": "maya_user_scripts/mesh_scout_maya.py"
+    },
+    {
+      "at": 1793824078.6990154,
+      "kind": "REPLACED_VERIFIED",
+      "role": "maya_user_scripts/mesh_scout_maya.py",
+      "sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949"
+    },
+    {
+      "at": 1793824079.6883335,
+      "kind": "BEFORE_REPLACE",
+      "role": "maya_user_scripts/mesh_scout_receiver.py"
+    },
+    {
+      "at": 1793824079.691999,
+      "kind": "REPLACED_VERIFIED",
+      "role": "maya_user_scripts/mesh_scout_receiver.py",
+      "sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1"
+    },
+    {
+      "at": 1793824080.8620682,
+      "kind": "BEFORE_REPLACE",
+      "role": "maya_user_scripts/maya_convert.py"
+    },
+    {
+      "at": 1793824080.865583,
+      "kind": "REPLACED_VERIFIED",
+      "role": "maya_user_scripts/maya_convert.py",
+      "sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd"
+    },
+    {
+      "at": 1793824081.869084,
+      "kind": "BEFORE_REPLACE",
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py"
+    },
+    {
+      "at": 1793824081.8726068,
+      "kind": "REPLACED_VERIFIED",
+      "role": "maya_user_scripts/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59"
+    },
+    {
+      "at": 1793824082.854836,
+      "kind": "BEFORE_REPLACE",
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py"
+    },
+    {
+      "at": 1793824082.8578532,
+      "kind": "REPLACED_VERIFIED",
+      "role": "maya_user_scripts/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099"
+    },
+    {
+      "at": 1793824083.8512447,
+      "kind": "BEFORE_REPLACE",
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py"
+    },
+    {
+      "at": 1793824083.8546891,
+      "kind": "REPLACED_VERIFIED",
+      "role": "maya_user_scripts/mesh_scout_clean_maya.py",
+      "sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef"
+    },
+    {
+      "at": 1793824085.0473707,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/extension/background.js"
+    },
+    {
+      "at": 1793824085.0510342,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/extension/background.js",
+      "sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b"
+    },
+    {
+      "at": 1793824086.0555189,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/extension/direct-bridge.js"
+    },
+    {
+      "at": 1793824086.059141,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/extension/direct-bridge.js",
+      "sha256": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388"
+    },
+    {
+      "at": 1793824087.0615776,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/extension/direct-popup.js"
+    },
+    {
+      "at": 1793824087.0652184,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/extension/direct-popup.js",
+      "sha256": "2ab676fc2b34cb8686bb0b62dd5ec84cc9e2bede531b7939a50f35446955aa98"
+    },
+    {
+      "at": 1793824088.0641766,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/extension/gpu-hook.js"
+    },
+    {
+      "at": 1793824088.0681481,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/extension/gpu-hook.js",
+      "sha256": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de"
+    },
+    {
+      "at": 1793824089.1984181,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip"
+    },
+    {
+      "at": 1793824089.2022922,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/extension/mesh_scout_blender_bridge_addon.zip",
+      "sha256": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45"
+    },
+    {
+      "at": 1793824090.196929,
+      "kind": "BEFORE_REPLACE",
+      "role": "installed_app/extension/popup.html"
+    },
+    {
+      "at": 1793824090.202521,
+      "kind": "REPLACED_VERIFIED",
+      "role": "installed_app/extension/popup.html",
+      "sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822"
+    },
+    {
+      "at": 1793824090.370902,
+      "kind": "COHORT_VERIFIED",
+      "count": 18,
+      "protected_unchanged": true
+    }
+  ]
+}

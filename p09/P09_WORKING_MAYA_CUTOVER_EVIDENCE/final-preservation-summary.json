@@ -1,0 +1,28 @@
+{
+  "at": 1793826232.0452652,
+  "current_all_45_expected_states_match": true,
+  "changed_installed_roles": 18,
+  "protected_roles_unchanged": 27,
+  "opaque_file_counts": {
+    "pre_close": 579,
+    "cold_before": 579,
+    "final": 579
+  },
+  "normal_exit_changed_count": 16,
+  "normal_exit_changed_categories": {
+    "user_prefs/mainWindowStates": 1,
+    "user_prefs/scriptEditorTemp": 1,
+    "user_prefs/shelves": 2,
+    "user_prefs/hotkeys": 9,
+    "user_prefs/pluginPrefs.mel": 1,
+    "user_prefs/workspaces": 1,
+    "user_prefs/userPrefs.mel": 1
+  },
+  "cold_to_after_import_changed_count": 0,
+  "cold_to_after_import_changed_categories": {},
+  "non_mesh_scout_scripts_content_changed_count": 0,
+  "opaque_paths_or_contents_published": false,
+  "normal_application_preference_writes_not_claimed_as_byte_identical_whole_cycle": true,
+  "final_observation_phase": "after diagnostic observer detach",
+  "opaque_files_equal_through_detach": true
+}

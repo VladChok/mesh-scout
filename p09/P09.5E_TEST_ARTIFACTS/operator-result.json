@@ -1,0 +1,47 @@
+{
+  "source": "owner-pasted Script Editor output; no execution timestamp in output",
+  "P095E_PREFLIGHT": {
+    "pid": 88800,
+    "module_loaded": true,
+    "old_source_sha_matches": true,
+    "before": {
+      "pid": 88800,
+      "receiver": false,
+      "http_thread_alive": null,
+      "socket_open": null,
+      "server_port": null,
+      "timer": false,
+      "timer_callback": false,
+      "pending_receiver": false,
+      "enabled": null,
+      "busy": false,
+      "ready_queue": 0,
+      "status_flags": {
+        "stopped": true,
+        "connected": false,
+        "error": false,
+        "config": false,
+        "timer": false,
+        "port_conflict": false
+      },
+      "scene_modified": true,
+      "scene_named": false
+    },
+    "pass": false,
+    "hold_reasons": [
+      "UNSAVED_SCENE"
+    ]
+  },
+  "P095E_NOT_EXECUTED": "preflight HOLD; start() call count=0",
+  "P095E_ONE_START_RESULT": null,
+  "supplied_initializer_call_count": 0,
+  "earlier_P095D_context": {
+    "pid": 88800,
+    "scene_modified": false,
+    "scene_named": false,
+    "receiver_present": false,
+    "timer_handle_present": false,
+    "timestamp_available": false,
+    "used_as_current_preflight": false
+  }
+}

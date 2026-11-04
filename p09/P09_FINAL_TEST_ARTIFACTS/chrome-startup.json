@@ -1,0 +1,19 @@
+{
+  "version": "155.0.8059.85",
+  "loaded": {
+    "id": "phnlbpccdjaoiekeaideeabkmfjpmlmi"
+  },
+  "extension_version": "0.9.0",
+  "native": {
+    "ok": true,
+    "result": {
+      "paired": true,
+      "source": "saved"
+    }
+  },
+  "base_url": "http://127.0.0.1:56776",
+  "tab_id": 1025359600,
+  "headless": false,
+  "profile": "OWNED_QA_ONLY",
+  "fixture_sha256": "2ee27822d64549211f958b18487b241e70fc8952c1799a8aaa25e34f20b6fc46"
+}

@@ -1,0 +1,343 @@
+{
+  "source": {
+    "mesh_scout_maya.py": {
+      "path": "$QA_WORKSPACE\\work\\repo\\p09\\payload\\maya\\mesh_scout_maya.py",
+      "exists": true,
+      "sha256": "ee353f9d861c0aaa57d76f5b4e3c6043c306deb66416b26b12f736d6bef3327d",
+      "size": 20968,
+      "mtime_ns": 1793730897913071300,
+      "resolved_path": "$QA_WORKSPACE\\work\\repo\\p09\\payload\\maya\\mesh_scout_maya.py",
+      "is_symlink": false,
+      "matches_p094_pinned_bytes": true
+    },
+    "mesh_scout_receiver.py": {
+      "path": "$QA_WORKSPACE\\work\\repo\\p09\\payload\\maya\\mesh_scout_receiver.py",
+      "exists": true,
+      "sha256": "e8fd849a2558afcb1a78a06a004c18987e8813108ac0dfcb8c77b0d62c6a6821",
+      "size": 24721,
+      "mtime_ns": 1793721960375186400,
+      "resolved_path": "$QA_WORKSPACE\\work\\repo\\p09\\payload\\maya\\mesh_scout_receiver.py",
+      "is_symlink": false,
+      "matches_p094_pinned_bytes": true
+    },
+    "maya_convert.py": {
+      "path": "$QA_WORKSPACE\\work\\repo\\p09\\payload\\maya\\maya_convert.py",
+      "exists": true,
+      "sha256": "4d2a31c62081ee0b9302c7581c899aa2f15440945cc93d99f51b1d9056ce9a1a",
+      "size": 8592,
+      "mtime_ns": 1793730924571571500,
+      "resolved_path": "$QA_WORKSPACE\\work\\repo\\p09\\payload\\maya\\maya_convert.py",
+      "is_symlink": false,
+      "matches_p094_pinned_bytes": true
+    }
+  },
+  "installed": {
+    "installed_payload": {
+      "mesh_scout_maya.py": {
+        "path": "%LOCALAPPDATA%\\MeshScout\\maya\\mesh_scout_maya.py",
+        "exists": true,
+        "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "size": 13024,
+        "mtime_ns": 1793718367517566900,
+        "resolved_path": "%LOCALAPPDATA%\\MeshScout\\maya\\mesh_scout_maya.py",
+        "is_symlink": false
+      },
+      "mesh_scout_receiver.py": {
+        "path": "%LOCALAPPDATA%\\MeshScout\\maya\\mesh_scout_receiver.py",
+        "exists": true,
+        "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "size": 24560,
+        "mtime_ns": 1793718121842735100,
+        "resolved_path": "%LOCALAPPDATA%\\MeshScout\\maya\\mesh_scout_receiver.py",
+        "is_symlink": false
+      },
+      "maya_convert.py": {
+        "path": "%LOCALAPPDATA%\\MeshScout\\maya\\maya_convert.py",
+        "exists": true,
+        "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+        "size": 5114,
+        "mtime_ns": 1793717487921737100,
+        "resolved_path": "%LOCALAPPDATA%\\MeshScout\\maya\\maya_convert.py",
+        "is_symlink": false
+      }
+    },
+    "default_user_scripts": {
+      "mesh_scout_maya.py": {
+        "path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\mesh_scout_maya.py",
+        "exists": true,
+        "sha256": "c0bdcd2c031087d86d3279d5e8e51de65ba19aba90478a27112b72a4867b0280",
+        "size": 13024,
+        "mtime_ns": 1793718367517566900,
+        "resolved_path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\mesh_scout_maya.py",
+        "is_symlink": false
+      },
+      "mesh_scout_receiver.py": {
+        "path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\mesh_scout_receiver.py",
+        "exists": true,
+        "sha256": "7aa1278e5ea58ad3e16ecf10ee49244616791d5ec1805039674940f86f54dfaf",
+        "size": 24560,
+        "mtime_ns": 1793718121842735100,
+        "resolved_path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\mesh_scout_receiver.py",
+        "is_symlink": false
+      },
+      "maya_convert.py": {
+        "path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\maya_convert.py",
+        "exists": true,
+        "sha256": "cc729dc6940d4c7b03ef52896afc951e6b092a87f8326a7aaedb7adf1ff6c9f7",
+        "size": 5114,
+        "mtime_ns": 1793717488002749800,
+        "resolved_path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\maya_convert.py",
+        "is_symlink": false
+      }
+    },
+    "unversioned_scripts": {
+      "mesh_scout_maya.py": {
+        "path": "%USERPROFILE%\\Documents\\maya\\scripts\\mesh_scout_maya.py",
+        "exists": false
+      },
+      "mesh_scout_receiver.py": {
+        "path": "%USERPROFILE%\\Documents\\maya\\scripts\\mesh_scout_receiver.py",
+        "exists": false
+      },
+      "maya_convert.py": {
+        "path": "%USERPROFILE%\\Documents\\maya\\scripts\\maya_convert.py",
+        "exists": false
+      }
+    }
+  },
+  "startup": {
+    "default_user_scripts": {
+      "path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\userSetup.py",
+      "exists": true,
+      "sha256": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500",
+      "size": 312,
+      "mtime_ns": 1793717488003749300,
+      "resolved_path": "%USERPROFILE%\\Documents\\maya\\2026\\scripts\\userSetup.py",
+      "is_symlink": false,
+      "p09_begin_marker_count": 1,
+      "p09_end_marker_count": 1,
+      "syntax_parse_ok": true,
+      "meshscout_deferred_start_literal_present": true,
+      "sys_path_mutation_call_count": 1,
+      "static_sys_path_targets": [
+        {
+          "matches_known_roots": [],
+          "target": "$CUSTOM_STARTUP_PATH_1",
+          "insert_index": 0,
+          "static_only": true
+        }
+      ]
+    },
+    "unversioned_scripts": {
+      "path": "%USERPROFILE%\\Documents\\maya\\scripts\\userSetup.py",
+      "exists": false
+    }
+  },
+  "configs": [
+    {
+      "path": "%LOCALAPPDATA%\\MeshScout\\config\\pair.json",
+      "exists": true,
+      "sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168",
+      "size": 128,
+      "mtime_ns": 1793717487936735500,
+      "resolved_path": "%LOCALAPPDATA%\\MeshScout\\config\\pair.json",
+      "is_symlink": false
+    },
+    {
+      "path": "%APPDATA%\\Blender Foundation\\Blender\\5.2\\config\\mesh-scout-pair.json",
+      "exists": true,
+      "sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168",
+      "size": 128,
+      "mtime_ns": 1793356616682135600,
+      "resolved_path": "%APPDATA%\\Blender Foundation\\Blender\\5.2\\config\\mesh-scout-pair.json",
+      "is_symlink": false
+    },
+    {
+      "path": "%APPDATA%\\Blender Foundation\\Blender\\5.2\\config\\mesh-scout-autostart.json",
+      "exists": true,
+      "sha256": "aa014142a0168313a765dd1211c4c605eb3f15107ab0e1a27ec472170a5fbeca",
+      "size": 22,
+      "mtime_ns": 1793717487936735500,
+      "resolved_path": "%APPDATA%\\Blender Foundation\\Blender\\5.2\\config\\mesh-scout-autostart.json",
+      "is_symlink": false
+    },
+    {
+      "path": "%LOCALAPPDATA%\\MeshScout\\config\\native-host.json",
+      "exists": true,
+      "sha256": "055b99555abd53d8c68d5507e20d1bca895ac70f464d82c1f9f108e6a9709945",
+      "size": 289,
+      "mtime_ns": 1793717487937734900,
+      "resolved_path": "%LOCALAPPDATA%\\MeshScout\\config\\native-host.json",
+      "is_symlink": false
+    }
+  ],
+  "environment_files": [
+    {
+      "path": "%USERPROFILE%\\Documents\\maya\\2026\\Maya.env",
+      "exists": true,
+      "sha256": "90b006554040f5b6877f12dfb583b31021491c0ef49ccde013fb390281314379",
+      "size": 91,
+      "mtime_ns": 1786017700438650400,
+      "resolved_path": "%USERPROFILE%\\Documents\\maya\\2026\\Maya.env",
+      "is_symlink": false,
+      "relevant_variable_names_only": []
+    },
+    {
+      "path": "%USERPROFILE%\\Documents\\maya\\Maya.env",
+      "exists": false
+    }
+  ],
+  "pair_consistency": {
+    "both_parse": true,
+    "origin_equal": true,
+    "credential_equal": true,
+    "origin_format_valid": true,
+    "credential_format_valid": true
+  },
+  "native_manifest": {
+    "name": "com.meshscout.bridge",
+    "type": "stdio",
+    "path": "%LOCALAPPDATA%\\MeshScout\\bin\\meshscout-native-host.exe",
+    "allowed_origins": [
+      "chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi/"
+    ],
+    "host_binary": {
+      "path": "%LOCALAPPDATA%\\MeshScout\\bin\\meshscout-native-host.exe",
+      "exists": true,
+      "sha256": "43e220202c6f804ff0ac143f0be2f2f8653003f6f3d32cffc5fa0da4643d6b1b",
+      "size": 2295808,
+      "mtime_ns": 1793717487935734900,
+      "resolved_path": "%LOCALAPPDATA%\\MeshScout\\bin\\meshscout-native-host.exe",
+      "is_symlink": false
+    }
+  },
+  "extension": {
+    "manifest": {
+      "path": "%LOCALAPPDATA%\\MeshScout\\extension\\manifest.json",
+      "exists": true,
+      "sha256": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+      "size": 1057,
+      "mtime_ns": 1793717487910223700,
+      "resolved_path": "%LOCALAPPDATA%\\MeshScout\\extension\\manifest.json",
+      "is_symlink": false
+    },
+    "direct_bridge": {
+      "path": "%LOCALAPPDATA%\\MeshScout\\extension\\direct-bridge.js",
+      "exists": true,
+      "sha256": "021a693e69bd8dd941814121482d8eb8d2c7028c19ebd945df0031e04fce9acc",
+      "size": 14578,
+      "mtime_ns": 1793717487907690700,
+      "resolved_path": "%LOCALAPPDATA%\\MeshScout\\extension\\direct-bridge.js",
+      "is_symlink": false
+    },
+    "version": "0.9.0",
+    "manifest_version": 3,
+    "id_from_public_key": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+    "direct_bridge_matches_candidate": false
+  },
+  "chrome_profile_configuration": [
+    {
+      "profile_index_redacted": 0,
+      "preference_file": "Secure Preferences",
+      "id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+      "path": "%LOCALAPPDATA%\\MeshScout\\extension",
+      "state": null,
+      "location": 4,
+      "manifest_version": null,
+      "note": "On-disk configuration only; not proof of active extension code in Chrome memory"
+    }
+  ],
+  "existing_backup_metadata": [
+    {
+      "path": "$QA_WORKSPACE\\work\\backups\\p09-before-hotfix\\mesh_scout_maya.py",
+      "exists": true,
+      "sha256": "d77031de6ae0576b8c0613719ab74fe3e88462c211efeea347bb113ff1c0cec5",
+      "size": 11071,
+      "mtime_ns": 1793717488001751300,
+      "resolved_path": "$QA_WORKSPACE\\work\\backups\\p09-before-hotfix\\mesh_scout_maya.py",
+      "is_symlink": false,
+      "matches_current_roles": []
+    },
+    {
+      "path": "$QA_WORKSPACE\\work\\backups\\maya2026-scripts\\userSetup.py",
+      "exists": true,
+      "sha256": "77b3b0175db447532f03ca8bed3203d5dd4a5b891012c3ab1a9fa8ac922f8f04",
+      "size": 142,
+      "mtime_ns": 1786239958106289200,
+      "resolved_path": "$QA_WORKSPACE\\work\\backups\\maya2026-scripts\\userSetup.py",
+      "is_symlink": false,
+      "matches_current_roles": []
+    }
+  ],
+  "installed_receiver_static_audit": {
+    "installed_payload": {
+      "dispatch_calls_expire_before_routing": true,
+      "health_route_is_POST": true,
+      "note": "Static audit; does not establish what bytecode the running Maya loaded",
+      "options_handler_calls_only_response_and_header_reads": true
+    },
+    "default_user_scripts": {
+      "dispatch_calls_expire_before_routing": true,
+      "health_route_is_POST": true,
+      "note": "Static audit; does not establish what bytecode the running Maya loaded",
+      "options_handler_calls_only_response_and_header_reads": true
+    }
+  },
+  "custom_startup_shadow_checks": [
+    {
+      "path_label": "$CUSTOM_STARTUP_PATH_1",
+      "directory_exists": false,
+      "modules": {
+        "mesh_scout_maya.py": [
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\mesh_scout_maya.py",
+            "exists": false
+          },
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\mesh_scout_maya.pyc",
+            "exists": false
+          },
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\mesh_scout_maya\\__init__.py",
+            "exists": false
+          }
+        ],
+        "mesh_scout_receiver.py": [
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\mesh_scout_receiver.py",
+            "exists": false
+          },
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\mesh_scout_receiver.pyc",
+            "exists": false
+          },
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\mesh_scout_receiver\\__init__.py",
+            "exists": false
+          }
+        ],
+        "maya_convert.py": [
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\maya_convert.py",
+            "exists": false
+          },
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\maya_convert.pyc",
+            "exists": false
+          },
+          {
+            "path": "$CUSTOM_STARTUP_PATH_1\\maya_convert\\__init__.py",
+            "exists": false
+          }
+        ]
+      },
+      "scope": "Static userSetup path only, not a complete live sys.path inventory"
+    }
+  ],
+  "runtime_module_file": "HOLD_NOT_INSPECTED",
+  "runtime_user_script_dir": "HOLD_NOT_INSPECTED",
+  "runtime_sys_path": "HOLD_NOT_INSPECTED",
+  "scene_modified": "HOLD_NOT_INSPECTED",
+  "timer_dispatch": "HOLD_NOT_INSPECTED",
+  "active_jobs": "HOLD_NOT_INSPECTED"
+}

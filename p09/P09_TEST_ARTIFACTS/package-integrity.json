@@ -1,0 +1,39 @@
+{
+  "archives": {
+    "MeshScout-P09-Blender-Addon.zip": {
+      "sha256": "bc9ba8f1d51f19080b12d9e496ddde090649df6abf6793daab42e24dc3e10d6d",
+      "crc_error": null,
+      "files": 6,
+      "unsafe_entries": []
+    },
+    "MeshScout-P09-Chrome.zip": {
+      "sha256": "35245f81576a81fe4ac9218ceddeba07f71814e580371addf8a0f6d240fbf6db",
+      "crc_error": null,
+      "files": 28,
+      "unsafe_entries": []
+    },
+    "MeshScout-P09-Maya-Bridge.zip": {
+      "sha256": "5756108c81d570c1d9faf8125cbf6b6447d4d6dcab83b107f50483b8d702b4b6",
+      "crc_error": null,
+      "files": 3,
+      "unsafe_entries": []
+    },
+    "MeshScout-P09-Source.zip": {
+      "sha256": "06249c084174f44f5d16f14bcb240b9abd7f738152a36e669bf17deda451406f",
+      "crc_error": null,
+      "files": 55,
+      "unsafe_entries": []
+    }
+  },
+  "embedded_payload": {
+    "offset": 1524800,
+    "crc_error": null,
+    "checked_source_files": 31,
+    "differences": [],
+    "sha256": "cdb7f13db4529e91d1fe59c021bace0330168b2bfee22ba2320a0a2b79f895e6"
+  },
+  "source_archive_expected_sha256": "06249c084174f44f5d16f14bcb240b9abd7f738152a36e669bf17deda451406f",
+  "exe_sha256": "6a6a3f02b72389c1f0caed1b69be3a1ec1935502c3920e039142f5d74294f3b2",
+  "exe_mz": true,
+  "source_files": 55
+}

@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "conclusion": "success",
+  "run_id": 41838711328,
+  "job_id": 126604299462,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/41838711328",
+  "head_sha": "81cc81c9cfd4f143a8efdc920e04548c02b233f7",
+  "runtime_dcc_sha": "94bfd3ec5779fb62ad31603aeff7cfbaeeff30b1",
+  "python": {
+    "passed": 49,
+    "failed": 0
+  },
+  "node": {
+    "passed": 14,
+    "failed": 0
+  },
+  "javascript_syntax": "PASS",
+  "go_native": "PASS",
+  "go_setup": "PASS",
+  "candidate_build": {
+    "status": "PASS",
+    "executed": false,
+    "size_bytes": 5522944,
+    "sha256": "af0d9c5f6de24c7f55334fa2cc9d654368d2cd1c3b7970f9e9a21c44922e3996"
+  },
+  "prior_attempts": [
+    {
+      "run_id": 41837479526,
+      "conclusion": "failure",
+      "reason": "new test compared canonical path with Windows 8.3 path; fixed with samefile"
+    },
+    {
+      "run_id": 41837863087,
+      "conclusion": "failure",
+      "reason": "new setup test step preceded build of go:embed payload; moved after build"
+    }
+  ]
+}

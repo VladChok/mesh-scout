@@ -1,0 +1,39 @@
+{
+  "case": "gltf",
+  "job_id": "6b862a42-03e2-49d7-854c-e556663a874e",
+  "time": 1793814537.0586047,
+  "pid": 34592,
+  "receipt_status": "done",
+  "clean_status": null,
+  "old_scene_preserved": true,
+  "old_uuid_count": 89,
+  "new_node_count": 9,
+  "scene_named": false,
+  "actual_http_and_disk_receipt_equal": true,
+  "source_sha256": "a2a7d41786908d7be2db47783eb90192dcfd09397d5075e1b1f7e7eea9a03614",
+  "gpu_source_images": [],
+  "linked_images": 1,
+  "meshes": [
+    {
+      "name": "|MS_6b862a4203e249d7854ce556663a874e:Mesh_0|MS_6b862a4203e249d7854ce556663a874e:Mesh_0Shape",
+      "vertices": 3,
+      "triangles": 1,
+      "faces": 1,
+      "connected_components": 1,
+      "boundary_edges": 3,
+      "nonmanifold_edges": 0,
+      "uv_shells": 1
+    }
+  ],
+  "graphs": [
+    {
+      "shader": "MS_6b862a4203e249d7854ce556663a874e:MSMATP09000019B1F3663BA6",
+      "file": "MeshScout_baseColor_file1",
+      "png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+      "color_space": "sRGB"
+    }
+  ],
+  "result": "PASS",
+  "mode": "legacy-direct",
+  "raw_gpu_corner_check": null
+}

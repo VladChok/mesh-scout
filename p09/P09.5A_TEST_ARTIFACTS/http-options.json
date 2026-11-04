@@ -1,0 +1,11 @@
+{
+  "method": "OPTIONS",
+  "endpoint": "http://127.0.0.1:17556/v1/health",
+  "status": 204,
+  "allowed_methods": "GET, POST, PUT",
+  "origin_matches": true,
+  "authenticated_health_queried": false,
+  "job_queue_queried": false,
+  "scope": "CORS/HTTP responsiveness only; not timer, authorization or idle proof",
+  "timestamp": "2026-11-03T19:16:33.274241+00:00"
+}

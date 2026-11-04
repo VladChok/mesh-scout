@@ -1,0 +1,21 @@
+{
+  "time": 1793812794.2188432,
+  "pid": 34592,
+  "checks": [
+    {
+      "case": "authorized",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "case": "bad-token",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "case": "website-origin",
+      "status": 403,
+      "expected": 403
+    }
+  ]
+}

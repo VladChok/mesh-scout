@@ -1,0 +1,23 @@
+{
+  "receipt_done": true,
+  "same_job": true,
+  "source_original_sha256": "1fdfb2d6a8110cdb892947bda1a769b1944598d143939ee6073403e93de61039",
+  "source_original_unchanged": true,
+  "one_mesh_three_vertices_one_triangle": true,
+  "uv_set_and_coordinates": true,
+  "one_phong_material": true,
+  "albedo_graph_connected": true,
+  "image_sha_matches": true,
+  "albedo_sRGB": true,
+  "scene_still_unsaved": true,
+  "receiver_timer_thread_present": true,
+  "ticks_available": false,
+  "full_nonmesh_baseline_available": false,
+  "browser_UI_status_captured": false,
+  "user_confirmed_triangle_visible": true,
+  "agent_GUI_actions": 0,
+  "agent_model_uploads": 0,
+  "maya_fidelity": "PARTIAL",
+  "single_manual_transfer": "PASS",
+  "overall_release": "HOLD"
+}
