@@ -1,0 +1,9 @@
+Future single manual start diagnostic — NOT AUTHORIZED / NOT EXECUTED
+
+1. Obtain explicit owner approval for exactly one manual call to the already-loaded Bridge start method in the current Maya. It changes process state: may create a TCP17556 listener, HTTP thread, MTimerMessage callback and failure-status window. It does not replace source files or authorize a model send.
+2. Immediately before that future action, correlate the current PID with a fresh passive OS observation and recheck scene modified/named state and owner protection of any changes. Do not close/restart Maya.
+3. Check that the module is still loaded from an expected root, no live receiver/timer or unknown listener is already owned, and no busy/active/pending import or converter work exists. Unknown or conflicting state means HOLD; no forced cleanup or takeover.
+4. Owner runs the already-loaded start method exactly once. Do not import/reload Bridge or execute userSetup, use installer, alter pairing, or update installed files. Codex performs no GUI action or remote injection.
+5. Capture one sanitized outcome: same PID, receiver/thread/socket/listener owner, timer handle, safe stored error flags/category and scene metadata. Do not print credentials, raw status or private paths. Timer handle alone is not proof of idle dispatch.
+6. On failure, keep the outcome, stop and report it. No automatic retry, stop/reload, rollback, restart or model send. On success the Bridge remains enabled pending the owner's separate decision; do not stop it automatically.
+7. A successful later manual start establishes current initializer success, not that the previous deferred hook never ran. A later failure establishes that attempt's error, not the entire historical startup sequence. Deployment/update/release gates remain separate.

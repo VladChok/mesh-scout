@@ -1,0 +1,9 @@
+{
+  "source_comment": "https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6614819047",
+  "sha256": "833dc0868dee26c47ea4d84b5ffa7d59692a69df93ba52b1c19dfb7915d65e86",
+  "syntax_and_static_scope_check": "PASS",
+  "operator_executed": true,
+  "executed_in_maya_by_codex": false,
+  "window_and_control_calls_are_exists_or_query_only": true,
+  "raw_status_or_panel_text_printed": false
+}

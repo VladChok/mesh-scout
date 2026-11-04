@@ -1,0 +1,19 @@
+{
+  "take": 0,
+  "os_pid_port_observation_count": 1,
+  "broad_preflight_repeated": false,
+  "http_requests": 0,
+  "gui_actions": 0,
+  "bridge_import_start_stop_reload_show_panel_calls": 0,
+  "agent_maya_launch_close_restart": 0,
+  "installed_file_writes": 0,
+  "backups_or_staging_created": 0,
+  "model_sends": 0,
+  "local_dcc_tests_or_builds": 0,
+  "installed_hash_inventory_repeated": false,
+  "scene_mutation_commands": 0,
+  "scene_preservation": "NOT_PROVEN_ONLY_METADATA_QUERIED",
+  "future_start_plan_prepared": true,
+  "future_start_executed": false,
+  "audited_head": "75ee3a8758b7275724cf870ff603bb6b8757c7bb"
+}
