@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d",
+      "bytes": 29
+    },
+    {
+      "path": "control.py",
+      "sha256": "61b83d4c4fddd8167d820c06c0fc171bab3dee7882bfa0743f21ea8c06916c1b",
+      "bytes": 1169
+    },
+    {
+      "path": "files-fresh.json",
+      "sha256": "febcf0b715c457d19fb818de35a9cca007da688069b8cb3b7a36f5414223492b",
+      "bytes": 7117
+    },
+    {
+      "path": "gui-observations.json",
+      "sha256": "3b8538c92b29a1872c1f6fe8f40b49b26404689a278cb0ff84a8706d35f5b623",
+      "bytes": 909
+    },
+    {
+      "path": "main_controller_template.py",
+      "sha256": "1606c95be59a8286f88a9508318bccf71b4108c62e25a750e456fe9ff2de5a4c",
+      "bytes": 11002
+    },
+    {
+      "path": "os-before.json",
+      "sha256": "5af2d5319b25278783096594172e417921fa8086bb9c7eca0c91fa9d7feacb06",
+      "bytes": 493
+    },
+    {
+      "path": "README.md",
+      "sha256": "b582953859bfcb9dec5e0010fb491600fc4ce7e1c2ea8e5c605b9dad2cc35107",
+      "bytes": 2200
+    },
+    {
+      "path": "scope.json",
+      "sha256": "0030415360bae5f02e48d8277f96ed31f80bb334d141e24246e3a7c0b54ddd41",
+      "bytes": 929
+    },
+    {
+      "path": "serve_cube.py",
+      "sha256": "9156f0fbd31180d2622aa3d60002196a92c7848328e98bad1208a2a73f8958b6",
+      "bytes": 1329
+    },
+    {
+      "path": "server-availability.json",
+      "sha256": "4e6335d3afa1c0ed29e35055f7a7252ebe052208cb6c8f73b2a4c00419119c9f",
+      "bytes": 194
+    },
+    {
+      "path": "server.json",
+      "sha256": "4640be09617e2711e08eb19fc9e767abb2f0b34665ea883729dac8d0f07d5843",
+      "bytes": 211
+    },
+    {
+      "path": "transaction.py",
+      "sha256": "a6af0de49d1dc1ebf3d1d1eaba1d4b72fe503dffd68096df7e7dfa003bd708df",
+      "bytes": 10586
+    }
+  ]
+}

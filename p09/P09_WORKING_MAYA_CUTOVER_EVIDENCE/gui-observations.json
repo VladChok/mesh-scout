@@ -1,0 +1,19 @@
+{
+  "maya_target_pid": 74268,
+  "window_selected_from_actual_returned_window": true,
+  "accessibility_read_succeeded": true,
+  "existing_visible_code": "previous owner-approved read-only inspector",
+  "execute_all_click_attempts": 1,
+  "input_result": "coordinate input geometry is unavailable",
+  "runtime_json_fresh_after_attempt": false,
+  "old_runtime_snapshot_time": 1793818874.9300165,
+  "fresh_scene_state": "UNVERIFIED",
+  "blind_input_retries": 0,
+  "browser_broad_inventory": "AUTO_REVIEW_REJECTED: unrelated private windows/tabs risk",
+  "narrow_extension_details_url": "BROWSER_URL_POLICY_REJECTED: chrome protocol not allowed; only http/https",
+  "browser_policy_bypass": false,
+  "other_browser_tabs_automated": false,
+  "private_window_titles_or_history_exported": false,
+  "manual_guard_and_extension_path_confirmation_requested": true,
+  "manual_results_received": false
+}
