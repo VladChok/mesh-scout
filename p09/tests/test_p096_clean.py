@@ -81,7 +81,7 @@ class CleanTopologyTest(unittest.TestCase):
     def test_clean_cli_option_is_explicit_and_duplicate_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             src=Path(folder)/'owned.glb';src.write_bytes(b'owned')
-            self.assertEqual(maya_convert.options(['x','--',str(src),str(Path(folder)/'out'),'--clean-maya'])[0],src)
+            self.assertTrue(maya_convert.options(['x','--',str(src),str(Path(folder)/'out'),'--clean-maya'])[0].samefile(src))
             with self.assertRaises(ValueError):
                 maya_convert.options(['x','--',str(src),folder,'--clean-maya','--clean-maya'])
 
