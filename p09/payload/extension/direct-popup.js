@@ -16,6 +16,7 @@ function meshScoutStatusText(value){
   function updateTarget(){
     $('direct-send').textContent='⬢ Отправить в '+labels[target];
     $('direct-status').textContent='Получатель: '+labels[target]+' · порт '+(target==='maya'?'17556':'17553');
+    $('clean-options').hidden=target!=='maya';
   }
   $('send-target').addEventListener('change',async()=>{
     target=$('send-target').value;
