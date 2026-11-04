@@ -1,0 +1,30 @@
+{
+  "owner_pid": 88800,
+  "first_qa_pid": 97444,
+  "second_qa_pid": 78448,
+  "non_qa_extra_pid": 113156,
+  "screenshots": {
+    "maya": "UNAVAILABLE: FrameArrived/channel timeout",
+    "chrome": "NOT_TAKEN"
+  },
+  "uia_input_error": "coordinate input geometry is unavailable",
+  "owner_editor_set_value": "timeout, malformed input; no execute key sent by agent",
+  "manual_bootstrap_attempts": [
+    {
+      "result": "SyntaxError before execution: mport"
+    },
+    {
+      "result": "profile assertion before changes"
+    },
+    {
+      "identify_pid": 113156,
+      "profile_roots_match": false
+    }
+  ],
+  "first_cli_start": "No completion evidence; exact cause UNKNOWN",
+  "second_cli_start": "PASS using instrumented -command/run_path; source Bridge start once",
+  "cold_restart": "HOLD: quit closed window/listener, process remained alive",
+  "gpu_capture": "NOT_RUN",
+  "chrome_send_count": 0,
+  "prohibition": "no force-kill, no further live app attempt after shutdown blocker"
+}

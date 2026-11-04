@@ -1,0 +1,147 @@
+{
+  "source_commit": "c6138fa717d7b41477c2b5ea8db34b85bbdeca31",
+  "files": [
+    {
+      "path": "p09/payload/maya/maya_convert.py",
+      "worktree_sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "git_content_sha256": "812a218812a2bb282a13ce161488b60f9664f8c303f14cd2847d43222c2ffcef"
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_blender.py",
+      "worktree_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "git_content_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099"
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_maya.py",
+      "worktree_sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+      "git_content_sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef"
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_topology.py",
+      "worktree_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "git_content_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59"
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_maya.py",
+      "worktree_sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+      "git_content_sha256": "4f7ee111995010e2be608482d22ec33c78a34e95723cbf50d50df5e6ff15a5a5"
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_receiver.py",
+      "worktree_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "git_content_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1"
+    },
+    {
+      "path": "p09/payload/extension/background.js",
+      "worktree_sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b"
+    },
+    {
+      "path": "p09/payload/extension/blender-guide.html",
+      "worktree_sha256": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d"
+    },
+    {
+      "path": "p09/payload/extension/blob-bridge.js",
+      "worktree_sha256": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02"
+    },
+    {
+      "path": "p09/payload/extension/blob-hook.js",
+      "worktree_sha256": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85"
+    },
+    {
+      "path": "p09/payload/extension/collector.html",
+      "worktree_sha256": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb"
+    },
+    {
+      "path": "p09/payload/extension/collector.js",
+      "worktree_sha256": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f"
+    },
+    {
+      "path": "p09/payload/extension/detector.js",
+      "worktree_sha256": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35"
+    },
+    {
+      "path": "p09/payload/extension/direct-bridge.js",
+      "worktree_sha256": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388"
+    },
+    {
+      "path": "p09/payload/extension/direct-page-bridge.js",
+      "worktree_sha256": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634"
+    },
+    {
+      "path": "p09/payload/extension/direct-popup.js",
+      "worktree_sha256": "2ab676fc2b34cb8686bb0b62dd5ec84cc9e2bede531b7939a50f35446955aa98"
+    },
+    {
+      "path": "p09/payload/extension/gpu-bridge.js",
+      "worktree_sha256": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2"
+    },
+    {
+      "path": "p09/payload/extension/gpu-glb.js",
+      "worktree_sha256": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4"
+    },
+    {
+      "path": "p09/payload/extension/gpu-hook.js",
+      "worktree_sha256": "bd7dce58f7dc2bd09696acaf17ae6579ec5e766b3000a3ff63f62a9db4ee8cbf"
+    },
+    {
+      "path": "p09/payload/extension/LICENSE",
+      "worktree_sha256": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c"
+    },
+    {
+      "path": "p09/payload/extension/manifest.json",
+      "worktree_sha256": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687"
+    },
+    {
+      "path": "p09/payload/extension/mesh_scout_blender_bridge_addon.zip",
+      "worktree_sha256": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45"
+    },
+    {
+      "path": "p09/payload/extension/package-core.js",
+      "worktree_sha256": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029"
+    },
+    {
+      "path": "p09/payload/extension/popup.css",
+      "worktree_sha256": "a842b458d35d394ecd558e1308911a34b4901fd0917b1c53eeba8ca563f5d532"
+    },
+    {
+      "path": "p09/payload/extension/popup.html",
+      "worktree_sha256": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822"
+    },
+    {
+      "path": "p09/payload/extension/popup.js",
+      "worktree_sha256": "daebc567594a168d6a01d69ab44767d2104c5b6abb083c4ffd5d567aa72e0ba7"
+    },
+    {
+      "path": "p09/payload/extension/ripper-bridge.js",
+      "worktree_sha256": "e94b5398f4e1c6bbbe4c206b0fcc3440b3ae23003ed3ba006bd13cff5e376ea3"
+    },
+    {
+      "path": "p09/payload/extension/sha256.js",
+      "worktree_sha256": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17"
+    },
+    {
+      "path": "p09/payload/extension/source-policy.js",
+      "worktree_sha256": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5"
+    },
+    {
+      "path": "p09/payload/extension/vendor/webglripper/INTEGRATION.md",
+      "worktree_sha256": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c"
+    },
+    {
+      "path": "p09/payload/extension/vendor/webglripper/LICENSE",
+      "worktree_sha256": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c"
+    },
+    {
+      "path": "p09/payload/extension/vendor/webglripper/viewer.js",
+      "worktree_sha256": "32133d98118c851b9296f6870df284e577844a138242f83257f023d28ec37568"
+    },
+    {
+      "path": "p09/payload/extension/vendor/webglripper/webglripper.js",
+      "worktree_sha256": "42f79a569d55175119c296813be159c7f672e54eeafca09d1e41c359df381cab"
+    },
+    {
+      "path": "p09/payload/extension/zip-store.js",
+      "worktree_sha256": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2"
+    }
+  ]
+}

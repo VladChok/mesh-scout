@@ -1,0 +1,254 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "82afcfe265653bd3bb13f9a72443291fabd62134056b17ff6fdcce5b1d8d032d",
+      "size": 22
+    },
+    {
+      "path": "backup-manifest-redacted.json",
+      "sha256": "153d3a3097e4c0c8089f0a3cc7ef426196b3d3fa158b9f5269e5f3adf6583620",
+      "size": 8761
+    },
+    {
+      "path": "blender-clean.json",
+      "sha256": "b108dc23eed2c9375c569729ab494af834ecdf0fca342d966422a136db8b0916",
+      "size": 2569656
+    },
+    {
+      "path": "candidate-verification.json",
+      "sha256": "c0080102d28144ae279896c842400422605e680a5007e921ee930e3f98ebae6b",
+      "size": 6535
+    },
+    {
+      "path": "chrome-startup.json",
+      "sha256": "8727498eff4e6fea1a6e4e7828684dc0260a873944cf9d7b44dca0710ee6dead",
+      "size": 454
+    },
+    {
+      "path": "ci-source-observation.json",
+      "sha256": "e0a8f8b98529646d154c84b2ebf03fc1d08ea44ab0c2d3549a88d2a575fdea5d",
+      "size": 465
+    },
+    {
+      "path": "gui-observations.json",
+      "sha256": "2637f4609e1d2e05853eab1fb5136d72badbc8da41f82c613ab491dc495dc853",
+      "size": 1020
+    },
+    {
+      "path": "harness/backup_rehearsal.py.txt",
+      "sha256": "371ad45a19f8041ff4d808b3ad59ab3f61131145a9bdf904ec80317d449fa17f",
+      "size": 3359
+    },
+    {
+      "path": "harness/browser_qa.py.txt",
+      "sha256": "34dde819cfccba0d15cf617eeff5b74b3b21b751034d7054b621d8826c2475e7",
+      "size": 5648
+    },
+    {
+      "path": "harness/create_site.js.txt",
+      "sha256": "d0d7568f2e08ed72bd4ffa1b842ded9eb42426ba02ac56aedeef0b90efde9761",
+      "size": 3536
+    },
+    {
+      "path": "harness/deploy_qa.py.txt",
+      "sha256": "f57c33e2a5507e68177e3a27a1c9da30f4d9c4180bed8b10bd8a1ff0740e1053",
+      "size": 2804
+    },
+    {
+      "path": "harness/inspect_current_scene.py.txt",
+      "sha256": "877c0681034f08a736a160914bc323e52e2e4d19d80a57e905ea232e440ebe9d",
+      "size": 1595
+    },
+    {
+      "path": "harness/live_health.py.txt",
+      "sha256": "add3714086d36495c39ea395981bd3805a53dcbee3a189b411a11c6775e6078b",
+      "size": 1056
+    },
+    {
+      "path": "harness/qa_startup.py.txt",
+      "sha256": "0ca95f0ace630163a06ce670239885f709cd1c3ea6879f9b86a656978450645d",
+      "size": 5250
+    },
+    {
+      "path": "harness/relaunch_qa.py.txt",
+      "sha256": "d2169d0e34768792387483c05ebeb3a1c3b3a7f057631de1ebe990f6e1df100c",
+      "size": 1225
+    },
+    {
+      "path": "installed-preservation-final.json",
+      "sha256": "2163399ad7a9dfbc8f0bc3c4c8eb9a8d8dd03c9cb80a3091b98eeb8d827d7d87",
+      "size": 167
+    },
+    {
+      "path": "last-heartbeat.json",
+      "sha256": "7e3b3f46a9f8f8563dfce4d0e25594382f2f9ca48e79e7bd715b99852ecde159",
+      "size": 669
+    },
+    {
+      "path": "live-health.json",
+      "sha256": "d0640a59e09d159435e4aaf27cac79c14cc8f3135e6f3967068c493cbe1fddb4",
+      "size": 358
+    },
+    {
+      "path": "live-startup.json",
+      "sha256": "94ab5a48eab77b05686c730d3e56a6ba97b67cf467814f01753038d00bef7121",
+      "size": 1313
+    },
+    {
+      "path": "logs/blender-repos-fresh.log",
+      "sha256": "7e106cb42ecdb4b305aa38601ac8b833ced8ad66e69ee5ce724fffde8a670311",
+      "size": 165
+    },
+    {
+      "path": "logs/candidate-build.log",
+      "sha256": "6db318d8e2b82babfed232b1ac1c73d83e42db505d7df95f6a770bed30353e07",
+      "size": 120
+    },
+    {
+      "path": "logs/clean-blender.log",
+      "sha256": "3683a11e5665801faf0691e875dbee2cd1960c8e48438644493b50b5ce8d5509",
+      "size": 10375
+    },
+    {
+      "path": "logs/clean-maya-final.log",
+      "sha256": "654d3682e2a4e10ea7c175b136fe51bdaca36d1406ccaeabd13235bd41467d9e",
+      "size": 1304
+    },
+    {
+      "path": "logs/legacy-node-fixed.log",
+      "sha256": "82a30334b809953f540aebead30cc5b45876b823dfc7083145cb786a3d3853ec",
+      "size": 2755
+    },
+    {
+      "path": "logs/legacy-node.log",
+      "sha256": "0812be1b6d4166bb139295b36100df62d89d16dc30b0d5dec14ec00b49b85d63",
+      "size": 3538
+    },
+    {
+      "path": "logs/legacy-python-fixed.log",
+      "sha256": "6b4799d4f9fa5fdda32914b32e8208bdac31515b8bdf66d4d4b7e6762a60670a",
+      "size": 2278
+    },
+    {
+      "path": "logs/legacy-python.log",
+      "sha256": "91a84d66ce2965564193c7dced8001e2c2fb4c96a5056ebd37a53621be73d777",
+      "size": 3571
+    },
+    {
+      "path": "logs/native-tests.log",
+      "sha256": "e055f1716e8f6566ad607fca218b68790b1fcff3eb247575ff3611890c35cbaa",
+      "size": 284
+    },
+    {
+      "path": "logs/p09-node-final.log",
+      "sha256": "b230c68206c6f520fc88bb6944787a526b078bec2dfcceee3e81240289c20471",
+      "size": 2047
+    },
+    {
+      "path": "logs/p09-python-profile.log",
+      "sha256": "6e6e9e723d3c809972bd0f28480ad07d167aa28d0b416f85f3c3e1ed6e13257a",
+      "size": 8683
+    },
+    {
+      "path": "logs/p094-blender.log",
+      "sha256": "96e21d45ee0ccd50f21acf1cd49d1397fcbf4a30cc1ccb0054e3330c8d4f51a9",
+      "size": 3638
+    },
+    {
+      "path": "logs/p094-maya-final.log",
+      "sha256": "8dafac0ac717a36a3d6b898d7b0ec8bd273a9490bae14a1794d176068936eecf",
+      "size": 1060
+    },
+    {
+      "path": "logs/rollback-maya-final.log",
+      "sha256": "a2de81cbd9ae86ff613edabe8ad991018ac9d7f3343775d63258809bafc0d486",
+      "size": 3669
+    },
+    {
+      "path": "logs/setup-full-real-final.log",
+      "sha256": "6731faa96a73b09141d5f64da30761d002f977c92bbbadaa498bc64a645d6264",
+      "size": 3020
+    },
+    {
+      "path": "logs/setup-interrupted-before.log",
+      "sha256": "a5b48bf0667acb92837f489e42d9a8fc0c98598a2944092f0f70cebfcc89a92a",
+      "size": 273
+    },
+    {
+      "path": "logs/setup-real-engine-background.log",
+      "sha256": "cf9d062fa0f0d0cfc04fcfe8ab830522bd4569ee20f23d4edc29b019e6f687cf",
+      "size": 1945
+    },
+    {
+      "path": "logs/setup-real-engine-diagnostic.log",
+      "sha256": "2833d9daf3a2ba37cbc183b18876cb674ed293c8d1ed1045853f87a013205aec",
+      "size": 1882
+    },
+    {
+      "path": "logs/setup-real-engine-repo.log",
+      "sha256": "631f2026b28f9c9a53786409d99400ee031e15c2cdb2acf20d7cad50f92d525c",
+      "size": 2043
+    },
+    {
+      "path": "logs/setup-tests.log",
+      "sha256": "ef9b347b695649400cd3904762601f1a523485d7fdb9d58436076281ca7b3e1b",
+      "size": 1127
+    },
+    {
+      "path": "maya-clean.json",
+      "sha256": "4fd1f99f90d179469d479b65fecd454ebfbf87ee0666ba04ba8c27ff180a03fc",
+      "size": 392920
+    },
+    {
+      "path": "maya-rollback.json",
+      "sha256": "1f5c7fbc817d03e32e1ecb673c7fb561e41f65145ad37f00fbece320ceaee463",
+      "size": 2247957
+    },
+    {
+      "path": "os-runtime-final.json",
+      "sha256": "9bd374e56ca186c469f853e4f0b468640d9742ff7fe08a2019d1cb398ad071b8",
+      "size": 592
+    },
+    {
+      "path": "owner-scene-classification.json",
+      "sha256": "c75228acafda131d0a7b8c69375c2367d446716491ffc10c50f37a32a255a47a",
+      "size": 840
+    },
+    {
+      "path": "p094-blender.json",
+      "sha256": "0747e88aecabc5ffe4c3cb373754b4bb6ffc28197ebda82bc1aa0f2c7295a159",
+      "size": 21903
+    },
+    {
+      "path": "p094-maya.json",
+      "sha256": "d333a14b73594a5d05ba18f8fbc38ffae5b4998aef49cd2fe68dd70dfe266571",
+      "size": 72914
+    },
+    {
+      "path": "preimport-camera-delta.json",
+      "sha256": "bab2ab0e8f7d5d41581a9732ac0204138638d676df7a664ca324e2ce577cfb9b",
+      "size": 2234
+    },
+    {
+      "path": "qa-stage-cohort.json",
+      "sha256": "c002740a5949704f6c23d5a59215250d03d14151409a2308b68d34a7c3c00366",
+      "size": 3706
+    },
+    {
+      "path": "README.md",
+      "sha256": "27b2cf44cfc5bfb3dbd008a0db4edeaf074a8afa99a1ae498355c7e2a42af9cb",
+      "size": 2674
+    },
+    {
+      "path": "scope.json",
+      "sha256": "7b0d10751c2e3607012d8f12afe88077d326d88a632e03abe563b320f4198e2e",
+      "size": 617
+    },
+    {
+      "path": "source-cohort.json",
+      "sha256": "81c443ec3f77dcd0c3fec13cdcddcf62f25c5a35206a5a4c292840e899f50f08",
+      "size": 6290
+    }
+  ]
+}

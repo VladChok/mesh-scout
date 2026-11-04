@@ -1,0 +1,81 @@
+"""Headed installed Chrome + real extension, restricted to one owned QA profile."""
+import functools,hashlib,json,os,sys,threading,time,traceback
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'pythondeps'))
+from playwright.sync_api import sync_playwright
+QA=ROOT/'private/live-qa';SITE=ROOT/'site'
+EXT=QA/'local/MeshScout/extension'
+ID='phnlbpccdjaoiekeaideeabkmfjpmlmi'
+def write(name,data):
+    path=QA/name;tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');os.replace(tmp,path)
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw):super().__init__(*a,directory=str(SITE),**kw)
+    def log_message(self,fmt,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base='http://127.0.0.1:'+str(server.server_port)
+env=dict(os.environ,LOCALAPPDATA=str(QA/'local'))
+try:
+    with sync_playwright() as p:
+        context=p.chromium.launch_persistent_context(str(QA/'chrome-profile'),executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=False,env=env,
+            ignore_default_args=['--disable-extensions'],args=['--enable-unsafe-extension-debugging'],accept_downloads=True,downloads_path=str(QA/'downloads'),viewport={'width':1150,'height':850})
+        browser=context.browser
+        cdp=browser.new_browser_cdp_session()
+        installed=cdp.send('Extensions.getExtensions').get('extensions',[])
+        loaded={'id':ID,'existing_qa_profile':True} if any(e.get('id')==ID for e in installed) else cdp.send('Extensions.loadUnpacked',{'path':str(EXT)})
+        assert loaded['id']==ID,loaded
+        fixture=context.pages[0] if context.pages else context.new_page()
+        fixture.goto(base+'/cube.html')
+        popup=context.new_page();popup.goto('chrome-extension://'+ID+'/popup.html')
+        tabid=popup.evaluate('''async url=>(await chrome.tabs.query({})).find(t=>t.url===url).id''',base+'/cube.html')
+        popup.goto('chrome-extension://'+ID+'/popup.html?tab='+str(tabid))
+        popup.wait_for_timeout(1500)
+        native=popup.evaluate('''async()=>await chrome.runtime.sendMessage({type:'BRIDGE_AUTO_SETUP',tabId:'''+str(tabid)+'''})''')
+        # Do not read or print bridgeToken. Real native bootstrap is evidenced
+        # only by safe result; receiver auth later proves which QA token it is.
+        write('browser-startup.json',{'version':browser.version,'loaded':loaded,'extension_version':json.loads((EXT/'manifest.json').read_text('utf-8'))['version'],'native':native,'base_url':base,'tab_id':tabid,'headless':False,'profile':'OWNED_QA_ONLY','fixture_sha256':hashlib.sha256((SITE/'cube.html').read_bytes()).hexdigest()})
+        last=None
+        while True:
+            popup.wait_for_timeout(300)
+            path=QA/'browser-command.json'
+            if not path.exists():continue
+            command=json.loads(path.read_text('utf-8'))
+            if command['id']==last:continue
+            last=command['id']
+            try:
+                action=command['action']
+                if action=='engine':
+                    popup.locator('#advanced-settings').evaluate('(e)=>e.open=true')
+                    popup.locator('#gpu-engine').select_option(command['engine'])
+                    fixture.wait_for_timeout(2200)
+                elif action=='fixture':
+                    assert command['name'] in ('cube','two-parts','direct')
+                    fixture.goto(base+'/'+command['name']+'.html')
+                    fixture.wait_for_timeout(1200)
+                elif action=='send':
+                    popup.locator('#advanced-settings').evaluate('(e)=>e.open=true')
+                    popup.locator('#clean-maya').set_checked(command.get('clean',True))
+                    popup.locator('#clean-asset-name').fill(command['asset'])
+                    popup.locator('#send-target').select_option('maya')
+                    if command.get('model'):
+                        model=command['model'];assert model in ('sample-scene.gltf','sample-triangle.obj','missing-image.glb')
+                        popup.locator('#direct-model').select_option(base+'/'+model)
+                    else:popup.locator('#direct-model').select_option('')
+                    popup.locator('#direct-send').click()
+                elif action=='status':pass
+                elif action=='screenshots':
+                    fixture.screenshot(path=str(QA/('fixture-'+str(last)+'.png')))
+                    popup.screenshot(path=str(QA/('chrome-'+str(last)+'.png')),full_page=True)
+                elif action=='quit':
+                    write('browser-result.json',{'id':last,'ok':True});break
+                else:raise ValueError('Unknown QA action')
+                state=popup.evaluate('''async id=>({state:await chrome.runtime.sendMessage({type:'GET_STATE',tabId:id}),direct:(await chrome.storage.session.get('directStatus')).directStatus})''',tabid)
+                write('browser-result.json',{'id':last,'ok':True,'status_text':popup.locator('#direct-status').inner_text(),'state':state,'model_options':popup.locator('#direct-model').inner_text()})
+            except Exception:
+                write('browser-result.json',{'id':last,'ok':False,'error':traceback.format_exc()})
+        context.close()
+except Exception:
+    (QA/'browser-error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+finally:server.shutdown();server.server_close()

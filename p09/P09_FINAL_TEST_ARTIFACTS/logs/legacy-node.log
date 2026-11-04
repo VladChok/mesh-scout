@@ -1,0 +1,69 @@
+✔ opt-in network capture, session persistence, DOM scan and downloads (70.9643ms)
+✔ bulk download limited to first 30, and reset on page change (29.5194ms)
+✔ network inspector records only selected tab and user can tag opaque model, open packager (31.7786ms)
+✔ GPU capture requires opt-in and registers WebGL MAIN world scripts (30.9545ms)
+✔ main-world blob hook identifies GLB magic, ignores arbitrary private blobs (79.7102ms)
+✔ GLB and GLTF file extensions detected (1.6034ms)
+✔ model MIME detected without filename extension (0.2571ms)
+✔ Content-Disposition name is preferred (0.3305ms)
+✔ mime type case and content length work with Chrome header arrays (0.2648ms)
+✔ scene dependencies detected, unrelated images ignored (0.4286ms)
+✔ all model-family formats (0.1729ms)
+✔ non-http protocols are rejected (0.1061ms)
+✔ unsafe file names sanitized and limited (0.131ms)
+✔ source URLs scrub all query strings and fragments (0.1225ms)
+✔ tricky param filenames and percent-encoded spaces (0.2021ms)
+✔ incremental SHA256 matches native hashing across arbitrary chunk boundaries (45.3433ms)
+✔ GPU GLB embeds PNG and links only textured primitives with UV (0.881ms)
+node:internal/modules/cjs/loader:1520
+  throw err;
+  ^
+
+Error: Cannot find module '../extension/bridge-core.js'
+Require stack:
+- $SOURCE_ROOT\tests\extractor_core.test.cjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at Object.<anonymous> ($SOURCE_ROOT\tests\extractor_core.test.cjs:6:1)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\repo\\tests\\extractor_core.test.cjs'
+  ]
+}
+
+Node.js v24.19.0
+✖ $SOURCE_ROOT\tests\extractor_core.test.cjs (72.4068ms)
+✔ GLB geometry is structurally valid, aligned, includes color and metadata (1.9701ms)
+✔ vertex colors, 32bit indices and 2 meshes (6.9322ms)
+✔ invalid vertices and unsupported empty input rejected (0.4729ms)
+✔ WebGL drawElements data is exported to GLB without a source model file (563.167ms)
+✔ empty GPU capture returns status empty without downloads (29.5282ms)
+✔ extensionless opaque 3D responses marked candidate without auto-claiming model (1.8273ms)
+✔ website CSS and JS noise not labeled 3d (0.4327ms)
+✔ MIME wins when remote endpoint mislabeled with .bin (0.3209ms)
+✔ glTF graph collects BIN and image, rewrites URLs without tokens (0.8081ms)
+✔ glTF refuses non glTF JSON (0.2282ms)
+✔ OBJ + MTL dependency path maps to valid locations (0.4195ms)
+✔ insecure URI blocked (0.1107ms)
+✔ ZIP maker constructs a valid archive with correct header and UTF-8 paths (0.8509ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 764.7805
+
+✖ failing tests:
+
+test at tests\extractor_core.test.cjs:1:1
+✖ $SOURCE_ROOT\tests\extractor_core.test.cjs (72.4068ms)
+  'test failed'

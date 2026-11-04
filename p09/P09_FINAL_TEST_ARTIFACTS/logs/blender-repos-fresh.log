@@ -1,0 +1,5 @@
+system:
+    name: "System"
+    directory: "$BLENDER\5.2\extensions\system"
+    source: "SYSTEM"
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)

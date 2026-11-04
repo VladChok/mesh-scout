@@ -1,0 +1,52 @@
+# Mesh Scout FINAL · BLOCKED_WITH_EVIDENCE
+
+2026-11-04, +07. [FRIDAY task](https://github.com/VladChok/mesh-scout/pull/6#issuecomment-6634630842), existing Draft PR #6. Reviewed starting HEAD: `ede76dd735b3606a77c594ef08f0b93a370ac228`. Final production-source commit: **`c6138fa717d7b41477c2b5ea8db34b85bbdeca31`**. Subsequent evidence/report commits do not change the tested runtime. **PRODUCT RELEASE HOLD. No merge or public release.**
+
+The task advanced through backup, source fixes, real isolated DCC regressions, installer-engine installation/repair/rollback and a live QA Maya Bridge start. It did **not** reach Chrome→Maya model delivery. The controlled QA quit closed its window and listener but left Maya PID78448 alive without a window. No force-kill or second overlapping QA Maya was used to bypass that state. Cold restart and all transfer gates remain HOLD.
+
+## Gate matrix
+
+| Gate | Status | Evidence / limit |
+|---|---|---|
+| Current owner scene classified | PASS | Owner-executed read-only probe: PID88800, unnamed, dirty, 0 meshes/references; DAG contains only four standard cameras, no unknown/custom assets. Scene preserved, never reset or saved by agent. |
+| Private backup and conditional restore rehearsal | PASS | 38 existing files, 7 explicit absences; both Maya roots, userSetup, extension, native binary/pointers/config. ACL-restricted backup remains local. Forty cohort paths round-tripped on copies; six absent helpers restored; one injected foreign edit preserved. |
+| Coherent QA staging | PASS | Six modules + matching extension in a new isolated tree. No installed-file writes. Runtime module SHAs match staging. |
+| Live source Bridge startup | PASS | Maya2026.3 PID78448; 127.0.0.1:17556 owned by that PID; Receiver/thread/socket/callback enabled; actual MTimerMessage ticks increased. |
+| Live receiver authentication | PASS | QA token/exact extension Origin: 200; wrong token:403; website Origin:403. This is direct health QA, not a Chrome transfer. |
+| Controlled cold restart | **HOLD** | Window closed/listener gone after QA quit, but PID78448 persisted with MainWindowHandle=0. Restart was withheld. Exact shutdown cause UNKNOWN. |
+| Installed Chrome155 + real extension | PARTIAL | Headed isolated QA Chrome, stable ID, native bootstrap accepted, Advanced hook ready on owned localhost. No token values published. Actual receiver authentication from Chrome is unproven. |
+| Advanced / Basic GPU → running Maya | **NOT_RUN / HOLD** | Zero Send clicks/jobs. Offline writer and mayapy receipts are not browser E2E evidence. |
+| Two GPU objects / two GPU PNGs | NOT_RUN | Preserved by backend fixtures; no genuine browser capture in this task. |
+| Direct GLTF/BIN/PNG and OBJ/MTL/PNG through Chrome | NOT_RUN | Real backend P09.4 regression PASS; live browser delivery not attempted. |
+| Clean topology/UV/origin/pivot/Outliner/BaseColor | PASS — isolated backend only | 10 positive assets, 6 expected HOLD. Cube8v/12tris/1component/6UVshells/12hardedges; native standardSurface, sRGB, real PNG SHA. |
+| Old synthetic scene safety / fault rollback | PASS — isolated backend only | Numeric UUID/matrix/UV/normal/material/file checks; 28 fault cases + explicit successful subsequent job. Live transfer preservation NOT_RUN. |
+| Full PBR / vertex-color shader multiplication | PARTIAL | BaseColor only is verified. No universal original topology/rig/animation claim. |
+| Windows setup engine / real Blender CLI | PASS — disposable profiles | Fresh local repository creation, install, repair, exact previous preferences/pair/startup/legacy script restoration and injected late failure rollback. Dummy HKCU only. Setup main/dialog UX NOT_RUN. |
+| Regression | PASS | P09 Python56, Node23; independent legacy Python19/Node38; Go native3, setup6 unit groups plus opt-in real-engine integration group; Blender5.2.3 / Maya2026.3 mayapy. |
+| Final Windows CI | **HOLD** | Three new source runs concluded failure while their jobs still reported queued, without runner/steps/logs or annotations. Cause UNKNOWN; no source test failure is inferred. Final exact-head publication run is linked in PR handoff. |
+| Unsigned candidate | PASS — build/inspection only | PE, embedded ZIP CRC and exact source payload checked. Candidate and source-matched extension attached to this PR; installation dialogs not exercised. |
+
+## Changes and measured fix cycles
+
+- `8a3e046`: interrupted setup could not restore writes before finishRollback. Reproduced FAIL, then persisted each expected write hash before replacement; removed delete-before-rename fallback. Finalization refuses to adopt later external edits. Two new regression tests cover disk-journal recovery and foreign-edit preservation. Existing userSetup hook-only behavior remains covered.
+- The same commit repairs two independent older test harness defects: wrong extractor path and implicit Windows text decoding. Legacy suites now pass and run separately in Windows CI.
+- `cf09eed`: trusted absolute `MESHSCOUT_MAYA_IMPORT_ROOT` isolates QA asset storage; default location unchanged. Separate process tests prove LOCALAPPDATA pairing and import-root isolation; relative override rejected before startup.
+- `c6138fa`: real fresh-profile Blender CLI found only a read-only `system` repository; install-file to missing `user_default` failed. Setup now lists first, adds only the missing local target without clearing repositories, explicitly uses background/disable-autoexec, and journals bounded official-CLI writes. Real install→repair→restore and interrupted-stage restore pass. Valid preexisting Blender preferences are restored byte-for-byte.
+
+One early Go setup suite hit a temporary directory cleanup error after its assertions; retained logs distinguish that harness/environment event from the later reproducible fresh-repository failure and final passing assertions. Power-loss/journal-corruption recovery and concurrent external Blender preference edits during the CLI operation are not proven.
+
+## Runtime observations and stop decision
+
+The first QA Maya PID97444 opened but its `-script` bootstrap produced no completion evidence. Windows screenshots timed out; UIA input returned `coordinate input geometry is unavailable`. A minimum owner-assisted bootstrap was attempted: a typo stopped at syntax, then a profile guard stopped before changes. The identifying probe showed PID113156, a separately opened **ordinary-profile** Maya, not the intended QA process. That process temporarily owned17556; no models were sent and no listener takeover occurred. Both additional processes subsequently disappeared without agent termination; the cause of those closures was not established.
+
+One explained new QA launch used an instrumented `-command`/run_path bootstrap. PID78448 proved the isolated roots and successful source startup. Before any import, the standard QA `persp` matrices changed after the early startup baseline; no UUIDs or other nodes changed. This is retained as a **pre-import** observation, not attributed to Mesh Scout import and not used to explain historical P09.3.
+
+A controlled quit was issued only to this agent-created QA scene (one synthetic sentinel, no references/named scene/jobs). Listener/window closed, but OS checks still found PID78448 alive without a window through23:22:35+07. No force termination, overlapping restart, or transfer followed. **The current hard blocker is the incomplete QA process exit and unavailable reliable Maya GUI capture/input.** The earlier non-QA port conflict is historical, not falsely reported as a currently occupied port. [Final OS/preservation checks](P09_FINAL_TEST_ARTIFACTS/os-runtime-final.json) show the original PID88800 still open, no17556 listener, zero installed path changes and the unchanged native pointer.
+
+[Source CI41864643961](https://github.com/VladChok/mesh-scout/actions/runs/41864643961) at c6138fa returned run-level failure; its job remained queued with no runner, steps or annotation. Earlier8a3e046/cf09eed runs had the same pattern. [CI observation](P09_FINAL_TEST_ARTIFACTS/ci-source-observation.json). This is an additional unpassed gate, not evidence that tests executed and passed or failed remotely.
+
+## Evidence and continuation conditions
+
+[E2E report](P09_FINAL_E2E_WEBGL_MAYA_REPORT.md), [setup/rollback report](P09_FINAL_SETUP_ROLLBACK_REPORT.md), [Russian guide](P09_FINAL_USER_GUIDE_RU.md), [sanitized evidence](P09_FINAL_TEST_ARTIFACTS/README.md), [candidate hashes](P09_FINAL_TEST_ARTIFACTS/candidate-verification.json).
+
+Resume only after the no-window QA process is safely resolved, with fresh PID/port ownership, a cold QA start/restart that completes normally, two stable pre-import numeric snapshots and a usable screenshot/input route (or the minimum owner click). Then run the genuine Advanced, Basic, two-part/two-PNG, direct-format and visible HOLD/quarantine tests. No additional product permission is invented here; these are unpassed technical/safety gates within the authorized QA scope. Source/installer QA success does not waive them. Historical autostart cause remains **UNKNOWN**; P09.5E had **zero** initializer calls.

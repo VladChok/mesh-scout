@@ -1,0 +1,2908 @@
+{
+  "maya": "2026",
+  "api": 20260300,
+  "fbx_plugin": "2020.3.9",
+  "units": "cm",
+  "up_axis": "y",
+  "cases": [
+    {
+      "case": "sample-scene.gltf",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/3187d873-1863-45ac-aba5-24ddf7ae9207",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 1,
+        "vertices": 3,
+        "uv_layers": 1,
+        "uv": 1,
+        "uv_coordinates": 3,
+        "materials": 1,
+        "images": 1,
+        "linked_images": 1,
+        "missing_assets": 0,
+        "maya_namespace": "MS_3187d873186345acaba524ddf7ae9207"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0|MS_3187d873186345acaba524ddf7ae9207:Mesh_0Shape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              100.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_3187d873186345acaba524ddf7ae9207:Mesh_0SG",
+          "shader": "MS_3187d873186345acaba524ddf7ae9207:MSMATP09000019B1F3663BA6",
+          "source_material": "Fixture albedo",
+          "fbx_alias": "MSMATP09000019B1F3663BA6",
+          "file_node": "MeshScout_baseColor_file1",
+          "png_path": "$QA_ROOT/converted/sample-scene.gltf/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file1.outColor -> MS_3187d873186345acaba524ddf7ae9207:MSMATP09000019B1F3663BA6.color"
+        }
+      ],
+      "existing_nodes_checked": 78,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "sample-triangle.obj",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/5a8aeb89-9337-496e-9d64-29b5e14bbed9",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 1,
+        "vertices": 3,
+        "uv_layers": 1,
+        "uv": 1,
+        "uv_coordinates": 3,
+        "materials": 1,
+        "images": 1,
+        "linked_images": 1,
+        "missing_assets": 0,
+        "maya_namespace": "MS_5a8aeb899337496e9d6429b5e14bbed9"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangleShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              99.99999999999972,
+              -7.549790126404325e-06
+            ],
+            [
+              100.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangleSG",
+          "shader": "MS_5a8aeb899337496e9d6429b5e14bbed9:MSMATP0900008A2CC0673B1C",
+          "source_material": "Demo",
+          "fbx_alias": "MSMATP0900008A2CC0673B1C",
+          "file_node": "MeshScout_baseColor_file2",
+          "png_path": "$QA_ROOT/converted/sample-triangle.obj/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file2.outColor -> MS_5a8aeb899337496e9d6429b5e14bbed9:MSMATP0900008A2CC0673B1C.color"
+        }
+      ],
+      "existing_nodes_checked": 87,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "spaces-unicode.gltf",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/ded3b729-ef9a-45e3-95e2-07dce507b5f4",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 2,
+        "vertices": 6,
+        "uv_layers": 2,
+        "uv": 2,
+        "uv_coordinates": 6,
+        "materials": 2,
+        "images": 2,
+        "linked_images": 2,
+        "missing_assets": 0,
+        "maya_namespace": "MS_ded3b729ef9a45e395e207dce507b5f4"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Left|MS_ded3b729ef9a45e395e207dce507b5f4:P094_LeftShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              100.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_ded3b729ef9a45e395e207dce507b5f4:P094_LeftSG",
+          "shader": "MS_ded3b729ef9a45e395e207dce507b5f4:MSMATP09000019B1F3663BA6",
+          "source_material": "Fixture albedo",
+          "fbx_alias": "MSMATP09000019B1F3663BA6",
+          "file_node": "MeshScout_baseColor_file3",
+          "png_path": "$QA_ROOT/converted/spaces-unicode.gltf/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file3.outColor -> MS_ded3b729ef9a45e395e207dce507b5f4:MSMATP09000019B1F3663BA6.color"
+        },
+        {
+          "mesh": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Right|MS_ded3b729ef9a45e395e207dce507b5f4:P094_RightShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              200.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              300.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_ded3b729ef9a45e395e207dce507b5f4:P094_RightSG",
+          "shader": "MS_ded3b729ef9a45e395e207dce507b5f4:MSMATP0900017EF167BF7716",
+          "source_material": "Ткань 漢字:01",
+          "fbx_alias": "MSMATP0900017EF167BF7716",
+          "file_node": "MeshScout_baseColor_file4",
+          "png_path": "$QA_ROOT/converted/spaces-unicode.gltf/textures/0e8d261b5685adf0124b6667.png",
+          "png_exists": true,
+          "source_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "linked_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file4.outColor -> MS_ded3b729ef9a45e395e207dce507b5f4:MSMATP0900017EF167BF7716.color"
+        }
+      ],
+      "existing_nodes_checked": 96,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            99.99999999999972,
+            -7.549790126404325e-06,
+            0.0,
+            0.0,
+            7.549790126404325e-06,
+            99.99999999999972,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "literal-escape.gltf",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/1225de06-c338-46e2-826d-11fa6a38283d",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 2,
+        "vertices": 6,
+        "uv_layers": 2,
+        "uv": 2,
+        "uv_coordinates": 6,
+        "materials": 2,
+        "images": 2,
+        "linked_images": 2,
+        "missing_assets": 0,
+        "maya_namespace": "MS_1225de06c33846e2826d11fa6a38283d"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Left|MS_1225de06c33846e2826d11fa6a38283d:P094_LeftShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              100.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_1225de06c33846e2826d11fa6a38283d:P094_LeftSG",
+          "shader": "MS_1225de06c33846e2826d11fa6a38283d:MSMATP090001D35BBBED9EDD",
+          "source_material": "MatFBXASC032A",
+          "fbx_alias": "MSMATP090001D35BBBED9EDD",
+          "file_node": "MeshScout_baseColor_file6",
+          "png_path": "$QA_ROOT/converted/literal-escape.gltf/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file6.outColor -> MS_1225de06c33846e2826d11fa6a38283d:MSMATP090001D35BBBED9EDD.color"
+        },
+        {
+          "mesh": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Right|MS_1225de06c33846e2826d11fa6a38283d:P094_RightShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              200.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              300.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_1225de06c33846e2826d11fa6a38283d:P094_RightSG",
+          "shader": "MS_1225de06c33846e2826d11fa6a38283d:MSMATP0900002CFC3D302FB4",
+          "source_material": "Mat A",
+          "fbx_alias": "MSMATP0900002CFC3D302FB4",
+          "file_node": "MeshScout_baseColor_file5",
+          "png_path": "$QA_ROOT/converted/literal-escape.gltf/textures/0e8d261b5685adf0124b6667.png",
+          "png_exists": true,
+          "source_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "linked_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file5.outColor -> MS_1225de06c33846e2826d11fa6a38283d:MSMATP0900002CFC3D302FB4.color"
+        }
+      ],
+      "existing_nodes_checked": 114,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            99.99999999999972,
+            -7.549790126404325e-06,
+            0.0,
+            0.0,
+            7.549790126404325e-06,
+            99.99999999999972,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "duplicate-label.gltf",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/33a2ab29-4362-4b5f-82d7-04aeded8f860",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 2,
+        "vertices": 6,
+        "uv_layers": 2,
+        "uv": 2,
+        "uv_coordinates": 6,
+        "materials": 2,
+        "images": 2,
+        "linked_images": 2,
+        "missing_assets": 0,
+        "maya_namespace": "MS_33a2ab2943624b5f82d704aeded8f860"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Left|MS_33a2ab2943624b5f82d704aeded8f860:P094_LeftShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              100.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_33a2ab2943624b5f82d704aeded8f860:P094_LeftSG",
+          "shader": "MS_33a2ab2943624b5f82d704aeded8f860:MSMATP090000CBFB5FB3C5B7",
+          "source_material": "Repeated",
+          "fbx_alias": "MSMATP090000CBFB5FB3C5B7",
+          "file_node": "MeshScout_baseColor_file7",
+          "png_path": "$QA_ROOT/converted/duplicate-label.gltf/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file7.outColor -> MS_33a2ab2943624b5f82d704aeded8f860:MSMATP090000CBFB5FB3C5B7.color"
+        },
+        {
+          "mesh": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Right|MS_33a2ab2943624b5f82d704aeded8f860:P094_RightShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              200.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              300.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_33a2ab2943624b5f82d704aeded8f860:P094_RightSG",
+          "shader": "MS_33a2ab2943624b5f82d704aeded8f860:MSMATP090001CBFB5FB3C5B7",
+          "source_material": "Repeated",
+          "fbx_alias": "MSMATP090001CBFB5FB3C5B7",
+          "file_node": "MeshScout_baseColor_file8",
+          "png_path": "$QA_ROOT/converted/duplicate-label.gltf/textures/0e8d261b5685adf0124b6667.png",
+          "png_exists": true,
+          "source_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "linked_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file8.outColor -> MS_33a2ab2943624b5f82d704aeded8f860:MSMATP090001CBFB5FB3C5B7.color"
+        }
+      ],
+      "existing_nodes_checked": 132,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            99.99999999999972,
+            -7.549790126404325e-06,
+            0.0,
+            0.0,
+            7.549790126404325e-06,
+            99.99999999999972,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "alias-collision.gltf",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/3f72c53c-6dee-476c-954b-6ed5f5bd252a",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 2,
+        "vertices": 6,
+        "uv_layers": 2,
+        "uv": 2,
+        "uv_coordinates": 6,
+        "materials": 2,
+        "images": 2,
+        "linked_images": 2,
+        "missing_assets": 0,
+        "maya_namespace": "MS_3f72c53c6dee476c954b6ed5f5bd252a"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_Left|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_LeftShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              100.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_LeftSG",
+          "shader": "MS_3f72c53c6dee476c954b6ed5f5bd252a:MSMATP09000085EF615345C1",
+          "source_material": "A",
+          "fbx_alias": "MSMATP09000085EF615345C1",
+          "file_node": "MeshScout_baseColor_file9",
+          "png_path": "$QA_ROOT/converted/alias-collision.gltf/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file9.outColor -> MS_3f72c53c6dee476c954b6ed5f5bd252a:MSMATP09000085EF615345C1.color"
+        },
+        {
+          "mesh": "|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_Right|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_RightShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              200.0,
+              0.0,
+              0.0
+            ],
+            [
+              200.0,
+              99.99999999999868,
+              -1.6292067961387602e-05
+            ],
+            [
+              300.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "shading_engine": "MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_RightSG",
+          "shader": "MS_3f72c53c6dee476c954b6ed5f5bd252a:MSMATP090001D0A8C7666FAE",
+          "source_material": "MSMATP090000559AEAD08264",
+          "fbx_alias": "MSMATP090001D0A8C7666FAE",
+          "file_node": "MeshScout_baseColor_file10",
+          "png_path": "$QA_ROOT/converted/alias-collision.gltf/textures/0e8d261b5685adf0124b6667.png",
+          "png_exists": true,
+          "source_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "linked_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file10.outColor -> MS_3f72c53c6dee476c954b6ed5f5bd252a:MSMATP090001D0A8C7666FAE.color"
+        }
+      ],
+      "existing_nodes_checked": 150,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            99.99999999999972,
+            -7.549790126404325e-06,
+            0.0,
+            0.0,
+            7.549790126404325e-06,
+            99.99999999999972,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "p09.gltf",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/173dd94b-7a20-49d0-bf2c-e39bb2e5248f",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 1,
+        "vertices": 3,
+        "uv_layers": 1,
+        "uv": 1,
+        "uv_coordinates": 3,
+        "materials": 1,
+        "images": 1,
+        "linked_images": 1,
+        "missing_assets": 0,
+        "maya_namespace": "MS_173dd94b7a2049d0bf2ce39bb2e5248f"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_173dd94b7a2049d0bf2ce39bb2e5248f:P09_Triangle|MS_173dd94b7a2049d0bf2ce39bb2e5248f:P09_TriangleShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              100.0,
+              200.0,
+              300.0
+            ],
+            [
+              100.0,
+              299.9999999999987,
+              299.999983707932
+            ],
+            [
+              200.0,
+              200.0,
+              300.0
+            ]
+          ],
+          "shading_engine": "MS_173dd94b7a2049d0bf2ce39bb2e5248f:P09_TriangleSG",
+          "shader": "MS_173dd94b7a2049d0bf2ce39bb2e5248f:MSMATP0900005EB498E487D3",
+          "source_material": "P09_Albedo",
+          "fbx_alias": "MSMATP0900005EB498E487D3",
+          "file_node": "MeshScout_baseColor_file11",
+          "png_path": "$QA_ROOT/converted/p09.gltf/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file11.outColor -> MS_173dd94b7a2049d0bf2ce39bb2e5248f:MSMATP0900005EB498E487D3.color"
+        }
+      ],
+      "existing_nodes_checked": 168,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            99.99999999999972,
+            -7.549790126404325e-06,
+            0.0,
+            0.0,
+            7.549790126404325e-06,
+            99.99999999999972,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    },
+    {
+      "case": "p09.glb",
+      "receipt": {
+        "status": "done",
+        "originals_dir": "$QA_ROOT/receipts/4ccc0242-0a9b-4e67-a5e4-0bc5ce26f761",
+        "warnings": [
+          "FBX intermediary: topology/shader fidelity not guaranteed"
+        ],
+        "result": "PARTIAL",
+        "meshes": 1,
+        "vertices": 3,
+        "uv_layers": 1,
+        "uv": 1,
+        "uv_coordinates": 3,
+        "materials": 1,
+        "images": 1,
+        "linked_images": 1,
+        "missing_assets": 0,
+        "maya_namespace": "MS_4ccc02420a9b4e67a5e40bc5ce26f761"
+      },
+      "meshes": [
+        {
+          "mesh": "|MS_4ccc02420a9b4e67a5e40bc5ce26f761:P09_Triangle|MS_4ccc02420a9b4e67a5e40bc5ce26f761:P09_TriangleShape",
+          "vertices": 3,
+          "triangles": 1,
+          "uv_sets": [
+            "UVMap"
+          ],
+          "uv_coordinates": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "world_vertices_cm": [
+            [
+              100.0,
+              200.0,
+              300.0
+            ],
+            [
+              100.0,
+              299.9999999999987,
+              299.999983707932
+            ],
+            [
+              200.0,
+              200.0,
+              300.0
+            ]
+          ],
+          "shading_engine": "MS_4ccc02420a9b4e67a5e40bc5ce26f761:P09_TriangleSG",
+          "shader": "MS_4ccc02420a9b4e67a5e40bc5ce26f761:MSMATP0900005EB498E487D3",
+          "source_material": "P09_Albedo",
+          "fbx_alias": "MSMATP0900005EB498E487D3",
+          "file_node": "MeshScout_baseColor_file12",
+          "png_path": "$QA_ROOT/converted/p09.glb/textures/f98da5e423d2134c6aefb635.png",
+          "png_exists": true,
+          "source_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "linked_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+          "colorspace": "sRGB",
+          "connection": "MeshScout_baseColor_file12.outColor -> MS_4ccc02420a9b4e67a5e40bc5ce26f761:MSMATP0900005EB498E487D3.color"
+        }
+      ],
+      "existing_nodes_checked": 177,
+      "existing_nodes_unchanged": true,
+      "existing_transform_matrices": [
+        {
+          "name": "|persp",
+          "type": "transform",
+          "matrix": [
+            0.7071067811865479,
+            0.0,
+            -0.7071067811865471,
+            0.0,
+            -0.3312945782245397,
+            0.8834522085987722,
+            -0.33129457822454006,
+            0.0,
+            0.6246950475544238,
+            0.4685212856658185,
+            0.6246950475544244,
+            0.0,
+            28.0,
+            21.0,
+            28.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|top",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|front",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|side",
+          "type": "transform",
+          "matrix": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1000.1,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            1.704406521415713,
+            -0.39349325054185913,
+            -0.9696192404926742,
+            0.0,
+            0.9328595482575331,
+            2.806976435601557,
+            0.5006559229673878,
+            0.0,
+            1.6831290886915626,
+            -1.1718931911725514,
+            3.434201918828263,
+            0.0,
+            17.0,
+            23.0,
+            31.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|P094_QA_Camera1",
+          "type": "transform",
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            -8.0,
+            12.0,
+            19.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3187d873186345acaba524ddf7ae9207:Mesh_0",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_5a8aeb899337496e9d6429b5e14bbed9:DemoTriangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            99.99999999999972,
+            -7.549790126404325e-06,
+            0.0,
+            0.0,
+            7.549790126404325e-06,
+            99.99999999999972,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_ded3b729ef9a45e395e207dce507b5f4:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_1225de06c33846e2826d11fa6a38283d:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_33a2ab2943624b5f82d704aeded8f860:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_Left",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_3f72c53c6dee476c954b6ed5f5bd252a:P094_Right",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            200.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "parent": []
+        },
+        {
+          "name": "|MS_173dd94b7a2049d0bf2ce39bb2e5248f:P09_Triangle",
+          "type": "transform",
+          "matrix": [
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -1.6292067961387602e-05,
+            -99.99999999999868,
+            0.0,
+            0.0,
+            99.99999999999868,
+            -1.6292067961387602e-05,
+            0.0,
+            100.0,
+            200.0,
+            300.0,
+            1.0
+          ],
+          "parent": []
+        }
+      ],
+      "fbx_import_mode_restored": true
+    }
+  ],
+  "ambiguous_real_materials_rejected": true,
+  "foreign_namespace_rejected": true,
+  "injected_failure_cleanup_preserves_existing_nodes": true,
+  "source_bytes_unchanged": true,
+  "scene_has_filename": false
+}

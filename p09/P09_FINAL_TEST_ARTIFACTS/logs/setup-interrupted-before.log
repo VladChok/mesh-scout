@@ -1,0 +1,6 @@
+=== RUN   TestInterruptedInstallHasGuardedRollbackBeforeFinish
+    rollback_windows_test.go:169: interrupted write could not restore prior bytes
+--- FAIL: TestInterruptedInstallHasGuardedRollbackBeforeFinish (0.05s)
+FAIL
+exit status 1
+FAIL	meshscout/installer	0.542s

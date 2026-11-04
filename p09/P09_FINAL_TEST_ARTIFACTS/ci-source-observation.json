@@ -1,0 +1,17 @@
+{
+  "source_commit": "c6138fa717d7b41477c2b5ea8db34b85bbdeca31",
+  "run_url": "https://github.com/VladChok/mesh-scout/actions/runs/41864643961",
+  "run_status": "completed",
+  "run_conclusion": "failure",
+  "job_status": "queued",
+  "job_id": 126695614258,
+  "runner_name": null,
+  "steps": [],
+  "annotations": [],
+  "cause": "UNKNOWN",
+  "final_head_ci": "See final PR handoff",
+  "earlier_same_pattern": [
+    41862299891,
+    41863594143
+  ]
+}

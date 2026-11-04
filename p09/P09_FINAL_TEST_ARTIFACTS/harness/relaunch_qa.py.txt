@@ -1,0 +1,12 @@
+"""One explained cold retry after failed exec/__file__ bootstrap; no owner exit."""
+import json,os,socket,subprocess,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent;QA=ROOT/'private/live-qa'
+with socket.socket() as s:s.bind(('127.0.0.1',17556))
+assert not (QA/'startup.json').exists(),'Do not restart a bootstrapped test without a controlled quit'
+env=dict(os.environ,MAYA_APP_DIR=str(QA/'maya-profile'),LOCALAPPDATA=str(QA/'local'),MAYA_SKIP_USERSETUP_PY='1',MESHSCOUT_MAYA_IMPORT_ROOT=str(QA/'imports'),MESHSCOUT_BLENDER_EXE=r'$BLENDER\blender.exe',MAYA_DISABLE_CIP='1',MAYA_DISABLE_CER='1',TEMP=str(QA/'temp'),TMP=str(QA/'temp'),BLENDER_USER_RESOURCES=str(QA/'blender-profile'))
+code="import runpy;runpy.run_path("+repr((ROOT/'qa_startup.py').as_posix())+")"
+command='python('+json.dumps(code)+');'
+p=subprocess.Popen([r'$MAYA\bin\maya.exe','-noAutoloadPlugins','-command',command],env=env,cwd=QA,stdout=open(QA/'maya-retry-stdout.txt','w'),stderr=subprocess.STDOUT)
+(QA/'relaunch.json').write_text(json.dumps({'pid':p.pid,'time':time.time(),'hypothesis':'run_path supplies __file__; explicit startup command and pre-assert diagnostics'}),encoding='utf-8')
+print('OWNED_QA_RETRY_PID',p.pid)

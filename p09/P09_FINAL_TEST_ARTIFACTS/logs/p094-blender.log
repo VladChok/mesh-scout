@@ -1,0 +1,62 @@
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: glTF import finished in 0.05s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\sample-scene.gltf\\import.fbx'
+export finished in 0.0022 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\sample-triangle.obj\\import.fbx'
+export finished in 0.0027 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: Blender create Mesh node 1
+22:47:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\spaces-unicode.gltf\\import.fbx'
+export finished in 0.0029 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: Blender create Mesh node 1
+22:47:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\literal-escape.gltf\\import.fbx'
+export finished in 0.0028 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: Blender create Mesh node 1
+22:47:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\duplicate-label.gltf\\import.fbx'
+export finished in 0.0028 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: Blender create Mesh node 1
+22:47:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\alias-collision.gltf\\import.fbx'
+export finished in 0.0033 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\p09.gltf\\import.fbx'
+export finished in 0.0023 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+22:47:26 | INFO: Data are loaded, start creating Blender stuff
+22:47:26 | INFO: Blender create Mesh node 0
+22:47:26 | INFO: glTF import finished in 0.00s
+
+FBX export starting... 'C:\\Users\\vladek\\Documents\\Codex\\2026-11-03\\codex-task-mesh-scout-p09-windows\\work\\final\\p094\\converted\\p09.glb\\import.fbx'
+export finished in 0.0023 sec.
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 1, "images": 1, "warnings": 0}
+P094_BLENDER_PASS
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+OBJ import of 'sample-triangle.obj' took 2.66 ms
+
+Blender quit

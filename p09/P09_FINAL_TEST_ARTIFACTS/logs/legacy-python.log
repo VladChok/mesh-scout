@@ -1,0 +1,42 @@
+test_addon_mock_bpy_registration (test_blender_bridge.ConvertTest.test_addon_mock_bpy_registration) ... ok
+test_allowed_formats (test_blender_bridge.ConvertTest.test_allowed_formats) ... ok
+test_blender_addon_and_extension_files_exist (test_blender_bridge.ConvertTest.test_blender_addon_and_extension_files_exist) ... ERROR
+test_glb_roundtrip_orchestration (test_blender_bridge.ConvertTest.test_glb_roundtrip_orchestration) ... ok
+test_input_not_modified_and_unique_outputs (test_blender_bridge.ConvertTest.test_input_not_modified_and_unique_outputs) ... ok
+test_zip_package_extract_dependencies (test_blender_bridge.ConvertTest.test_zip_package_extract_dependencies) ... ok
+test_zip_traversal_and_absolute_and_symlink_rejected (test_blender_bridge.ConvertTest.test_zip_traversal_and_absolute_and_symlink_rejected) ... ok
+test_zip_without_model_fails (test_blender_bridge.ConvertTest.test_zip_without_model_fails) ... ok
+test_only_meshscout_paths_and_extensions (test_blender_bridge.WatchTest.test_only_meshscout_paths_and_extensions) ... ok
+test_priming_stability_no_double_processing (test_blender_bridge.WatchTest.test_priming_stability_no_double_processing) ... ok
+test_slug_safe (test_blender_bridge.WatchTest.test_slug_safe) ... ok
+test_expiry_queue_and_port_release (test_direct_receiver.SecurityTest.test_expiry_queue_and_port_release) ... ok
+test_graph_and_decoded_image_budgets (test_direct_receiver.SecurityTest.test_graph_and_decoded_image_budgets) ... ok
+test_malformed_glb (test_direct_receiver.SecurityTest.test_malformed_glb) ... ok
+test_metadata_cannot_control_paths_and_cancel (test_direct_receiver.SecurityTest.test_metadata_cannot_control_paths_and_cancel) ... ok
+test_pairing_origin_and_csrf (test_direct_receiver.SecurityTest.test_pairing_origin_and_csrf) ... ok
+test_size_offsets_and_chunk_limit (test_direct_receiver.SecurityTest.test_size_offsets_and_chunk_limit) ... ok
+test_valid_glb_duplicate_and_checksum (test_direct_receiver.SecurityTest.test_valid_glb_duplicate_and_checksum) ... ok
+test_zip_traversal_symlink_ratio_and_external_uri (test_direct_receiver.SecurityTest.test_zip_traversal_symlink_ratio_and_external_uri) ... ok
+
+======================================================================
+ERROR: test_blender_addon_and_extension_files_exist (test_blender_bridge.ConvertTest.test_blender_addon_and_extension_files_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$SOURCE_ROOT\tests\test_blender_bridge.py", line 227, in test_blender_addon_and_extension_files_exist
+    self.assertIn('--disable-autoexec', (BASE/'blender'/'mesh_scout_bridge'/'__init__.py').read_text())
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "$BLENDER\5.2\python\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$BLENDER\5.2\python\Lib\pathlib\_abc.py", line 633, in read_text
+    return f.read()
+           ~~~~~~^^
+  File "$BLENDER\5.2\python\Lib\encodings\cp1251.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x98 in position 3545: character maps to <undefined>
+
+----------------------------------------------------------------------
+Ran 19 tests in 4.811s
+
+FAILED (errors=1)

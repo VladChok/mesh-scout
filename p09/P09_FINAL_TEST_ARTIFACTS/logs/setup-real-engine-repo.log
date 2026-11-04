@@ -1,0 +1,23 @@
+=== RUN   TestOwnedProfileInstallRepairRollback
+=== RUN   TestOwnedProfileInstallRepairRollback/fresh-repair-restore
+    integration_windows_test.go:75: 23:06:32 Install root: $QA_SETUP_ROOT\local\MeshScout
+    integration_windows_test.go:75: 23:06:33 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:75: 23:06:33 Maya: Maya 2026 Bridge staged with auto-start; localhost 17556
+    integration_windows_test.go:75: 23:06:33 Found Blender executable: $BLENDER\blender.exe
+    integration_windows_test.go:75: 23:06:34 Blender CLI enabled: true; note: Blender addon installed/enabled by official Blender extension CLI.
+    integration_windows_test.go:101: repair: file changed after installer write; preserve external edit
+=== RUN   TestOwnedProfileInstallRepairRollback/interrupted-maya-stage
+    integration_windows_test.go:75: 23:06:34 Install root: $QA_ROOT\temp\TestOwnedProfileInstallRepairRollbackfresh-repair-restore2441772543\001\local\MeshScout
+    integration_windows_test.go:75: 23:06:34 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:75: 23:06:34 Maya: Maya 2026 Bridge staged with auto-start; localhost 17556
+    integration_windows_test.go:75: 23:06:35 Found Blender executable: $BLENDER\blender.exe
+    integration_windows_test.go:75: 23:06:36 Blender CLI enabled: true; note: Blender addon installed/enabled by official Blender extension CLI.
+    integration_windows_test.go:75: 23:06:36 Install root: $QA_SETUP_ROOT\local\MeshScout
+    integration_windows_test.go:75: 23:06:36 Reuse prior paired Chrome extension (no secret logged)
+    integration_windows_test.go:75: 23:06:36 Maya setup: mkdir $QA_SETUP_ROOT\maya-profile: The system cannot find the path specified.
+--- FAIL: TestOwnedProfileInstallRepairRollback (4.01s)
+    --- FAIL: TestOwnedProfileInstallRepairRollback/fresh-repair-restore (3.88s)
+    --- PASS: TestOwnedProfileInstallRepairRollback/interrupted-maya-stage (0.13s)
+FAIL
+FAIL	meshscout/installer	4.537s
+FAIL

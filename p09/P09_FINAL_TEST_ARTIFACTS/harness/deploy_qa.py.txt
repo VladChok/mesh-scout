@@ -1,0 +1,30 @@
+"""Coherent cold staging into a new owned QA tree, never installed scripts."""
+import hashlib,json,os,secrets,shutil,socket,subprocess,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+QA=ROOT/'private/live-qa'
+REPO=ROOT.parent/'repo'
+assert not QA.exists(),'Do not overwrite a staged/running cohort'
+current=json.loads((ROOT/'private/current-scene.json').read_text('utf-8'))
+assert current['pid']==88800 and current['mesh_count']==0 and current['reference_count']==0
+assert not current['scene_named'] and not current['receiver'] and not current['timer'] and not current['busy'] and current['ready_queue']==0
+allowed={'lightLinker','transform','camera','displayLayerManager','displayLayer','renderLayerManager','renderLayer','shapeEditorManager','poseInterpolatorManager','ikSCsolver','ikRPsolver','ikSplineSolver','hikSolver'}
+assert all(n['default'] or n['type'] in allowed for n in current['nodes'])
+assert len(current['dag'])==8
+with socket.socket() as s:
+    s.bind(('127.0.0.1',17556))
+root=QA/'local/MeshScout'
+root.mkdir(parents=True)
+for directory in ('maya','extension'):shutil.copytree(REPO/'p09/payload'/directory,root/directory,ignore=shutil.ignore_patterns('__pycache__'))
+(root/'config').mkdir()
+(root/'config/pair.json').write_text(json.dumps({'origin':'chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi','token':secrets.token_urlsafe(32)}),encoding='utf-8')
+files={str(p.relative_to(root)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and 'config' not in p.parts}
+(QA/'cohort.json').write_text(json.dumps({'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip(),'files':files,'installed_writes':0,'scene_transition':0,'owner_scene':'QA_DISPOSABLE_VERIFIED_PRESERVED'},indent=2),encoding='utf-8')
+env=dict(os.environ,MAYA_APP_DIR=str(QA/'maya-profile'),LOCALAPPDATA=str(QA/'local'),MAYA_SKIP_USERSETUP_PY='1',MESHSCOUT_MAYA_IMPORT_ROOT=str(QA/'imports'),MESHSCOUT_BLENDER_EXE=r'$BLENDER\blender.exe',MAYA_DISABLE_CIP='1',MAYA_DISABLE_CER='1',TEMP=str(QA/'temp'),TMP=str(QA/'temp'),BLENDER_USER_RESOURCES=str(QA/'blender-profile'))
+for name in ('maya-profile','temp','blender-profile'):(QA/name).mkdir()
+python_code="exec(open("+repr((ROOT/'qa_startup.py').as_posix())+", encoding='utf-8').read())"
+command='python('+json.dumps(python_code)+');'
+(QA/'startup.mel').write_text(command,encoding='utf-8')
+p=subprocess.Popen([r'$MAYA\bin\maya.exe','-noAutoloadPlugins','-script',str(QA/'startup.mel')],env=env,stdout=open(QA/'maya-stdout.txt','w'),stderr=subprocess.STDOUT,cwd=QA)
+(QA/'launch.json').write_text(json.dumps({'pid':p.pid,'time':time.time()}),encoding='utf-8')
+print('OWNED_QA_MAYA_LAUNCHED',p.pid,'OWNER_PID_PRESERVED',current['pid'])
