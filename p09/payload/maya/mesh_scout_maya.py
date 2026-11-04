@@ -20,7 +20,12 @@ from mesh_scout_receiver import Receiver
 PORT = 17556
 APP = Path(os.getenv('LOCALAPPDATA') or Path.home()) / 'MeshScout'
 PAIR = APP / 'config' / 'pair.json'
-ORIGINALS = Path.home() / 'Documents' / 'MeshScoutImportsMaya'
+# Trusted launch-time override for disposable QA/managed asset storage. The
+# default artist location is unchanged; web/job metadata cannot set this value.
+ORIGINALS = Path(os.getenv('MESHSCOUT_MAYA_IMPORT_ROOT') or
+                 (Path.home() / 'Documents' / 'MeshScoutImportsMaya'))
+if not ORIGINALS.is_absolute():
+    raise ValueError('MESHSCOUT_MAYA_IMPORT_ROOT must be an absolute path')
 CONVERT = Path(__file__).with_name('maya_convert.py')
 # importlib.reload retains the module dictionary. Preserve ownership of live
 # sockets/callbacks; overwriting this dict strands both in the previous generation.
