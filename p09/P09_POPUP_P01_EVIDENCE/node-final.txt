@@ -1,0 +1,42 @@
+✔ Basic reads one explicit BaseColor sampler including baseColor, with exact readback PNG bytes (4.9423ms)
+✔ Basic still refuses unknown sampler semantics, multiple samplers and arrays (1.897ms)
+✔ Basic refuses readback when the existing per-frame texture budget is exceeded (0.4369ms)
+✔ stable extension id derived from public manifest key (1.0223ms)
+✔ Native Messaging bootstrap stores secret only in Chrome extension storage (1.5942ms)
+✔ no native host executable is supplied to webpages (0.3408ms)
+✔ popup locks receiver and Send during job, restores on terminal receipt (4.1469ms)
+✔ popup suppresses duplicate pending clicks and does not mask rejected Send with old receipt (1.2075ms)
+✔ manual pairing feedback follows recipient, HTTPS validation and Clear stay intact (1.674ms)
+✔ model label changes at same URL refresh dropdown and choice remains explicit (0.8746ms)
+✔ old installed Maya: warning does not imply missing PNG (0.7057ms)
+✔ missing source files counted even with conversion warnings (0.1975ms)
+✔ Blender receipt keeps authoritative backend missing_assets count (0.1058ms)
+✔ full import without missing/warnings avoids noise (0.8588ms)
+✔ Basic writer retains separate draw identities and UV/normal split indices (1.2927ms)
+✔ Clean is explicit Maya-only metadata, with no default enable or vendor patch (1.4528ms)
+✔ Clean HOLD is visible and cannot be confused with clean success (0.9213ms)
+✔ clean PASS says delivered with separate FBX fidelity caveat (1.0003ms)
+✔ expected HOLD reports no import and only verified rollback cleanup (0.1499ms)
+✔ unexpected clean error never reports material success (0.078ms)
+✔ incomplete rollback requires manual review, never clean-scene success (0.0724ms)
+✔ old receiver cannot silently satisfy a requested clean import (0.1251ms)
+✔ legacy non-clean Maya and Blender receipt headings are preserved (0.0946ms)
+✔ hostile reasons and contradictory delivery flags cannot leak or turn green (0.1253ms)
+✔ actual upload polling retains terminal error receipt, stops once, and marks failed UI (8.8904ms)
+✔ actual popup renderer never appends raw warnings for clean or old-bridge clean requests (0.9785ms)
+✔ simple artist flow exposes only Find and Send as prominent actions (0.7345ms)
+✔ all technical functions are preserved behind nested details (0.2651ms)
+✔ all literal UI handlers continue to find one unique DOM id (0.7849ms)
+✔ Clean option remains opt-in and is visible only for Maya target (0.1648ms)
+✔ P09 compact UI retains exactly two main actions and Maya/Blender selector (0.7431ms)
+✔ P09 UI defaults to advanced Ripper, retains old inspector in settings (0.7878ms)
+✔ P09 target routing uses only two fixed loopback ports and requires explicit extension command (0.3892ms)
+✔ P09 stored DCC target, correct send action and fail-safe invalid target (0.2649ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.9714

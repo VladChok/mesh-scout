@@ -1,0 +1,312 @@
+{
+  "browser": "155.0.8059.85",
+  "transport": "worker-boundary fixtures; no Maya E2E claim",
+  "checks": [
+    {
+      "name": "default fits 600px",
+      "pass": true,
+      "detail": 600
+    },
+    {
+      "name": "real extension origin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "two default visible buttons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "clean defaults unchecked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Find actually reloads owned tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Find enables capture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "single model selected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clean preference survives popup reopen",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clean hidden for Blender",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Blender Send label",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Blender mock Send routing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel calls boundary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clean preference retained after Blender",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "short pairing key rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "non-HTTPS origin rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "pairing feedback matches Maya",
+      "pass": true,
+      "detail": "Код сохранён. Получатель: Maya."
+    },
+    {
+      "name": "fixture key stored only QA and field cleared",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "addon download invoked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Basic frame button available",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Textures tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard Network tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Network tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Network search",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "promote request",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "URL copy invokes owned clipboard stub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "source download invokes Chrome stub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "download all invokes Chrome stub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "index JSON downloaded",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "active Send locks target",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "terminal success unlocks target",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "success fidelity caveat",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rejected Send not overwritten by old success",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "HOLD safe text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rollback HOLD manual review",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Maya receipt not shown as Blender status",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "long filename no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "cancel reachable at 420px",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "expanded narrow popup has no horizontal scroll",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "status keyboard scroll reachable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Stop capture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clear list",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all action commands reached actual worker",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no worker fetch to DCC/native",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no popup JS errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "installed extension hashes unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "native toolbar action popup captured",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-empty.png",
+    "02-detected-clean-off.png",
+    "03-clean-on.png",
+    "04-blender.png",
+    "05-advanced-ripper.png",
+    "06-basic.png",
+    "07-network-tools.png",
+    "08-sending.png",
+    "09-success-fixture.png",
+    "15-rejected-send-fixture.png",
+    "10-clean-hold-fixture.png",
+    "11-rollback-hold-fixture.png",
+    "12-long-filename.png",
+    "13-narrow-height.png",
+    "14-narrow-cancel.png",
+    "16-native-action-popup.png"
+  ],
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "default_height": 600,
+  "keyboard_next": "direct-status",
+  "commands": [
+    "BRIDGE_AUTO_SETUP",
+    "CAPTURE_GPU",
+    "CLEAR",
+    "DIRECT_CANCEL",
+    "DIRECT_RIPPER_PICK",
+    "DIRECT_SEND",
+    "DOWNLOAD",
+    "DOWNLOAD_ALL",
+    "GET_PACKAGE_ITEM",
+    "GET_STATE",
+    "OPEN_PACKAGE",
+    "P01_QA_DOWNLOAD",
+    "PROMOTE_REQUEST",
+    "RIPPER_TRIGGER",
+    "SCAN_DOM",
+    "SET_GPU_ENGINE",
+    "START_CAPTURE",
+    "STOP_CAPTURE"
+  ],
+  "mock_sends": [
+    {
+      "target": "blender",
+      "engine": "ripper",
+      "cleanMaya": true
+    },
+    {
+      "target": "maya",
+      "engine": "ripper-pick",
+      "cleanMaya": false
+    },
+    {
+      "target": "maya",
+      "engine": "ripper",
+      "cleanMaya": true
+    }
+  ],
+  "blocked_fetches": [],
+  "source_files": {
+    "popup.html": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "popup.css": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "popup.js": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1",
+    "direct-popup.js": "3b0be6ce7a85d8f32b17f191c4393513038106474d999b675e103aa432664920",
+    "manifest.json": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+    "background.js": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b",
+    "direct-bridge.js": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388"
+  },
+  "installed_extension_unchanged": true,
+  "action_popup_target_type": "page"
+}

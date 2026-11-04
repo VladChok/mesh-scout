@@ -1,0 +1,46 @@
+✔ opt-in network capture, session persistence, DOM scan and downloads (60.1884ms)
+✔ bulk download limited to first 30, and reset on page change (30.4475ms)
+✔ network inspector records only selected tab and user can tag opaque model, open packager (31.6271ms)
+✔ GPU capture requires opt-in and registers WebGL MAIN world scripts (29.7563ms)
+✔ main-world blob hook identifies GLB magic, ignores arbitrary private blobs (79.9438ms)
+✔ GLB and GLTF file extensions detected (1.4911ms)
+✔ model MIME detected without filename extension (0.2549ms)
+✔ Content-Disposition name is preferred (0.2797ms)
+✔ mime type case and content length work with Chrome header arrays (0.2067ms)
+✔ scene dependencies detected, unrelated images ignored (0.4118ms)
+✔ all model-family formats (0.2764ms)
+✔ non-http protocols are rejected (0.2078ms)
+✔ unsafe file names sanitized and limited (0.153ms)
+✔ source URLs scrub all query strings and fragments (0.1698ms)
+✔ tricky param filenames and percent-encoded spaces (0.1744ms)
+✔ incremental SHA256 matches native hashing across arbitrary chunk boundaries (44.5687ms)
+✔ GPU GLB embeds PNG and links only textured primitives with UV (1.4499ms)
+✔ GLB source bytes unchanged: no conversion, no recompression (1.4376ms)
+✔ raw .bin with no header is rejected, not sent as triangles (0.3933ms)
+✔ GLTF external BIN and PNG preserved byte for byte (1.4156ms)
+✔ cross origin glTF dependency is blocked (0.303ms)
+✔ OBJ + MTL + PNG links preserved and texture bytes exact (1.1814ms)
+✔ bridge requires 32+ char key (0.2356ms)
+✔ source fetches never include credentials (0.3127ms)
+✔ bridge upload protocol uses raw octet stream (419.7934ms)
+✔ GLB geometry is structurally valid, aligned, includes color and metadata (1.2501ms)
+✔ vertex colors, 32bit indices and 2 meshes (6.2781ms)
+✔ invalid vertices and unsupported empty input rejected (0.4369ms)
+✔ WebGL drawElements data is exported to GLB without a source model file (568.5508ms)
+✔ empty GPU capture returns status empty without downloads (29.7995ms)
+✔ extensionless opaque 3D responses marked candidate without auto-claiming model (1.5208ms)
+✔ website CSS and JS noise not labeled 3d (0.3274ms)
+✔ MIME wins when remote endpoint mislabeled with .bin (0.2095ms)
+✔ glTF graph collects BIN and image, rewrites URLs without tokens (0.8165ms)
+✔ glTF refuses non glTF JSON (0.3258ms)
+✔ OBJ + MTL dependency path maps to valid locations (0.4356ms)
+✔ insecure URI blocked (0.1099ms)
+✔ ZIP maker constructs a valid archive with correct header and UTF-8 paths (0.9965ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 737.0088

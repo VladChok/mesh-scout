@@ -74,7 +74,7 @@ with sync_playwright() as p:
             popup.goto(f'chrome-extension://{ext_id}/popup.html?tab={tab_id}')
             popup.wait_for_timeout(850)
         def shot(name, full=True):
-            popup.wait_for_function("!document.getElementById('toast').classList.contains('show')")
+            popup.locator('#toast:not(.show)').wait_for(state='attached')
             popup.screenshot(path=str(OUT/(name+'.png')),full_page=full)
             report['screenshots'].append(name+'.png')
         def settle(): popup.wait_for_timeout(1550)
