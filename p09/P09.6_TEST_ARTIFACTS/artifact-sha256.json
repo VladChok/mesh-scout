@@ -1,0 +1,297 @@
+[
+  {
+    "file": ".gitattributes",
+    "size": 30,
+    "sha256": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8"
+  },
+  {
+    "file": "baseline-blender.json",
+    "size": 3267,
+    "sha256": "d7be5303e75d023f74769cbd86d7d9f3867dea50520ee29016cd2517083ae590"
+  },
+  {
+    "file": "baseline-input-provenance.json",
+    "size": 2735,
+    "sha256": "897f652df1ef8610376f853ac17928c1481a3873ee8fd209a895536adfe7c265"
+  },
+  {
+    "file": "baseline-maya.json",
+    "size": 2942,
+    "sha256": "7f9157253930b9ce45e3dcc8899aeacafb747caefedfc5bd26835376d0d60845"
+  },
+  {
+    "file": "blender-qa.json",
+    "size": 55075,
+    "sha256": "b2179ae3feddc0701cf8b4d79e19bccc933528cdaac39b0807efcb24a8a69ca5"
+  },
+  {
+    "file": "capture-provenance.json",
+    "size": 498021,
+    "sha256": "74901a72bd12cd5ac52866b2c0d9749afd12aefde9d5982e6c9a4715e2568348"
+  },
+  {
+    "file": "ci-result.json",
+    "size": 1062,
+    "sha256": "6fadb8f1ac53e1a767334c25ac705425638a12caedd752cc15321256300dac65"
+  },
+  {
+    "file": "fixtures/ambiguous.glb",
+    "size": 4264,
+    "sha256": "4391dddaee5fe47aea0529255ebe0bf1b04c266dd63481f128b3819a63afd27a"
+  },
+  {
+    "file": "fixtures/cube-advanced-off.glb",
+    "size": 2720,
+    "sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a"
+  },
+  {
+    "file": "fixtures/cube-advanced-on.glb",
+    "size": 2720,
+    "sha256": "2e1d241a2fc9680cbb7a11c48fbad4a7663f05c2239ff112e20379c4227d5f2a"
+  },
+  {
+    "file": "fixtures/cube-basic.glb",
+    "size": 3024,
+    "sha256": "34e3a6714a7838401ec43fb66b76f4b50472a995d5cbf0f579f894ab16a1d998"
+  },
+  {
+    "file": "fixtures/cylinder.glb",
+    "size": 4176,
+    "sha256": "44a03b2b73d0b2cb9cffe8eadd5fc2bebff59498ef236d6b6e5796e87969d6be"
+  },
+  {
+    "file": "fixtures/face-materials.glb",
+    "size": 3580,
+    "sha256": "58ed769540f5e48e7550f6e915d68e4dcb4dc023b68070d5a7552df8e8add238"
+  },
+  {
+    "file": "fixtures/missing-image.glb",
+    "size": 2916,
+    "sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca"
+  },
+  {
+    "file": "fixtures/missing-normals.glb",
+    "size": 3016,
+    "sha256": "b9b239116aa5740f48186aa413ece8e1683843756eb4c81c8a30ac21fdccc5d5"
+  },
+  {
+    "file": "fixtures/missing-uv.glb",
+    "size": 3012,
+    "sha256": "44316dcd99cb426c798066473137a43f65fb9ec51d0331f23ed94db35fe41e00"
+  },
+  {
+    "file": "fixtures/nonmanifold.glb",
+    "size": 1820,
+    "sha256": "f3f88b5dc2773cf76ba5d8233dab344451879edfec8000470b0af3e5f652ddfd"
+  },
+  {
+    "file": "fixtures/offset.glb",
+    "size": 3124,
+    "sha256": "8b6e628af766758d1aea0407610defb4912034b8e21295be5b9a8310ee533ea5"
+  },
+  {
+    "file": "fixtures/owned-webgl.html",
+    "size": 3233,
+    "sha256": "df7e63224d531cdf6f5ae88b38aa08e73c7bde9a0b27997b959007208b1ffde7"
+  },
+  {
+    "file": "fixtures/stress-100.glb",
+    "size": 124232,
+    "sha256": "1e62e53f290a8fcadf866e0912812edaaef68b90c9b333cfc3b86d075be99eef"
+  },
+  {
+    "file": "fixtures/touching.glb",
+    "size": 5524,
+    "sha256": "05c56131261d0588cf6917b7c578e7342fdfb555655a046c2cf74310709ce9db"
+  },
+  {
+    "file": "fixtures/two-textures.glb",
+    "size": 5060,
+    "sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465"
+  },
+  {
+    "file": "fixtures/with-camera.glb",
+    "size": 2892,
+    "sha256": "0eae43182909f0106a43ca923467ff08bb9995fcfab58b0d07ae98ad5605d1dc"
+  },
+  {
+    "file": "isolation.json",
+    "size": 586,
+    "sha256": "5b52c45fb8b8fd1480191a2d821a40f856a091fe37d75e4864f74ea9db4a6f16"
+  },
+  {
+    "file": "logs/baseline-blender.txt",
+    "size": 3282,
+    "sha256": "f0d155cd8920820a8d78883329dba58157d282b69f8fbc77abf9a314d5ce3827"
+  },
+  {
+    "file": "logs/baseline-maya.txt",
+    "size": 1044,
+    "sha256": "7f9307b9b394e2e3689da06e9a33987b51a5d1c342c099c4bb2a0f73f5b50841"
+  },
+  {
+    "file": "logs/blender-clean-qa.txt",
+    "size": 8964,
+    "sha256": "3a464e3ddf5f34ba8f4584a2c8833acbbd60a70f02681a8de5e569ec51d5c28d"
+  },
+  {
+    "file": "logs/go-native.txt",
+    "size": 36,
+    "sha256": "48ca2f2e609131c5cfe4b6f30be9ab304e3beb49b4e20f021c56829595680912"
+  },
+  {
+    "file": "logs/go-setup.txt",
+    "size": 33,
+    "sha256": "6a630499e59f83a1ca9e17a193798a2d7bfab5ee23589948e3104056dae50d41"
+  },
+  {
+    "file": "logs/maya-clean-qa.txt",
+    "size": 1876,
+    "sha256": "37476855dd2ec6b99aec0b0c0e776f699d8ee2bd26c8269e6a88b2245f786d2e"
+  },
+  {
+    "file": "logs/node-tests.txt",
+    "size": 1276,
+    "sha256": "c86b0770cac4c112fa2a5bd723dcd3c78d913d400f73adf7ed2006e64c4e9cfa"
+  },
+  {
+    "file": "logs/p094-blender.txt",
+    "size": 3030,
+    "sha256": "d961333bdd8124133b6bffae2a66a379bdf23185a801a81dcb0ec86b5ed18033"
+  },
+  {
+    "file": "logs/p094-maya.txt",
+    "size": 1036,
+    "sha256": "c0067c90be07460483aa47f9269e247ed14c769cb472ea41de9a54514b09e684"
+  },
+  {
+    "file": "logs/python-tests-first-final-attempt.txt",
+    "size": 9032,
+    "sha256": "e962607f8fed084686067c54c4c14f3ac56cc0455bfa09b2d9528d4f79a29db7"
+  },
+  {
+    "file": "logs/python-tests.txt",
+    "size": 7543,
+    "sha256": "c1606133e7cefa125ed0e5a3a6f177aefdcfa980a03a555689b80d8897792eed"
+  },
+  {
+    "file": "logs/windows-ci-attempt-1.txt",
+    "size": 23229,
+    "sha256": "31891d185e5c03aedf53bf2a115e0ee0aa9e7d895b1f5d4fc1e4153df30cd057"
+  },
+  {
+    "file": "logs/windows-ci-attempt-2.txt",
+    "size": 31098,
+    "sha256": "77d6df4508eccf0c2b4dfc10906783f092a06116332148bdb24966ff97a927b3"
+  },
+  {
+    "file": "logs/windows-ci-pass.txt",
+    "size": 32564,
+    "sha256": "5d8e8abbd8d0d01b788bd2d2df8f244d6b041d82c8cef7c7ee3c0b9a46420fef"
+  },
+  {
+    "file": "maya-qa.json",
+    "size": 450234,
+    "sha256": "6fb1c5da00112f7c503412adcbdf3205b9c35dbe6eab6caa8ac69758e98971e3"
+  },
+  {
+    "file": "p094-blender-evidence.json",
+    "size": 21903,
+    "sha256": "0747e88aecabc5ffe4c3cb373754b4bb6ffc28197ebda82bc1aa0f2c7295a159"
+  },
+  {
+    "file": "p094-maya-evidence.json",
+    "size": 72914,
+    "sha256": "b6e99d9e6910859978dc5ea617a47002d2a578fe9a4a82b53919c2e6c8d8f6d6"
+  },
+  {
+    "file": "performance.json",
+    "size": 2724,
+    "sha256": "8887528cfe604852584cb541abf7bef480f0596686f60853e47edf4de49ecb18"
+  },
+  {
+    "file": "README.md",
+    "size": 2340,
+    "sha256": "86f79c6e5f19a8bd91e886d7ec5504b82607bcef1fa8bd120940fa3309660d71"
+  },
+  {
+    "file": "source-revision.json",
+    "size": 5125,
+    "sha256": "46e06d080beb67b0152b33fa8617c3a027e1c7abecd8a2b409075a6895b184c9"
+  },
+  {
+    "file": "weld-reports/ambiguous.json",
+    "size": 1169,
+    "sha256": "f34984ceb148e071bbde2c350aedd27845e60b388ceec87ffc1fa0d407c8fd33"
+  },
+  {
+    "file": "weld-reports/cube-advanced-off.json",
+    "size": 1707,
+    "sha256": "1099ad81781998742ccc6b8a7f6d11668fae12832ef9fb089bf3c910e7e05034"
+  },
+  {
+    "file": "weld-reports/cube-advanced-on.json",
+    "size": 1707,
+    "sha256": "1099ad81781998742ccc6b8a7f6d11668fae12832ef9fb089bf3c910e7e05034"
+  },
+  {
+    "file": "weld-reports/cube-basic.json",
+    "size": 1707,
+    "sha256": "e861ae7cd3a46832047efae76b7e7f5df04b0b6a6561084badd4007e83733906"
+  },
+  {
+    "file": "weld-reports/cylinder.json",
+    "size": 1710,
+    "sha256": "e66e9e08f2d4192b5b8470b5097dfc76a1fcacb20b0aa36baa8ae49548caa078"
+  },
+  {
+    "file": "weld-reports/face-materials.json",
+    "size": 1707,
+    "sha256": "57adbec3c73e8532b5d160344982a7f938b09838b3f0726f6eedbdc2504df019"
+  },
+  {
+    "file": "weld-reports/missing-image.json",
+    "size": 1707,
+    "sha256": "3a45f12aa719ebc51025d401d913fcbbf0471dc73daf1904dd986c23b0405967"
+  },
+  {
+    "file": "weld-reports/missing-normals.json",
+    "size": 510,
+    "sha256": "f823a1d0c9a59f187ec0ce54ef762b233b403ee4b4bd79cced2078a23112a0ae"
+  },
+  {
+    "file": "weld-reports/missing-uv.json",
+    "size": 510,
+    "sha256": "22ab0a888de108a52a087a5ebdf6f39bb04bd65efca6c3d544412a509288a70a"
+  },
+  {
+    "file": "weld-reports/nonmanifold.json",
+    "size": 722,
+    "sha256": "86c7c9ed832fa33e7477ca4f1cf0d91f8eab35e01c3be0e308401bf7bf406b10"
+  },
+  {
+    "file": "weld-reports/offset.json",
+    "size": 1702,
+    "sha256": "bb015f1e0809fe42a7d9bb9bb6983d6a8217ab71f1d50c82e8f505f2d52ab0e1"
+  },
+  {
+    "file": "weld-reports/stress-100.json",
+    "size": 1730,
+    "sha256": "b3e39a6de8b39f60b70ba18a166eee1a5dec0e7536c0c8f616ce6d8a80bd1bd0"
+  },
+  {
+    "file": "weld-reports/touching.json",
+    "size": 2983,
+    "sha256": "89ca7d9426b06205737e80a435c971db3169e92c60cf2e22bcf23b6ae0e12146"
+  },
+  {
+    "file": "weld-reports/two-textures.json",
+    "size": 2983,
+    "sha256": "041211cdaeee006eccd338234184ffe43c6354afad0a837a1ce4fde96bc2f152"
+  },
+  {
+    "file": "weld-reports/with-camera.json",
+    "size": 1707,
+    "sha256": "0d5e1e7e925b23674d295716a65c1b698a69eefaab9cb6f1edbb7c7c89a9a17f"
+  }
+]

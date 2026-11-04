@@ -1,0 +1,36 @@
+{
+  "status": "HOLD",
+  "meshes": [
+    {
+      "algorithm": "unique_opposite_closed_boundary_cover_v1",
+      "before": {
+        "vertices": 48,
+        "triangles": 24,
+        "faces": 24,
+        "connected_components": 12,
+        "boundary_edges": 48,
+        "nonmanifold_edges": 0
+      },
+      "local_position_tolerance": 3.4641016151377545e-07,
+      "status": "HOLD",
+      "merges": 0,
+      "reason": "TOPOLOGY_WELD_HOLD: AMBIGUOUS_BOUNDARY_EDGE",
+      "after": {
+        "vertices": 48,
+        "triangles": 24,
+        "faces": 24,
+        "connected_components": 12,
+        "boundary_edges": 48,
+        "nonmanifold_edges": 0
+      },
+      "source_object": "AmbiguousOverlap"
+    }
+  ],
+  "warnings": [
+    "TOPOLOGY_WELD_HOLD: AMBIGUOUS_BOUNDARY_EDGE"
+  ],
+  "source_asset_sha256": "4391dddaee5fe47aea0529255ebe0bf1b04c266dd63481f128b3819a63afd27a",
+  "source_glb_sha256": "4391dddaee5fe47aea0529255ebe0bf1b04c266dd63481f128b3819a63afd27a",
+  "working_glb_sha256": "aec52ad6ccdb75271d2d71f7778ba09a24a270e9a413779a93af1fb261fc6d50",
+  "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed"
+}

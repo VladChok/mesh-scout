@@ -1,0 +1,346 @@
+2026-11-04T13:24:55.6937910Z Current runner version: '2.338.2'
+2026-11-04T13:24:55.6977750Z ##[group]Runner Image Provisioner
+2026-11-04T13:24:55.6979078Z Hosted Compute Agent
+2026-11-04T13:24:55.6980120Z Version: 20261021.618
+2026-11-04T13:24:55.6981140Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-04T13:24:55.6982338Z Build Date: 2026-10-21T00:45:21Z
+2026-11-04T13:24:55.6984092Z Worker ID: {aba702ec-9879-4486-a9c1-9d1def7e8c68}
+2026-11-04T13:24:55.6985414Z Region: eastus
+2026-11-04T13:24:55.6986274Z Cloud: Azure
+2026-11-04T13:24:55.6987085Z ##[endgroup]
+2026-11-04T13:24:55.6989930Z ##[group]Operating System
+2026-11-04T13:24:55.6991087Z Microsoft Windows Server 2025
+2026-11-04T13:24:55.6992229Z 10.0.26100
+2026-11-04T13:24:55.6993130Z Datacenter
+2026-11-04T13:24:55.6994035Z ##[endgroup]
+2026-11-04T13:24:55.6995085Z ##[group]Runner Image
+2026-11-04T13:24:55.6996086Z Image: windows-2025-vs2026
+2026-11-04T13:24:55.6997118Z Version: 20261030.294.1
+2026-11-04T13:24:55.6999621Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261030.294/images/windows/Windows2025-VS2026-Readme.md
+2026-11-04T13:24:55.7002732Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261030.294
+2026-11-04T13:24:55.7012350Z ##[endgroup]
+2026-11-04T13:24:55.7014246Z ##[group]GITHUB_TOKEN Permissions
+2026-11-04T13:24:55.7016911Z Contents: read
+2026-11-04T13:24:55.7017825Z Metadata: read
+2026-11-04T13:24:55.7018686Z ##[endgroup]
+2026-11-04T13:24:55.7021873Z Secret source: Actions
+2026-11-04T13:24:55.7023679Z Cache mode: write
+2026-11-04T13:24:55.7025050Z Prepare workflow directory
+2026-11-04T13:24:55.7514169Z Prepare all required actions
+2026-11-04T13:24:55.7589223Z Getting action download info
+2026-11-04T13:24:55.9905818Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-04T13:24:56.1323360Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-04T13:24:56.5254145Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-11-04T13:24:56.9587586Z Complete job name: p09-unit
+2026-11-04T13:24:57.2147845Z ##[group]Run actions/checkout@v4
+2026-11-04T13:24:57.2148907Z with:
+2026-11-04T13:24:57.2149337Z   repository: VladChok/mesh-scout
+2026-11-04T13:24:57.2153179Z   token: ***
+2026-11-04T13:24:57.2153583Z   ssh-strict: true
+2026-11-04T13:24:57.2153980Z   ssh-user: git
+2026-11-04T13:24:57.2154389Z   persist-credentials: true
+2026-11-04T13:24:57.2154856Z   clean: true
+2026-11-04T13:24:57.2155272Z   sparse-checkout-cone-mode: true
+2026-11-04T13:24:57.2155760Z   fetch-depth: 1
+2026-11-04T13:24:57.2156147Z   fetch-tags: false
+2026-11-04T13:24:57.2156556Z   show-progress: true
+2026-11-04T13:24:57.2156969Z   lfs: false
+2026-11-04T13:24:57.2157354Z   submodules: false
+2026-11-04T13:24:57.2157767Z   set-safe-directory: true
+2026-11-04T13:24:57.2158229Z   allow-unsafe-pr-checkout: false
+2026-11-04T13:24:57.2158929Z ##[endgroup]
+2026-11-04T13:24:59.4124530Z Syncing repository: VladChok/mesh-scout
+2026-11-04T13:24:59.4126877Z ##[group]Getting Git version info
+2026-11-04T13:24:59.4127891Z Working directory is '$CI_ROOT'
+2026-11-04T13:24:59.4129333Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-04T13:24:59.4130000Z git version 2.56.0.windows.4
+2026-11-04T13:24:59.4132462Z ##[endgroup]
+2026-11-04T13:24:59.4137376Z Temporarily overriding HOME='D:\a\_temp\bbff507f-f89c-460d-9f05-0ff5ff197acf' before making global git config changes
+2026-11-04T13:24:59.4138559Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-04T13:24:59.4139868Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory $CI_ROOT
+2026-11-04T13:24:59.4142168Z Deleting the contents of '$CI_ROOT'
+2026-11-04T13:24:59.4143206Z ##[group]Initializing the repository
+2026-11-04T13:24:59.4144075Z [command]"C:\Program Files\Git\bin\git.exe" init $CI_ROOT
+2026-11-04T13:24:59.4147771Z Initialized empty Git repository in D:/a/mesh-scout/mesh-scout/.git/
+2026-11-04T13:24:59.4150181Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/VladChok/mesh-scout
+2026-11-04T13:24:59.4161787Z ##[endgroup]
+2026-11-04T13:24:59.4162819Z ##[group]Disabling automatic garbage collection
+2026-11-04T13:24:59.4164315Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-11-04T13:24:59.4166409Z ##[endgroup]
+2026-11-04T13:24:59.4167236Z ##[group]Setting up auth
+2026-11-04T13:24:59.4168265Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T13:24:59.4171357Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-04T13:25:00.5077051Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T13:25:00.5466670Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-04T13:25:01.1563531Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T13:25:01.1986448Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-04T13:25:01.8517677Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-11-04T13:25:01.8971246Z ##[endgroup]
+2026-11-04T13:25:01.8972306Z ##[group]Fetching the repository
+2026-11-04T13:25:01.8989652Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +400321136500c87df077d3632e560bd9cdb98a3f:refs/remotes/origin/codex/p09-windows-qa-20261103
+2026-11-04T13:25:03.0429602Z From https://github.com/VladChok/mesh-scout
+2026-11-04T13:25:03.0431477Z  * [new ref]         400321136500c87df077d3632e560bd9cdb98a3f -> origin/codex/p09-windows-qa-20261103
+2026-11-04T13:25:03.0509086Z ##[endgroup]
+2026-11-04T13:25:03.0519027Z ##[group]Determining the checkout info
+2026-11-04T13:25:03.0520178Z ##[endgroup]
+2026-11-04T13:25:03.0521587Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-11-04T13:25:03.1162749Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-11-04T13:25:03.1768992Z ##[group]Checking out the ref
+2026-11-04T13:25:03.1779423Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B codex/p09-windows-qa-20261103 refs/remotes/origin/codex/p09-windows-qa-20261103
+2026-11-04T13:25:03.3403368Z Switched to a new branch 'codex/p09-windows-qa-20261103'
+2026-11-04T13:25:03.3425940Z branch 'codex/p09-windows-qa-20261103' set up to track 'origin/codex/p09-windows-qa-20261103'.
+2026-11-04T13:25:03.3477396Z ##[endgroup]
+2026-11-04T13:25:03.3988003Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-11-04T13:25:03.4366703Z 400321136500c87df077d3632e560bd9cdb98a3f
+2026-11-04T13:25:03.4968413Z ##[group]Run actions/setup-python@v5
+2026-11-04T13:25:03.4968869Z with:
+2026-11-04T13:25:03.4969494Z   python-version: 3.11
+2026-11-04T13:25:03.4969862Z   check-latest: false
+2026-11-04T13:25:03.4973867Z   token: ***
+2026-11-04T13:25:03.4974197Z   update-environment: true
+2026-11-04T13:25:03.4974573Z   allow-prereleases: false
+2026-11-04T13:25:03.4974933Z   freethreaded: false
+2026-11-04T13:25:03.4975255Z ##[endgroup]
+2026-11-04T13:25:03.7034122Z ##[group]Installed versions
+2026-11-04T13:25:03.7272250Z (node:8200) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-04T13:25:03.7275741Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-04T13:25:03.7276482Z Successfully set up CPython (3.11.9)
+2026-11-04T13:25:03.7277684Z ##[endgroup]
+2026-11-04T13:25:03.7641602Z ##[group]Run actions/setup-node@v4
+2026-11-04T13:25:03.7641965Z with:
+2026-11-04T13:25:03.7642156Z   node-version: 22
+2026-11-04T13:25:03.7642353Z   always-auth: false
+2026-11-04T13:25:03.7642561Z   check-latest: false
+2026-11-04T13:25:03.7644901Z   token: ***
+2026-11-04T13:25:03.7645082Z env:
+2026-11-04T13:25:03.7645339Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:03.7645823Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-11-04T13:25:03.7646291Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:03.7646699Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:03.7647102Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:03.7647699Z ##[endgroup]
+2026-11-04T13:25:04.0054902Z (node:9208) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-04T13:25:04.0062253Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-04T13:25:04.0065812Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.4\x64
+2026-11-04T13:25:04.0068341Z ##[group]Environment details
+2026-11-04T13:25:09.0974053Z node: v22.23.4
+2026-11-04T13:25:09.0974842Z npm: 10.9.9
+2026-11-04T13:25:09.0975388Z yarn: 1.22.22
+2026-11-04T13:25:09.0976759Z ##[endgroup]
+2026-11-04T13:25:09.1307994Z ##[group]Run python -m compileall -q p09/payload/maya
+2026-11-04T13:25:09.1308550Z python -m compileall -q p09/payload/maya
+2026-11-04T13:25:09.1308972Z python -m unittest discover -s p09/tests -p 'test_*.py' -v
+2026-11-04T13:25:09.2011192Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-04T13:25:09.2011646Z env:
+2026-11-04T13:25:09.2011964Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:09.2012515Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-11-04T13:25:09.2013727Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:09.2014406Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:09.2014892Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:09.2015275Z ##[endgroup]
+2026-11-04T13:25:11.7372138Z test_autostart_binds_to_existing_127_bridge_only (test_blender_addon.AddonStaticTest.test_autostart_binds_to_existing_127_bridge_only) ... ok
+2026-11-04T13:25:11.7374785Z test_no_auto_save (test_blender_addon.AddonStaticTest.test_no_auto_save) ... ok
+2026-11-04T13:25:12.7905752Z test_close_failure_keeps_resource_for_retry (test_p091_lifecycle.LifecycleTest.test_close_failure_keeps_resource_for_retry) ... ok
+2026-11-04T13:25:13.3147876Z test_double_start_stop_and_authentication (test_p091_lifecycle.LifecycleTest.test_double_start_stop_and_authentication) ... ok
+2026-11-04T13:25:15.0700468Z test_foreign_listener_is_not_closed_or_taken_over (test_p091_lifecycle.LifecycleTest.test_foreign_listener_is_not_closed_or_taken_over) ... ok
+2026-11-04T13:25:15.0702733Z test_http_thread_start_failure_releases_bound_socket (test_p091_lifecycle.LifecycleTest.test_http_thread_start_failure_releases_bound_socket) ... ok
+2026-11-04T13:25:15.0705086Z test_invalid_pair_is_classified_without_secret_or_resource (test_p091_lifecycle.LifecycleTest.test_invalid_pair_is_classified_without_secret_or_resource) ... ok
+2026-11-04T13:25:16.0705477Z test_legacy_timer_is_replaced_only_on_explicit_start (test_p091_lifecycle.LifecycleTest.test_legacy_timer_is_replaced_only_on_explicit_start) ... ok
+2026-11-04T13:25:16.9068758Z test_remove_failure_still_closes_receiver_and_keeps_handle_for_retry (test_p091_lifecycle.LifecycleTest.test_remove_failure_still_closes_receiver_and_keeps_handle_for_retry) ... ok
+2026-11-04T13:25:17.9195310Z test_stale_callback_and_worker_queue_are_isolated (test_p091_lifecycle.LifecycleTest.test_stale_callback_and_worker_queue_are_isolated) ... ok
+2026-11-04T13:25:19.9424017Z test_stop_reload_start_same_port_three_cycles (test_p091_lifecycle.LifecycleTest.test_stop_reload_start_same_port_three_cycles) ... ok
+2026-11-04T13:25:20.4796006Z test_ten_plain_reloads_preserve_one_socket_and_callback (test_p091_lifecycle.LifecycleTest.test_ten_plain_reloads_preserve_one_socket_and_callback) ... ok
+2026-11-04T13:25:21.4972608Z test_timer_failure_closes_new_socket_and_retry_recovers (test_p091_lifecycle.LifecycleTest.test_timer_failure_closes_new_socket_and_retry_recovers) ... ok
+2026-11-04T13:25:22.0198097Z test_timer_tick_error_is_recorded_without_killing_http (test_p091_lifecycle.LifecycleTest.test_timer_tick_error_is_recorded_without_killing_http) ... ok
+2026-11-04T13:25:22.0202104Z test_absent_source_texture_or_material_is_missing (test_p093_receipts.P093ReceiptTest.test_absent_source_texture_or_material_is_missing) ... ok
+2026-11-04T13:25:22.0205706Z test_fbx_warning_without_missing_textures (test_p093_receipts.P093ReceiptTest.test_fbx_warning_without_missing_textures) ... ok
+2026-11-04T13:25:22.0218227Z test_no_warnings (test_p093_receipts.P093ReceiptTest.test_no_warnings) ... ok
+2026-11-04T13:25:22.0219673Z test_repeated_warning_is_not_counted_twice (test_p093_receipts.P093ReceiptTest.test_repeated_warning_is_not_counted_twice) ... ok
+2026-11-04T13:25:22.0223324Z test_retained_but_unlinked_images_are_not_missing (test_p093_receipts.P093ReceiptTest.test_retained_but_unlinked_images_are_not_missing) ... ok
+2026-11-04T13:25:22.0224694Z test_ambiguous_source_material_names_are_not_guessed (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_ambiguous_source_material_names_are_not_guessed) ... ok
+2026-11-04T13:25:22.0226068Z test_does_not_select_other_namespaces_or_mismatched_alias (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_does_not_select_other_namespaces_or_mismatched_alias) ... ok
+2026-11-04T13:25:22.0227829Z test_exporter_generates_ascii_alias_and_retains_source_name_separately (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_exporter_generates_ascii_alias_and_retains_source_name_separately) ... ok
+2026-11-04T13:25:22.0229297Z test_import_failure_removes_transient_identity_hook (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_import_failure_removes_transient_identity_hook) ... ok
+2026-11-04T13:25:22.0231368Z test_legacy_fbxasc032_decoding_fixes_confirmed_glTF_fixture (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_legacy_fbxasc032_decoding_fixes_confirmed_glTF_fixture) ... ok
+2026-11-04T13:25:22.0233931Z test_literal_fbxasc_in_source_prefers_exact_match (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_literal_fbxasc_in_source_prefers_exact_match) ... ok
+2026-11-04T13:25:22.0236447Z test_malformed_alias_never_uses_legacy_fuzzy_fallback (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_malformed_alias_never_uses_legacy_fuzzy_fallback) ... ok
+2026-11-04T13:25:22.0240534Z test_original_duplicate_labels_are_captured_by_slot_not_name_suffix (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_original_duplicate_labels_are_captured_by_slot_not_name_suffix) ... ok
+2026-11-04T13:25:22.0243130Z test_unique_v2_alias_matches_only_its_own_job (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_unique_v2_alias_matches_only_its_own_job) ... ok
+2026-11-04T13:25:22.0245687Z test_v2_alias_does_not_require_a_nonempty_optional_source_label (test_p094_fbx_material_identity.FBXMaterialIdentityTest.test_v2_alias_does_not_require_a_nonempty_optional_source_label) ... ok
+2026-11-04T13:25:22.6106091Z test_authenticated_metadata_default_and_optin_are_bounded (test_p096_clean.CleanReceiverOptionsTest.test_authenticated_metadata_default_and_optin_are_bounded) ... ok
+2026-11-04T13:25:22.6386804Z test_clean_cli_option_is_explicit_and_duplicate_rejected (test_p096_clean.CleanTopologyTest.test_clean_cli_option_is_explicit_and_duplicate_rejected) ... ok
+2026-11-04T13:25:22.6414998Z test_coincident_closed_components_are_not_globally_welded (test_p096_clean.CleanTopologyTest.test_coincident_closed_components_are_not_globally_welded) ... ok
+2026-11-04T13:25:22.6417710Z test_isolated_triangle_is_noop_not_joined_by_position (test_p096_clean.CleanTopologyTest.test_isolated_triangle_is_noop_not_joined_by_position) ... ok
+2026-11-04T13:25:22.6420081Z test_missing_source_uv_or_normals_cannot_claim_fidelity (test_p096_clean.CleanTopologyTest.test_missing_source_uv_or_normals_cannot_claim_fidelity) ... ok
+2026-11-04T13:25:22.6422559Z test_modern_mix_walk_requires_one_unique_encoded_image (test_p096_clean.CleanTopologyTest.test_modern_mix_walk_requires_one_unique_encoded_image) ... ok
+2026-11-04T13:25:22.6424762Z test_nonmanifold_degenerate_and_nonfinite_hold (test_p096_clean.CleanTopologyTest.test_nonmanifold_degenerate_and_nonfinite_hold) ... ok
+2026-11-04T13:25:22.6427100Z test_overlapping_seamed_surfaces_hold_without_partial_remap (test_p096_clean.CleanTopologyTest.test_overlapping_seamed_surfaces_hold_without_partial_remap) ... ok
+2026-11-04T13:25:22.6429722Z test_six_shell_cube_welds_to_eight_positions_without_face_changes (test_p096_clean.CleanTopologyTest.test_six_shell_cube_welds_to_eight_positions_without_face_changes) ... ok
+2026-11-04T13:25:22.6432093Z test_size_guard_runs_before_edge_allocation (test_p096_clean.CleanTopologyTest.test_size_guard_runs_before_edge_allocation) ... ok
+2026-11-04T13:25:22.6435517Z test_touching_open_parts_with_insufficient_provenance_hold (test_p096_clean.CleanTopologyTest.test_touching_open_parts_with_insufficient_provenance_hold) ... ok
+2026-11-04T13:25:22.6898911Z test_untrusted_labels_are_only_sanitized_names (test_p096_clean.CleanTopologyTest.test_untrusted_labels_are_only_sanitized_names) ... ok
+2026-11-04T13:25:22.6901313Z test_cancelled_queued_job_never_starts_conversion (test_p09_maya.P09MayaBridgeTest.test_cancelled_queued_job_never_starts_conversion) ... ok
+2026-11-04T13:25:22.6943176Z test_cli_validates_source_and_destination (test_p09_maya.P09MayaBridgeTest.test_cli_validates_source_and_destination) ... ok
+2026-11-04T13:25:22.7031765Z test_maya_import_only_on_timer_and_fixed_port (test_p09_maya.P09MayaBridgeTest.test_maya_import_only_on_timer_and_fixed_port) ... ok
+2026-11-04T13:25:22.7034022Z test_old_conversion_does_not_clear_new_busy_job (test_p09_maya.P09MayaBridgeTest.test_old_conversion_does_not_clear_new_busy_job) ... ok
+2026-11-04T13:25:22.7036797Z test_original_image_bytes_are_copied_without_reencode (test_p09_maya.P09MayaBridgeTest.test_original_image_bytes_are_copied_without_reencode) ... ok
+2026-11-04T13:25:23.2246245Z test_receiver_is_origin_and_token_guarded_and_explicit_local (test_p09_maya.P09MayaBridgeTest.test_receiver_is_origin_and_token_guarded_and_explicit_local) ... ok
+2026-11-04T13:25:23.2248898Z test_unrecognized_encoded_images_are_not_faked (test_p09_maya.P09MayaBridgeTest.test_unrecognized_encoded_images_are_not_faked) ... ok
+2026-11-04T13:25:23.7437357Z test_health_rejects_website_and_wrong_token (test_p09_maya.P09ReceiverHTTPTest.test_health_rejects_website_and_wrong_token) ... ok
+2026-11-04T13:25:23.7438617Z 
+2026-11-04T13:25:23.7439170Z ----------------------------------------------------------------------
+2026-11-04T13:25:23.7439888Z Ran 49 tests in 12.021s
+2026-11-04T13:25:23.7440285Z 
+2026-11-04T13:25:23.7440535Z OK
+2026-11-04T13:25:24.2797063Z ##[group]Run $jsFiles = Get-ChildItem p09/payload/extension -Recurse -Filter '*.js'
+2026-11-04T13:25:24.2797733Z $jsFiles = Get-ChildItem p09/payload/extension -Recurse -Filter '*.js'
+2026-11-04T13:25:24.2798384Z foreach ($file in $jsFiles) { node --check $file.FullName; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+2026-11-04T13:25:24.2801903Z $tests = Get-ChildItem p09/tests -Filter '*.cjs' | ForEach-Object { $_.FullName }
+2026-11-04T13:25:24.2802509Z node --test @tests
+2026-11-04T13:25:24.2914650Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-04T13:25:24.2914985Z env:
+2026-11-04T13:25:24.2915245Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:24.2915694Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-11-04T13:25:24.2916162Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:24.2916606Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:24.2917000Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:24.2917316Z ##[endgroup]
+2026-11-04T13:25:26.7164053Z TAP version 13
+2026-11-04T13:25:27.0768843Z # Subtest: stable extension id derived from public manifest key
+2026-11-04T13:25:27.0795411Z ok 1 - stable extension id derived from public manifest key
+2026-11-04T13:25:27.0820557Z   ---
+2026-11-04T13:25:27.0866191Z   duration_ms: 85.7878
+2026-11-04T13:25:27.0877262Z   type: 'test'
+2026-11-04T13:25:27.0885784Z   ...
+2026-11-04T13:25:27.0925664Z # Subtest: Native Messaging bootstrap stores secret only in Chrome extension storage
+2026-11-04T13:25:27.0940917Z ok 2 - Native Messaging bootstrap stores secret only in Chrome extension storage
+2026-11-04T13:25:27.0951906Z   ---
+2026-11-04T13:25:27.0975461Z   duration_ms: 9.9123
+2026-11-04T13:25:27.0997185Z   type: 'test'
+2026-11-04T13:25:27.1019942Z   ...
+2026-11-04T13:25:27.1039140Z # Subtest: no native host executable is supplied to webpages
+2026-11-04T13:25:27.1040663Z ok 3 - no native host executable is supplied to webpages
+2026-11-04T13:25:27.1044158Z   ---
+2026-11-04T13:25:27.1056815Z   duration_ms: 5.811
+2026-11-04T13:25:27.1080537Z   type: 'test'
+2026-11-04T13:25:27.1158495Z   ...
+2026-11-04T13:25:27.6881812Z # Subtest: old installed Maya: warning does not imply missing PNG
+2026-11-04T13:25:27.6883602Z ok 4 - old installed Maya: warning does not imply missing PNG
+2026-11-04T13:25:27.6893416Z   ---
+2026-11-04T13:25:27.6893904Z   duration_ms: 2.3382
+2026-11-04T13:25:27.6894343Z   type: 'test'
+2026-11-04T13:25:27.6895141Z   ...
+2026-11-04T13:25:27.6895869Z # Subtest: missing source files counted even with conversion warnings
+2026-11-04T13:25:27.6896792Z ok 5 - missing source files counted even with conversion warnings
+2026-11-04T13:25:27.6897963Z   ---
+2026-11-04T13:25:27.6898328Z   duration_ms: 0.3845
+2026-11-04T13:25:27.6898724Z   type: 'test'
+2026-11-04T13:25:27.6899098Z   ...
+2026-11-04T13:25:27.6899790Z # Subtest: Blender receipt keeps authoritative backend missing_assets count
+2026-11-04T13:25:27.6900836Z ok 6 - Blender receipt keeps authoritative backend missing_assets count
+2026-11-04T13:25:27.6901478Z   ---
+2026-11-04T13:25:27.6903359Z   duration_ms: 0.2752
+2026-11-04T13:25:27.6903923Z   type: 'test'
+2026-11-04T13:25:27.6904307Z   ...
+2026-11-04T13:25:27.6904855Z # Subtest: full import without missing/warnings avoids noise
+2026-11-04T13:25:27.6905672Z ok 7 - full import without missing/warnings avoids noise
+2026-11-04T13:25:27.6906277Z   ---
+2026-11-04T13:25:27.6906633Z   duration_ms: 0.4397
+2026-11-04T13:25:27.6907042Z   type: 'test'
+2026-11-04T13:25:27.6907400Z   ...
+2026-11-04T13:25:27.6908070Z # Subtest: Basic writer retains separate draw identities and UV/normal split indices
+2026-11-04T13:25:27.6909173Z ok 8 - Basic writer retains separate draw identities and UV/normal split indices
+2026-11-04T13:25:27.6909897Z   ---
+2026-11-04T13:25:27.7098424Z   duration_ms: 7.6807
+2026-11-04T13:25:27.7100748Z   type: 'test'
+2026-11-04T13:25:27.7101070Z   ...
+2026-11-04T13:25:27.7101807Z # Subtest: Clean is explicit Maya-only metadata, with no default enable or vendor patch
+2026-11-04T13:25:27.7102929Z ok 9 - Clean is explicit Maya-only metadata, with no default enable or vendor patch
+2026-11-04T13:25:27.7103608Z   ---
+2026-11-04T13:25:27.7103936Z   duration_ms: 1.7288
+2026-11-04T13:25:27.7104300Z   type: 'test'
+2026-11-04T13:25:27.7104590Z   ...
+2026-11-04T13:25:27.7105177Z # Subtest: Clean HOLD is visible and cannot be confused with clean success
+2026-11-04T13:25:27.7106307Z ok 10 - Clean HOLD is visible and cannot be confused with clean success
+2026-11-04T13:25:27.7106880Z   ---
+2026-11-04T13:25:27.7107162Z   duration_ms: 2.4224
+2026-11-04T13:25:27.7107493Z   type: 'test'
+2026-11-04T13:25:27.7107777Z   ...
+2026-11-04T13:25:27.7108430Z # Subtest: P09 compact UI retains exactly two main actions and Maya/Blender selector
+2026-11-04T13:25:27.7109473Z ok 11 - P09 compact UI retains exactly two main actions and Maya/Blender selector
+2026-11-04T13:25:27.7110111Z   ---
+2026-11-04T13:25:27.7110395Z   duration_ms: 2.3957
+2026-11-04T13:25:27.7110728Z   type: 'test'
+2026-11-04T13:25:27.7111010Z   ...
+2026-11-04T13:25:27.7111651Z # Subtest: P09 UI defaults to advanced Ripper, retains old inspector in settings
+2026-11-04T13:25:27.7112650Z ok 12 - P09 UI defaults to advanced Ripper, retains old inspector in settings
+2026-11-04T13:25:27.7113248Z   ---
+2026-11-04T13:25:27.7113526Z   duration_ms: 1.4253
+2026-11-04T13:25:27.7113862Z   type: 'test'
+2026-11-04T13:25:27.7114139Z   ...
+2026-11-04T13:25:27.7114935Z # Subtest: P09 target routing uses only two fixed loopback ports and requires explicit extension command
+2026-11-04T13:25:27.7116226Z ok 13 - P09 target routing uses only two fixed loopback ports and requires explicit extension command
+2026-11-04T13:25:27.7116992Z   ---
+2026-11-04T13:25:27.7117517Z   duration_ms: 2.0993
+2026-11-04T13:25:27.7117857Z   type: 'test'
+2026-11-04T13:25:27.7118137Z   ...
+2026-11-04T13:25:27.7118765Z # Subtest: P09 stored DCC target, correct send action and fail-safe invalid target
+2026-11-04T13:25:27.7119747Z ok 14 - P09 stored DCC target, correct send action and fail-safe invalid target
+2026-11-04T13:25:27.7166057Z   ---
+2026-11-04T13:25:27.7166395Z   duration_ms: 0.6728
+2026-11-04T13:25:27.7166748Z   type: 'test'
+2026-11-04T13:25:27.7167055Z   ...
+2026-11-04T13:25:27.7167325Z 1..14
+2026-11-04T13:25:27.7167591Z # tests 14
+2026-11-04T13:25:27.7167863Z # suites 0
+2026-11-04T13:25:27.7168156Z # pass 14
+2026-11-04T13:25:27.7168426Z # fail 0
+2026-11-04T13:25:27.7168705Z # cancelled 0
+2026-11-04T13:25:27.7169002Z # skipped 0
+2026-11-04T13:25:27.7169275Z # todo 0
+2026-11-04T13:25:27.7169589Z # duration_ms 1007.3411
+2026-11-04T13:25:27.7424853Z ##[group]Run cd p09/native
+2026-11-04T13:25:27.7425223Z cd p09/native
+2026-11-04T13:25:27.7425454Z go test ./...
+2026-11-04T13:25:27.7524501Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-04T13:25:27.7524867Z env:
+2026-11-04T13:25:27.7525142Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:27.7525591Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-11-04T13:25:27.7526056Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:27.7526470Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:27.7526874Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:27.7527211Z ##[endgroup]
+2026-11-04T13:25:56.5315853Z ok  	meshscout/nativehost	0.022s
+2026-11-04T13:25:56.6796425Z ##[group]Run cd p09/setup
+2026-11-04T13:25:56.6796916Z cd p09/setup
+2026-11-04T13:25:56.6797271Z go test ./...
+2026-11-04T13:25:56.6901696Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-11-04T13:25:56.6902058Z env:
+2026-11-04T13:25:56.6902322Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:56.6902772Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-11-04T13:25:56.6903233Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:56.6903631Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:56.6904026Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-11-04T13:25:56.6904341Z ##[endgroup]
+2026-11-04T13:25:57.6201583Z # meshscout/installer
+2026-11-04T13:25:57.6207074Z main_windows.go:29:31: pattern assets/meshscout-native-host.exe: no matching files found
+2026-11-04T13:25:57.6208219Z FAIL	meshscout/installer [setup failed]
+2026-11-04T13:25:57.6208643Z FAIL
+2026-11-04T13:25:57.6813571Z ##[error]Process completed with exit code 1.
+2026-11-04T13:25:57.7087580Z Post job cleanup.
+2026-11-04T13:25:58.6158681Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-11-04T13:25:59.6288669Z git version 2.56.0.windows.4
+2026-11-04T13:25:59.6292260Z Temporarily overriding HOME='D:\a\_temp\4b564881-505c-4fad-bb0f-84663a5a2b22' before making global git config changes
+2026-11-04T13:25:59.6293699Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-04T13:25:59.6294884Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory $CI_ROOT
+2026-11-04T13:25:59.6299025Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-11-04T13:25:59.6301589Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-11-04T13:25:59.6304282Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-04T13:25:59.6305378Z http.https://github.com/.extraheader
+2026-11-04T13:25:59.6306916Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-11-04T13:25:59.6309956Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-11-04T13:25:59.6312826Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-04T13:25:59.6315059Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-11-04T13:26:00.2069833Z Cleaning up orphan processes
+2026-11-04T13:26:00.2587035Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

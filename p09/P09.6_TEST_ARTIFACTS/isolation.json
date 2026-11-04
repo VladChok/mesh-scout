@@ -1,0 +1,12 @@
+{
+  "live_maya_pid_before": 88800,
+  "live_maya_pid_after": 88800,
+  "same_creation_time": true,
+  "installed_scripts_startup_pairing_extension_unchanged": true,
+  "observed_file_count": 5,
+  "pairing_contents_read": false,
+  "live_bridge_http_calls": 0,
+  "gui_calls": 0,
+  "installer_or_uninstaller_executable_runs": 0,
+  "note": "Go setup tests exercise source functions using t.TempDir / MAYA_APP_DIR and dummy HKCU Software/MeshScoutP09QA keys with deferred cleanup; actual Chrome NativeMessaging registration is not used. No deployed Maya/Chrome paths are written."
+}
