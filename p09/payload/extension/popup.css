@@ -15,3 +15,34 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:no
 .section-heading{display:flex;align-items:center;justify-content:space-between}.section-heading h2,.bridge-panel h2{font-size:12px;margin:0}.text-button{background:none;border:0;color:#a7f7d6;font-size:9px}.tabs{display:flex;gap:14px;margin-top:11px;border-bottom:1px solid #364550}.tab{background:none;border:0;color:#85a2ad;padding:6px 0;font-size:10px}.tab.active{color:#b5ffdc;border-bottom:2px solid #8debc0}.candidate-switch{display:block;margin:9px 0;font-size:10px;color:#93b1ad}.candidate-switch input{vertical-align:middle}
 .items{max-height:185px;overflow-y:auto;margin:11px 0}.asset{display:flex;gap:8px;padding:10px;margin-bottom:6px;background:#1b2e38;border:1px solid #34515d;border-radius:8px}.file-icon{font-size:10px;background:#26463d;color:#a0f6cd;padding:7px 6px;border-radius:5px}.asset-info{min-width:0;flex:1}.asset-name{font-size:10px;overflow-wrap:anywhere}.asset-meta{font-size:9px;color:#83a3aa;margin:4px 0}.asset-actions{display:flex;flex-wrap:wrap;gap:5px}.mini-button{font-size:9px;background:#284943;border:1px solid #497365;color:#c9f5df;border-radius:5px;padding:6px}.empty{font-size:10px;color:#8ca6ac;text-align:center;padding:13px}.download-all{width:100%;background:#1c3c32;color:#b8ffda;border:1px solid #418369;border-radius:8px;padding:9px;font-size:10px}
 .bridge-panel{font-size:10px;color:#abc5cb;line-height:1.5}.bridge-panel p{margin:7px 0}.bridge-panel details{padding:8px;background:#1a2c34;border-radius:6px}.bridge-panel details>summary{cursor:pointer}.bridge-panel code{word-break:break-all}.bridge-panel .small-actions button{min-width:0}.toast{position:fixed;bottom:12px;left:19px;right:19px;padding:10px;border-radius:8px;background:#214d3f;color:#ccffe6;font-size:11px;opacity:0;pointer-events:none}.toast.show{opacity:1}.toast.error{background:#5b3835;color:#ffe3d8}footer{display:flex;justify-content:space-between;margin:12px 0 0;color:#78929b;font-size:9px}
+
+/* P01 UX: the default popup is a short artist workflow; utilities are collapsed. */
+body{width:370px}
+.app{padding:16px}
+.masthead{margin-bottom:14px}
+.head-copy h1{margin:0;font-size:22px}
+.brand-subtitle{display:block;margin-top:5px;font-size:10px;color:#8eabb4}
+.quick-flow{margin-top:12px;padding:14px}
+.flow-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.flow-head strong{font-size:13px;color:#def7ef}
+.flow-head small{font-size:10px;color:#89a8af}
+.flow-head.spaced{margin-top:18px}
+.field-label{display:block;margin-top:12px;color:#a4c5c7;font-size:10px;font-weight:700}
+.field-label+.filter{margin-top:5px}
+.quick-count{margin-top:8px}
+.clean-options{padding:11px 12px;margin-top:13px;border:1px solid #3e615a;border-radius:9px;background:#19352f}
+.clean-toggle{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;color:#dcf8eb}
+.clean-toggle input{accent-color:#75e3b7;width:15px;height:15px;margin:0}
+.clean-options p{font-size:10px;line-height:1.5;color:#a8c8bf;margin:5px 0 0 23px}
+.asset-name-options{margin:8px 0 0 23px}
+.asset-name-options>summary{font-size:10px;cursor:pointer;color:#8fe9c0}
+.asset-name-options>.filter{margin-top:7px}
+.quick-flow .main-button{margin-top:13px}
+.advanced>summary{align-items:center;font-size:11px}
+.tool-group{margin-top:8px;border:1px solid #294550;background:#172934;border-radius:8px}
+.tool-group>summary{padding:11px 12px;cursor:pointer;color:#c8e0e1;font-size:11px;font-weight:700}
+.tool-group[open]{border-color:#52716d}
+.tool-group>.gpu-panel,.tool-group>.assets-section,.tool-group>.bridge-panel{margin:0 9px 11px}
+.tool-group>.small-actions{margin:0 9px 11px}
+.tool-group>.bridge-panel{padding-top:2px}
+.tool-group>.assets-section .section-heading{padding-top:6px}
