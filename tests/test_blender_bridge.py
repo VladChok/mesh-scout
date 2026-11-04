@@ -100,7 +100,11 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(watcher.poll(), [])
         new.write_bytes(b'GLB LONGER')  # simulate incomplete Chrome download
         self.assertEqual(watcher.poll(), [])
-        self.assertEqual(watcher.poll(), [new])
+        delivered = watcher.poll()
+        self.assertEqual(len(delivered), 1)
+        # Windows TEMP may use an 8.3 alias while discover() resolves the long
+        # path. Verify file identity without weakening the one-delivery check.
+        self.assertTrue(delivered[0].samefile(new))
         self.assertEqual(watcher.poll(), [])
         self.assertEqual(watcher.poll(), [])
 

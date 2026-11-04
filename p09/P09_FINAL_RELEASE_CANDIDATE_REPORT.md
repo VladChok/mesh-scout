@@ -23,7 +23,7 @@ The task advanced through backup, source fixes, real isolated DCC regressions, i
 | Full PBR / vertex-color shader multiplication | PARTIAL | BaseColor only is verified. No universal original topology/rig/animation claim. |
 | Windows setup engine / real Blender CLI | PASS — disposable profiles | Fresh local repository creation, install, repair, exact previous preferences/pair/startup/legacy script restoration and injected late failure rollback. Dummy HKCU only. Setup main/dialog UX NOT_RUN. |
 | Regression | PASS | P09 Python56, Node23; independent legacy Python19/Node38; Go native3, setup6 unit groups plus opt-in real-engine integration group; Blender5.2.3 / Maya2026.3 mayapy. |
-| Final Windows CI | **HOLD** | Three new source runs concluded failure while their jobs still reported queued, without runner/steps/logs or annotations. Cause UNKNOWN; no source test failure is inferred. Final exact-head publication run is linked in PR handoff. |
+| Final Windows CI | Pending final exact-head verification | CI eventually exposed a legacy test comparing Windows8.3 and resolved long paths. The assertion now checks one delivered file with samefile, retaining duplicate-delivery checks. Final run/result is linked in PR handoff. |
 | Unsigned candidate | PASS — build/inspection only | PE, embedded ZIP CRC and exact source payload checked. Candidate and source-matched extension attached to this PR; installation dialogs not exercised. |
 
 ## Changes and measured fix cycles
@@ -43,7 +43,7 @@ One explained new QA launch used an instrumented `-command`/run_path bootstrap. 
 
 A controlled quit was issued only to this agent-created QA scene (one synthetic sentinel, no references/named scene/jobs). Listener/window closed, but OS checks still found PID78448 alive without a window through23:22:35+07. No force termination, overlapping restart, or transfer followed. **The current hard blocker is the incomplete QA process exit and unavailable reliable Maya GUI capture/input.** The earlier non-QA port conflict is historical, not falsely reported as a currently occupied port. [Final OS/preservation checks](P09_FINAL_TEST_ARTIFACTS/os-runtime-final.json) show the original PID88800 still open, no17556 listener, zero installed path changes and the unchanged native pointer.
 
-[Source CI41864643961](https://github.com/VladChok/mesh-scout/actions/runs/41864643961) at c6138fa returned run-level failure; its job remained queued with no runner, steps or annotation. Earlier8a3e046/cf09eed runs had the same pattern. [CI observation](P09_FINAL_TEST_ARTIFACTS/ci-source-observation.json). This is an additional unpassed gate, not evidence that tests executed and passed or failed remotely.
+Initial GitHub API snapshots showed failed runs with queued jobs and no logs. Later [CI41867170403](https://github.com/VladChok/mesh-scout/actions/runs/41867170403) exposed the actual legacy failure: Windows TEMP used RUNNER~1 while discover() correctly resolved runneradmin; a string/Path equality assertion rejected the same file. The test now requires exactly one delivered file and samefile identity, then still asserts no subsequent duplicate. Production watcher code is unchanged. This corrects the initial incomplete CI observation; it is not attributed to billing or an infrastructure outage. Final exact-head CI is recorded in the handoff.
 
 ## Evidence and continuation conditions
 
