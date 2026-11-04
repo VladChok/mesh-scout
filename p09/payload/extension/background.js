@@ -211,7 +211,8 @@ async function handleMessage(message) {
       if(!message.url&&!state?.enabled)throw Error('Включи «Захват + перезагрузка» для WebGL-сцены.');
       if(message.url&&!item)throw Error('Выбранная модель исчезла; обнови список');
       const target=['blender','maya'].includes(message.target)?message.target:'blender';
-      void DirectBridge.start(tabId,item,state?.models||[],state?.engine||'basic',target).catch(()=>{});
+      void DirectBridge.start(tabId,item,state?.models||[],state?.engine||'basic',target,
+        {cleanMaya:message.cleanMaya===true,assetName:typeof message.assetName==='string'?message.assetName.slice(0,160):''}).catch(()=>{});
       return {started:true};
     }
     case 'DIRECT_CANCEL': await DirectBridge.cancel(); return {cancelled:true};

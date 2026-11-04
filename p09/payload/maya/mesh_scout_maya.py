@@ -66,7 +66,7 @@ def _set_status(msg):
         pass
 
 
-def _convert_in_worker(jid, source, out, result_queue=None):
+def _convert_in_worker(jid, source, out, result_queue=None, clean_maya=False):
     """Only approved trusted Blender executable and a fixed trusted script, no shell."""
     result_queue = _STATE['ready'] if result_queue is None else result_queue
     try:
@@ -76,8 +76,11 @@ def _convert_in_worker(jid, source, out, result_queue=None):
         if source.suffix.lower() not in ('.glb', '.gltf', '.obj'):
             raise RuntimeError('UNSUPPORTED_SOURCE: use GLB, glTF, or OBJ')
         out.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run([str(exe), '--background', '--factory-startup', '--disable-autoexec',
-                            '--python', str(CONVERT), '--', str(source), str(out)],
+        command = [str(exe), '--background', '--factory-startup', '--disable-autoexec',
+                   '--python-exit-code', '1', '--python', str(CONVERT), '--', str(source), str(out)]
+        if clean_maya:
+            command.append('--clean-maya')
+        r = subprocess.run(command,
                            capture_output=True, text=True, timeout=110, check=False,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         if r.returncode:
@@ -191,6 +194,15 @@ def _import_maya(jid, fbx, meta):
     if not cmds.pluginInfo('fbxmaya', query=True, loaded=True):
         cmds.loadPlugin('fbxmaya', quiet=True)
     namespace = 'MS_' + jid.replace('-', '')
+    clean = job.get('clean_maya') is True
+    if clean and cmds.namespace(exists=':' + namespace):
+        raise RuntimeError('CLEAN_OWNERSHIP_HOLD: NAMESPACE_ALREADY_EXISTS')
+    before_ids = set()
+    before_matrices = None
+    if clean:
+        from mesh_scout_clean_maya import matrix_guard, all_uuids
+        before_ids = all_uuids()
+        before_matrices = matrix_guard()
     before_nodes = set(cmds.ls(long=True) or [])
     failed = False
     cmds.undoInfo(openChunk=True, chunkName='Mesh Scout import')
@@ -200,7 +212,7 @@ def _import_maya(jid, fbx, meta):
         previous_mode = mel.eval('FBXImportMode -q;')
         try:
             mel.eval('FBXImportMode -v "add";')
-            objects = cmds.file(str(fbx), i=True, type='FBX', namespace=namespace,
+            objects = cmds.file(str(fbx), i=True, type='FBX', namespace=(':' + namespace if clean else namespace),
                                 ignoreVersion=True, returnNewNodes=True,
                                 mergeNamespacesOnClash=False, options='fbx') or []
         finally:
@@ -218,7 +230,7 @@ def _import_maya(jid, fbx, meta):
         linked = 0
         texture_dir = meta.parent / 'textures'
         used_materials = set()
-        for item in doc.get('materials', []):
+        for item in ([] if clean else doc.get('materials', [])):
             name = str(item.get('name', ''))
             # Require a unique material inside this job's namespace.
             # v2 uses stable exporter aliases; v1 can decode Maya's FBXASCddd.
@@ -232,6 +244,24 @@ def _import_maya(jid, fbx, meta):
         uv_layers = sum(len(cmds.polyUVSet(m, query=True, allUVSets=True) or []) for m in meshes)
         uv_meshes = sum(bool(cmds.polyEvaluate(m, uvcoord=True)) for m in meshes)
         uv_coordinates = sum(cmds.polyEvaluate(m, uvcoord=True) for m in meshes)
+        clean_result = None
+        if clean:
+            from mesh_scout_clean_maya import assemble
+            owned = {cmds.ls(o, uuid=True)[0] for o in objects if cmds.objExists(o)} - before_ids
+            doc['_texture_root'] = str(texture_dir)
+            clean_result = assemble(namespace, objects, owned, doc, job.get('asset_name'), _match_imported_material)
+            after_matrices = matrix_guard()
+            preserved = before_ids.issubset(all_uuids()) and all(
+                after_matrices.get(uid) == matrix for uid, matrix in before_matrices.items())
+            clean_result['old_uuid_matrix_preserved'] = preserved
+            if not preserved:
+                raise RuntimeError('CLEAN_SCENE_PRESERVATION_HOLD')
+            warnings += clean_result.get('warnings', [])
+            if clean_result['status'] == 'SOURCE_QA_PASS':
+                vertices = sum(m['vertices'] for m in clean_result['meshes'])
+                uv_coordinates = sum(cmds.polyEvaluate(m['name'],uvcoord=True) for m in clean_result['meshes'])
+                linked = len(clean_result['materials'])
+            job.update(clean_status=clean_result['status'], clean_maya_receipt=clean_result)
         job.update(status='done', result='PARTIAL', warnings=warnings,
                    meshes=len(meshes), vertices=vertices, uv_layers=uv_layers,
                    uv=uv_meshes, uv_coordinates=uv_coordinates,
@@ -250,6 +280,9 @@ def _import_maya(jid, fbx, meta):
                 created = list(set(cmds.ls(long=True) or []) - before_nodes)
                 if created:
                     cmds.delete(created)
+                if clean and cmds.namespace(exists=':' + namespace) and not (
+                        cmds.namespaceInfo(':' + namespace, listOnlyDependencyNodes=True, recurse=True) or []):
+                    cmds.namespace(removeNamespace=':' + namespace)
         finally:
             cmds.undoInfo(closeChunk=True)
         receiver.write_receipt(jid)
@@ -293,7 +326,10 @@ def _tick(_elapsed, _last, _data=None):
         receiver.jobs[jid]['status'] = 'converting'
         _STATE['busy'] = jid
         out = Path(receiver.jobs[jid].get('originals_dir') or path.parent) / 'maya-adapter'
-        threading.Thread(target=_convert_in_worker, args=(jid, Path(path), out, _STATE['ready']), daemon=True).start()
+        args = (jid, Path(path), out, _STATE['ready'])
+        if receiver.jobs[jid].get('clean_maya') is True:
+            args += (True,)
+        threading.Thread(target=_convert_in_worker, args=args, daemon=True).start()
         _set_status('Конвертация GLB → FBX для Maya…')
 
 

@@ -36,6 +36,11 @@ jobs:
         run: |
           cd p09/native
           go test ./...
+      - name: Go installer source tests (no installation)
+        shell: pwsh
+        run: |
+          cd p09/setup
+          go test ./...
       - name: Build unsigned P09 installer candidate (do not install)
         shell: pwsh
         run: |

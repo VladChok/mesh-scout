@@ -196,7 +196,7 @@ func mayaInstall(root string) (string,error) {
     if home=="" {return "",errors.New("MAYA_APP_DIR/USERPROFILE missing")}
     scripts:=filepath.Join(home,"2026","scripts")
     if err:=os.MkdirAll(scripts,0700);err!=nil{return "",err}
-    for _,name:=range []string{"mesh_scout_maya.py","mesh_scout_receiver.py","maya_convert.py"} {
+    for _,name:=range []string{"mesh_scout_maya.py","mesh_scout_receiver.py","maya_convert.py","mesh_scout_clean_topology.py","mesh_scout_clean_blender.py","mesh_scout_clean_maya.py"} {
         src:=filepath.Join(root,"maya",name)
         raw,err:=os.ReadFile(src);if err!=nil{return "",err}
         dest:=filepath.Join(scripts,name)

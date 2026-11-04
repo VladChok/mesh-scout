@@ -350,12 +350,21 @@ class Receiver:
                     meta = json.loads(self.body(2048))
                     if meta.get('kind') not in ('glb', 'zip') or not re.fullmatch(r'[a-zA-Z0-9._-]{1,100}', meta.get('source_host', '')):
                         raise ValueError('Invalid source metadata')
+                    import_options = {}
+                    if 'clean_maya' in meta:
+                        if type(meta['clean_maya']) is not bool:
+                            raise ValueError('clean_maya must be boolean')
+                        import_options['clean_maya'] = meta['clean_maya']
+                    if 'asset_name' in meta:
+                        if not isinstance(meta['asset_name'], str) or not 1 <= len(meta['asset_name']) <= 160:
+                            raise ValueError('Invalid asset name')
+                        import_options['asset_name'] = meta['asset_name']
                     folder = owner.root / jid
                     folder.mkdir()
                     path = folder / ('payload.' + meta['kind'])
                     path.touch()
                     owner.uploads[jid] = {'path': path, 'folder': folder, 'size': 0, 'time': time.monotonic(),
-                                          'kind': meta['kind'], 'source_host': meta['source_host']}
+                                          'kind': meta['kind'], 'source_host': meta['source_host'], 'import_options': import_options}
                     owner.jobs[jid] = {'status': 'receiving'}
                     return self.reply(201, {'job_id': jid})
                 upload = owner.uploads[jid]
@@ -379,7 +388,7 @@ class Receiver:
                     saved = owner.preserve(jid, model, digest, upload['source_host'])
                     if saved:
                         model = Path(saved['model_path'])
-                    owner.jobs[jid] = {'status': 'queued', 'job_id': jid, 'warnings': warnings, 'payload_sha256': digest, **saved}
+                    owner.jobs[jid] = {'status': 'queued', 'job_id': jid, 'warnings': warnings, 'payload_sha256': digest, **saved, **upload.get('import_options', {})}
                     owner.queue.put_nowait((jid, model, upload['source_host']))
                     del owner.uploads[jid]
                     return self.reply(202, {'job_id': jid})

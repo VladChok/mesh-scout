@@ -104,7 +104,7 @@ func TestMayaOptInRepairAndUninstallRetainsOutsideBytes(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv("MAYA_APP_DIR", filepath.Join(root, "maya"))
 	defer func() { rollback = nil; rollbackRoot = "" }()
-	for _, name := range []string{"mesh_scout_maya.py", "mesh_scout_receiver.py", "maya_convert.py"} {
+	for _, name := range []string{"mesh_scout_maya.py", "mesh_scout_receiver.py", "maya_convert.py", "mesh_scout_clean_topology.py", "mesh_scout_clean_blender.py", "mesh_scout_clean_maya.py"} {
 		if err := atomicWrite(filepath.Join(root, "maya", name), []byte("# trusted fixture")); err != nil {
 			t.Fatal(err)
 		}

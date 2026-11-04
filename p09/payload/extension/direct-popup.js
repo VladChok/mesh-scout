@@ -3,6 +3,8 @@
   const $=id=>document.getElementById(id);let tabId,signature='';
   let target='maya';
   const labels={blender:'Blender',maya:'Maya'};
+  chrome.storage.local.get('meshScoutCleanMaya').then(s=>$('clean-maya').checked=s.meshScoutCleanMaya===true);
+  $('clean-maya').addEventListener('change',()=>chrome.storage.local.set({meshScoutCleanMaya:$('clean-maya').checked===true}));
   function updateTarget(){
     $('direct-send').textContent='⬢ Отправить в '+labels[target];
     $('direct-status').textContent='Получатель: '+labels[target]+' · порт '+(target==='maya'?'17556':'17553');
@@ -41,7 +43,8 @@
   $('direct-send').onclick=async()=>{
     if(!tabId)return;
     if($('direct-model').value==='choose'){$('direct-status').textContent='Выбери модель из списка';return;}
-    const r=await chrome.runtime.sendMessage({type:'DIRECT_SEND',tabId,url:$('direct-model').value,target});
+    const r=await chrome.runtime.sendMessage({type:'DIRECT_SEND',tabId,url:$('direct-model').value,target,
+      cleanMaya:$('clean-maya').checked===true,assetName:$('clean-asset-name').value.trim()});
     if(!r.ok)$('direct-status').textContent=r.error;
     await refresh();
   };

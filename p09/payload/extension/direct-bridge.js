@@ -128,6 +128,7 @@ const DirectBridge = (() => {
       'UV: '+(receipt?.uv_layers??receipt?.uv??0),
       'Текстур: '+(receipt?.images??0),
       'Привязано: '+(receipt?.linked_images??0)];
+    if(isMaya&&receipt?.clean_status)lines.unshift('Clean Maya Import: '+receipt.clean_status);
     if(missing>0)lines.push('Отсутствует файлов: '+missing);
     if(warnings.length)lines.push('Предупреждений: '+warnings.length);
     return lines.join(' · ');
@@ -145,7 +146,8 @@ const DirectBridge = (() => {
       reader=blob.stream().getReader();
     }
     const id=crypto.randomUUID();running.id=id;
-    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page'})});
+    await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page',
+      ...(running.target==='maya'&&running.cleanMaya?{clean_maya:true,asset_name:running.assetName}:{})})});
     await status({text:'Отправка'});
     const hash=new MeshSHA256();let offset=0;
     try{
@@ -191,11 +193,14 @@ const DirectBridge = (() => {
       if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}
     }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}
   }
-  async function start(tabId,item,candidates=[],engine='basic',target='blender'){
+  async function start(tabId,item,candidates=[],engine='basic',target='blender',options={}){
     if(!['blender','maya'].includes(target))throw Error('Unknown DCC target');
     if(running)throw Error('Передача уже выполняется');
     running={controller:new AbortController(),target};
     try{
+      const saved=await chrome.storage.local.get('meshScoutCleanMaya');
+      running.cleanMaya=target==='maya'&&(options.cleanMaya??saved.meshScoutCleanMaya)===true;
+      running.assetName=String(options.assetName||item?.filename||'CapturedAsset').replace(/\.(glb|gltf|obj)$/i,'').slice(0,160);
       await status({text:'Подключение'});await request('/health');
       const tab=await chrome.tabs.get(tabId);
       running.page=tab.url;running.origins=(await chrome.storage.local.get('bridgeAllowedOrigins')).bridgeAllowedOrigins||[];

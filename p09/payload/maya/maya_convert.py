@@ -16,6 +16,9 @@ def options(argv):
     if '--' not in argv:
         raise ValueError('Missing -- input/output')
     args = argv[argv.index('--') + 1:]
+    if args.count('--clean-maya') > 1:
+        raise ValueError('Repeated clean option')
+    args = [a for a in args if a != '--clean-maya']
     if len(args) != 2:
         raise ValueError('Expected exactly <source> <output-dir>')
     src, out = Path(args[0]).resolve(), Path(args[1]).resolve()
@@ -45,11 +48,11 @@ def encoded_format(raw):
     return None
 
 
-def upstream_image(tree, socket, seen=None, depth=0):
-    """Conservative graph walk: identifiable Image Texture only; no shader guessing."""
+def _upstream_images(tree, socket, seen=None, depth=0):
     if depth > 5 or not socket:
-        return None
+        return {}
     seen = set() if seen is None else seen
+    found = {}
     for link in tree.links:
         if link.to_socket != socket or not getattr(link, 'is_valid', True):
             continue
@@ -58,13 +61,17 @@ def upstream_image(tree, socket, seen=None, depth=0):
             continue
         seen.add(n.name)
         if n.type == 'TEX_IMAGE' and n.image:
-            return n.image, getattr(link.from_socket, 'name', 'Color')
-        if n.type in ('NORMAL_MAP', 'SEPARATE_COLOR', 'MIX_RGB', 'RGBTOBW', 'REROUTE', 'MAPPING'):
+            found[id(n.image)] = (n.image, getattr(link.from_socket, 'name', 'Color'))
+        if n.type in ('NORMAL_MAP', 'SEPARATE_COLOR', 'MIX_RGB', 'MIX', 'RGBTOBW', 'REROUTE', 'MAPPING'):
             for inp in n.inputs:
-                result = upstream_image(tree, inp, seen, depth + 1)
-                if result:
-                    return result
-    return None
+                found.update(_upstream_images(tree, inp, seen, depth + 1))
+    return found
+
+
+def upstream_image(tree, socket, seen=None, depth=0):
+    """One identifiable encoded image only, including modern glTF Mix nodes."""
+    images = _upstream_images(tree, socket, seen, depth)
+    return next(iter(images.values())) if len(images) == 1 else None
 
 
 def material_maps(mat):
@@ -98,6 +105,27 @@ def fbx_material_alias(index, source_name):
         raise ValueError('FBX material slot count outside supported range')
     digest = hashlib.sha256(source_name.encode('utf-8')).hexdigest()[:12].upper()
     return f'MSMATP09{index:04d}{digest}'
+
+
+def clean_source_attributes(src):
+    """Do not call Blender-generated normals/UVs source-fidelity evidence."""
+    if src.suffix.lower()=='.obj':
+        faces=[line.split()[1:] for line in src.read_text('utf-8',errors='replace').splitlines()
+               if line.startswith('f ')]
+        return bool(faces) and all(len(v.split('/'))==3 and all(v.split('/')) for f in faces for v in f)
+    raw=src.read_bytes()
+    if src.suffix.lower()=='.glb':
+        import struct
+        if len(raw)<20 or raw[:4]!=b'glTF':
+            return False
+        size,kind=struct.unpack_from('<II',raw,12)
+        if kind!=0x4e4f534a:
+            return False
+        raw=raw[20:20+size]
+    doc=json.loads(raw)
+    primitives=[p for m in doc.get('meshes',[]) for p in m.get('primitives',[])]
+    return bool(primitives) and all(p.get('mode',4)==4 and
+        {'POSITION','NORMAL','TEXCOORD_0'}.issubset(p.get('attributes',{})) for p in primitives)
 
 
 def import_gltf_material_identities(bpy, src):
@@ -139,6 +167,7 @@ def import_gltf_material_identities(bpy, src):
 
 
 def main():
+    clean = '--' in sys.argv and '--clean-maya' in sys.argv[sys.argv.index('--')+1:]
     src, output = options(sys.argv)
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -147,6 +176,23 @@ def main():
         identities = import_gltf_material_identities(bpy, src)
     else:
         bpy.ops.wm.obj_import(filepath=str(src))
+    clean_report = None
+    if clean:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from mesh_scout_clean_blender import apply
+        clean_report = apply(bpy) if clean_source_attributes(src) else {
+            'status':'HOLD','meshes':[],
+            'warnings':['CLEAN_SOURCE_ATTRIBUTES_HOLD: require source triangle positions, normals and UV0']}
+        # Capture cameras/empties never enter the clean FBX deliverable.
+        if clean_report['status'] == 'PASS':
+            for obj in list(bpy.data.objects):
+                if obj.type == 'MESH':
+                    world = obj.matrix_world.copy()
+                    obj.parent = None
+                    obj.matrix_world = world
+            for obj in list(bpy.data.objects):
+                if obj.type != 'MESH':
+                    bpy.data.objects.remove(obj, do_unlink=True)
     textures = output / 'textures'
     textures.mkdir(exist_ok=True)
     warnings = []
@@ -191,14 +237,31 @@ def main():
     fbx = output / 'import.fbx'
     bpy.ops.export_scene.fbx(filepath=str(fbx), use_selection=False, path_mode='STRIP',
                              embed_textures=False, add_leaf_bones=False, bake_anim=False,
-                             use_mesh_modifiers=True)
+                             use_mesh_modifiers=True,
+                             **({'colors_type': 'LINEAR'} if clean else {}))
     result = {
         'format': 'maya-fbx-bridge-v2', 'source': src.name, 'generated_fbx': fbx.name,
-        'source_sha256': hashlib.sha256(src.read_bytes()).hexdigest(),
+        'source_sha256': hashlib.sha256(src.read_bytes()).hexdigest(), 'source_format': src.suffix.lower(),
         'images': list(saved.values()), 'materials': mats,
         'warnings': ['FBX intermediary: topology/shader fidelity not guaranteed'] + warnings,
         'conversion': 'PARTIAL',
     }
+    if clean:
+        # Geometry-only derivative. GLB re-splits shared indices at UV/normal
+        # discontinuities by design; final connected topology is the FBX/Maya.
+        working = output / 'clean_working.glb'
+        bpy.ops.export_scene.gltf(filepath=str(working), export_format='GLB',
+            export_materials='NONE', export_animations=False, export_cameras=False)
+        result['clean_maya'] = clean_report
+        result['working_glb_sha256'] = hashlib.sha256(working.read_bytes()).hexdigest()
+        result['working_glb_stage'] = 'geometry_only_blender_derivative_uv_tuple_indexed'
+        result['warnings'] += clean_report['warnings']
+        result['weld_report'] = 'mesh_scout_weld_report.json'
+        (output / result['weld_report']).write_text(json.dumps({
+            **clean_report, 'source_asset_sha256':result['source_sha256'],
+            'source_glb_sha256':result['source_sha256'] if src.suffix.lower()=='.glb' else None,
+            'working_glb_sha256':result['working_glb_sha256'],
+            'working_glb_stage':result['working_glb_stage']},indent=2),encoding='utf-8')
     (output / 'material_manifest.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print('MESH_SCOUT_MAYA_CONVERT_OK ' + json.dumps({
         'materials': len(mats), 'images': len(saved), 'warnings': len(warnings)
