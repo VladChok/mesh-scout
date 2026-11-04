@@ -2,8 +2,8 @@
   "files": [
     {
       "path": ".gitattributes",
-      "sha256": "82afcfe265653bd3bb13f9a72443291fabd62134056b17ff6fdcce5b1d8d032d",
-      "size": 22
+      "sha256": "c6b3be2d88cd832c1d914b48db89961b280e412bb0960ffd6163a853c83fc685",
+      "size": 102
     },
     {
       "path": "backup-manifest-redacted.json",
