@@ -84,6 +84,36 @@ def blender(root):
     print('P096_BLENDER_QA_PASS',len(rows))
 
 
+def scene_snapshot():
+    import maya.cmds as cmds
+    import maya.api.OpenMaya as om
+    import mesh_scout_clean_maya as clean
+    data={}
+    for n in cmds.ls(long=True):
+        uid=cmds.ls(n,uuid=True)[0];kind=cmds.nodeType(n);v={'name':n,'type':kind}
+        if kind=='transform':
+            v.update(local=cmds.xform(n,q=True,objectSpace=True,matrix=True),world=cmds.xform(n,q=True,worldSpace=True,matrix=True),
+                     parent=cmds.listRelatives(n,parent=True,fullPath=True) or [])
+        if kind=='mesh':
+            v['mesh']=clean.mesh_snapshot(n)
+            fn=clean._fn(n);sets,ids=fn.getConnectedShaders(0)
+            v['assignments']=[om.MFnDependencyNode(sets[i]).name() if i>=0 else None for i in ids]
+        if kind in ('standardSurface','phong','lambert'):
+            attr='baseColor' if kind=='standardSurface' else 'color'
+            v['color']=cmds.getAttr(n+'.'+attr)
+            v['inputs']=cmds.listConnections(n+'.'+attr,source=True,destination=False,plugs=True) or []
+        if kind=='file':
+            p=Path(cmds.getAttr(n+'.fileTextureName'))
+            v.update(path=str(p),sha256=sha(p) if p.is_file() else None,colorSpace=cmds.getAttr(n+'.colorSpace'))
+        if kind=='camera':v['focalLength']=cmds.getAttr(n+'.focalLength')
+        if kind=='shadingEngine':v['members']=sorted(cmds.sets(n,q=True) or [])
+        if kind=='materialInfo':
+            v['material']=cmds.listConnections(n+'.material',source=True,destination=False,plugs=True) or []
+            v['shadingGroup']=cmds.listConnections(n+'.shadingGroup',source=True,destination=False,plugs=True) or []
+        data[uid]=v
+    return data
+
+
 def maya(root):
     import maya.standalone
     maya.standalone.initialize(name='python')
@@ -104,28 +134,7 @@ def maya(root):
     cmds.connectAttr(material+'.outColor',sg+'.surfaceShader');cmds.sets(cube,edit=True,forceElement=sg)
     cmds.namespace(add='OwnerNamespace')
     cmds.loadPlugin('fbxmaya',quiet=True);mel.eval('FBXImportMode -v "merge";')
-    def snap():
-        data={}
-        for n in cmds.ls(long=True):
-            uid=cmds.ls(n,uuid=True)[0];kind=cmds.nodeType(n);v={'name':n,'type':kind}
-            if kind=='transform':
-                v.update(local=cmds.xform(n,q=True,objectSpace=True,matrix=True),world=cmds.xform(n,q=True,worldSpace=True,matrix=True),
-                         parent=cmds.listRelatives(n,parent=True,fullPath=True) or [])
-            if kind=='mesh':
-                v['mesh']=clean.mesh_snapshot(n)
-                fn=clean._fn(n);sets,ids=fn.getConnectedShaders(0)
-                v['assignments']=[om.MFnDependencyNode(sets[i]).name() if i>=0 else None for i in ids]
-            if kind in ('standardSurface','phong','lambert'):
-                attr='baseColor' if kind=='standardSurface' else 'color'
-                v['color']=cmds.getAttr(n+'.'+attr)
-                v['inputs']=cmds.listConnections(n+'.'+attr,source=True,destination=False,plugs=True) or []
-            if kind=='file':
-                p=Path(cmds.getAttr(n+'.fileTextureName'))
-                v.update(path=str(p),sha256=sha(p) if p.is_file() else None,colorSpace=cmds.getAttr(n+'.colorSpace'))
-            if kind=='camera':v['focalLength']=cmds.getAttr(n+'.focalLength')
-            if kind=='shadingEngine':v['members']=sorted(cmds.sets(n,q=True) or [])
-            data[uid]=v
-        return data
+    snap=scene_snapshot
     def point_key(p):return tuple(round(x,2) for x in p)
     rec=Receiver('chrome-extension://'+'a'*32,'b'*40,port=0,import_root=root/'receipts')
     bridge._STATE['receiver']=rec
@@ -151,10 +160,14 @@ def maya(root):
             cmds.namespace(set=original_ns)
             info=receipt['clean_maya_receipt'];assert info['old_uuid_matrix_preserved'] is True
             if name in ('ambiguous','nonmanifold','missing-image','missing-uv','missing-normals'):
-                assert receipt['clean_status']=='HOLD',receipt
+                assert receipt['clean_status']=='CLEAN_HOLD',receipt
+                assert receipt['status']=='error' and receipt['clean_delivered'] is False and receipt['linked_images']==0
+                assert receipt['rollback']['status']=='PASS',receipt
+                assert snap()==before and not cmds.namespace(exists=':'+receipt['maya_namespace'])
                 results.append({'case':name,'expected_hold':True,'receipt':receipt,'old_nodes_preserved':True,'scene_safety':safety})
                 continue
-            assert receipt['clean_status']=='SOURCE_QA_PASS',receipt
+            assert receipt['clean_status']=='CLEAN_PASS',receipt
+            assert receipt['clean_delivered'] is True
             assert info['asset_name'].startswith('CapturedAsset_')
             bbox=info['resulting_bbox']
             assert abs(bbox[1])<.001 and abs(bbox[0]+bbox[3])<.002 and abs(bbox[2]+bbox[5])<.002,bbox
@@ -249,8 +262,9 @@ def maya(root):
         document['images'][0]['sha256']='0'*64;write(tamper/'material_manifest.json',document)
         before=snap();jid=str(uuid.uuid4());rec.jobs[jid]={'status':'queued','warnings':[],'clean_maya':True}
         bridge._import_maya(jid,tamper/'import.fbx',tamper/'material_manifest.json')
-        assert rec.jobs[jid]['clean_status']=='HOLD'
-        assert 'IMAGE_SHA_MISMATCH' in rec.jobs[jid]['clean_maya_receipt']['reason']
+        assert rec.jobs[jid]['clean_status']=='CLEAN_HOLD'
+        assert rec.jobs[jid]['clean_reason']=='MATERIAL_HOLD'
+        assert rec.jobs[jid]['rollback']['status']=='PASS' and rec.jobs[jid]['linked_images']==0
         after=snap();assert all(after.get(uid)==v for uid,v in before.items())
         results.append({'case':'tampered-image-sha','expected_hold':True,'receipt':rec.jobs[jid],'old_nodes_preserved':True})
         # Fail after clean nodes have been created: rollback must preserve prior scene.
@@ -264,8 +278,8 @@ def maya(root):
         rec.jobs[jid]={'status':'queued','warnings':[],'clean_maya':True}
         try:
             bridge._import_maya(jid,root/'converted/cube-basic/import.fbx',root/'converted/cube-basic/material_manifest.json')
-            raise AssertionError('Injected failure ignored')
-        except RuntimeError as e:assert str(e)=='QA_INJECTED_CLEAN_VERIFY_FAILURE'
+            assert rec.jobs[jid]['clean_status']=='CLEAN_ERROR',rec.jobs[jid]
+            assert rec.jobs[jid]['rollback']['status']=='PASS',rec.jobs[jid]
         finally:clean.mesh_snapshot=func
         assert snap()==before,'Clean failure cleanup altered old scene'
         for unit,axis in (('m','y'),('cm','z')):

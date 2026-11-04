@@ -21,5 +21,5 @@ test('Clean HOLD is visible and cannot be confused with clean success',()=>{
  const source=fs.readFileSync(require.resolve('../payload/extension/direct-bridge.js'),'utf8');
  const bridge=vm.runInNewContext(source+'\nDirectBridge;',{});
  const result=bridge.formatReceipt({result:'PARTIAL',clean_status:'HOLD',warnings:['MATERIAL_HOLD: MISSING_BASECOLOR']},'maya');
- assert.match(result,/Clean Maya Import: HOLD/);
+ assert.match(result,/Clean Maya Import \u043d\u0435 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d/);
 });

@@ -94,7 +94,7 @@ def _convert_in_worker(jid, source, out, result_queue=None, clean_maya=False):
         result_queue.put((jid, None, None, str(exc)[:220]))
 
 
-def _add_texture_nodes(mat, links, folder, warnings):
+def _add_texture_nodes(mat, links, folder, warnings, journal=None):
     import maya.cmds as cmds
     if not cmds.objExists(mat):
         warnings.append(f'IMPORTED_MATERIAL_NOT_FOUND: {mat}')
@@ -119,7 +119,9 @@ def _add_texture_nodes(mat, links, folder, warnings):
             warnings.append('INVALID_TEXTURE: ' + role)
             continue
         node = cmds.shadingNode('file', asTexture=True, name='MeshScout_' + role + '_file#')
+        if journal:journal.claim(node,'legacy_texture_return',scoped=False)
         place = cmds.shadingNode('place2dTexture', asUtility=True, name='MeshScout_UV#')
+        if journal:journal.claim(place,'legacy_placement_return',scoped=False)
         cmds.connectAttr(place + '.outUV', node + '.uvCoord', force=True)
         cmds.connectAttr(place + '.outUvFilterSize', node + '.uvFilterSize', force=True)
         cmds.setAttr(node + '.fileTextureName', str(path), type='string')
@@ -183,41 +185,110 @@ def _match_imported_material(materials, namespace, item, already_used=None):
     decoded = [m for m in scoped if _decode_fbx_material_name(m.rsplit(':', 1)[-1]) == source]
     return decoded[0] if len(decoded) == 1 else None
 
+def _import_clean_maya(jid, fbx, meta):
+    """One bounded transaction. Terminal failures never fall into legacy success."""
+    import maya.cmds as cmds
+    import maya.mel as mel
+    import mesh_scout_clean_maya as clean
+    receiver=_STATE['receiver'];job=receiver.jobs[jid]
+    namespace='MS_'+jid.replace('-','')
+    journal=clean.ImportJournal(jid,namespace)
+    info=None;doc={};outcome='CLEAN_ERROR';reason='CLEAN_BUILD_ERROR'
+    try:
+        doc=json.loads(meta.read_text(encoding='utf-8'))
+        reason=clean.preflight(doc,meta.parent/'textures')
+        if reason:
+            outcome='CLEAN_HOLD'
+            return
+        if not journal.namespace_owned:
+            outcome='CLEAN_HOLD';reason='CLEAN_OWNERSHIP_HOLD'
+            return
+        if not cmds.pluginInfo('fbxmaya',query=True,loaded=True):cmds.loadPlugin('fbxmaya',quiet=True)
+        previous_mode=mel.eval('FBXImportMode -q;')
+        journal.phase='import'
+        try:
+            mel.eval('FBXImportMode -v "add";')
+            objects=cmds.file(str(fbx),i=True,type='FBX',namespace=':'+namespace,
+                ignoreVersion=True,returnNewNodes=True,mergeNamespacesOnClash=False,options='fbx') or []
+        finally:
+            if previous_mode in ('add','merge','exmerge'):mel.eval('FBXImportMode -v "'+previous_mode+'";')
+        for node in objects:
+            if cmds.objExists(node):journal.claim(node,'fbx_return_new_nodes')
+        journal.adopt_native();imported=set(journal.owned)
+        clean.checkpoint('after_fbx_import',journal)
+        journal.phase='build';doc['_texture_root']=str(meta.parent/'textures')
+        info=clean.assemble(namespace,objects,imported,doc,job.get('asset_name'),_match_imported_material,journal)
+        if info['status']!='SOURCE_QA_PASS':
+            outcome='CLEAN_HOLD';reason=clean.reason_code(info.get('reason'))
+            return
+        journal.check_unknown()
+        if not journal.preserved():raise RuntimeError('CLEAN_SCENE_PRESERVATION_HOLD')
+        info['old_uuid_matrix_preserved']=True
+        job.update(status='done',result='PARTIAL',clean_status='CLEAN_PASS',clean_delivered=True,
+            clean_reason='CLEAN_OK',fbx_fidelity='PARTIAL',clean_maya_receipt=info,
+            rollback={'status':'NOT_REQUIRED'},meshes=len(info['meshes']),
+            vertices=sum(m['vertices'] for m in info['meshes']),
+            uv_layers=sum(len(m['uv_sets']) for m in info['meshes']),uv=len(info['meshes']),
+            uv_coordinates=sum(cmds.polyEvaluate(m['name'],uvcoord=True) for m in info['meshes']),
+            materials=len(info['materials']),images=len(doc.get('images',[])),linked_images=len(info['materials']),
+            missing_assets=0,maya_namespace=namespace,warnings=list(doc.get('warnings',[]))+info.get('warnings',[]))
+        outcome='CLEAN_PASS'
+        _set_status('Clean Maya Import завершён · FBX: fidelity PARTIAL')
+    except Exception as exc:
+        reason=clean.reason_code(str(exc))
+        # Only a fixed code, never exception text/paths/secrets, reaches receipt.
+        outcome='CLEAN_ERROR'
+    finally:
+        try:
+            if outcome!='CLEAN_PASS':
+                rollback=journal.rollback()
+                clean.failure_job(job,outcome,reason,rollback)
+                job.update(maya_namespace=namespace,clean_maya_receipt={
+                    'status':job['clean_status'],'reason':job['clean_reason'],
+                    'old_uuid_matrix_preserved':rollback['old_uuid_matrix_preserved'],
+                    'source_asset_sha256':doc.get('source_sha256'),
+                    'working_glb_sha256':doc.get('working_glb_sha256')})
+                _set_status(job['error'])
+            job['transaction_journal']=journal.summary()
+        finally:
+            journal.close()
+            receiver.write_receipt(jid)
+            receiver.release(jid)
+
+
 def _import_maya(jid, fbx, meta):
     """Executed from MTimerMessage / Maya UI thread. Never from HTTP or converter thread."""
     import maya.cmds as cmds
     import maya.mel as mel
     receiver = _STATE['receiver']
     job = receiver.jobs[jid]
+    if job.get('clean_maya') is True:
+        return _import_clean_maya(jid,fbx,meta)
     doc = json.loads(meta.read_text(encoding='utf-8'))
     warnings = list(job.get('warnings', [])) + list(doc.get('warnings', []))
     if not cmds.pluginInfo('fbxmaya', query=True, loaded=True):
         cmds.loadPlugin('fbxmaya', quiet=True)
     namespace = 'MS_' + jid.replace('-', '')
-    clean = job.get('clean_maya') is True
-    if clean and cmds.namespace(exists=':' + namespace):
-        raise RuntimeError('CLEAN_OWNERSHIP_HOLD: NAMESPACE_ALREADY_EXISTS')
-    before_ids = set()
-    before_matrices = None
-    if clean:
-        from mesh_scout_clean_maya import matrix_guard, all_uuids
-        before_ids = all_uuids()
-        before_matrices = matrix_guard()
-    before_nodes = set(cmds.ls(long=True) or [])
+    from mesh_scout_clean_maya import ImportJournal
+    journal=ImportJournal(jid,namespace)
     failed = False
     cmds.undoInfo(openChunk=True, chunkName='Mesh Scout import')
     try:
+        journal.phase='import'
         # FBX's default Add-and-Update can ignore the requested namespace and
         # update existing same-name objects. Use Add for this one import only.
         previous_mode = mel.eval('FBXImportMode -q;')
         try:
             mel.eval('FBXImportMode -v "add";')
-            objects = cmds.file(str(fbx), i=True, type='FBX', namespace=(':' + namespace if clean else namespace),
+            objects = cmds.file(str(fbx), i=True, type='FBX', namespace=namespace,
                                 ignoreVersion=True, returnNewNodes=True,
                                 mergeNamespacesOnClash=False, options='fbx') or []
         finally:
             if previous_mode in ('add', 'merge', 'exmerge'):
                 mel.eval('FBXImportMode -v "' + previous_mode + '";')
+        journal.phase='legacy'
+        for node in objects:
+            if cmds.objExists(node):journal.claim(node,'legacy_fbx_return',scoped=False)
         transforms = [o for o in objects if cmds.objExists(o) and cmds.nodeType(o) == 'transform']
         meshes = [o for o in objects if cmds.objExists(o) and cmds.nodeType(o) == 'mesh']
         if not meshes:
@@ -230,38 +301,20 @@ def _import_maya(jid, fbx, meta):
         linked = 0
         texture_dir = meta.parent / 'textures'
         used_materials = set()
-        for item in ([] if clean else doc.get('materials', [])):
+        for item in doc.get('materials', []):
             name = str(item.get('name', ''))
             # Require a unique material inside this job's namespace.
             # v2 uses stable exporter aliases; v1 can decode Maya's FBXASCddd.
             match = _match_imported_material(mats, namespace, item, used_materials)
             if match:
                 used_materials.add(match)
-                linked += _add_texture_nodes(match, item.get('textures', {}), texture_dir, warnings)
+                linked += _add_texture_nodes(match, item.get('textures', {}), texture_dir, warnings,journal)
             elif item.get('textures'):
                 warnings.append('MATERIAL_REMAP_AMBIGUOUS: ' + name[:70])
         vertices = sum(cmds.polyEvaluate(m, vertex=True) for m in meshes)
         uv_layers = sum(len(cmds.polyUVSet(m, query=True, allUVSets=True) or []) for m in meshes)
         uv_meshes = sum(bool(cmds.polyEvaluate(m, uvcoord=True)) for m in meshes)
         uv_coordinates = sum(cmds.polyEvaluate(m, uvcoord=True) for m in meshes)
-        clean_result = None
-        if clean:
-            from mesh_scout_clean_maya import assemble
-            owned = {cmds.ls(o, uuid=True)[0] for o in objects if cmds.objExists(o)} - before_ids
-            doc['_texture_root'] = str(texture_dir)
-            clean_result = assemble(namespace, objects, owned, doc, job.get('asset_name'), _match_imported_material)
-            after_matrices = matrix_guard()
-            preserved = before_ids.issubset(all_uuids()) and all(
-                after_matrices.get(uid) == matrix for uid, matrix in before_matrices.items())
-            clean_result['old_uuid_matrix_preserved'] = preserved
-            if not preserved:
-                raise RuntimeError('CLEAN_SCENE_PRESERVATION_HOLD')
-            warnings += clean_result.get('warnings', [])
-            if clean_result['status'] == 'SOURCE_QA_PASS':
-                vertices = sum(m['vertices'] for m in clean_result['meshes'])
-                uv_coordinates = sum(cmds.polyEvaluate(m['name'],uvcoord=True) for m in clean_result['meshes'])
-                linked = len(clean_result['materials'])
-            job.update(clean_status=clean_result['status'], clean_maya_receipt=clean_result)
         job.update(status='done', result='PARTIAL', warnings=warnings,
                    meshes=len(meshes), vertices=vertices, uv_layers=uv_layers,
                    uv=uv_meshes, uv_coordinates=uv_coordinates,
@@ -277,13 +330,9 @@ def _import_maya(jid, fbx, meta):
             if failed:
                 # FBX import is not reliably undoable. Never call undo(), which
                 # could revert the artist's preceding action instead of ours.
-                created = list(set(cmds.ls(long=True) or []) - before_nodes)
-                if created:
-                    cmds.delete(created)
-                if clean and cmds.namespace(exists=':' + namespace) and not (
-                        cmds.namespaceInfo(':' + namespace, listOnlyDependencyNodes=True, recurse=True) or []):
-                    cmds.namespace(removeNamespace=':' + namespace)
+                job['rollback']=journal.rollback()
         finally:
+            journal.close()
             cmds.undoInfo(closeChunk=True)
         receiver.write_receipt(jid)
         receiver.release(jid)
@@ -302,18 +351,26 @@ def _tick(_elapsed, _last, _data=None):
         if jid not in receiver.jobs:  # stale conversion must not clear a newer active job
             return
         if error:
-            receiver.jobs[jid].update(status='error', error=error)
+            if receiver.jobs[jid].get('clean_maya') is True:
+                from mesh_scout_clean_maya import failure_job
+                failure_job(receiver.jobs[jid],'CLEAN_ERROR','CLEAN_BUILD_ERROR',
+                            {'status':'PASS','reason':'NO_SCENE_IMPORT_STARTED'})
+            else:receiver.jobs[jid].update(status='error', error=error)
             receiver.write_receipt(jid)
             receiver.release(jid)
-            _set_status(error)
+            _set_status(receiver.jobs[jid]['error'])
         else:
             try:
                 _import_maya(jid, fbx, meta)
             except Exception as exc:
-                receiver.jobs[jid].update(status='error', error='Maya import failed: ' + str(exc)[:200])
+                if receiver.jobs[jid].get('clean_maya') is True:
+                    from mesh_scout_clean_maya import failure_job
+                    failure_job(receiver.jobs[jid],'CLEAN_ERROR','CLEAN_BUILD_ERROR',
+                                {'status':'HOLD','reason':'TRANSACTION_HANDLER_INCOMPLETE'})
+                else:receiver.jobs[jid].update(status='error', error='Maya import failed: ' + str(exc)[:200])
                 receiver.write_receipt(jid)
                 receiver.release(jid)
-                _set_status(str(exc))
+                _set_status(receiver.jobs[jid]['error'])
         _STATE['busy'] = None
     if _STATE['busy'] is None:
         try:

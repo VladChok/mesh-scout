@@ -114,7 +114,28 @@ const DirectBridge = (() => {
     const prefixes=/^(?:missing texture:|missing material:|NO_ORIGINAL_IMAGE_BYTES:|INVALID_TEXTURE:)/i;
     return new Set(warnings.map(w=>String(w).trim()).filter(w=>prefixes.test(w))).size;
   }
-  function formatReceipt(receipt,target='blender'){
+  function formatReceipt(receipt,target='blender',cleanRequested=false){
+    if(target==='maya'&&(cleanRequested||receipt?.clean_maya===true||receipt?.clean_status)){
+      const code=receipt?.clean_status;
+      if(code==='CLEAN_PASS'&&receipt?.clean_delivered===true&&receipt?.status==='done'&&receipt?.rollback?.status==='NOT_REQUIRED'){
+        const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
+        return 'Clean Maya Import завершён · FBX: fidelity PARTIAL · Мешей: '+count(receipt.meshes)+' · Привязано карт: '+count(receipt.linked_images);
+      }
+      if(code==='CLEAN_ROLLBACK_HOLD'||receipt?.rollback?.status==='HOLD'){
+        return 'Clean Maya Import не выполнен · Требуется ручная проверка · Очистка не подтверждена';
+      }
+      const reasons={CLEAN_UNITS_HOLD:'Нужны cm и ось Y вверх',TOPOLOGY_WELD_HOLD:'Неоднозначная топология',
+        CLEAN_SOURCE_ATTRIBUTES_HOLD:'Недостаточно исходных UV или нормалей',MATERIAL_HOLD:'Не подтверждены материал или текстура',
+        CLEAN_OWNERSHIP_HOLD:'Не подтверждено владение нодами',CLEAN_BUILD_ERROR:'Ошибка сборки',
+        CLEAN_VERIFY_HOLD:'Проверка модели не пройдена',CLEAN_NAMING_HOLD:'Конфликт имён',
+        CLEAN_SCENE_PRESERVATION_HOLD:'Изменилось состояние сцены',CLEAN_STATIC_ONLY_HOLD:'Поддерживаются статические модели'};
+      if(['CLEAN_HOLD','CLEAN_ERROR','HOLD'].includes(code)){
+        const text=['Clean Maya Import не выполнен',Object.hasOwn(reasons,receipt?.clean_reason)?reasons[receipt.clean_reason]:'Проверка импорта не пройдена'];
+        if(receipt?.clean_delivered===false&&receipt?.rollback?.status==='PASS')text.push('Объекты этого импорта очищены');
+        return text.join(' · ');
+      }
+      return 'Clean Maya Import не подтверждён · Получатель не поддерживает текущий протокол · Требуется ручная проверка';
+    }
     const warnings=Array.isArray(receipt?.warnings)?receipt.warnings:[];
     const isMaya=target==='maya';
     const missing=isMaya ? missingWarningsCount(warnings)
@@ -128,7 +149,6 @@ const DirectBridge = (() => {
       'UV: '+(receipt?.uv_layers??receipt?.uv??0),
       'Текстур: '+(receipt?.images??0),
       'Привязано: '+(receipt?.linked_images??0)];
-    if(isMaya&&receipt?.clean_status)lines.unshift('Clean Maya Import: '+receipt.clean_status);
     if(missing>0)lines.push('Отсутствует файлов: '+missing);
     if(warnings.length)lines.push('Предупреждений: '+warnings.length);
     return lines.join(' · ');
@@ -166,6 +186,10 @@ const DirectBridge = (() => {
     await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});
     for(let i=0;i<180;i++){
       const receipt=await request('/jobs/'+id);
+      if(running.target==='maya'&&(running.cleanMaya||receipt.clean_maya===true||receipt.clean_status)&&['done','error'].includes(receipt.status)){
+        const ok=receipt.clean_status==='CLEAN_PASS'&&receipt.clean_delivered===true&&receipt.status==='done'&&receipt.rollback?.status==='NOT_REQUIRED';
+        await status({text:formatReceipt(receipt,'maya',true),receipt,error:!ok});return receipt;
+      }
       if(receipt.status==='done'){
         await status({text:formatReceipt(receipt,running?.target||'blender'),receipt});return receipt;
       }
@@ -229,7 +253,7 @@ const DirectBridge = (() => {
       }
       else payload=await packageAsset(item);
       return await upload(payload.blob,payload.kind,new URL(tab.url).hostname);
-    }catch(e){await status({text:String(e.message||e),error:true});throw e;}
+    }catch(e){await status({text:running?.cleanMaya?'Clean Maya Import не выполнен · Ошибка передачи или подключения':String(e.message||e),error:true});throw e;}
     finally{running=null;}
   }
   async function cancel(){
