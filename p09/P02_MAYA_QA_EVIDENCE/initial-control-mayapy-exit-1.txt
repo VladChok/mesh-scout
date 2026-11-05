@@ -1,0 +1,10 @@
+failed to get FOLDERID_LocalAppData, -2147024893
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.28 seconds.
+Traceback (most recent call last):
+  File "<CHECKOUT>\p09\tests\p02_maya_capture_qa.py", line 294, in <module>
+    run(Path(sys.argv[1]).resolve())
+  File "<CHECKOUT>\p09\tests\p02_maya_capture_qa.py", line 263, in run
+    assert cmds.namespaceInfo(currentNamespace=True) == ':OwnerNamespace' and mel.eval('FBXImportMode -q;') == 'merge'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

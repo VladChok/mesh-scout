@@ -1,0 +1,22 @@
+18:41:51 | INFO: Data are loaded, start creating Blender stuff
+18:41:51 | INFO: Blender create Mesh node mesh_000
+18:41:51 | INFO: Blender create Mesh node mesh_001
+18:41:51 | INFO: glTF import finished in 0.00s
+<CHECKOUT>\p09\payload\maya\maya_convert.py:79: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not mat.use_nodes:
+
+FBX export starting... '<LOCAL_PATH>
+export finished in 0.0037 sec.
+INFO Draco is available, use library at <BIN>\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at <BIN>\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+18:41:51 | INFO: Starting glTF 2.0 export
+18:41:51 | INFO: Extracting primitive: MeshScoutWorking
+18:41:51 | INFO: Primitives created: 1
+18:41:51 | INFO: Extracting primitive: MeshScoutWorking.001
+18:41:51 | INFO: Primitives created: 1
+18:41:51 | INFO: Finished glTF 2.0 export in 0.0024280548095703125 s
+
+MESH_SCOUT_MAYA_CONVERT_OK {"materials": 2, "images": 2, "warnings": 0}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

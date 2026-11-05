@@ -1,0 +1,4 @@
+# Preserve byte-level SHA-256 values from the Windows run.
+*.json -text diff whitespace=cr-at-eol
+*.txt -text diff whitespace=cr-at-eol
+*.glb binary
