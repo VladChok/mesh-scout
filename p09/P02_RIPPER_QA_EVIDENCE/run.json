@@ -1,0 +1,173 @@
+{
+  "transport": "in-memory QA artifact sink, no DCC receipt",
+  "headless": false,
+  "fixture_sha256": "7e90b748d6e3c11b93d7c73ee02697ec84e3ec8a582f9b56bc365d9a49d53840",
+  "cases": {
+    "cube": {
+      "result": "PASS",
+      "evidence": "cube.json",
+      "sha256": "c3c7c24335115f08e4df8d2847ca670db0dfb8b4ed069a8f62a86ab9a8189261"
+    },
+    "two-parts": {
+      "result": "PASS",
+      "evidence": "two-parts.json",
+      "sha256": "2c9b545648f6e2ade0c6c3d79ab4572bdc611fed4d2200c7b9a88d44cd835ae7"
+    },
+    "missing-uv": {
+      "result": "PASS",
+      "evidence": "missing-uv.json",
+      "sha256": "40edf6fdd493a4c03f5b7c211cac768b14cfdd8ad68fd85c1f2e34fe4596659d"
+    },
+    "missing-texture": {
+      "result": "PASS",
+      "evidence": "missing-texture.json",
+      "sha256": "5a0156fe02691138977837158050a68199fdcf2c96cce1d82e65ab3eb141a7f1"
+    },
+    "no-context": {
+      "routes": [
+        {
+          "route": "health",
+          "method": "POST"
+        }
+      ],
+      "page_events": [
+        {
+          "name": "meshscout:ripper-direct"
+        },
+        {
+          "name": "meshscout:direct-data",
+          "error": "No WebGL content in this frame."
+        },
+        {
+          "name": "ripper-state",
+          "state": "idle",
+          "text": "No WebGL content in this frame.",
+          "meshes": null,
+          "textures": null,
+          "draws": null
+        }
+      ],
+      "state_engine": "ripper",
+      "popup_text": "Clean Maya Import не выполнен · Ошибка передачи или подключения"
+    },
+    "explicit-live-direct": {
+      "routes": [
+        {
+          "route": "health",
+          "method": "POST"
+        },
+        {
+          "source": "/sample-triangle.glb",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "uploads",
+          "method": "POST"
+        },
+        {
+          "route": "uploads",
+          "method": "PUT"
+        },
+        {
+          "route": "commit",
+          "method": "POST"
+        },
+        {
+          "route": "jobs",
+          "method": "POST"
+        }
+      ],
+      "page_events": [],
+      "state_engine": "ripper",
+      "popup_text": "Подключение",
+      "sha256": "000bf5c784ce42754cd849fcf0a3f5d00220dda1842ea5633f601c5648ace86e",
+      "selected": "http://127.0.0.1:56514/sample-triangle.glb"
+    },
+    "stopped-direct": {
+      "routes": [
+        {
+          "route": "health",
+          "method": "POST"
+        },
+        {
+          "source": "/sample-triangle.glb",
+          "method": "GET",
+          "error": "TypeError"
+        }
+      ],
+      "page_events": [],
+      "state_engine": "ripper",
+      "popup_text": "Clean Maya Import не выполнен · Ошибка передачи или подключения",
+      "diagnosis": "SOURCE_URL_UNAVAILABLE",
+      "selected": "http://127.0.0.1:56514/sample-triangle.glb"
+    },
+    "explicit-basic": {
+      "result": "PASS",
+      "evidence": "explicit-basic.json",
+      "sha256": "4e4e5708ba2f510492cbd082f62280a5ad4e2b3f9aaab4afc21dcac75dcc86c8"
+    }
+  },
+  "unmodified_capture_scripts": {
+    "direct-page-bridge.js": "803c155b02c0e5ed1f19b94260ea68a4cfdcdaa4a05709df251017d53f2cb616",
+    "direct-popup.js": "bc4bb1855a2af2c886bc964ccfa359e97fb56400fe409a55decf8f89045995f0",
+    "gpu-hook.js": "6fa8b2ad82c06a8fc0741a1ff3637f100f66c89c42901e64fda6fd25059275f9",
+    "ripper-bridge.js": "973b0dbe899a5652ef813a9afe848fb8475df4ecd51e9cfeb4bdef91ccdf6612",
+    "vendor/webglripper/webglripper.js": "c15a687c53cf6512498c94ce52f86db4e47c55e1bd13321f08f78eba9620b578"
+  },
+  "qa_copy_modified_files": {
+    "background.js": {
+      "source": "b410c4ee03f15f12bce84d3fbd8a3dfb99b17f1169c0ade2516d0cc837e63463",
+      "qa": "98697668a8ebfa3e6cc4b9150f36d275b4b47f0555601b222178deb4ea737076"
+    },
+    "direct-bridge.js": {
+      "source": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388",
+      "qa": "ac9955e5a65defdbaa8d3c8404488ec545116c835d167da16f43274be5efad64"
+    },
+    "manifest.json": {
+      "source": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+      "qa": "1ccea18bd6015cacd35bb9c0c09aada9e6be1cd0689defdeb0edaa576e98aa4a"
+    }
+  },
+  "chrome_version": "156.0.8078.80",
+  "restored_engine_probe": {
+    "fresh": "ripper",
+    "missing": "basic",
+    "invalid": "basic"
+  },
+  "registered_early_scripts": [
+    {
+      "allFrames": true,
+      "id": "meshscout_main_2b16ed9c",
+      "js": [
+        "blob-hook.js",
+        "vendor/webglripper/webglripper.js",
+        "vendor/webglripper/viewer.js"
+      ],
+      "matchOriginAsFallback": true,
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "persistAcrossSessions": false,
+      "runAt": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "allFrames": true,
+      "id": "meshscout_bridge_2b16ed9c",
+      "js": [
+        "blob-bridge.js",
+        "direct-page-bridge.js",
+        "ripper-bridge.js"
+      ],
+      "matchOriginAsFallback": true,
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "persistAcrossSessions": false,
+      "runAt": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "blocked_unexpected_worker_fetches": []
+}
