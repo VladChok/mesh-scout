@@ -58,11 +58,18 @@ test('manual pairing feedback follows recipient, HTTPS validation and Clear stay
   f.el('allowed-origins').value='https://example.test';await f.el('pair-save').onclick();
   assert.equal(f.el('pair-token').value,'');assert.match(f.el('direct-status').textContent,/Получатель: Maya/);
 });
-test('model label changes at same URL refresh dropdown and choice remains explicit',async()=>{
-  const f=await fixture();f.models[0].filename='Unicode_модель.glb';await f.poll();
+test('WebGL Ripper capture remains default even when one or multiple GLB files are detected',async()=>{
+  const f=await fixture();
+  assert.equal(f.el('direct-model').value,'','single discovered file must not override current WebGL scene');
+  assert.match(f.el('direct-model').options[0].text,/Текущая WebGL-сцена · WebGL Ripper/);
+  f.models[0].filename='Unicode_модель.glb';await f.poll();
   assert.equal(f.el('direct-model').options[1].text,'Unicode_модель.glb · GLB');
   f.models.push({url:'https://example.test/other.glb',filename:'other.glb',format:'GLB'});
   f.el('direct-model').value='missing';await f.poll();
-  assert.equal(f.el('direct-model').value,'choose');await f.el('direct-send').onclick();
-  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,0);
+  assert.equal(f.el('direct-model').value,'','stale file choice falls back to WebGL capture');
+  await f.el('direct-send').onclick();
+  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').at(-1).url,'','default send requests actual WebGL capture');
+  f.el('direct-model').value=f.models[0].url;
+  await f.el('direct-send').onclick();
+  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').at(-1).url,f.models[0].url,'direct source files remain explicitly selectable');
 });
