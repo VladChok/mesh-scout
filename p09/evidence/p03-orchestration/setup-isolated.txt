@@ -1,0 +1,15 @@
+=== RUN   TestOwnedProfileInstallRepairRollback
+    integration_windows_test.go:20: opt-in real Blender QA executable required
+--- SKIP: TestOwnedProfileInstallRepairRollback (0.00s)
+=== RUN   TestRepairRetainsOriginalAndUninstallPreservesUserEdits
+--- PASS: TestRepairRetainsOriginalAndUninstallPreservesUserEdits (0.05s)
+=== RUN   TestNewOwnedFileRemovedAndMayaDeclineUnchanged
+--- PASS: TestNewOwnedFileRemovedAndMayaDeclineUnchanged (0.00s)
+=== RUN   TestMayaOptInRepairAndUninstallRetainsOutsideBytes
+--- PASS: TestMayaOptInRepairAndUninstallRetainsOutsideBytes (0.02s)
+=== RUN   TestInterruptedInstallHasGuardedRollbackBeforeFinish
+--- PASS: TestInterruptedInstallHasGuardedRollbackBeforeFinish (0.01s)
+=== RUN   TestFinishDoesNotAdoptExternalEdit
+--- PASS: TestFinishDoesNotAdoptExternalEdit (0.00s)
+PASS
+ok  	meshscout/installer	0.322s

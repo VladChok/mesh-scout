@@ -1,0 +1,1 @@
+{"phase": "INSTALLED_28_REVERIFIED", "three_sha": "PASS", "all_original_security": "PASS", "protected25_full_snapshots": "PASS"}
