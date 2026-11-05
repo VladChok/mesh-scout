@@ -1,0 +1,62 @@
+{
+  "commit": "c918222343d44be03e2c769b8c227a753e334aea",
+  "browser": "156.0.8078.80",
+  "popup_checks": 63,
+  "popup_failed": 0,
+  "popup_errors": 0,
+  "default_document_height": 616,
+  "blocked_worker_fetches": 0,
+  "blocked_worker_native": 0,
+  "native_owned_discovery": {
+    "actual_HTML_discovery": true,
+    "actual_Find_reload": true,
+    "actual_Network_request_seen": true,
+    "native_selected_model": "Текущая WebGL-сцена · WebGL Ripper",
+    "native_selected_target": "maya",
+    "capture_enabled": "ON"
+  },
+  "non_clean_privacy_targets": [
+    "maya",
+    "blender"
+  ],
+  "production_files": {
+    "popup.html": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "popup.css": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "popup.js": "b5d6b628a0b5ed07943dc6e574a3904d1554e3b4f9c40287d0d865bb3cf11234",
+    "direct-popup.js": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+    "manifest.json": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+    "background.js": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+    "direct-bridge.js": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c"
+  },
+  "sha256": {
+    "popup/01-empty.png": "f2d37dc46e3e896c4e6322a9c24d2a98d0f06c4b06ae969e68c88531218f6da1",
+    "popup/02-detected-clean-off.png": "6433d6b2f46dd3a7156b6841bb33fa6601914fdd558d51cde83a990bd159be46",
+    "popup/17-multiple-default.png": "44c84959dd05000f39c472744853d7d620fb18130fbe3210416c42c446359e56",
+    "popup/18-explicit-file.png": "08d590ee4564d06aa337acb96ef21cd265ae0e406aa849b1768b0a92edd5887d",
+    "popup/19-vanished-choice.png": "6433d6b2f46dd3a7156b6841bb33fa6601914fdd558d51cde83a990bd159be46",
+    "popup/03-clean-on.png": "c2bf59fe9145b3ec30fe64b7699e264edb7bca7883b17e89d6a06c83eb1bd0be",
+    "popup/04-blender.png": "81beb838ac97c60f7948094b3b4af9d4479c6fd844dc8bdde61d18173b209ba4",
+    "popup/05-advanced-ripper.png": "4e00bcacd1e89eac487d99d3275fd202af6b8e4fc1caaff486fe7f9ab04842c3",
+    "popup/20-basic-source.png": "f3e8db1991daec358ccfe18597c24892067f65d532883a315752d9a7539d412f",
+    "popup/06-basic.png": "e2da84856be250a4874b0586c8d059b28030ba8635dae7914d417e56f3f92479",
+    "popup/07-network-tools.png": "519f43e8c7cecb15ea568fe899093150618bcbee25225977012bd04a8dc1196e",
+    "popup/08-sending.png": "2061d11ffb8f38eaf1df970cc5405096d625f957693846e2abb3c946e6f57451",
+    "popup/09-success-fixture.png": "3e71d3536ac51b01e3554b362bb9f063118897eb9bea6a9685a14ce24ac186f4",
+    "popup/15-rejected-send-fixture.png": "c761761406efc6106eacf7009f96b7c34e82e489ee53fc171e4f539d2d717334",
+    "popup/10-clean-hold-fixture.png": "c088dd5be7283cd1f90985c8210440012303ad2fcf34fa512b7b61685283ce25",
+    "popup/11-rollback-hold-fixture.png": "a2e7e0e4a9d83d9954765c01ade85c8b2b55bdd323017fe0cd086280a497f9e2",
+    "popup/12-long-filename.png": "2f6d2c090cbdfaa51716c8fe52706eb1bfbf565ba604491bdcf33a8c8775566d",
+    "popup/13-narrow-height.png": "86787caf619b0364eee7405df25ff29e26e5f347afbf208d280b8e5fb5b9ce65",
+    "popup/14-narrow-cancel.png": "e7a39231347081137e5af1e83b389b896fdc2f936d812f01010c815385240057",
+    "popup/16-native-action-popup.png": "2f7bf85a5c92dd6f023031826c2f4f8c7e8d6ada6ff9c37e43f4dcb4bafa29d3",
+    "popup/results.json": "b277c574598db29ff42ece3f22efb9549a816fe08e537e8c941a4b4c6d39def4",
+    "native/dom.json": "36eb2e7e446c18afc14366b75a4e3934110537cdbc08436d6dd91e4a2cf7428c",
+    "native/network.json": "835b679deed3afdc208b20a372cc8911fb1f6f579945d90fd899c4735756328a",
+    "native/popup-surface-True.png": "9d190f45f91c541b98bed0d608041814fba288600bd1ccd29696cb84e61baa3f",
+    "native/native-network.png": "d8006bc81bf45332eea04847cba5e49de0f9a28ae444b84e0743e7049a7829da",
+    "privacy/maya-non-clean.png": "e997f722c22cc17e9db6d08e767238a2ce948ffc5b1a763489c02e0c6f3ed63b",
+    "privacy/blender-non-clean.png": "506cbb0399741d288632abe66d09e02d52564abf4c04eb3a360ef7615d5c4430",
+    "privacy/results.json": "7c4e7fd2a010ad886052ca5d76083479403ae59e4db027685beb6c29b7712111",
+    "privacy-probe.py": "2e60271406b1e7d37e4b39ec2624a233b2292a298a0a54a100338553a25814d8"
+  }
+}

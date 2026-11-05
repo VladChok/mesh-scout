@@ -1,0 +1,17 @@
+test_close_failure_keeps_resource_for_retry (test_p091_lifecycle.LifecycleTest.test_close_failure_keeps_resource_for_retry) ... ok
+test_double_start_stop_and_authentication (test_p091_lifecycle.LifecycleTest.test_double_start_stop_and_authentication) ... ok
+test_foreign_listener_is_not_closed_or_taken_over (test_p091_lifecycle.LifecycleTest.test_foreign_listener_is_not_closed_or_taken_over) ... ok
+test_http_thread_start_failure_releases_bound_socket (test_p091_lifecycle.LifecycleTest.test_http_thread_start_failure_releases_bound_socket) ... ok
+test_invalid_pair_is_classified_without_secret_or_resource (test_p091_lifecycle.LifecycleTest.test_invalid_pair_is_classified_without_secret_or_resource) ... ok
+test_legacy_timer_is_replaced_only_on_explicit_start (test_p091_lifecycle.LifecycleTest.test_legacy_timer_is_replaced_only_on_explicit_start) ... ok
+test_remove_failure_still_closes_receiver_and_keeps_handle_for_retry (test_p091_lifecycle.LifecycleTest.test_remove_failure_still_closes_receiver_and_keeps_handle_for_retry) ... ok
+test_stale_callback_and_worker_queue_are_isolated (test_p091_lifecycle.LifecycleTest.test_stale_callback_and_worker_queue_are_isolated) ... ok
+test_stop_reload_start_same_port_three_cycles (test_p091_lifecycle.LifecycleTest.test_stop_reload_start_same_port_three_cycles) ... ok
+test_ten_plain_reloads_preserve_one_socket_and_callback (test_p091_lifecycle.LifecycleTest.test_ten_plain_reloads_preserve_one_socket_and_callback) ... ok
+test_timer_failure_closes_new_socket_and_retry_recovers (test_p091_lifecycle.LifecycleTest.test_timer_failure_closes_new_socket_and_retry_recovers) ... ok
+test_timer_tick_error_is_recorded_without_killing_http (test_p091_lifecycle.LifecycleTest.test_timer_tick_error_is_recorded_without_killing_http) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 10.248s
+
+OK

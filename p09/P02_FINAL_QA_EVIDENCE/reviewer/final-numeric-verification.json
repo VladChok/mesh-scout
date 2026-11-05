@@ -1,0 +1,45 @@
+{
+  "cube": {
+    "raw_sha256": "c19183b8283ba275512dbcd43b40fcf5d23b4a3b7696ffe097052cb3625941a0",
+    "png_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+    ],
+    "gpu_max_error": 1.1175870895385742e-08,
+    "native_old_uuids": 60,
+    "new_nodes": 7,
+    "native_corners": 36,
+    "position_max_error_cm": 3.2584135624347255e-05,
+    "uv_max_error": 0,
+    "normal_min_dot": 0.999999999999984
+  },
+  "two-parts": {
+    "raw_sha256": "b279885925d150993c05890d347ed3ec064b7607749f431deb5f4d81165a1744",
+    "png_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+    ],
+    "gpu_max_error": 1.1175870895385742e-08,
+    "native_old_uuids": 67,
+    "new_nodes": 15,
+    "native_corners": 72,
+    "position_max_error_cm": 3.2584135624347255e-05,
+    "uv_max_error": 0,
+    "normal_min_dot": 0.999999999999984
+  },
+  "missing-uv": {
+    "raw_sha256": "91dc1baa4d691e45d8cbf7e8c599afbc76edae2953d15a509283ad8b20e28aca",
+    "png_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+    ],
+    "gpu_max_error": 0,
+    "native_old_uuids": 82,
+    "new_nodes": 0
+  },
+  "missing-texture": {
+    "raw_sha256": "0f7aae3d1667efad8c91a91b2f55835e71d741b8c05f47507c13243697bb1b15",
+    "png_sha256": [],
+    "gpu_max_error": 1.1175870895385742e-08,
+    "native_old_uuids": 82,
+    "new_nodes": 0
+  }
+}

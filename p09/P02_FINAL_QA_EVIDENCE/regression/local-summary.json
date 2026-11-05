@@ -1,0 +1,34 @@
+{
+  "source_pin": "c918222343d44be03e2c769b8c227a753e334aea",
+  "p09_node": {
+    "passed": 48,
+    "total": 48
+  },
+  "legacy_node": {
+    "passed": 38,
+    "total": 38
+  },
+  "p09_python_final": {
+    "passed": 59,
+    "total": 59
+  },
+  "legacy_python": {
+    "passed": 19,
+    "total": 19
+  },
+  "js_syntax_files": 19,
+  "go_native": "PASS",
+  "go_setup": "PASS",
+  "initial_p09_python": "58 pass, one WinError10054 in isolated lifecycle health; focused12 and full59 rechecks passed without source changes",
+  "initial_go_setup": "Synthetic HKCU test denied by sandbox; same temporary-root suite passed with scoped sandbox permission; actual installer was not executed",
+  "installed_P01_guard": {
+    "files": 28,
+    "same_as_repaired_snapshot": true,
+    "mode": "read-only SHA and accessible security/metadata; SACL not asserted"
+  },
+  "remote_ci": {
+    "id": 42022896778,
+    "sha": "c918222343d44be03e2c769b8c227a753e334aea",
+    "conclusion": "success"
+  }
+}

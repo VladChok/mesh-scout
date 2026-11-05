@@ -1,0 +1,11 @@
+{
+  "status": "HOLD",
+  "meshes": [],
+  "warnings": [
+    "CLEAN_SOURCE_ATTRIBUTES_HOLD: require source triangle positions, normals and UV0"
+  ],
+  "source_asset_sha256": "91dc1baa4d691e45d8cbf7e8c599afbc76edae2953d15a509283ad8b20e28aca",
+  "source_glb_sha256": "91dc1baa4d691e45d8cbf7e8c599afbc76edae2953d15a509283ad8b20e28aca",
+  "working_glb_sha256": "24d4b600a5dba5bc51d1806e75696133f9340d399acb5d1b29c2e067fd7c3920",
+  "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed"
+}

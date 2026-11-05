@@ -1,0 +1,25 @@
+receiver rejected cancellation while importing [
+  [ 'maya', 'Подключение', undefined, undefined ],
+  [ 'maya', 'Отправка', undefined, undefined ],
+  [
+    'maya',
+    'Отмена не подтверждена. Импорт мог уже начаться; проверь выбранную программу.',
+    true,
+    'CANCELLATION_UNCONFIRMED'
+  ]
+]
+A cancel returns after B terminal [
+  [
+    'maya',
+    'Отмена не подтверждена. Импорт мог уже начаться; проверь выбранную программу.',
+    true,
+    'CANCELLATION_UNCONFIRMED'
+  ],
+  [ 'blender', 'Подключение', undefined, undefined ],
+  [
+    'blender',
+    'Получатель не подтвердил подключение. Проверь выбранную программу и Bridge.',
+    true,
+    'RECEIVER_UNAVAILABLE'
+  ]
+]
