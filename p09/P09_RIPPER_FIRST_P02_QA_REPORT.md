@@ -81,7 +81,7 @@ The first local Python59 run had one `WinError10054` in isolated lifecycle healt
 
 CI built, but did not install, the unsigned Windows candidate: **5535744 bytes**, SHA-256 `af416d39a2a6adcb133d337e996bc4bfe2d299d6dd7c57160fac535f93bd8344`. This identifies that CI build, not a published release. [CI step results](P02_FINAL_QA_EVIDENCE/regression/windows-ci.json)
 
-No primary Maya/Chrome automation, main-profile storage mutation, installed file/ACL change, Bridge start/stop/reload, installer execution, merge or release occurred. The only fixture server was gracefully stopped after all consumers finished; its process exited0 and its own port closed. [Shutdown receipt](P02_FINAL_QA_EVIDENCE/gpu/shutdown.json). Saved localhost pages are evidence, not currently live owner-test links.
+No primary Maya/Chrome automation, main-profile storage mutation, installed file/ACL change, primary Bridge start/stop/reload, installer execution, merge or release occurred. The only fixture server was gracefully stopped after all consumers finished; its process exited0 and its own port closed. [Shutdown receipt](P02_FINAL_QA_EVIDENCE/gpu/shutdown.json). Saved localhost pages are evidence, not currently live owner-test links.
 
 Limitations: current capture dispatch targets frame0; iframe/worker/WebGPU and arbitrary shaders/sites remain unqualified. Page-world event data is observable/spoofable during an armed capture; stream routing/size/SHA checks are not cryptographic origin proof. Tests use owned buffers/shaders and byte/pixel oracles. Only static BaseColor material fidelity was qualified; full PBR/FBX remains PARTIAL. No new primary Send or adoption is needed to finish this source gate; any installed P02 test requires separate owner approval.
 
