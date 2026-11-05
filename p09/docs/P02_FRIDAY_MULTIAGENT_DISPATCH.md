@@ -16,7 +16,7 @@
 | 🟠 WORKER · UI | [#14](https://github.com/VladChok/mesh-scout/issues/14) | WebGL source dropdown and browser tests | `codex/p02-worker-ui` only |
 | 🟠 WORKER · RIPPER | [#15](https://github.com/VladChok/mesh-scout/issues/15) | Owned real WebGL capture, GPU fixture/limited Ripper tests | `codex/p02-worker-ripper` only |
 | 🟢 WORKER · MAYA QA | [#16](https://github.com/VladChok/mesh-scout/issues/16) | Blender→Maya isolated QA and receipt provenance | `codex/p02-worker-maya-qa` only |
-| 🟡 REVIEWER | Follow-up by FRIDAY | Independent code/QA/safety review after workers finish | READ ONLY |
+| 🟡 REVIEWER | [#17](https://github.com/VladChok/mesh-scout/issues/17) | Independent code/QA/safety review after workers finish | READ ONLY |
 | 🟣 FRIDAY (coordinator) | [Draft PR #10](https://github.com/VladChok/mesh-scout/pull/10) | Schedules, compares evidence, owns integration/CI decisions | PR #10 branch only |
 
 ### Immediately parallel
