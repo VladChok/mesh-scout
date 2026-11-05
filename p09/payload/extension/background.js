@@ -19,7 +19,7 @@ function blankState(tabId, pageUrl = '') {
   return {tabId, enabled:false, engine:'ripper', pageUrl, startedAt:null, models:[], resources:[], requests:[], gpu:{status:'idle'},ripper:{status:'idle'}};
 }
 function normalizeState(state, tabId) {
-  return {...blankState(tabId), ...state, models:state.models || [], resources:state.resources || [], requests:state.requests || [], gpu:state.gpu || {status:'idle'},engine:state.engine==='ripper'?'ripper':'basic',ripper:state.ripper || {status:'idle'}};
+  return {...blankState(tabId), ...state, models:state.models || [], resources:state.resources || [], requests:state.requests || [], gpu:state.gpu || {status:'idle'},engine:state.engine==='basic'?'basic':'ripper',ripper:state.ripper || {status:'idle'}};
 }
 function putInQueue(tabId, fn) {
   const last = queues.get(tabId) || Promise.resolve();
