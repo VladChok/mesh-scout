@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>P02 · Owned WebGL scene</title>
+<style>
+body { max-width: 840px; margin: 40px auto; padding: 0 20px; background: #171b22; color: #ecf0f5; font: 18px system-ui; }
+h1 { font-size: 30px; } canvas { width: 100%; height: auto; } a { color: #9adcff; }
+</style>
+<h1></h1><p>Mesh Scout · owned localhost capture fixture</p>
+<main></main><script>
+const scenario = location.pathname.slice(1, -5);
+document.querySelector('h1').textContent = {
+  cube: 'Textured UV-seam cube', 'two-parts': 'Two meshes · two BaseColor textures',
+  'missing-uv': 'UV attribute omitted', 'missing-texture': 'BaseColor texture omitted',
+  'no-context': 'Page without a WebGL context', direct: 'Explicit geometry-only file'
+}[scenario];
+if (scenario === 'direct' || scenario === 'no-context') {
+  const link = document.createElement('a');
+  link.href = 'sample-triangle.glb';
+  link.textContent = 'sample-triangle.glb';
+  document.querySelector('main').append(link);
+} else {
+  const canvas = document.createElement('canvas');
+  canvas.width = 840; canvas.height = 480; document.querySelector('main').append(canvas);
+  const gl = canvas.getContext('webgl');
+  if (!gl) throw Error('WebGL unavailable');
+  const hasUV = scenario !== 'missing-uv', textured = scenario !== 'missing-texture';
+  const program = gl.createProgram();
+  function shader(type, source) {
+    const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+    gl.attachShader(program, s);
+  }
+  shader(gl.VERTEX_SHADER, `
+    attribute vec3 position; attribute vec3 normal; varying vec3 n;
+    ${hasUV ? 'attribute vec2 uv; varying vec2 v;' : ''}
+    void main() {
+      n = normal; ${hasUV ? 'v = uv;' : ''}
+      gl_Position = vec4(position.x*.22 + position.z*.11 - ${scenario === 'two-parts' ? '.33' : '0.'},
+        position.y*.43 + position.z*.14, -position.z*.15 + position.x*.075 + position.y*.05, 1.);
+    }`);
+  shader(gl.FRAGMENT_SHADER, `
+    precision mediump float; varying vec3 n; ${hasUV ? 'varying vec2 v;' : ''}
+    ${textured ? 'uniform sampler2D baseColor;' : ''}
+    void main() {
+      vec4 c = ${textured ? 'texture2D(baseColor,' + (hasUV ? 'v' : 'vec2(.25)') + ')' : 'vec4(v.xy,.8,1.)'};
+      gl_FragColor = c*vec4(vec3(.65+.35*abs(n.z)),1.);
+    }`);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const faces = [
+    [[0,0,1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+    [[0,0,-1],[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],
+    [[1,0,0],[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],
+    [[-1,0,0],[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],
+    [[0,1,0],[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],
+    [[0,-1,0],[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]
+  ];
+  // Authored 4x4 RGBA checker fields. Rows here are in WebGL upload order.
+  const palettes = [
+    [[255,103,57],[38,187,201],[255,215,109],[191,62,99]],
+    [[53,105,240],[119,239,151],[205,138,254],[59,69,144]]
+  ];
+  function mesh(part) {
+    const position=[], normal=[], uv=[], indices=[];
+    for (const [face, [n,...corners]] of faces.entries()) {
+      for (const [i, [x,y,z]] of corners.entries()) {
+        position.push(x+part*3,y,z); normal.push(...n);
+        uv.push((face%3+([1,2].includes(i) ? .9 : .1))/3,
+          (Math.floor(face/3)+(i >= 2 ? .9 : .1))/2);
+      }
+      indices.push(...[0,1,2,0,2,3].map(i => 4*face+i));
+    }
+    const attributes = [];
+    for (const [name,data,size] of [['position',position,3],['normal',normal,3],...(hasUV ? [['uv',uv,2]] : [])]) {
+      const buffer=gl.createBuffer(), values=new Float32Array(data);
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,values,gl.STATIC_DRAW);
+      attributes.push({name, size, buffer, values, location: gl.getAttribLocation(program,name)});
+    }
+    const element=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,element);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    let texture=null; const rgba=[];
+    if (textured) {
+      for (let y=0;y<4;y++) for (let x=0;x<4;x++) rgba.push(...palettes[part][(x+2*y+Math.floor(x/2))%4],255);
+      texture=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,texture);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,4,4,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(rgba));
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+      gl.uniform1i(gl.getUniformLocation(program,'baseColor'),0);
+    }
+    return {attributes,element,indices,texture,rgba,draws:0};
+  }
+  const parts = Array.from({length: scenario==='two-parts'?2:1}, (_,j)=>mesh(j));
+  gl.clearColor(.095,.13,.17,1); gl.enable(gl.DEPTH_TEST);
+  function draw() {
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    for (const part of parts) {
+      for (const a of part.attributes) {
+        gl.bindBuffer(gl.ARRAY_BUFFER,a.buffer); gl.enableVertexAttribArray(a.location);
+        gl.vertexAttribPointer(a.location,a.size,gl.FLOAT,false,0,0);
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.element); gl.bindTexture(gl.TEXTURE_2D,part.texture);
+      if (!part.bindings) {
+        part.bindings=part.attributes.map(a=>({
+          name:a.name, location:a.location,
+          enabled:gl.getVertexAttrib(a.location,gl.VERTEX_ATTRIB_ARRAY_ENABLED),
+          bufferMatches:gl.getVertexAttrib(a.location,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING)===a.buffer,
+          size:gl.getVertexAttrib(a.location,gl.VERTEX_ATTRIB_ARRAY_SIZE),
+          type:gl.getVertexAttrib(a.location,gl.VERTEX_ATTRIB_ARRAY_TYPE)
+        }));
+        part.indexBound=gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING)===part.element;
+        part.textureUnit=textured ? gl.getUniform(program,gl.getUniformLocation(program,'baseColor')) : null;
+        part.textureBound=Boolean(part.texture && gl.getParameter(gl.TEXTURE_BINDING_2D)===part.texture);
+      }
+      gl.drawElements(gl.TRIANGLES,part.indices.length,gl.UNSIGNED_SHORT,0); part.draws++;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.ownedDraw = () => {
+    const debug=gl.getExtension('WEBGL_debug_renderer_info');
+    return {
+      context:gl.getParameter(gl.VERSION), renderer:debug && gl.getParameter(debug.UNMASKED_RENDERER_WEBGL),
+      shaders:gl.getAttachedShaders(program).map(s=>gl.getShaderSource(s)),
+      parts:parts.map(p=>({
+        draws:p.draws, bindings:p.bindings, indexBound:p.indexBound, textureUnit:p.textureUnit,
+        textureBound:p.textureBound, rgba:p.rgba, indices:p.indices,
+        attributes:Object.fromEntries(p.attributes.map(a=>[a.name,Array.from(a.values)]))
+      }))
+    };
+  };
+}
+</script></html>
