@@ -10,11 +10,11 @@ async function fixture(){
   const el=id=>elements[id]??=( {value:'',checked:false,disabled:false,hidden:false,textContent:'',handlers:{},
     addEventListener(type,fn){this.handlers[type]=fn;},closest(){return {open:true};},
     setAttribute(){},replaceChildren(...options){this.options=options;this.value='';},add(option){this.options.push(option);}} );
-  const models=[{url:'https://example.test/cube.glb',filename:'cube.glb',format:'GLB'}];
+  const state={engine:'ripper',models:[],resources:[]};
   const api={reply:{ok:true},send:async m=>api.reply};
   const chrome={runtime:{id:'p01-owned-fixture',sendMessage:async m=>{
     sent.push(m);
-    if(m.type==='GET_STATE')return {ok:true,result:{models,resources:[]}};
+    if(m.type==='GET_STATE')return {ok:true,result:state};
     if(m.type==='DIRECT_SEND')return api.send(m);
     return {ok:true,result:{paired:true}};
   }},storage:{local:{get:async k=>({[k]:local[k]}),set:async v=>Object.assign(local,v)},
@@ -25,7 +25,7 @@ async function fixture(){
     Option:class{constructor(text,value){this.text=text;this.value=value;}},setInterval:fn=>ticks.push(fn)
   });
   await flush();await flush();
-  return {el,local,status,sent,models,api,poll:async()=>{for(const tick of ticks)await tick();}};
+  return {el,local,status,sent,state,api,poll:async()=>{for(const tick of ticks)await tick();}};
 }
 test('popup locks receiver and Send during job, restores on terminal receipt',async()=>{
   const f=await fixture();
@@ -58,18 +58,42 @@ test('manual pairing feedback follows recipient, HTTPS validation and Clear stay
   f.el('allowed-origins').value='https://example.test';await f.el('pair-save').onclick();
   assert.equal(f.el('pair-token').value,'');assert.match(f.el('direct-status').textContent,/Получатель: Maya/);
 });
-test('WebGL Ripper capture remains default even when one or multiple GLB files are detected',async()=>{
+test('catalog refresh preserves only a still-present explicit choice and never sends',async()=>{
   const f=await fixture();
-  assert.equal(f.el('direct-model').value,'','single discovered file must not override current WebGL scene');
-  assert.match(f.el('direct-model').options[0].text,/Текущая WebGL-сцена · WebGL Ripper/);
-  f.models[0].filename='Unicode_модель.glb';await f.poll();
-  assert.equal(f.el('direct-model').options[1].text,'Unicode_модель.glb · GLB');
-  f.models.push({url:'https://example.test/other.glb',filename:'other.glb',format:'GLB'});
-  f.el('direct-model').value='missing';await f.poll();
-  assert.equal(f.el('direct-model').value,'','stale file choice falls back to WebGL capture');
+  const select=f.el('direct-model');
+  const item={url:'https://example.test/cube.glb',filename:'cube.glb',format:'GLB'};
+  const other={url:'https://example.test/mesh.obj',filename:'mesh.obj',format:'OBJ'};
+  function assertScene(engine) {
+    assert.equal(select.value,'');
+    assert.equal(select.options[0].text,'Текущая WebGL-сцена · '+engine);
+  }
+  assertScene('WebGL Ripper');
+  f.state.models.push(item);await f.poll();
+  assertScene('WebGL Ripper');
+  f.state.resources.push(other);await f.poll();
+  assertScene('WebGL Ripper');
+  select.value=item.url;
+  item.filename='Unicode_модель.glb';await f.poll();
+  assert.equal(select.options[1].text,'Unicode_модель.glb · GLB');
+  assert.equal(select.value,item.url);
+  f.state.models.length=0;await f.poll();
+  assertScene('WebGL Ripper');
+  f.state.engine='basic';await f.poll();
+  assertScene('Basic GPU');
+  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,0);
   await f.el('direct-send').onclick();
-  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').at(-1).url,'','default send requests actual WebGL capture');
-  f.el('direct-model').value=f.models[0].url;
+  select.value=other.url;
   await f.el('direct-send').onclick();
-  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').at(-1).url,f.models[0].url,'direct source files remain explicitly selectable');
+  assert.deepEqual(f.sent.filter(m=>m.type==='DIRECT_SEND').map(m=>m.url),['',other.url]);
+});
+
+test('a disconnected send keeps its error across a stale error poll and releases controls',async()=>{
+  const f=await fixture();
+  f.status.value={target:'maya',text:'Earlier error',error:true};await f.poll();
+  f.api.send=async()=>{throw Error('disconnected');};
+  await f.el('direct-send').onclick();await f.poll();
+  assert.equal(f.el('direct-status').textContent,'Нет ответа расширения. Проверь диагностику.');
+  assert.equal(f.el('direct-send').disabled,false);
+  f.status.value={target:'maya',text:'New status',error:true};await f.poll();
+  assert.equal(f.el('direct-status').textContent,'New status');
 });
