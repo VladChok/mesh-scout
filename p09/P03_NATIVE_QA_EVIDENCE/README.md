@@ -3,10 +3,10 @@
 Status: **SOURCE_QA_PASS_WITH_LIMITS / PRODUCT_RELEASE_HOLD**.
 
 This evidence covers the source backend and disposable native processes. It does
-not claim an installed extension cutover, GUI Maya, firing MTimerMessage, or a
-single uninterrupted Chrome-to-Maya session. The exact Chrome/GPU artifacts
-were handed to this cohort and imported separately; the main-thread HTTP service
-is an additional isolated test, not a GUI/timer substitute.
+not claim an installed extension cutover, GUI Maya or firing MTimerMessage.
+The first cohort imports exact handed-off Chrome/GPU artifacts separately.
+An additional isolated Chrome-to-production-HTTP-to-Blender-to-mayapy cohort is
+recorded below; its manual main-thread pump is not a GUI/timer substitute.
 
 ## Implemented contract
 
@@ -78,6 +78,29 @@ logs show P09.4 material mapping, P09.6 Clean (**16 cases**) and P09.6C rollback
 (**28 fault cases**). These established tests use their own ephemeral port-0
 receivers in disposable mayapy, never the installed receiver or port 17556.
 Python regression suite: **54 PASS**; new provenance suite: **3 PASS**.
+
+## Real isolated Chrome → production receiver → mayapy
+
+`native-http.json`: **PASS** for two genuine jobs, production HTTP validation,
+trusted Blender conversion, real Maya import and on-disk receipt preservation.
+The worker used its own Chrome profile with the source extension and an ephemeral
+receiver port; neither primary Chrome nor Maya was touched. All pre-existing
+synthetic sentinel nodes remained unchanged. No scene was saved, no MTimerMessage
+was registered, and the disposable receiver shut down normally (exit0).
+
+- Clean job `312fc025-98c8-4e56-af0a-553fed8f8663`: `done/CLEAN_PASS`, one mesh,
+  eight connected vertices. Uploaded source SHA
+  `596ec401553d54513d5887d2f0206b483e4b02f32cc0ad06fdae4faca96e8224`.
+- Raw selected second-part job `54d886a1-6ae6-48dd-8085-4e9e358e6176`:
+  `done/RAW_IMPORTED_WITH_WARNINGS`, one mesh, 24 source vertices, source SHA
+  `ebe16ad1fb33a23eef07112b32db76ef927de3a6fb8a58acbb8d914310ba2ab1`.
+
+**UI limit:** the Raw backend finished and persisted its real receipt, but the
+initial service harness stopped as soon as both jobs were terminal, before the
+browser's final poll. The browser therefore recorded Raw `unconfirmed`. This
+is not a successful final Raw UI status claim. No job was resent to that service.
+The QA-only service now has a five-second terminal polling grace for future runs.
+Its random token/control JSON is private and untracked.
 
 Reproduction commands are the two dedicated drivers in `p09/tests`:
 `p03_dcc_driver.py` (optional `--gpu-handoff` directory containing cube.glb,

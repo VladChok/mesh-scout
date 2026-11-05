@@ -38,11 +38,15 @@ def main():
         'timer_mode':'MANUAL_MAIN_THREAD_PUMP_NO_GUI_MTIMER_CLAIM'}
     assert control['port']!=17556
     write_json(work/'control.private.json',control)
-    deadline=time.monotonic()+240;terminal={'done','error','cancelled'}
+    deadline=time.monotonic()+240;terminal={'done','error','cancelled'};terminal_since=None
     try:
         while time.monotonic()<deadline and not (work/'stop').exists():
             bridge._tick(0.05,0.05)
-            if len(rec.jobs)==2 and all(job.get('status') in terminal for job in rec.jobs.values()):break
+            if len(rec.jobs)==2 and all(job.get('status') in terminal for job in rec.jobs.values()):
+                if terminal_since is None:terminal_since=time.monotonic()
+                # Keep the real job endpoint alive for the browser's terminal
+                # receipt poll. This changes only this disposable QA harness.
+                if time.monotonic()-terminal_since>=5:break
             time.sleep(.05)
         after=scene_snapshot()
         preserved=all(after.get(uid)==record for uid,record in before.items())
