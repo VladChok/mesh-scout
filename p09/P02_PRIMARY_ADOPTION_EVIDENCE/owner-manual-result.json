@@ -1,0 +1,97 @@
+{
+  "evidence_kind": "Owner-reported visual success plus actual existing receiver receipt and preserved payload/image bytes; no new Maya scene query",
+  "job_id": "e9e5b034-374b-42ca-99d1-130cab7117ad",
+  "receipt_sha256": "b25da4e58b37e3372b24d4417482629e370d444e4720a47aea086d198276b981",
+  "status": "done",
+  "clean_status": "CLEAN_PASS",
+  "clean_delivered": true,
+  "clean_reason": "CLEAN_OK",
+  "rollback": {
+    "status": "NOT_REQUIRED"
+  },
+  "source_host": "127.0.0.1",
+  "raw_glb_sha256": "925f8f1e7ce3a37a2ec938e385d1994d7d6005ca0296f458b17edf1e4e28c5b1",
+  "payload_receipt_source_sha_match": true,
+  "source_page_matches_current_owned_cube": true,
+  "raw_generator_contains_ripper": true,
+  "meshes": [
+    {
+      "vertices": 8,
+      "faces": 12,
+      "triangles": 12,
+      "connected_components": 1,
+      "uv_shells": 6,
+      "hard_edges": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  ],
+  "material_records": [
+    {
+      "png_exists_reported": true,
+      "png_sha256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "color_space": "sRGB",
+      "matches_embedded_and_preserved_png": true
+    }
+  ],
+  "transform_receipt": {
+    "resulting_bbox": [
+      -100.0,
+      0.0,
+      -100.00001525878906,
+      100.0,
+      200.00003051757812,
+      100.00001525878906
+    ],
+    "world_origin": [
+      0,
+      0,
+      0
+    ],
+    "rotatePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scalePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "TRS": {
+      "translate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "old_uuid_matrix_preserved": true
+  },
+  "counts": {
+    "meshes": 1,
+    "vertices": 8,
+    "uv_layers": 1,
+    "uv_coordinates": 24,
+    "materials": 1,
+    "images": 1,
+    "linked_images": 1,
+    "missing_assets": 0
+  },
+  "basecolor": "PASS",
+  "full_pbr": "PARTIAL",
+  "fbx_fidelity": "PARTIAL",
+  "automatic_Send_by_agent": false,
+  "independent_live_scene_or_GUI_remeasurement": "NOT_RUN",
+  "verdict": "OWNER_PRIMARY_SMOKE_PASS_WITH_LIMITS",
+  "owned_fixture_stopped_after_verification": true
+}
