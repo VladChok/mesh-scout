@@ -17,10 +17,11 @@ test('session restore requires an explicit Basic engine and preserves valid choi
   const runtime = {id: 'owned-qa', onMessage: {addListener(fn) {onMessage = fn;}}};
   vm.runInNewContext(source, {
     importScripts() {},
+    createP03ReviewController:()=>({invalidate:async()=>{}}),P03ReviewStore:{},DirectBridge:{},
     chrome: {
       runtime,
       storage: {session: {get: async () => snapshot}},
-      tabs: {onRemoved: unusedEvent},
+      tabs: {onRemoved: unusedEvent,onUpdated:unusedEvent},
       webRequest: {onHeadersReceived: unusedEvent}
     }
   });

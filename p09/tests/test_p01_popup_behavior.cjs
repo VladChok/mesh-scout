@@ -15,7 +15,7 @@ async function fixture(){
   const chrome={runtime:{id:'p01-owned-fixture',sendMessage:async m=>{
     sent.push(m);
     if(m.type==='GET_STATE')return {ok:true,result:state};
-    if(m.type==='DIRECT_SEND')return api.send(m);
+    if(m.type==='DIRECT_SEND'||m.type==='P03_REVIEW_START')return api.send(m);
     return {ok:true,result:{paired:true}};
   }},storage:{local:{get:async k=>({[k]:local[k]}),set:async v=>Object.assign(local,v)},
     session:{get:async()=>({directStatus:status.value})}},
@@ -42,8 +42,8 @@ test('popup suppresses duplicate pending clicks and does not mask rejected Send 
   const f=await fixture();let finish;
   f.status.value={target:'maya',text:'Old success',receipt:{status:'done'}};await f.poll();
   f.api.send=()=>new Promise(resolve=>{finish=resolve;});
-  const pending=f.el('direct-send').onclick();
-  await f.el('direct-send').onclick();
+  const pending=f.el('direct-quick-send').onclick();
+  await f.el('direct-quick-send').onclick();
   assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,1);
   finish({ok:false,error:'Выбранная модель исчезла'});await pending;await f.poll();
   assert.equal(f.el('direct-status').textContent,'Выбранная модель исчезла');
@@ -91,9 +91,19 @@ test('a disconnected send keeps its error across a stale error poll and releases
   const f=await fixture();
   f.status.value={target:'maya',text:'Earlier error',error:true};await f.poll();
   f.api.send=async()=>{throw Error('disconnected');};
-  await f.el('direct-send').onclick();await f.poll();
+  await f.el('direct-quick-send').onclick();await f.poll();
   assert.equal(f.el('direct-status').textContent,'Нет ответа расширения. Проверь диагностику.');
   assert.equal(f.el('direct-send').disabled,false);
   f.status.value={target:'maya',text:'New status',error:true};await f.poll();
   assert.equal(f.el('direct-status').textContent,'New status');
+});
+
+test('P03 Maya current scene opens Preview; explicit file keeps direct import',async()=>{
+  const f=await fixture();assert.equal(f.el('direct-send').textContent,'Предпросмотр → Maya');
+  await f.el('direct-send').onclick();assert.equal(f.sent.filter(m=>m.type==='P03_REVIEW_START').length,1);
+  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,0);
+  f.state.models.push({url:'https://example.test/a.glb',filename:'a.glb',format:'GLB'});await f.poll();
+  f.el('direct-model').value='https://example.test/a.glb';f.el('direct-model').handlers.change();
+  assert.equal(f.el('clean-options').hidden,false);await f.el('direct-send').onclick();
+  assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,1);
 });

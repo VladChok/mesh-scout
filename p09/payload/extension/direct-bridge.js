@@ -138,6 +138,11 @@ const DirectBridge = (() => {
     return new Set(warnings.map(w=>String(w).trim()).filter(w=>prefixes.test(w))).size;
   }
   function formatReceipt(receipt,target='blender',cleanRequested=false){
+    if(target==='maya'&&(receipt?.maya_mode==='raw_preserve'||receipt?.raw_status)){
+      return receipt?.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt?.raw_delivered===true&&receipt?.status==='done'
+        ?'Raw импортирован с предупреждениями · Без сварки и нормализации · Точность FBX проверена в пределах поддерживаемой геометрии'
+        :'Raw не подтверждён · HOLD · Проверь результат и журнал задания';
+    }
     if(target==='maya'&&(cleanRequested||receipt?.clean_maya===true||receipt?.clean_status)){
       const code=receipt?.clean_status;
       if(code==='CLEAN_PASS'&&receipt?.clean_delivered===true&&receipt?.status==='done'&&receipt?.rollback?.status==='NOT_REQUIRED'){
@@ -190,7 +195,9 @@ const DirectBridge = (() => {
     }
     const id=crypto.randomUUID();running.id=id;
     await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page',
-      ...(running.target==='maya'&&running.cleanMaya?{clean_maya:true,asset_name:running.assetName}:{})})});
+      ...(running.target==='maya'&&running.cleanMaya?{clean_maya:true,asset_name:running.assetName}:{}),
+      ...(running.mayaMode==='raw_preserve'?{maya_mode:'raw_preserve'}:{}),
+      ...(running.reviewProvenance?{review_provenance:running.reviewProvenance}:{})})});
     await status({text:'Отправка'});
     const hash=new MeshSHA256();let offset=0;
     try{
@@ -209,6 +216,10 @@ const DirectBridge = (() => {
     await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});
     for(let i=0;i<180;i++){
       const receipt=await request('/jobs/'+id);
+      if(running.mayaMode==='raw_preserve'&&['done','error'].includes(receipt.status)){
+        const ok=receipt.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt.raw_delivered===true&&receipt.status==='done';
+        await status({text:formatReceipt(receipt,'maya'),receipt,error:!ok});return receipt;
+      }
       if(running.target==='maya'&&(running.cleanMaya||receipt.clean_maya===true||receipt.clean_status)&&['done','error'].includes(receipt.status)){
         const ok=receipt.clean_status==='CLEAN_PASS'&&receipt.clean_delivered===true&&receipt.status==='done'&&receipt.rollback?.status==='NOT_REQUIRED';
         await status({text:formatReceipt(receipt,'maya',true),receipt,error:!ok});return receipt;
@@ -311,8 +322,32 @@ const DirectBridge = (() => {
       }
       const code=confirmed?'OPERATION_CANCELLED':'CANCELLATION_UNCONFIRMED';
       await status({text:FAILURE_TEXT[code],error:!confirmed,code},current);
+      return {confirmed,code};
     })();
     return current.cancelPromise;
   }
-  return {start,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};
+  async function sendPrepared(tabId,bytes,options){
+    if(running)throw failure('TRANSFER_RESULT_UNCONFIRMED');
+    if(!(bytes instanceof Uint8Array)||bytes.length>LIMIT||!['clean','raw_preserve'].includes(options?.mayaMode))throw failure('SOURCE_DATA_INVALID');
+    const actual=new MeshSHA256().update(bytes).hex();if(actual!==options.sha256)throw failure('SOURCE_DATA_INVALID');
+    const job=latestJob=running={controller:new AbortController(),target:'maya',stage:'receiver_health',
+      cleanMaya:options.mayaMode==='clean',mayaMode:options.mayaMode,assetName:options.assetName,
+      reviewSessionId:options.sessionId,reviewProvenance:options.reviewProvenance};
+    try{
+      await status({text:'Подключение после подтверждения выбора'});
+      const health=await request('/health');
+      if(job.cancelRequested)throw failure('OPERATION_CANCELLED');
+      if(!Array.isArray(health.features)||!health.features.includes('review_provenance_v1')||job.mayaMode==='raw_preserve'&&!health.features.includes('maya_raw_preserve_v1')){
+        const receipt={status:'error',maya_mode:job.mayaMode,clean_status:job.cleanMaya?'CLEAN_HOLD':undefined,
+          clean_delivered:false,raw_delivered:false,raw_status:job.cleanMaya?undefined:'RAW_UNSUPPORTED_HOLD',rollback:{status:'PASS'}};
+        await status({text:'HOLD · Bridge не поддерживает подтверждённый Preview · Обновление требуется отдельно',receipt,error:true});return receipt;
+      }
+      job.stage='upload_and_import';return await upload(new Blob([bytes]),'glb','review');
+    }catch(e){
+      if(job.cancelRequested){await job.cancelPromise;throw e;}
+      await status({text:'Результат отправки не подтверждён · Повторная отправка заблокирована',error:true,code:'TRANSFER_RESULT_UNCONFIRMED'},job);throw e;
+    }finally{if(job.cancelPromise)await job.cancelPromise;if(running===job)running=null;}
+  }
+  async function cancelPrepared(sessionId){return running?.reviewSessionId===sessionId?cancel():{confirmed:false,code:'CANCELLATION_UNCONFIRMED'};}
+  return {start,sendPrepared,cancelPrepared,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};
 })();

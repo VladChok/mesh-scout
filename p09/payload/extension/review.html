@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesh Scout · Выбор → Maya</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="review.css"></head>
+<body><main class="app review-app">
+<header class="masthead"><div class="mark" aria-hidden="true">⬡</div><div class="head-copy"><h1>Mesh Scout<span class="period">.</span></h1><small>Подтвердить выбор → Maya</small></div></header>
+<section class="quick-flow"><p id="review-status" role="status" aria-live="polite">Ожидание выбора в Preview…</p>
+<p>Выбери меши в открытом WebGL Ripper Preview и нажми «Отправить выбранное в Maya». Здесь можно проверить выбор и подтвердить режим импорта.</p>
+<dl><dt>Меши / треугольники / текстуры</dt><dd id="review-counts">—</dd><dt>Выбранные меши</dt><dd id="review-names">—</dd><dt>SHA-256 подготовленного GLB</dt><dd id="review-sha">—</dd></dl>
+<label class="field-label" for="review-name">Имя ассета</label><input id="review-name" class="filter" maxlength="80" value="CapturedAsset">
+<button id="review-clean" class="main-button" disabled>Отправить Clean → Maya</button>
+<p>Clean проверяет топологию, UV и материалы. При неоднозначной сварке импорт остановится с HOLD.</p>
+<label class="clean-toggle"><input id="review-raw-ack" type="checkbox">Понимаю: Raw сохраняет отдельные части, без сварки и нормализации. Возможны ограничения FBX.</label>
+<button id="review-raw" class="secondary full" disabled>Отправить Raw → Maya</button>
+<p>Это отдельный режим с предупреждениями. Raw не является Clean PASS. Повторный захват и скачивание для отправки не нужны.</p>
+<button id="review-cancel" class="quiet">Отменить</button><p id="review-result" role="status" aria-live="polite"></p>
+</section><footer>Локально · Только выбранный GLB · FORGE на следующем этапе</footer>
+</main><script src="review-ui.js"></script></body></html>

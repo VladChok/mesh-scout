@@ -41,7 +41,7 @@ test('P09 stored DCC target, correct send action and fail-safe invalid target',a
  const sandbox={chrome,document:{getElementById:el},window:{},URLSearchParams,location:{search:''},Option:class{constructor(text,value){this.text=text;this.value=value}},setInterval:()=>{},console};
  const code=read('direct-popup.js');
  // This smoke test verifies static event route without running UI refresh internals.
- assert.match(code,/type:'DIRECT_SEND',tabId,url:\$\('direct-model'\)\.value,target/);
+ assert.match(code,/type:review\?'P03_REVIEW_START':'DIRECT_SEND',tabId,url:\$\('direct-model'\)\.value,target/);
  assert.match(code,/meshScoutDccTarget/);
  assert.match(code,/target='maya'/);
  assert.match(code,/labels\[target\]/);
