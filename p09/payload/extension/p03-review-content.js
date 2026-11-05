@@ -5,7 +5,7 @@
   if (globalThis.__meshScoutP03ReviewAdapter) return;
   globalThis.__meshScoutP03ReviewAdapter = true;
   const MAX_BYTES = 32 * 1024 * 1024, CHUNK_BYTES = 256 * 1024;
-  const REVIEW_MS = 20 * 60 * 1000, STREAM_MS = 2 * 60 * 1000;
+  const REVIEW_MS = 20 * 60 * 1000, STREAM_MS = 2 * 60 * 1000, STAGED_MS = 10 * 60 * 1000;
   const uuid = value => typeof value === 'string' && /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i.test(value);
   const codes = new Set(['REVIEW_CANCELLED','REVIEW_DOWNLOAD_ONLY','REVIEW_BUSY','REVIEW_NO_CONTEXT',
     'REVIEW_CAPTURE_FAILED','REVIEW_CAPTURE_TIMEOUT','REVIEW_SIZE_LIMIT','REVIEW_TRANSFER_FAILED',
@@ -33,7 +33,8 @@
     if (active !== record) return;
     if (!staged) active = null;
     record.staged = staged;
-    if (!staged) clearTimeout(record.expiry);
+    clearTimeout(record.expiry);
+    if (staged) record.expiry = setTimeout(()=>terminal(record,'REVIEW_EXPIRED'),STAGED_MS);
     clearTimeout(record.streamExpiry);
     window.removeEventListener('meshscout:review-data', record.onData);
     window.removeEventListener('meshscout:review-error', record.onError);

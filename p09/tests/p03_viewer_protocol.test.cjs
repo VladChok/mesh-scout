@@ -35,6 +35,7 @@ test('bind before MAIN, exact stream, ACK after acceptance, identity persists wi
   assert.equal(f.sent[1].index,0);assert.equal(f.wires.at(-1).name,'meshscout:review-read');
   f.event('meshscout:review-data',{rid:RID,index:1,data:'ZGVm',last:true});await tick();
   assert.equal(f.sent[2].index,1);assert.equal(f.sent[2].selection,undefined);
+  assert.deepEqual([...f.timers.values()].map(t=>t.ms),[600000]); // full fresh stage TTL, even after long review
   assert.equal((await f.message({type:'P03_REVIEW_PROBE',sessionId:SID})).ok,true);
   assert.equal((await f.message({type:'P03_REVIEW_PROBE',sessionId:RID})).ok,false);
   f.event('meshscout:review-data',{rid:RID,index:2,data:'Z2hp',last:true});await tick();assert.equal(f.sent.length,3);
