@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "WINDOWS_SOURCE_ONLY_NO_GUI_OR_INSTALLATION",
+  "run_id": 42130470886,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42130470886",
+  "tested_head": "e15680ae982bea10d2ac8d35d24cb8c477a04017",
+  "product_candidate": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "runtime_cohort_SHA256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Python P09 tests (no Maya GUI)",
+      "conclusion": "success"
+    },
+    {
+      "name": "JavaScript P09 tests and syntax (no Chrome GUI)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Legacy P06/P07 and extractor regression",
+      "conclusion": "success"
+    },
+    {
+      "name": "Go native host tests",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build unsigned P09 installer candidate (do not install)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Go installer source tests (no installation)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ]
+}

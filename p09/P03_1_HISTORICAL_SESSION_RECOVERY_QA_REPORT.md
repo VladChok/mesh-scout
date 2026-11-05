@@ -5,7 +5,7 @@ Date: 2026-11-06 (Asia/Krasnoyarsk). Source-only task under [FRIDAY6671406035](h
 ## Verdicts
 
 - **DOWNLOAD_ONLY_PREVIEW_AVAILABLE_SOURCE_QA** on the owned textured-cube fixture in real isolated Chrome156 / NVIDIA RTX4070TiSUPER, with the genuine protected Review present.
-- **SOURCE_AND_INDEPENDENT_REVIEW_PASS / WINDOWS_CI_PENDING**. No live archival or new primary Maya Send is authorized or performed.
+- **READY_FOR_OWNER_SINGLE_SESSION_ARCHIVE_APPROVAL**. No live archival or new primary Maya Send is authorized or performed.
 - **PRIMARY_UI=NOT_RETESTED_AFTER_ESCAPE**. All new browser work is headless, in owner-private disposable profiles. No primary Chrome GUI operation follows Escape.
 
 ## Working Download path in the installed P03.1
@@ -110,13 +110,13 @@ Screenshots are actual **headless source QA**, not primary installed UI:
 
 ## Windows CI and final disposition
 
-WINDOWS_CI_PENDING_PUBLICATION. The existing source-only Windows workflow is enabled for this narrow stacked branch; no new infrastructure or repeated Ripper/Maya research was created. Local83 Node /3 Python, independent5 Node, real-GPU checks and exact19-group Chrome rehearsal passed. The pending workflow will also run normal legacy/native/installer **build-only/source** checks; no installer is run on the owner's computer.
+**Windows CI PASS** on qualification head `e15680ae982bea10d2ac8d35d24cb8c477a04017`: [run42130470886](https://github.com/VladChok/mesh-scout/actions/runs/42130470886), [machine-readable result](evidence/p031-historical-recovery/windows-ci.json). This head contains the exact reviewed12 product hashes plus final test harness/packaging/evidence. Final report-only updates preserve all source/test/workflow bytes and skip a duplicate CI run; this is source qualification, not a claim that a later documentation-only HEAD was separately executed. [GitHub skip-run semantics](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs). The existing source-only Windows workflow is enabled for this narrow stacked branch; no new infrastructure or repeated Ripper/Maya research was created. Local83 Node /3 Python, independent5 Node, real-GPU checks and exact19-group Chrome rehearsal passed. The workflow also passed normal legacy/native/installer **build-only/source** checks; no installer is run on the owner's computer.
 
 **Working installation code remains unchanged:** last owner/FRIDAY state was P03.1 On/protected HOLD; it was not re-observed through primary GUI in this source task; no live archival, primary UI retest, Maya import, installer/uninstaller, restart/reload Bridge, pairing/native/settings change, FORGE edit, merge or public release. This report prepares a concrete gate; it does not execute it.
 
 ## Concise exact owner Gate-B statement
 
-Only after final Windows CI acceptance, the concrete request is:
+Windows CI and independent source review passed. The concrete separate request is:
 
 > Разрешаю точечно обновить только12 файлов проверенного кандидата `a06a242fd3634ace53dff19d692c495a9658607b` по приложенному SHA-манифесту, runtime cohort `858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619`, с сохранением ACL, соседних файлов, pairing и настроек. Отдельно разрешаю GUI Chrome после Escape и один ручной read-only подписанный снимок открытой Maya. Разрешаю одно guarded-архивирование **только** сессии `fc90f416-1e6f-4eb9-a528-48b7774ccc6f`, SHA модели `c482332344389764c55c97f77f8f8c2b6868d2bf6f9ac2d0e458d2a4c86cf911`, phase `unconfirmed`, attempts `[clean]`, при точном совпадении исходного backup `4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b`, DB `bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de`, row `9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645`, текущего status-envelope и свежей signed idle-проверки. До завершения операции Maya/Receiver не перезапускаются, другие клиенты ничего не отправляют. Оригинальное неизвестное состояние и audit сохраняются; ошибка/неизвестный результат = HOLD без повтора. Это **не** разрешение повторять старую модель, отправлять новую модель, запускать installer/uninstaller, перезапускать Bridge, делать merge/release или менять FORGE. Restore — отдельное явное решение и запрещён после новой работы/дрейфа.
 

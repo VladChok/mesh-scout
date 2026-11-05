@@ -121,6 +121,11 @@
       "file": "trusted-operator-source-rehearsal.png",
       "SHA256": "ed66640c8d36550ed3db672d185fe0203eaa2786528ab803f360eac78fd75633",
       "bytes": 90454
+    },
+    {
+      "file": "windows-ci.json",
+      "SHA256": "0b5b77281547a920ad1e08376290bd1f8a190a857dc26022d1910afcd943ddbb",
+      "bytes": 1696
     }
   ]
 }
