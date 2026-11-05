@@ -101,7 +101,10 @@ with sync_playwright() as p:
         tex={'url':URL+'albedo.png','filename':'albedo.png','format':'PNG','source':'network','bytes':512}
         req={'url':URL+'mesh.bin','filename':'mesh.bin','format':'BIN','candidate':True,'mime':'application/octet-stream','bytes':512}
         state([item],[tex],[req]);shot('02-detected-clean-off')
-        check('single model selected',popup.locator('#direct-model').input_value()==item['url'])
+        check('WebGL Ripper capture selected by default',popup.locator('#direct-model').input_value()=='')
+        check('WebGL Ripper explicit source label','WebGL Ripper' in popup.locator('#direct-model option').first.inner_text())
+        popup.locator('#direct-model').select_option(item['url'])
+        check('direct GLB still selectable explicitly',popup.locator('#direct-model').input_value()==item['url'])
         popup.locator('#clean-maya').check();popup.locator('.asset-name-options > summary').click()
         popup.locator('#clean-asset-name').fill('ArtistCube');shot('03-clean-on')
         open_popup();check('Clean preference survives popup reopen',popup.locator('#clean-maya').is_checked())
