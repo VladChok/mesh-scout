@@ -5,6 +5,18 @@ const DirectBridge = (() => {
   let running=null;
   const pending=new Map();
   const NATIVE_HOST='com.meshscout.bridge';
+  // Diagnostic vocabulary only: never expose page errors, source paths or keys.
+  const FAILURE_TEXT=Object.freeze({
+    SOURCE_URL_UNAVAILABLE:'Источник модели недоступен. Проверь страницу и выбранный файл.',
+    CAPTURE_SOURCE_UNAVAILABLE:'Нет результата захвата WebGL. Включи поиск и дождись отрисовки сцены.',
+    CAPTURE_TIMEOUT:'Истекло время ожидания захвата WebGL. Проверь отрисовку сцены.',
+    CAPTURE_TRANSFER_INVALID:'Данные захвата WebGL не прошли проверку.',
+    SOURCE_DATA_INVALID:'Исходные данные модели не прошли проверку.',
+    OPERATION_CANCELLED:'Отменено',
+    RECEIVER_UNAVAILABLE:'Получатель не подтвердил подключение. Проверь выбранную программу и Bridge.',
+    TRANSFER_RESULT_UNCONFIRMED:'Не удалось подтвердить результат передачи. Проверь состояние задания.'
+  });
+  function failure(code){return Object.assign(Error(FAILURE_TEXT[code]),{meshScoutFailure:code});}
   async function bootstrap(force=false){
     const saved=await chrome.storage.local.get('bridgeToken');
     if(saved.bridgeToken && !force)return {paired:true,source:'saved'};
@@ -18,29 +30,37 @@ const DirectBridge = (() => {
     return {paired:true,source:'native'};
   }
 
-  async function status(value){await chrome.storage.session.set({directStatus:{...value,target:running?.target||'blender',cleanRequested:running?.cleanMaya===true}});}
-  async function request(path,options={}){
+  async function status(value,job=running){
+    if(job&&running&&job!==running)return;
+    await chrome.storage.session.set({directStatus:{...value,target:job?.target||'blender',cleanRequested:job?.cleanMaya===true,stage:job?.stage||null}});
+  }
+  async function request(path,options={},job=running){
+    const target=job?.target||'blender',signal=job?.controller.signal;
     let {bridgeToken}=await chrome.storage.local.get('bridgeToken');
     if(!bridgeToken){await bootstrap();bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;}
     try {
-      let r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
-        signal:AbortSignal.any([AbortSignal.timeout(12000),...(running?[running.controller.signal]:[])])});
+      let r=await fetch(ENDPOINTS[target]+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
+        signal:AbortSignal.any([AbortSignal.timeout(12000),...(signal?[signal]:[])])});
       // An installer repair may have rotated the key. Retry health only to avoid repeating an upload.
       if(r.status===403 && path==='/health'){
         try{await bootstrap(true);bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;
-          r=await fetch(ENDPOINTS[running?.target||'blender']+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
+          r=await fetch(ENDPOINTS[target]+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
             signal:AbortSignal.timeout(12000)});}catch(_){}
       }
       const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;
-    }catch(e){if(e instanceof TypeError)throw Error((running?.target==='maya'?'Maya':'Blender')+' не запущена или Bridge не активен. Открой DCC после установки.');throw e;}
+    }catch(e){if(e instanceof TypeError)throw Error((target==='maya'?'Maya':'Blender')+' не запущена или Bridge не активен. Открой DCC после установки.');throw e;}
   }
   async function fetchAsset(url){
     url=MeshSourcePolicy.validate(url,running.page,running.origins);
-    const r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});
-    if(!r.ok)throw Error('Источник HTTP '+r.status);
+    let r;
+    try{r=await fetch(url,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.any([running.controller.signal,AbortSignal.timeout(20000)])});}
+    catch(error){if(running.controller.signal.aborted)throw error;throw failure('SOURCE_URL_UNAVAILABLE');}
+    if(!r.ok)throw failure('SOURCE_URL_UNAVAILABLE');
     if(Number(r.headers.get('Content-Length'))>LIMIT)throw Error('Лимит 32 MiB');
     const reader=r.body.getReader(),pieces=[];let size=0;
-    while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;
+    while(true){let result;
+      try{result=await reader.read();}catch(error){if(running.controller.signal.aborted)throw error;throw failure('SOURCE_URL_UNAVAILABLE');}
+      const {done,value}=result;if(done)break;size+=value.length;
       if(size>LIMIT){await reader.cancel();throw Error('Лимит 32 MiB');}pieces.push(value);}
     return new Uint8Array(await new Blob(pieces).arrayBuffer());
   }
@@ -201,33 +221,37 @@ const DirectBridge = (() => {
   async function captured(tabId,item,engine='basic'){
     const rid=crypto.randomUUID();
     return new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>{pending.delete(rid);reject(Error('Нет данных WebGL/BLOB. Включи захват, подвигай сцену и проверь Blender.'));},engine.startsWith('ripper')?120000:12000);
+      const timer=setTimeout(()=>{pending.delete(rid);reject(failure('CAPTURE_TIMEOUT'));},engine.startsWith('ripper')?120000:12000);
       pending.set(rid,{tabId,frame:item?.frameId??0,next:0,size:0,parts:[],resolve,reject,timer});
-      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url,engine},{frameId:item?.frameId??0}).catch(e=>{clearTimeout(timer);pending.delete(rid);reject(e);});
+      chrome.tabs.sendMessage(tabId,{type:'MESH_DIRECT_CAPTURE',rid,blobUrl:item?.url,engine},{frameId:item?.frameId??0}).catch(()=>{clearTimeout(timer);pending.delete(rid);reject(failure('CAPTURE_SOURCE_UNAVAILABLE'));});
     });
   }
   function chunk(message,sender){
     const p=pending.get(message.rid);
     if(!p||sender.tab?.id!==p.tabId||sender.frameId!==p.frame)return;
     try{
-      if(message.error)throw Error(String(message.error).slice(0,180));
+      if(message.error)throw failure('CAPTURE_SOURCE_UNAVAILABLE');
       if(message.index!==p.next++||typeof message.data!=='string'||message.data.length>CHUNK*1.34)throw Error('Invalid chunk');
       const data=Uint8Array.from(atob(message.data),c=>c.charCodeAt(0));p.size+=data.length;
       if(p.size>LIMIT)throw Error('GPU/BLOB больше 32 MiB');p.parts.push(data);
       if(message.last){clearTimeout(p.timer);pending.delete(message.rid);p.resolve(new Blob(p.parts));}
-    }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(e);}
+    }catch(e){clearTimeout(p.timer);pending.delete(message.rid);p.reject(Object.hasOwn(FAILURE_TEXT,e?.meshScoutFailure)?e:failure('CAPTURE_TRANSFER_INVALID'));}
   }
   async function start(tabId,item,candidates=[],engine='basic',target='blender',options={}){
     if(!['blender','maya'].includes(target))throw Error('Unknown DCC target');
     if(running)throw Error('Передача уже выполняется');
-    running={controller:new AbortController(),target};
+    const job=running={controller:new AbortController(),target,stage:'receiver_health'};
     try{
       const saved=await chrome.storage.local.get('meshScoutCleanMaya');
       running.cleanMaya=target==='maya'&&(options.cleanMaya??saved.meshScoutCleanMaya)===true;
       running.assetName=String(options.assetName||item?.filename||'CapturedAsset').replace(/\.(glb|gltf|obj)$/i,'').slice(0,160);
       await status({text:'Подключение'});await request('/health');
+      if(job.cancelRequested)throw failure('OPERATION_CANCELLED');
+      running.stage='source_acquisition';
       const tab=await chrome.tabs.get(tabId);
+      if(job.cancelRequested)throw failure('OPERATION_CANCELLED');
       running.page=tab.url;running.origins=(await chrome.storage.local.get('bridgeAllowedOrigins')).bridgeAllowedOrigins||[];
+      if(job.cancelRequested)throw failure('OPERATION_CANCELLED');
       // A BIN is associated only when an observed glTF explicitly references its URL.
       if(item&&['BIN','UNKNOWN'].includes(item.format.toUpperCase())){
         const bytes=await fetchAsset(item.url);let isGlb=false;
@@ -252,20 +276,30 @@ const DirectBridge = (() => {
         }else payload={blob,kind:'glb'};
       }
       else payload=await packageAsset(item);
+      if(job.cancelRequested)throw failure('OPERATION_CANCELLED');
+      running.stage='upload_and_import';
       return await upload(payload.blob,payload.kind,new URL(tab.url).hostname);
-    }catch(e){await status({text:running?.cleanMaya?'Clean Maya Import не выполнен · Ошибка передачи или подключения':String(e.message||e),error:true});throw e;}
-    finally{running=null;}
+    }catch(e){
+      const code=job.cancelRequested?'OPERATION_CANCELLED':Object.hasOwn(FAILURE_TEXT,e?.meshScoutFailure)?e.meshScoutFailure:
+        job.stage==='receiver_health'?'RECEIVER_UNAVAILABLE':
+        job.stage==='source_acquisition'?'SOURCE_DATA_INVALID':'TRANSFER_RESULT_UNCONFIRMED';
+      const text=code==='OPERATION_CANCELLED'?'Отменено':job.cleanMaya?
+        (job.stage==='upload_and_import'?'Clean Maya Import не подтверждён · ':'Clean Maya Import не выполнен · ')+FAILURE_TEXT[code]:
+        Object.hasOwn(FAILURE_TEXT,e?.meshScoutFailure)?FAILURE_TEXT[code]:String(e.message||e);
+      await status({text,error:code!=='OPERATION_CANCELLED',code},job);throw e;
+    }
+    finally{if(running===job)running=null;}
   }
   async function cancel(){
     if(!running)return;
-    const current=running,id=current.id;current.controller.abort();
-    for(const [rid,p] of pending){clearTimeout(p.timer);p.reject(Error('Отменено'));pending.delete(rid);}
+    const current=running,id=current.id;current.cancelRequested=true;current.controller.abort();
+    for(const [rid,p] of pending){clearTimeout(p.timer);p.reject(failure('OPERATION_CANCELLED'));pending.delete(rid);}
     current.controller=new AbortController();
     if(id){
-      try{await request('/cancel/'+id,{method:'POST'});}
-      catch(e){await status({text:'Отмена не подтверждена. Импорт мог уже начаться; проверь Blender.',error:true});return;}
+      try{await request('/cancel/'+id,{method:'POST'},current);}
+      catch(e){await status({text:'Отмена не подтверждена. Импорт мог уже начаться; проверь выбранную программу.',error:true},current);return;}
     }
-    await status({text:'Отменено'});
+    await status({text:'Отменено'},current);
   }
   return {start,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};
 })();
