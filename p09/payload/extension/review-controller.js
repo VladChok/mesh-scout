@@ -47,7 +47,8 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
       // The source content binds the browser-assigned documentId before exposing wireRid.
       const reply=await chrome.tabs.sendMessage(tab.id,{type:'P03_REVIEW_CAPTURE',sessionId:row.id,wireRid:row.wireRid},{frameId:0});if(!reply?.ok)error('REVIEW_CAPTURE_HOLD');
       const reviewTab=await chrome.tabs.create({url:chrome.runtime.getURL('review.html?session='+row.id),active:false});
-      await store.change(row.id,(r,s)=>{if(r)s.put({...r,reviewTabId:reviewTab.id});});return summary(await store.get(row.id));
+      const current=await store.change(row.id,(r,s)=>{if(r){const linked={...r,reviewTabId:reviewTab.id};s.put(linked);return linked;}});
+      if(current?.phase==='staged')await chrome.tabs.update(reviewTab.id,{active:true}).catch(()=>{});return summary(current);
     }catch(e){await cancelRow(row,'REVIEW_CAPTURE_HOLD');throw Error('REVIEW_CAPTURE_HOLD');}
   }
   async function bind(message,sender){
@@ -96,12 +97,12 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
       if(message.type==='P03_REVIEW_BIND')return await bind(message,sender);
       if(message.type==='P03_REVIEW_CHUNK')return await chunk(message,sender);
       if(message.type==='P03_REVIEW_EVENT'){
-        const row=await store.get(message.sessionId);source(row,sender);if(!['capturing','transferring','arming'].includes(row.phase))error('REVIEW_REPLAY_HOLD');
+        const row=await store.get(message.sessionId);source(row,sender);if(!['capturing','transferring','assembling','arming'].includes(row.phase))error('REVIEW_REPLAY_HOLD');
         // Never forward page-supplied error strings to extension UI or logs.
         await cancelRow(row,message.event==='cancel'?'REVIEW_CANCELLED':'REVIEW_CAPTURE_HOLD');return {ok:true};
       }
       trusted(sender,'review.html');if(!uuid.test(message.sessionId||''))error('REVIEW_UNTRUSTED');
-      if(message.type==='P03_REVIEW_GET'){let r=await store.get(message.sessionId);if(r?.phase==='importing'&&!bridge.busy()){r=await store.change(r.id,(current,s)=>{if(current?.phase!=='importing')return current;const recovered={...current,phase:'unconfirmed',code:'REVIEW_IMPORT_UNCONFIRMED',expires:Number.MAX_SAFE_INTEGER};s.put(recovered);return recovered;});}return {ok:true,result:r&&r.expires>now()?summary(r):{phase:'expired',code:'REVIEW_EXPIRED'}};}
+      if(message.type==='P03_REVIEW_GET'){let r=await store.get(message.sessionId);if(r?.phase==='importing'&&!bridge.busy()){r=await store.change(r.id,(current,s)=>{if(current?.phase!=='importing')return current;const recovered={...current,phase:'unconfirmed',code:'REVIEW_IMPORT_UNCONFIRMED',expires:Number.MAX_SAFE_INTEGER};s.put(recovered);return recovered;});}return {ok:true,result:r&&(r.expires>now()||['done','cancelled'].includes(r.phase))?summary(r):{phase:'expired',code:'REVIEW_EXPIRED'}};}
       if(message.type==='P03_REVIEW_CONFIRM')return {ok:true,result:await confirm(message,sender)};
       if(message.type==='P03_REVIEW_CANCEL'){await cancelRow(await store.get(message.sessionId));return {ok:true};}
       error('REVIEW_COMMAND_HOLD');
