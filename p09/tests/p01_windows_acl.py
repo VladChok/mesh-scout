@@ -119,10 +119,11 @@ def scratch_case(root,template=None):
     root=Path(root);root.mkdir();normal=root/'normal';normal.mkdir();private=root/'private';private.mkdir()
     # The test may itself live under a restricted backup. Make the analogous
     # normal parent explicit, rather than accidentally giving both sides 2 ACEs.
+    template_supplied=template is not None
     if template is None:
         baseline=root/'baseline';baseline.write_bytes(b'owned baseline');template=snapshot(baseline)
     entries=[dict(a) for a in template['aces']]
-    if not any(a['sid']=='S-1-5-32-545' for a in entries):
+    if not template_supplied and not any(a['sid']=='S-1-5-32-545' for a in entries):
         entries.append({'type':0,'mask':0x1200a9,'sid':'S-1-5-32-545'})
     if any(a['type']!=0 for a in entries):raise GuardError('SCRATCH_TEMPLATE_DENY')
     normal_sddl='D:P'+''.join('(A;OICI;0x%x;;;%s)'%(a['mask'],a['sid']) for a in entries)
@@ -131,6 +132,8 @@ def scratch_case(root,template=None):
     for n in ['manifest.json','background.js','direct-bridge.js']:
         file=normal/n;file.write_bytes(b'unchanged sibling');siblings.append(snapshot(file))
     parent=snapshot(normal);target=prove_target(parent,siblings)
+    template_exact=not template_supplied or semantic(target)==semantic(template)
+    if not template_exact:raise GuardError('SCRATCH_CHANGED_PROVIDED_TEMPLATE')
     restrict_private_directory(private,target['owner'])
     destination=normal/'popup.html';destination.write_bytes(b'old UI')
     before=snapshot(destination);persist=root/'captured-before.json'
@@ -166,4 +169,4 @@ def scratch_case(root,template=None):
     try:repair_one(*partial[1],target)
     except GuardError:partial_blocked=True
     if not partial_blocked or snapshot(partial[1][0])!=second or snapshot(partial[0][0])!=first:raise GuardError('PARTIAL_FAILURE_GUARD_FAILED')
-    return {'restricted_stage_regression':'REPRODUCED','private_capture_before_write':persist.exists(),'DACL_only_repair':'PASS','foreign_edit_guard':'PASS','partial_failure_guard':'PASS','safe_same_parent_stage':'PASS','owner_group_file_metadata_preserved':True,'SACL_equality':'PASS' if bad.get('sacl_readable') and fixed.get('sacl_readable') else 'UNVERIFIED_NO_PRIVILEGE_REQUEST','security_information_mask':'DACL_ONLY|UNPROTECTED_DACL','sibling_content_unchanged':all(sha(normal/n)==hashlib.sha256(b'unchanged sibling').hexdigest() for n in ['manifest.json','background.js','direct-bridge.js'])}
+    return {'restricted_stage_regression':'REPRODUCED','private_capture_before_write':persist.exists(),'DACL_only_repair':'PASS','foreign_edit_guard':'PASS','partial_failure_guard':'PASS','safe_same_parent_stage':'PASS','provided_template_exact_match':template_exact,'owner_group_file_metadata_preserved':True,'SACL_equality':'PASS' if bad.get('sacl_readable') and fixed.get('sacl_readable') else 'UNVERIFIED_NO_PRIVILEGE_REQUEST','security_information_mask':'DACL_ONLY|UNPROTECTED_DACL','sibling_content_unchanged':all(sha(normal/n)==hashlib.sha256(b'unchanged sibling').hexdigest() for n in ['manifest.json','background.js','direct-bridge.js'])}

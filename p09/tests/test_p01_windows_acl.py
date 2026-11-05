@@ -4,6 +4,14 @@ import p01_windows_acl as acl
 
 @unittest.skipUnless(os.name=='nt','real Windows DACL regression')
 class WindowsPopupACL(unittest.TestCase):
+    def test_supplied_template_does_not_gain_extra_principals(self):
+        with tempfile.TemporaryDirectory(prefix='meshscout-acl-qa-') as temp:
+            root=Path(temp);owner=acl.snapshot(root)['owner'];template=root/'template';template.mkdir()
+            acl._set_dacl(template,'D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;'+owner+')(A;OICI;0x1200a9;;;AU)',True)
+            file=template/'sample';file.write_bytes(b'owned ACL template')
+            result=acl.scratch_case(root/'case',acl.snapshot(file))
+            self.assertTrue(result['provided_template_exact_match'])
+
     def test_restricted_staging_and_guarded_dacl_repair(self):
         # These are synthetic files only. Never points at an installed extension.
         with tempfile.TemporaryDirectory(prefix='meshscout-acl-qa-') as temp:
