@@ -1,0 +1,29 @@
+[
+  {
+    "file": "background.js",
+    "before_sha256": "d41acda5483d8fc51c43606376093ac4594de45929eebec666c57b0f6579fa0b",
+    "candidate_sha256": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+    "git_blob_bytes_sha256": "306deb19ef5c5d435f14d0e62a3efe21967bd684765a7a9a522247dbf089ab75",
+    "runtime_bytes_exact": true,
+    "source_pin": "c918222343d44be03e2c769b8c227a753e334aea",
+    "installed_before_after_unchanged": true
+  },
+  {
+    "file": "direct-bridge.js",
+    "before_sha256": "c90ceead27229e683999bd20f552310e8ebf738a2d43ecebd24b4f15820db388",
+    "candidate_sha256": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c",
+    "git_blob_bytes_sha256": "d6df093f130935808debf32f10ebeb96cd5fbbc6c1d8fc7febec5a91e8bde2c6",
+    "runtime_bytes_exact": true,
+    "source_pin": "c918222343d44be03e2c769b8c227a753e334aea",
+    "installed_before_after_unchanged": true
+  },
+  {
+    "file": "direct-popup.js",
+    "before_sha256": "3b0be6ce7a85d8f32b17f191c4393513038106474d999b675e103aa432664920",
+    "candidate_sha256": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+    "git_blob_bytes_sha256": "8e547c1e79ca747a2bcd6b202b063e397d03aeeb03a3921767938f5302963c00",
+    "runtime_bytes_exact": true,
+    "source_pin": "c918222343d44be03e2c769b8c227a753e334aea",
+    "installed_before_after_unchanged": true
+  }
+]

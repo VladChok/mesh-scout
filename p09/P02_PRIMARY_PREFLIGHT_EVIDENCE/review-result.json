@@ -1,0 +1,58 @@
+{
+  "reviewed_source_sha256": "875db2aaea9bf7c91ea3b7dc5c9f9496de6c13efc9b03d5bf6ece22c4ff6ea6d",
+  "scope": "independent scratch and private backup reads; no installed-file content or ACL reads/mutations; invalid-path guards may stat ancestor directories",
+  "containment": [
+    {
+      "case": "work traversal",
+      "pass": true,
+      "mkdir_attempts": 0
+    },
+    {
+      "case": "output traversal",
+      "pass": true,
+      "mkdir_attempts": 0
+    },
+    {
+      "case": "installed work",
+      "pass": true,
+      "mkdir_attempts": 0
+    },
+    {
+      "case": "installed output",
+      "pass": true,
+      "mkdir_attempts": 0
+    }
+  ],
+  "private_backup_bytes_manifest_and_restriction": "PASS",
+  "independent_scratch": {
+    "roundtrip_original_bytes_SDDL_owner_group_control_creation_mtime_attributes": "PASS",
+    "same_parent_same_volume_stage": "PASS",
+    "foreign_bytes_guard": "PASS",
+    "foreign_security_guard": "PASS",
+    "foreign_parent_security_guard": "PASS",
+    "baseline_uses_actual_backup_bytes_and_original_metadata": true,
+    "cohort_guard": "PASS",
+    "tampered_missing_backup_guard": "PASS",
+    "partial_stop_no_auto_rollback": "PASS",
+    "uncertain_OS_success_observed_no_auto_retry": "PASS",
+    "old_neighbor_unchanged": true,
+    "restricted_stage_regression": {
+      "restricted_stage_regression": "REPRODUCED",
+      "private_capture_before_write": true,
+      "DACL_only_repair": "PASS",
+      "foreign_edit_guard": "PASS",
+      "partial_failure_guard": "PASS",
+      "safe_same_parent_stage": "PASS",
+      "provided_template_exact_match": true,
+      "owner_group_file_metadata_preserved": true,
+      "SACL_equality": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+      "security_information_mask": "DACL_ONLY|UNPROTECTED_DACL",
+      "sibling_content_unchanged": true
+    },
+    "production_apply_entrypoint": "ABSENT",
+    "journal_entries": 8
+  },
+  "private_backup_unchanged_after_independent_scratch": "PASS",
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "verdict": "PASS"
+}
