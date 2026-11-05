@@ -1,0 +1,34 @@
+{
+  "file_phase": "APPLIED_VERIFIED",
+  "entries": [
+    {
+      "file": "popup.html",
+      "phase": "VERIFIED",
+      "before": "abc74f9dbe1b0ce029ad87f84df7b2b385e37024bd05b907349fad615f296822",
+      "after": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c"
+    },
+    {
+      "file": "popup.css",
+      "phase": "VERIFIED",
+      "before": "a842b458d35d394ecd558e1308911a34b4901fd0917b1c53eeba8ca563f5d532",
+      "after": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d"
+    },
+    {
+      "file": "popup.js",
+      "phase": "VERIFIED",
+      "before": "daebc567594a168d6a01d69ab44767d2104c5b6abb083c4ffd5d567aa72e0ba7",
+      "after": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1"
+    },
+    {
+      "file": "direct-popup.js",
+      "phase": "VERIFIED",
+      "before": "2ab676fc2b34cb8686bb0b62dd5ec84cc9e2bede531b7939a50f35446955aa98",
+      "after": "3b0be6ce7a85d8f32b17f191c4393513038106474d999b675e103aa432664920"
+    }
+  ],
+  "acceptance_phase": "HOLD_ACL_PRESERVATION",
+  "reload_requested": false,
+  "primary_GUI_actions": 0,
+  "Maya_commands": 0,
+  "model_sends": 0
+}

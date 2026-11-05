@@ -1,0 +1,15 @@
+{
+  "source_head": "dd90483107438974a79a078370e43f98f4b61af6",
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "root_role": "OWNER_CONFIRMED_INSTALLED_EXTENSION",
+  "root_owner_confirmed": true,
+  "enabled_owner_confirmed": true,
+  "no_active_send_capture_owner_confirmed": true,
+  "backup": "FRESH_PRIVATE_OWNER_SYSTEM_ONLY",
+  "backup_file_count": 4,
+  "backup_bytes_sha_verified": true,
+  "copy_only_byte_restore": "PASS",
+  "foreign_edit_restore_guard": "PASS",
+  "backup_original_DACL_metadata": "NOT_ARCHIVED",
+  "full_metadata_rollback": "NOT_PROVEN"
+}

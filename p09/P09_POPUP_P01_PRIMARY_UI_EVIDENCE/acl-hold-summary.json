@@ -1,0 +1,179 @@
+{
+  "status": "HOLD",
+  "installed_write_error": false,
+  "post_write_sddl_equality_check": "FAILED",
+  "current": [
+    {
+      "file": "popup.html",
+      "DACL_protected": false,
+      "rule_count": 2,
+      "rules": [
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "file": "popup.css",
+      "DACL_protected": false,
+      "rule_count": 2,
+      "rules": [
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "file": "popup.js",
+      "DACL_protected": false,
+      "rule_count": 2,
+      "rules": [
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "file": "direct-popup.js",
+      "DACL_protected": false,
+      "rule_count": 2,
+      "rules": [
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "file": "manifest.json",
+      "DACL_protected": false,
+      "rule_count": 4,
+      "rules": [
+        {
+          "principal_role": "OTHER_PRINCIPAL_REDACTED",
+          "rights": "ReadAndExecute, Synchronize",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OTHER_PRINCIPAL_REDACTED",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "file": "background.js",
+      "DACL_protected": false,
+      "rule_count": 4,
+      "rules": [
+        {
+          "principal_role": "OTHER_PRINCIPAL_REDACTED",
+          "rights": "ReadAndExecute, Synchronize",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OTHER_PRINCIPAL_REDACTED",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    },
+    {
+      "file": "direct-bridge.js",
+      "DACL_protected": false,
+      "rule_count": 4,
+      "rules": [
+        {
+          "principal_role": "OTHER_PRINCIPAL_REDACTED",
+          "rights": "ReadAndExecute, Synchronize",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "SYSTEM",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OTHER_PRINCIPAL_REDACTED",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        },
+        {
+          "principal_role": "OWNER",
+          "rights": "FullControl",
+          "inherited": true,
+          "type": "Allow"
+        }
+      ]
+    }
+  ],
+  "mechanism": "Restricted private staging ACL transferred to replacement UI files; other sampled extension files retain four inherited rules.",
+  "before_SDdl_snapshot": "not persisted before failed check; exact former four-file DACL is not claimed recoverable from byte backup",
+  "action": "STOP before reload; no blind ACL repair or second replacement"
+}
