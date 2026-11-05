@@ -114,6 +114,19 @@ service exit0. The earlier two-job UI-poll limitation remains recorded above;
 the fresh test confirms it is resolved in this QA harness. Actual browser
 evidence belongs to the parent viewer cohort `native04-fresh-raw/report.json`.
 
+**Final-candidate Clean verification:** `native-http-final-clean.json` is **PASS**
+for one new isolated Clean job, executed directly from the final managed source
+checkout at `29685b7af73a33ddbeaa4c34f9c2a807d1259c99`. The viewer worker used
+the committed Git blob bytes of that revision and observed trusted Chrome UI
+terminal `done/CLEAN_PASS`; browser evidence is `native05-final-clean/report.json`.
+Native job `35c50eeb-df23-4575-bef0-f9df19f89ebf`, source SHA
+`9c9d467e93b3b000ebd539f40f01a643827c7ba1cf157840f275d25574f2c218`,
+one mesh/eight connected vertices, unchanged old sentinel graph, no scene saved,
+normal service exit0. `native-final-source-proof.json` records physical SHA for
+all six product Python modules and five harness/dependency files, their committed
+Git blob SHA, explicit CRLF/LF equivalence, and equality again after the job.
+Physical backend line endings are recorded honestly; no source was rewritten.
+
 Reproduction commands are the two dedicated drivers in `p09/tests`:
 `p03_dcc_driver.py` (optional `--gpu-handoff` directory containing cube.glb,
 two-parts.glb and report.json), and `p03_regression_driver.py`. Both require a

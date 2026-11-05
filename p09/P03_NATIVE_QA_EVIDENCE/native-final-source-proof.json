@@ -1,0 +1,85 @@
+{
+  "source_revision": "29685b7af73a33ddbeaa4c34f9c2a807d1259c99",
+  "scope": "FINAL_ROOT_NATIVE_PRODUCT_SOURCE_READONLY_PROOF",
+  "files": [
+    {
+      "path": "p09/payload/maya/maya_convert.py",
+      "working_sha256": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+      "git_blob_sha256": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_blender.py",
+      "working_sha256": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c",
+      "git_blob_sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_maya.py",
+      "working_sha256": "c108eb3c920270e770c1f0cbf57ce8ae6cc007f6e3bc3a1e8fbdc323b164cb59",
+      "git_blob_sha256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_clean_topology.py",
+      "working_sha256": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358",
+      "git_blob_sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_maya.py",
+      "working_sha256": "12b6ca7b3cea036b3499acea813c88e991b09311b25378c434dc57d24ed33f9c",
+      "git_blob_sha256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/payload/maya/mesh_scout_receiver.py",
+      "working_sha256": "d02f67133386f3318b871f7de02fba54fe16fdeb619524c63d6b92619ad50241",
+      "git_blob_sha256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/tests/p03_http_service.py",
+      "working_sha256": "87f08c061d68913d9f46ee7862eced9582cbf008526cb02c05459f90a80fd50b",
+      "git_blob_sha256": "8a472f4762a26a0362f5257c60b68acf667e745f98ef826d8979618f80fa723e",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/tests/p03_http_service_driver.py",
+      "working_sha256": "f0dbd01e8569c8f7dec65d3290065e391bb7d3f85b349c03b101c9334d9bede7",
+      "git_blob_sha256": "9911e90784a1f45fcf79a7ab4a2eb26b1a3046eace22939be1866551e074864a",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/tests/p02_dcc_driver.py",
+      "working_sha256": "f479ef1747ee245dff9ea67d07171a3809099da68a135bcffc442eb128ee4f79",
+      "git_blob_sha256": "11a4c1f04a30d8bec7d3fb2db0fd4c4cee63f65071eca9619efd1179dc3647bf",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/tests/p02_maya_capture_qa.py",
+      "working_sha256": "a2874b7d2a03017083105b25a44087ca73aee69042f9da44e7659834a5e148ad",
+      "git_blob_sha256": "27128dab85aebb89a2e23a2aaa9a6492b217a4fe085c0a32706a5117fa41c610",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "p09/tests/real_p096_clean_qa.py",
+      "working_sha256": "79ad26b5d113acadfb24ff98f672071aedad719a441868c9cf5413459704f363",
+      "git_blob_sha256": "392908de480b6170ff92d8098a40b16f661fdfe38eee05c277381b8a387e05d9",
+      "exact_bytes": false,
+      "lf_normalized_equal": true
+    }
+  ],
+  "source_files_unchanged_after_job": true,
+  "line_ending_policy": "Physical final-root source SHA recorded; committed Git blobs equal after explicit CRLF-to-LF normalization. No source files rewritten."
+}
