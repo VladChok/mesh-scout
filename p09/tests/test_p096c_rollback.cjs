@@ -44,7 +44,7 @@ test('actual upload polling retains terminal error receipt, stops once, and mark
    MeshSHA256:class{update(){return this;}hex(){return 'a'.repeat(64);}},
    chrome:{storage:{local:{get:async()=>({bridgeToken:'b'.repeat(40)})},session:{set:async x=>statuses.push(x.directStatus)}}},
    fetch:async url=>{requests.push(url);return {ok:true,status:200,json:async()=>url.includes('/jobs/')?receipt:{}};}};
-  const instrumented=source.replace('return {start,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};',
+  const instrumented=source.replace('return {start,sendPrepared,cancelPrepared,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};',
    "return {formatReceipt,upload,begin:()=>{latestJob=running={target:'maya',cleanMaya:true,assetName:'Owned',controller:new AbortController()}}};");
   const api=vm.runInNewContext(instrumented+'\nDirectBridge;',context);api.begin();
   const result=await api.upload(new Blob([new Uint8Array([1,2,3])]),'glb','owned');

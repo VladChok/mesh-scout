@@ -1,6 +1,9 @@
 /* Mesh Scout v0.3: opt-in per-tab request inspector, model catalog and blob bridge. */
 importScripts('detector.js');
 importScripts('source-policy.js','package-core.js','zip-store.js','sha256.js','direct-bridge.js');
+importScripts('review-store.js','review-controller.js');
+const P03Review=createP03ReviewController({store:P03ReviewStore,chrome,bridge:DirectBridge});
+chrome.tabs.onUpdated.addListener((tabId,change)=>{if(change.status==='loading'||change.url)void P03Review.invalidate(tabId).catch(()=>{});});
 const MAX_PER_ROLE = 200;
 const MAX_REQUESTS = 350;
 const TAB_PREFIX = 'mesh_scout_tab_';
@@ -84,6 +87,7 @@ chrome.webRequest.onHeadersReceived.addListener(details => {
 },{urls:['http://*/*','https://*/*']},['responseHeaders']);
 
 chrome.tabs.onRemoved.addListener(tabId => {
+  void P03Review.invalidate(tabId,true).catch(()=>{});
   void putInQueue(tabId,async () => {
     await restored;
     stateCache.delete(tabId);
@@ -151,7 +155,7 @@ async function registerSiteScripts(url,engine='basic') {
   // Exclusive hook engines per origin; never install both on the same new document.
   const advanced=engine==='ripper';
   const main=advanced ? ['blob-hook.js','vendor/webglripper/webglripper.js','vendor/webglripper/viewer.js'] : ['blob-hook.js','gpu-glb.js','gpu-hook.js'];
-  const bridge=advanced ? ['blob-bridge.js','direct-page-bridge.js','ripper-bridge.js'] : ['blob-bridge.js','gpu-bridge.js','direct-page-bridge.js'];
+  const bridge=advanced ? ['blob-bridge.js','direct-page-bridge.js','ripper-bridge.js','p03-review-content.js'] : ['blob-bridge.js','gpu-bridge.js','direct-page-bridge.js'];
   const list = [
     {id:scriptId(url,'main'),js:main,world:'MAIN'},
     {id:scriptId(url,'bridge'),js:bridge,world:'ISOLATED'}
@@ -205,6 +209,7 @@ async function handleMessage(message) {
   switch (message.type) {
     case 'BRIDGE_AUTO_SETUP': return await DirectBridge.bootstrap();
     case 'DIRECT_SEND': {
+      if(await P03Review.busy())throw Error('Заверши или отмени открытый Preview.');
       if(DirectBridge.busy())throw Error('Передача уже выполняется');
       const state=stateCache.get(tabId);
       const item=message.url ? [...(state?.models||[]),...(state?.resources||[])].find(m=>m.url===message.url) : null;
@@ -253,6 +258,7 @@ async function handleMessage(message) {
       return {armed:true};
     }
     case 'DIRECT_RIPPER_PICK': {
+      if(await P03Review.busy())throw Error('Заверши или отмени открытый Preview.');
       const state=stateCache.get(tabId);
       if(!state?.enabled||state.engine!=='ripper')throw Error('Активируй WebGL Ripper');
       if(DirectBridge.busy())throw Error('Передача уже выполняется');
@@ -352,6 +358,15 @@ async function handleMessage(message) {
 }
 chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
   if (sender.id!==chrome.runtime.id) return false;
+  if(String(message?.type).startsWith('P03_REVIEW_')){
+    void (async()=>{
+      if(message.type==='P03_REVIEW_START'){
+        await restored;const state=stateCache.get(message.tabId);
+        if(!state?.enabled||state.engine!=='ripper')return {ok:false,error:'REVIEW_ENABLE_RIPPER'};
+      }
+      return P03Review.handle(message,sender);
+    })().then(sendResponse).catch(()=>sendResponse({ok:false,error:'REVIEW_INTERNAL_HOLD'}));return true;
+  }
   if(message?.type==='DIRECT_CHUNK'){DirectBridge.chunk(message,sender);sendResponse({ok:true});return false;}
   if (message?.type === 'FOUND_BLOB') {
     if (!sender.tab?.id || !Number.isInteger(sender.frameId)) return false;

@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-11-05T15:59:40.616851+00:00",
+  "helper_SHA256": "9e5f010e53ebe6671adf33a18bafac912327cf8bbd488aa332a574f72aeac518",
+  "independent_execution_exit_code": 0,
+  "fresh_scratch_cases": 19,
+  "installed_after_independent_scratch": {
+    "EXTENSION": {
+      "files": 28,
+      "raw_SHA_security_owner_group_control_times_attributes_unchanged": true,
+      "parent_full_snapshot_unchanged": true
+    },
+    "MAYA_USER_SCRIPTS": {
+      "files": 6,
+      "raw_SHA_security_owner_group_control_times_attributes_unchanged": true,
+      "parent_full_snapshot_unchanged": true
+    },
+    "APP_MAYA_MIRROR": {
+      "files": 6,
+      "raw_SHA_security_owner_group_control_times_attributes_unchanged": true,
+      "parent_full_snapshot_unchanged": true
+    }
+  },
+  "protected_after_independent_scratch": {
+    "USER_SETUP": "UNCHANGED_FULL_SNAPSHOT",
+    "PAIR": "UNCHANGED_FULL_SNAPSHOT",
+    "NATIVE_MANIFEST": "UNCHANGED_FULL_SNAPSHOT",
+    "NATIVE_HOST": "UNCHANGED_FULL_SNAPSHOT"
+  },
+  "installed_DACL_setter_calls": 0,
+  "source_QA_reruns": 0,
+  "live_Maya_or_Chrome_actions": 0
+}

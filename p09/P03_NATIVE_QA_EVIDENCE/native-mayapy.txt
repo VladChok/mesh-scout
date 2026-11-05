@@ -1,0 +1,37 @@
+failed to get FOLDERID_LocalAppData, -2147024893
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.28 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0085 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0088 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.009 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.01 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.011 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0088 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0093 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.068 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0099 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.011 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.01 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.016 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.013 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.012 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.01 seconds.
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.01 seconds.
+P03_RAW_PROOF_COUNTS {"expected": [[24, 12]], "actual": [[24, 12]]}
+P03_MAYA_QA_PASS 23

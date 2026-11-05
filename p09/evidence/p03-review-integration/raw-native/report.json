@@ -1,0 +1,145 @@
+{
+  "scope": "full production source SW/IDB/trusted UI; real GPU; HTTP receipts SIMULATED unless endpoint flag",
+  "cases": {
+    "long-review-logical-clock": {
+      "status": "PASS",
+      "elapsed_logical_ms": 121168,
+      "no_DCC_before_confirm": null
+    },
+    "trusted-stage": {
+      "status": "PASS",
+      "sha256": "d4b860d72b5f6c15ce517d7385cd5b22bd2b8401b54b6fa58478c268887442bc",
+      "selection": {
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "selected_count": 1,
+        "triangles": 12,
+        "texture_count": 1
+      },
+      "document_bound": true,
+      "bytes": 2380,
+      "no_health_or_upload": null,
+      "downloads": 0
+    },
+    "wrong-context-sha-raw-ack": {
+      "status": "PASS",
+      "jobs": null
+    },
+    "real-SW-stop-IDB-recovery": {
+      "status": "PASS",
+      "sha256": "d4b860d72b5f6c15ce517d7385cd5b22bd2b8401b54b6fa58478c268887442bc",
+      "phase": "staged",
+      "recapture": false
+    },
+    "native-raw-selected-part": {
+      "status": "PASS",
+      "result": {
+        "mode": "raw_preserve",
+        "status": "RAW_IMPORTED_WITH_WARNINGS",
+        "job_id": "73765080-c1b1-4e24-aa0b-4ad170cc882e",
+        "text": "Raw импортирован с предупреждениями · Без сварки и нормализации · Точность FBX проверена в пределах поддерживаемой геометрии"
+      },
+      "sha256": "d4b860d72b5f6c15ce517d7385cd5b22bd2b8401b54b6fa58478c268887442bc",
+      "selection": {
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "selected_count": 1,
+        "triangles": 12,
+        "texture_count": 1
+      }
+    }
+  },
+  "source_files_sha256": {
+    "background.js": "803b75c6ec824effc19043870e94a122ddc2bc019f169a83464bb03cd298761b",
+    "blender-guide.html": "e1eb22ed2d5c6d7b8cd2151404b042401621c4328e95d69aa479274355b5e445",
+    "blob-bridge.js": "bc57a1cc13df9f34958cb0df8fd2ecc6d0fc1d530bb23811236183a7aab40609",
+    "blob-hook.js": "bc7ef4bd58f2e741c65585f4e486d20f8b106d08bdaeee6101e73822dd9cad98",
+    "collector.html": "697c150679c64a1266a1e147aed93d105e0246d9991835e9695038adfc978853",
+    "collector.js": "fd81c3652532f5762a0c1b9fa8e83884637ce9bb346e284805f655ef2b334e35",
+    "detector.js": "e6a816a68a0df01440df9bb8f4f95977d84baa61954224e9306abeef9480613c",
+    "direct-bridge.js": "8113e6e023d03e7140e651f0b0f52970d22ea1627a0ee9334d769ffbe606b6fb",
+    "direct-page-bridge.js": "803c155b02c0e5ed1f19b94260ea68a4cfdcdaa4a05709df251017d53f2cb616",
+    "direct-popup.js": "85e23d93ae44d33373f926fcbf3f8ffcbe5c580885e6a9cc179f01a1e3ffe930",
+    "gpu-bridge.js": "afd08cbc8a0ea3c762c0246852360bcc12d78eed9656e351c55f63d31a6e7804",
+    "gpu-glb.js": "364c4ce75fff59aa7bf8761215ce6a31e945863c7f8521495f37afd84608294b",
+    "gpu-hook.js": "6fa8b2ad82c06a8fc0741a1ff3637f100f66c89c42901e64fda6fd25059275f9",
+    "LICENSE": "996dc9bdf91190394340f93f30eb1078b58814c6904c59ee24a098d54d279722",
+    "manifest.json": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "ad6001b0485dd4e2e27d11e5e60e0a0271a0b695587542011a057b579b585be0",
+    "package-core.js": "d8c5ce6f295542a97d39466ff13c4f40dad99f86cc80519879ac05eb10b75688",
+    "popup.css": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "popup.html": "361aefd349301db51f6c21a906beca1441ca2cad51ee82cf1de4cf81beeb1f9f",
+    "popup.js": "b5d6b628a0b5ed07943dc6e574a3904d1554e3b4f9c40287d0d865bb3cf11234",
+    "review-controller.js": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+    "review-store.js": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+    "review-ui.js": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+    "review.css": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "review.html": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+    "ripper-bridge.js": "9fe9b9b211e4812ce86a9514cb440d975ad19e43f51c516794625d114af21bfe",
+    "sha256.js": "cc1d418e133eb4215cf7b112d0085beaa125309444e3bd273f587cfa03a4e74d",
+    "source-policy.js": "4d3a59ebab14d8822e1fe2ce781de26ea8a9e6b008232addb56f8a2f27d45493",
+    "zip-store.js": "ee5357fea020b8a294c68b79d1e1a0bcb4efa4e03f0e84bc62bfb254fa1e3637",
+    "vendor/webglripper/INTEGRATION.md": "ed7198b1919d6957959e9f3f7741958bdc3f2662f1041361acb18e4f3edd7a76",
+    "vendor/webglripper/LICENSE": "893fc82cc0891c56f4a60bda9a083557dcffe78a28670aae8a65f0e790343f83",
+    "vendor/webglripper/viewer.js": "9eb93786e53dff477863c0e2dbc348442ef03a8c6e136776a0485cbb3052cd2a",
+    "vendor/webglripper/webglripper.js": "bdbdcfb4dde4e3c6509453268784b00691152a27dd0861598f006e2c3f4c01dc"
+  },
+  "qa_changes": {
+    "background.js": "5e07b2099f684410d0f8f03bef101db49a40bdda0ed523b0fc504bd369871a58",
+    "direct-bridge.js": "e50f8222403e412b00d92f84cb60cf7f6deca946a922340160bd1314bbb53b98",
+    "manifest.json": "1ccea18bd6015cacd35bb9c0c09aada9e6be1cd0689defdeb0edaa576e98aa4a"
+  },
+  "receipt_scope": "EXTERNAL_EPHEMERAL_QA_RECEIVER",
+  "source_head": "f12efa761ac474d5c218da27ac3d55b89326865e",
+  "instrumentation": [
+    "manifest removes nativeMessaging and permits loopback only",
+    "DirectBridge endpoints replaced by single ephemeral QA URL",
+    "SW fetch fenced to owned fixture/sink origins",
+    "SW controller test-only logical clock offset; no source TTL shortened",
+    "test-only closed shadow reference for real mouse targeting"
+  ],
+  "chrome_version": "156.0.8078.80",
+  "terminal_evidence": {
+    "phaseText": "Получен результат Maya",
+    "resultText": "Raw импортирован с предупреждениями · Без сварки и нормализации · Точность FBX проверена в пределах поддерживаемой геометрии",
+    "code": null,
+    "receipt": {
+      "status": "done",
+      "job_id": "73765080-c1b1-4e24-aa0b-4ad170cc882e",
+      "payload_sha256": "d4b860d72b5f6c15ce517d7385cd5b22bd2b8401b54b6fa58478c268887442bc",
+      "review_provenance": {
+        "engine": "webglripper-1.3.2",
+        "schema": "mesh-scout-review/v1",
+        "selected_count": 1,
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "session_id": "ed0abcb1-f71f-4878-baec-b8998f91768a",
+        "texture_count": 1,
+        "triangles": 12
+      },
+      "clean_status": null,
+      "raw_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "clean_delivered": null,
+      "raw_delivered": true,
+      "maya_mode": "raw_preserve",
+      "rollback": "NOT_REQUIRED"
+    }
+  },
+  "downloads": 0,
+  "sink_events": [],
+  "source_changed_during_test": {},
+  "preconfirmation_http_monitor": "NOT_OBSERVED_EXTERNALLY; measured in separate simulated endpoint run"
+}

@@ -1,0 +1,68 @@
+{
+  "observed_utc": "2026-11-05T16:57:42.493642+00:00",
+  "scope": "SCRATCH_ONLY",
+  "production_writes": 0,
+  "tests": [
+    {
+      "case": "ROOT_ONLY_INSUFFICIENT_24_ORIGINAL_4_STILL_DIFFER",
+      "status": "PASS"
+    },
+    {
+      "case": "TWO_DIRECT_DACL_WRITES_RESTORE_ALL28_ORIGINAL_FILE_SNAPSHOTS",
+      "status": "PASS"
+    },
+    {
+      "case": "ROOT_AND_DERIVED_DIRECTORY_HIERARCHY_RESTORED",
+      "status": "PASS"
+    },
+    {
+      "case": "GUARDED_REVERSE_ROLLBACK_TO_EXACT_FRESH_DRIFT",
+      "status": "PASS"
+    },
+    {
+      "case": "FOREIGN_BYTES_REFUSE_BEFORE_FIRST_DACL_WRITE",
+      "status": "PASS"
+    },
+    {
+      "case": "FOREIGN_FILE_DACL_REFUSE_BEFORE_FIRST_DACL_WRITE",
+      "status": "PASS"
+    },
+    {
+      "case": "UNKNOWN_EXTRA_CHILD_REFUSES_PARENT_PROPAGATION",
+      "status": "PASS"
+    },
+    {
+      "case": "UNKNOWN_EMPTY_DIRECTORY_REFUSES_PARENT_PROPAGATION",
+      "status": "PASS"
+    },
+    {
+      "case": "INJECTED_OS_SUCCESS_FAILURE_LEAVES_DURABLE_INTENT",
+      "status": "PASS"
+    },
+    {
+      "case": "INJECTED_STOP_NO_AUTO_SECOND_WRITE_OR_ROLLBACK",
+      "status": "PASS"
+    },
+    {
+      "case": "EXPLICIT_GUARDED_PARTIAL_ROLLBACK",
+      "status": "PASS"
+    },
+    {
+      "case": "TAMPERED_BACKUP_REFUSES_ROLLBACK",
+      "status": "PASS"
+    }
+  ],
+  "pass_count": 12,
+  "forward_direct_DACL_setters": 2,
+  "reverse_direct_DACL_setters": 2,
+  "direct_objects": [
+    "EXTENSION_ROOT",
+    "vendor/webglripper"
+  ],
+  "file_DACL_setters": 0,
+  "inherited_affected_file_count": 28,
+  "owner_group_protection_and_control_preserved": true,
+  "nested_original_descriptor_provenance": "DERIVED_FROM_PARENT_NOT_HISTORICALLY_CAPTURED",
+  "NOT_A_PRODUCTION_RESTORE_APPROVAL": true,
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST"
+}

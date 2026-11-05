@@ -3374,8 +3374,55 @@ function timestamp(date = new Date()) {
 	return `${date.getFullYear()}${p(date.getMonth() + 1)}${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}${p(date.getSeconds())}`;
 }
 
-/* Mesh Scout P07 adapter (MIT): source engine intact except direct-GLB handoff. No Blender token is exposed in MAIN. */
-let meshScoutDirectRid = null;
+/* Mesh Scout P07/P03 adapter (MIT): capture-bound direct/staged GLB handoff. No session or pairing token enters MAIN. */
+// Routing belongs to one capture, never to the most recent page command.
+let meshScoutCapture = null;
+function meshScoutReviewError(route, code) {
+	if (!route) return;
+	const ev = new native.CustomEvent('meshscout:review-error', { detail: { rid: route.rid, code } });
+	apply(native.dispatchEvent, window, [ev]);
+}
+function meshScoutRouteError(route, text, code = 'REVIEW_CAPTURE_FAILED') {
+	if (route?.kind === 'review') meshScoutReviewError(route, code);
+	else if (route) meshScoutWireError(route.rid, text);
+}
+function meshScoutReviewGLB(blob, route) {
+	if (blob.size > 32 * 1024 * 1024 || blob.size < 20) {
+		meshScoutReviewError(route, 'REVIEW_SIZE_LIMIT'); return;
+	}
+	let position = 0, index = 0, busy = false, stopped = false;
+	const cleanup = () => {
+		if (stopped) return;
+		stopped = true;
+		apply(native.removeEventListener, window, ['meshscout:review-read', onNext]);
+		apply(native.removeEventListener, window, ['meshscout:ripper-review-cancel', onCancel]);
+		native.clearTimeout(expiry);
+	};
+	const sendNext = async () => {
+		if (busy || stopped) return;
+		busy = true;
+		try {
+			const part = new Uint8Array(await blob.slice(position, position + 256 * 1024).arrayBuffer());
+			if (stopped) return;
+			if (!part.length) throw new Error('empty');
+			position += part.length;
+			let raw = '';
+			for (let i = 0; i < part.length; i += 8192) raw += String.fromCharCode(...part.subarray(i, i + 8192));
+			const detail = { rid: route.rid, index, data: btoa(raw), last: position === blob.size };
+			if (index === 0) detail.selection = route.selection;
+			index++;
+			if (detail.last) cleanup();
+			apply(native.dispatchEvent, window, [new native.CustomEvent('meshscout:review-data', { detail })]);
+		} catch { cleanup(); meshScoutReviewError(route, 'REVIEW_TRANSFER_FAILED'); }
+		finally { busy = false; }
+	};
+	const onNext = event => { if (event.detail?.rid === route.rid) void sendNext(); };
+	const onCancel = event => { if (event.detail?.rid === route.rid) cleanup(); };
+	const expiry = native.setTimeout(() => { cleanup(); meshScoutReviewError(route, 'REVIEW_TRANSFER_TIMEOUT'); }, 120000);
+	apply(native.addEventListener, window, ['meshscout:review-read', onNext]);
+	apply(native.addEventListener, window, ['meshscout:ripper-review-cancel', onCancel]);
+	void sendNext();
+}
 function meshScoutWireError(rid, message) {
 	const ev = new native.CustomEvent('meshscout:direct-data', { detail: { rid, error: String(message).slice(0, 180) } });
 	apply(native.dispatchEvent, window, [ev]);
@@ -3418,12 +3465,12 @@ function meshScoutWireGLB(blob, rid) {
 	apply(native.addEventListener, window, ['meshscout:direct-read', onNext]);
 	void sendNext();
 }
-function saveBlob(filename, blob) {
-	if (meshScoutDirectRid) {
-		const rid = meshScoutDirectRid; meshScoutDirectRid = null;
-		if (!/\.glb$/i.test(filename)) meshScoutWireError(rid, 'Direct Blender import requires an uncompressed GLB.');
-		else meshScoutWireGLB(blob, rid);
-		return; // No Downloads in direct mode. Normal preview/download mode remains upstream behavior.
+function saveBlob(filename, blob, route = null) {
+	if (route) {
+		if (!/\.glb$/i.test(filename)) meshScoutRouteError(route, 'Direct import requires an uncompressed GLB.');
+		else if (route.kind === 'review') meshScoutReviewGLB(blob, route);
+		else meshScoutWireGLB(blob, route.rid);
+		return; // The exact selected GLB is handed off once, without a download or recapture.
 	}
 	if (testHook && typeof testHook.onDownload === 'function') {
 		testHook.onDownload(filename, blob);
@@ -4233,7 +4280,7 @@ async function writeExport(capture, scene, meshes, format, progress, compact = c
 			await file.close();
 		} else {
 			const name = wantOBJ ? `${prefix}model.glb` : `webglripper_${host}_${stamp}.glb`;
-			saveBlob(name, glb);
+			saveBlob(name, glb, capture.route);
 			output.count++;
 			if (!wantOBJ)
 				filename = name;
@@ -4289,6 +4336,7 @@ async function writeExport(capture, scene, meshes, format, progress, compact = c
 /* What the preview overlay gets: geometry for display and the base color texture of each mesh. */
 function previewData(capture, scene) {
 	return {
+		reviewRid: capture.route?.kind === 'review' ? capture.route.rid : null,
 		title: location.hostname || document.title || 'page',
 		format: capture.settings.format,
 		compact: capture.settings.compact,
@@ -4409,10 +4457,6 @@ function emit(message) {
 }
 
 function setStatus(state, text, result = null) {
-	if ((state === 'error' || state === 'idle') && meshScoutDirectRid) {
-		meshScoutWireError(meshScoutDirectRid, text);
-		meshScoutDirectRid = null;
-	}
 	status = { state, text, result };
 	emit({ type: 'state', ...status });
 	if (state === 'error')
@@ -4442,30 +4486,36 @@ function applySettings(settings) {
 		engineVersion = String(settings.__version);
 }
 
-function requestCapture(pick = null) {
+function requestCapture(pick = null, route = null) {
 	if (session || pendingCapture || exporting || pickMode) {
 		emit({ type: 'state', ...status });
 		return;
 	}
 	if (!liveContexts().length) {
+		meshScoutRouteError(route, 'No WebGL content.', 'REVIEW_NO_CONTEXT');
 		setStatus('idle', tr('No WebGL content in this frame.'));
 		return;
 	}
 	if (typeof native.CompressionStream !== 'function') {
+		meshScoutRouteError(route, 'Unsupported browser.');
 		setStatus('error', tr('This browser is too old: CompressionStream is not supported.'));
 		return;
 	}
 
 	const capture = new CaptureSession(normalizeSettings(rawSettings));
 	capture.pick = pick;
+	capture.route = route;
+	meshScoutCapture = capture;
 	pendingCapture = true;
 	setStatus('waiting', tr('Waiting for the next frame…'));
 
 	const giveUp = native.setTimeout(() => {
-		if (session === capture || pendingCapture) {
+		if (meshScoutCapture === capture && (session === capture || pendingCapture)) {
 			capture.removeHooks();
 			session = null;
 			pendingCapture = false;
+			meshScoutCapture = null;
+			meshScoutRouteError(route, 'Capture timeout.', 'REVIEW_CAPTURE_TIMEOUT');
 			setStatus('error', tr('Nothing was rendered within 15 seconds. Keep the tab visible and make sure the scene is animating (move the camera if it only renders on demand).'));
 		}
 	}, CAPTURE_TIMEOUT_MS);
@@ -4473,7 +4523,7 @@ function requestCapture(pick = null) {
 	// Start right after this frame's callbacks so the next frame is recorded from its very first draw call,
 	// then keep going until a frame that actually drew something has finished.
 	native.requestAnimationFrame(() => {
-		if (!pendingCapture)
+		if (!pendingCapture || capture.cancelled || meshScoutCapture !== capture)
 			return;
 		pendingCapture = false;
 		session = capture;
@@ -4511,8 +4561,11 @@ async function finishCapture(capture) {
 	try {
 		const chooser = testHook && typeof testHook.onPreview === 'function' ? testHook.onPreview
 			: viewerApi ? (data) => viewerApi.open(data) : null;
+		if (capture.cancelled) return;
+		if (capture.route?.kind === 'review' && !chooser) throw new RipperError('Review viewer unavailable.');
 		const previewing = capture.settings.preview && !!chooser;
 		const scene = await prepareCapture(capture, progress, previewing);
+		if (capture.cancelled) return;
 		// backgrounds are only downloaded when chosen in the preview
 		let meshes = scene.meshes.filter(mesh => capture.pick ? mesh.picked : !mesh.background);
 		let format = capture.settings.format;
@@ -4525,11 +4578,27 @@ async function finishCapture(capture) {
 			const choice = await opened;
 			reading.stop = true;
 			await materials; // the texture being read is finished first
-			if (!choice || !choice.selected || !choice.selected.length) {
+			if (capture.cancelled) return;
+			if (!choice || !Array.isArray(choice.selected) || !choice.selected.length) {
+				meshScoutRouteError(capture.route, 'Cancelled.', 'REVIEW_CANCELLED');
 				setStatus('idle', tr('Cancelled, nothing was downloaded.'));
 				return;
 			}
-			meshes = choice.selected.map(i => scene.meshes[i]).filter(Boolean);
+			if (choice.selected.some(i => !Number.isInteger(i) || i < 0 || i >= scene.meshes.length) || new Set(choice.selected).size !== choice.selected.length)
+				throw new RipperError('Invalid mesh selection.');
+			meshes = choice.selected.map(i => scene.meshes[i]);
+			if (capture.route?.kind === 'review') {
+				if (choice.action !== 'maya') {
+					const reviewRoute = capture.route;
+					capture.route = null; // Detach before the adapter cancels its staging channel.
+					meshScoutReviewError(reviewRoute, 'REVIEW_DOWNLOAD_ONLY');
+				} else capture.route.selection = {
+					selected_indices: choice.selected.slice(), selected_names: meshes.map(m => String(m.name || '').slice(0, 160)),
+					selected_count: meshes.length, triangles: meshes.reduce((n, m) => n + m.triangles.length / 3, 0),
+					texture_count: scene.textures.filter(e => e.png && meshes.some(m => m.textures.some(t => t.entry === e))).length
+				};
+				format = 'glb'; compact = false;
+			}
 			if (FORMATS.includes(choice.format))
 				format = choice.format;
 			if (typeof choice.compact === 'boolean')
@@ -4538,6 +4607,7 @@ async function finishCapture(capture) {
 			await readTextures(capture, scene.textures.filter(entry => meshes.some(mesh => mesh.textures.some(t => t.entry === entry))), progress);
 			buildMaterials(meshes);
 		}
+		if (capture.cancelled) return;
 		const result = await writeExport(capture, scene, meshes, format, progress, compact);
 		// for the popup: what was saved, and what was left out and why
 		result.objects = await describeObjects(capture, meshes);
@@ -4556,10 +4626,12 @@ async function finishCapture(capture) {
 		setStatus('done', result.failedTextures ? tr('Saved {meshes} and {textures} ({failed} could not be read).', counts)
 			: tr('Saved {meshes} and {textures}.', counts), result);
 	} catch (err) {
+		meshScoutRouteError(capture.route, 'Export failed.', 'REVIEW_CAPTURE_FAILED');
 		if (!(err instanceof RipperError))
 			native.warn('[WebGLRipper] Export failed:', err);
 		setStatus('error', err instanceof RipperError ? err.message : tr('Export failed: {error}', { error: err && err.message || err }));
 	} finally {
+		if (meshScoutCapture === capture) meshScoutCapture = null;
 		exporting = false;
 	}
 }
@@ -4575,7 +4647,7 @@ function webglCanvasAt(x, y) {
 	return null;
 }
 
-function startPickMode() {
+function startPickMode(route = null) {
 	if (session || pendingCapture || exporting) {
 		emit({ type: 'state', ...status });
 		return;
@@ -4584,6 +4656,7 @@ function startPickMode() {
 		return;
 	const canvases = liveContexts().map(gl => gl.canvas).filter(c => c instanceof HTMLCanvasElement && c.isConnected);
 	if (!canvases.length) {
+		meshScoutRouteError(route, 'No WebGL content.');
 		setStatus('idle', tr('No WebGL content in this frame.'));
 		return;
 	}
@@ -4612,6 +4685,7 @@ function startPickMode() {
 	};
 	const timeout = native.setTimeout(() => {
 		finish();
+		meshScoutRouteError(route, 'Pick mode ended.');
 		setStatus('idle', tr('Pick mode ended.'));
 	}, 60000);
 	listen('pointerdown', (event) => {
@@ -4643,13 +4717,14 @@ function startPickMode() {
 		for (const type of rest)
 			apply(native.addEventListener, window, [type, eat, true]);
 		native.setTimeout(release, 1000);
-		requestCapture(pick);
+		requestCapture(pick, route);
 	});
 	listen('keydown', (event) => {
 		if (event.key !== 'Escape')
 			return;
 		swallow(event);
 		finish();
+		meshScoutRouteError(route, 'Pick mode cancelled.');
 		setStatus('idle', tr('Pick mode cancelled.'));
 	});
 	pickMode = { finish };
@@ -4674,18 +4749,36 @@ function onCommand(event) {
 		case 'settings':
 			applySettings(message.settings);
 			break;
+		case 'review-cancel': {
+			const capture = meshScoutCapture;
+			if (capture?.route?.kind !== 'review' || capture.route.rid !== message.reviewRid) break;
+			capture.cancelled = true;
+			capture.removeHooks();
+			if (session === capture) session = null;
+			pendingCapture = false;
+			if (viewerApi?.cancelReview) viewerApi.cancelReview(message.reviewRid);
+			if (!exporting) meshScoutCapture = null;
+			break;
+		}
+		case 'review':
 		case 'capture':
-			meshScoutDirectRid = typeof message.bridgeRid === 'string' && /^[a-f0-9-]{36}$/i.test(message.bridgeRid) ? message.bridgeRid : null;
-			applySettings(message.settings);
+		case 'pick': {
+			const rid = message.type === 'review' ? message.reviewRid : message.bridgeRid;
+			const route = typeof rid === 'string' && /^[a-f0-9-]{36}$/i.test(rid)
+				? { kind: message.type === 'review' ? 'review' : 'direct', rid } : null;
+			// Check before settings/routing mutation. An overlapping page command cannot hijack an export.
+			if (session || pendingCapture || exporting || pickMode) {
+				meshScoutRouteError(route, 'Capture already active.', 'REVIEW_BUSY');
+				emit({ type: 'state', ...status }); break;
+			}
+			if (message.type === 'review' && !route) break;
+			applySettings(message.type === 'review' ? { ...message.settings, show_preview:true, center_model:false,
+				export_format:'glb', glb_compact:false, export_camera:false } : message.settings);
 			useLocale(message.locale);
-			requestCapture();
+			if (message.type === 'pick') startPickMode(route);
+			else requestCapture(null, route);
 			break;
-		case 'pick':
-			meshScoutDirectRid = typeof message.bridgeRid === 'string' && /^[a-f0-9-]{36}$/i.test(message.bridgeRid) ? message.bridgeRid : null;
-			applySettings(message.settings);
-			useLocale(message.locale);
-			startPickMode();
-			break;
+		}
 	}
 }
 

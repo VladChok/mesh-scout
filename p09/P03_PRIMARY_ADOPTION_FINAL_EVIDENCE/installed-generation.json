@@ -1,0 +1,341 @@
+{
+  "status": "COMPLETE_17_VERIFIED_NOT_ACTIVATED",
+  "source_pin": "028e110080eef83ca7e88087b5dd52cf533de56f",
+  "changed": 17,
+  "replacements": 11,
+  "creates": 6,
+  "protected_original_files": 29,
+  "files_after": 46,
+  "files": [
+    {
+      "role": "EXTENSION/background.js",
+      "sha256": "4c2b5a60822c5c1278b340a7b6efd574467c14070ca9b400b571e7ce1636b9e5",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/blender-guide.html",
+      "sha256": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/blob-bridge.js",
+      "sha256": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/blob-hook.js",
+      "sha256": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/collector.html",
+      "sha256": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/collector.js",
+      "sha256": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/detector.js",
+      "sha256": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/direct-bridge.js",
+      "sha256": "4b85217e644428703888744ba6f5c7fd06b0ad1d9560b32aa824858a197d05d3",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/direct-page-bridge.js",
+      "sha256": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/direct-popup.js",
+      "sha256": "c2de43b64b8abfe1625d26c1d666a1fa9254789b9d8290a695fbef0b5f2476ff",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/gpu-bridge.js",
+      "sha256": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/gpu-glb.js",
+      "sha256": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/gpu-hook.js",
+      "sha256": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/LICENSE",
+      "sha256": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/manifest.json",
+      "sha256": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/mesh_scout_blender_bridge_addon.zip",
+      "sha256": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/package-core.js",
+      "sha256": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/popup.css",
+      "sha256": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/popup.html",
+      "sha256": "7e02c4b2863e86fd0dc9d4371e7ffc1dd557921ee2a5ccd1dd1c592d5509cbe2",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/popup.js",
+      "sha256": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/ripper-bridge.js",
+      "sha256": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/sha256.js",
+      "sha256": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/source-policy.js",
+      "sha256": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/vendor/webglripper/INTEGRATION.md",
+      "sha256": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/vendor/webglripper/LICENSE",
+      "sha256": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/vendor/webglripper/viewer.js",
+      "sha256": "78d415c66a3ac4b7412b3b209d2537b143be2fdf0214f1e9322a8eb839b25611",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/vendor/webglripper/webglripper.js",
+      "sha256": "3c40e0a7d5c6d8cd3019469afa931cda53ff05c97344b2105728cae2520ec938",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/zip-store.js",
+      "sha256": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS/mesh_scout_maya.py",
+      "sha256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS/mesh_scout_receiver.py",
+      "sha256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS/maya_convert.py",
+      "sha256": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS/mesh_scout_clean_maya.py",
+      "sha256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "APP_MAYA_MIRROR/mesh_scout_maya.py",
+      "sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "APP_MAYA_MIRROR/mesh_scout_receiver.py",
+      "sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "APP_MAYA_MIRROR/maya_convert.py",
+      "sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "APP_MAYA_MIRROR/mesh_scout_clean_topology.py",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "APP_MAYA_MIRROR/mesh_scout_clean_blender.py",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "APP_MAYA_MIRROR/mesh_scout_clean_maya.py",
+      "sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+      "changed": false,
+      "security_original_or_natural_new": true,
+      "creation_preserved": true
+    },
+    {
+      "role": "EXTENSION/p03-review-content.js",
+      "sha256": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": false
+    },
+    {
+      "role": "EXTENSION/review-controller.js",
+      "sha256": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": false
+    },
+    {
+      "role": "EXTENSION/review-store.js",
+      "sha256": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": false
+    },
+    {
+      "role": "EXTENSION/review-ui.js",
+      "sha256": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": false
+    },
+    {
+      "role": "EXTENSION/review.css",
+      "sha256": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": false
+    },
+    {
+      "role": "EXTENSION/review.html",
+      "sha256": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+      "changed": true,
+      "security_original_or_natural_new": true,
+      "creation_preserved": false
+    }
+  ],
+  "owner_group_or_installed_DACL_setters": 0,
+  "same_parent_same_volume_stages": 17,
+  "Maya_actions": 0,
+  "Chrome_activation": false,
+  "model_Send": 0,
+  "protected4_unchanged": true,
+  "former_scene_saved": "UNKNOWN_NO_CLAIM",
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST"
+}

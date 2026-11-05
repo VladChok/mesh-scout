@@ -1,0 +1,37 @@
+{
+  "scope": "owner manual read-only snapshot; not reviewer execution in Maya",
+  "pid": 50436,
+  "created_matches_os": true,
+  "maya_api": 20260300,
+  "loaded_module_roots": {
+    "mesh_scout_maya": "MAYA_USER_SCRIPTS",
+    "mesh_scout_receiver": "MAYA_USER_SCRIPTS",
+    "mesh_scout_clean_topology": "MAYA_USER_SCRIPTS",
+    "mesh_scout_clean_maya": "MAYA_USER_SCRIPTS"
+  },
+  "converter_root": "MAYA_USER_SCRIPTS",
+  "source_resolution": "six USER candidates at index40; APP mirror not a current candidate",
+  "compiled_disk_anchor_matches": 7,
+  "full_runtime_source_identity": "NOT_PROVEN_BEYOND_SELECTED_ANCHORS",
+  "Receiver_thread_socket_Timer_callback": "coherent current P02 state",
+  "port": 17556,
+  "ticks": 16215,
+  "last_tick_age_at_snapshot": 0.11000000000058208,
+  "busy": false,
+  "pending_receiver": false,
+  "queue": 0,
+  "ready": 0,
+  "uploads": 0,
+  "scene": {
+    "named": false,
+    "modified": true,
+    "meshes": 0,
+    "references": 0,
+    "units": "cm",
+    "up_axis": "y"
+  },
+  "scene_discard_authorized": false,
+  "future_switch": "cold coordinated switch only after fresh owner permission, scene protection and new quiescence checks",
+  "live_actions_by_reviewer": 0,
+  "installed_writes": 0
+}

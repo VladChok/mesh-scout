@@ -1,0 +1,77 @@
+failed to get FOLDERID_LocalAppData, -2147024893
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.28 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0088 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0085 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0095 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0099 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.009 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0088 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0091 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0091 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.012 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0093 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0091 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0086 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.01 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0095 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0091 seconds.
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0087 seconds.
+Warning: Y-axis is already the Up-axis
+Warning: Y-axis is already the Up-axis
+Warning: Y-axis is already the Up-axis
+Warning: Y-axis is already the Up-axis
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.0098 seconds.
+P096C_ROLLBACK_MAYA_PASS 28

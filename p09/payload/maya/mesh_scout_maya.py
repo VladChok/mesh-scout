@@ -6,6 +6,7 @@ Maya scene operations always occur on Maya's main thread through MTimerMessage.
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import queue
 import re
@@ -71,7 +72,7 @@ def _set_status(msg):
         pass
 
 
-def _convert_in_worker(jid, source, out, result_queue=None, clean_maya=False):
+def _convert_in_worker(jid, source, out, result_queue=None, clean_maya=False, raw_preserve=False):
     """Only approved trusted Blender executable and a fixed trusted script, no shell."""
     result_queue = _STATE['ready'] if result_queue is None else result_queue
     try:
@@ -85,10 +86,15 @@ def _convert_in_worker(jid, source, out, result_queue=None, clean_maya=False):
                    '--python-exit-code', '1', '--python', str(CONVERT), '--', str(source), str(out)]
         if clean_maya:
             command.append('--clean-maya')
+        elif raw_preserve:
+            command.append('--raw-preserve')
         r = subprocess.run(command,
                            capture_output=True, text=True, timeout=110, check=False,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         if r.returncode:
+            if raw_preserve:
+                codes=re.findall(r'\bRAW_[A-Z0-9_]+_HOLD\b',r.stderr+'\n'+r.stdout)
+                if codes:raise RuntimeError(codes[-1])
             raise RuntimeError('Blender conversion failed: ' + (r.stderr or r.stdout)[-220:])
         fbx = out / 'import.fbx'
         meta = out / 'material_manifest.json'
@@ -99,7 +105,7 @@ def _convert_in_worker(jid, source, out, result_queue=None, clean_maya=False):
         result_queue.put((jid, None, None, str(exc)[:220]))
 
 
-def _add_texture_nodes(mat, links, folder, warnings, journal=None):
+def _add_texture_nodes(mat, links, folder, warnings, journal=None, namespace=None):
     import maya.cmds as cmds
     if not cmds.objExists(mat):
         warnings.append(f'IMPORTED_MATERIAL_NOT_FOUND: {mat}')
@@ -123,10 +129,12 @@ def _add_texture_nodes(mat, links, folder, warnings, journal=None):
         if not path.is_relative_to(folder.resolve()) or not path.is_file():
             warnings.append('INVALID_TEXTURE: ' + role)
             continue
-        node = cmds.shadingNode('file', asTexture=True, name='MeshScout_' + role + '_file#')
-        if journal:journal.claim(node,'legacy_texture_return',scoped=False)
-        place = cmds.shadingNode('place2dTexture', asUtility=True, name='MeshScout_UV#')
-        if journal:journal.claim(place,'legacy_placement_return',scoped=False)
+        prefix = ':' + namespace + ':' if namespace else ''
+        create = lambda phase, *args, **kwargs: journal.call(phase,cmds.shadingNode,*args,**kwargs) if journal else cmds.shadingNode(*args,**kwargs)
+        node = create('build_file_create','file', asTexture=True, name=prefix+'MeshScout_' + role + '_file#')
+        if journal:journal.claim(node,'legacy_texture_return',scoped=bool(namespace))
+        place = create('build_place_create','place2dTexture', asUtility=True, name=prefix+'MeshScout_UV#')
+        if journal:journal.claim(place,'legacy_placement_return',scoped=bool(namespace))
         cmds.connectAttr(place + '.outUV', node + '.uvCoord', force=True)
         cmds.connectAttr(place + '.outUvFilterSize', node + '.uvFilterSize', force=True)
         cmds.setAttr(node + '.fileTextureName', str(path), type='string')
@@ -261,12 +269,111 @@ def _import_clean_maya(jid, fbx, meta):
             receiver.release(jid)
 
 
+def _raw_failure(job, reason, rollback):
+    if rollback.get('status')=='HOLD' or rollback.get('old_scene_snapshot_preserved') is False:
+        reason='RAW_ROLLBACK_HOLD'
+    if not isinstance(reason,str) or not re.fullmatch(r'RAW_[A-Z0-9_]+_HOLD',reason):
+        reason='RAW_IMPORT_HOLD'
+    job.update(status='error',result='HOLD',maya_mode='raw_preserve',raw_status=reason,
+               raw_reason=reason,raw_delivered=False,error=reason,rollback=rollback)
+
+
+def _import_raw_maya(jid, fbx, meta):
+    """Explicit conservative static Raw transaction. Never falls into Clean or
+    legacy success. FBX/PBR remains PARTIAL, even after verified geometry.
+    """
+    import maya.cmds as cmds
+    import maya.mel as mel
+    import mesh_scout_clean_maya as clean
+    receiver=_STATE['receiver'];job=receiver.jobs[jid]
+    namespace='MS_'+jid.replace('-','')
+    journal=None;before=None;success=False;reason='RAW_PREFLIGHT_HOLD'
+    try:
+        doc=json.loads(meta.read_text(encoding='utf-8'))
+        proof=doc.get('raw_preserve')
+        source=Path(job.get('model_path',''))
+        if (job.get('clean_maya') is True or not isinstance(proof,dict) or
+            proof.get('schema')!='mesh-scout-raw-fbx-proof/v1' or
+            doc.get('source_format')!='.glb' or not source.is_file() or
+            hashlib.sha256(source.read_bytes()).hexdigest()!=doc.get('source_sha256') or
+            cmds.currentUnit(query=True,linear=True)!='cm' or cmds.upAxis(query=True,axis=True)!='y'):
+            raise RuntimeError(reason)
+        images=doc.get('images',[]);folder=(meta.parent/'textures').resolve()
+        for image in images:
+            path=(folder/image['name']).resolve()
+            if (not path.is_relative_to(folder) or not path.is_file() or
+                hashlib.sha256(path.read_bytes()).hexdigest()!=image.get('sha256')):
+                raise RuntimeError('RAW_TEXTURE_SHA_HOLD')
+        if not cmds.pluginInfo('fbxmaya',query=True,loaded=True):cmds.loadPlugin('fbxmaya',quiet=True)
+        before=clean.snapshot_scene();journal=clean.ImportJournal(jid,namespace)
+        if not journal.namespace_owned:raise RuntimeError('RAW_OWNERSHIP_HOLD')
+        previous=mel.eval('FBXImportMode -q;')
+        try:
+            mel.eval('FBXImportMode -v "add";');journal.phase='import'
+            objects=cmds.file(str(fbx),i=True,type='FBX',namespace=':'+namespace,
+                ignoreVersion=True,returnNewNodes=True,mergeNamespacesOnClash=False,options='fbx') or []
+        finally:
+            if previous in ('add','merge','exmerge'):mel.eval('FBXImportMode -v "'+previous+'";')
+        for node in objects:
+            if cmds.objExists(node):journal.claim(node,'raw_fbx_return')
+        journal.adopt_native();journal.check_unknown()
+        clean.checkpoint('raw_after_fbx_import',journal)
+        allowed={'transform','mesh','phong','lambert','standardSurface','shadingEngine',
+                 'file','place2dTexture','materialInfo','groupId'}
+        if any(cmds.nodeType(clean._node(uid)) not in allowed for uid in journal.owned):
+            raise RuntimeError('RAW_NODE_TYPES_HOLD')
+        meshes=[node for node in objects if cmds.objExists(node) and cmds.nodeType(node)=='mesh' and not cmds.getAttr(node+'.intermediateObject')]
+        if not meshes:raise RuntimeError('RAW_PARTS_HOLD')
+        mats=cmds.ls(materials=True) or [];aliases={};used=set();linked=0
+        warnings=list(job.get('warnings',[]))+list(doc.get('warnings',[]))
+        for item in doc.get('materials',[]):
+            match=_match_imported_material(mats,namespace,item,used)
+            if not match:raise RuntimeError('RAW_MATERIAL_REMAP_HOLD')
+            used.add(match);aliases[match]=item['fbx_name'];aliases[match.lstrip(':')]=item['fbx_name']
+            linked+=_add_texture_nodes(match,item.get('textures',{}),folder,warnings,journal,namespace)
+        expected=sum(bool(item.get('textures',{}).get('baseColor')) for item in doc.get('materials',[]))
+        if linked<expected:raise RuntimeError('RAW_TEXTURE_LINK_HOLD')
+        info=clean.raw_geometry_proof(meshes,proof,aliases)
+        journal.adopt_native();journal.check_unknown()
+        if not journal.preserved() or not clean.verify_unchanged(before,journal):
+            raise RuntimeError('RAW_SCENE_PRESERVATION_HOLD')
+        if hashlib.sha256(source.read_bytes()).hexdigest()!=doc['source_sha256']:
+            raise RuntimeError('RAW_SOURCE_SHA_HOLD')
+        if not proof.get('source_has_normals'):warnings.append('RAW_SOURCE_NORMALS_ABSENT: generated normals are not source fidelity')
+        if not proof.get('source_has_uv0'):warnings.append('RAW_SOURCE_UV0_ABSENT: no UV repair or invention')
+        if not images:warnings.append('RAW_NO_SOURCE_IMAGE: no available PNG to connect')
+        info.update(source_glb_sha256=doc['source_sha256'],original_glb_preserved=True,
+            old_scene_snapshot_preserved=True,texture_sha256=[image['sha256'] for image in images],
+            source_geometry_names_preserved_in_job_namespace=True)
+        job.update(status='done',result='PARTIAL',maya_mode='raw_preserve',
+            raw_status='RAW_IMPORTED_WITH_WARNINGS',raw_delivered=True,raw_reason='RAW_OK_WITH_FBX_PBR_LIMITS',
+            fbx_fidelity='PARTIAL',raw_maya_receipt=info,maya_namespace=namespace,
+            meshes=len(meshes),vertices=sum(cmds.polyEvaluate(m,vertex=True) for m in meshes),
+            uv_coordinates=sum(cmds.polyEvaluate(m,uvcoord=True) for m in meshes),
+            materials=len(used),images=len(images),linked_images=linked,
+            missing_assets=_missing_assets_from_warnings(warnings),warnings=warnings,
+            rollback={'status':'NOT_REQUIRED'})
+        success=True;_set_status('Raw импортирован с предупреждениями · FBX/PBR PARTIAL')
+    except Exception as exc:
+        reason=str(exc) if re.fullmatch(r'RAW_[A-Z0-9_]+_HOLD',str(exc)) else 'RAW_IMPORT_HOLD'
+    finally:
+        if not success:
+            rollback=journal.rollback() if journal else {'status':'PASS','reason':'NO_SCENE_IMPORT_STARTED'}
+            if before is not None:rollback['old_scene_snapshot_preserved']=clean.verify_unchanged(before)
+            _raw_failure(job,reason,rollback);_set_status(reason)
+        if journal:
+            job['transaction_journal']=journal.summary();journal.close()
+        receiver.write_receipt(jid);receiver.release(jid)
+
+
 def _import_maya(jid, fbx, meta):
     """Executed from MTimerMessage / Maya UI thread. Never from HTTP or converter thread."""
     import maya.cmds as cmds
     import maya.mel as mel
     receiver = _STATE['receiver']
     job = receiver.jobs[jid]
+    if job.get('maya_mode') == 'raw_preserve':
+        return _import_raw_maya(jid,fbx,meta)
     if job.get('clean_maya') is True:
         return _import_clean_maya(jid,fbx,meta)
     doc = json.loads(meta.read_text(encoding='utf-8'))
@@ -360,6 +467,9 @@ def _tick(_elapsed, _last, _data=None):
                 from mesh_scout_clean_maya import failure_job
                 failure_job(receiver.jobs[jid],'CLEAN_ERROR','CLEAN_BUILD_ERROR',
                             {'status':'PASS','reason':'NO_SCENE_IMPORT_STARTED'})
+            elif receiver.jobs[jid].get('maya_mode')=='raw_preserve':
+                _raw_failure(receiver.jobs[jid],error if re.fullmatch(r'RAW_[A-Z0-9_]+_HOLD',str(error)) else 'RAW_CONVERSION_HOLD',
+                    {'status':'PASS','reason':'NO_SCENE_IMPORT_STARTED'})
             else:receiver.jobs[jid].update(status='error', error=error)
             receiver.write_receipt(jid)
             receiver.release(jid)
@@ -372,6 +482,8 @@ def _tick(_elapsed, _last, _data=None):
                     from mesh_scout_clean_maya import failure_job
                     failure_job(receiver.jobs[jid],'CLEAN_ERROR','CLEAN_BUILD_ERROR',
                                 {'status':'HOLD','reason':'TRANSACTION_HANDLER_INCOMPLETE'})
+                elif receiver.jobs[jid].get('maya_mode')=='raw_preserve':
+                    _raw_failure(receiver.jobs[jid],'RAW_HANDLER_HOLD',{'status':'HOLD','reason':'TRANSACTION_HANDLER_INCOMPLETE'})
                 else:receiver.jobs[jid].update(status='error', error='Maya import failed: ' + str(exc)[:200])
                 receiver.write_receipt(jid)
                 receiver.release(jid)
@@ -391,6 +503,8 @@ def _tick(_elapsed, _last, _data=None):
         args = (jid, Path(path), out, _STATE['ready'])
         if receiver.jobs[jid].get('clean_maya') is True:
             args += (True,)
+        elif receiver.jobs[jid].get('maya_mode')=='raw_preserve':
+            args += (False,True)
         threading.Thread(target=_convert_in_worker, args=args, daemon=True).start()
         _set_status('Конвертация GLB → FBX для Maya…')
 

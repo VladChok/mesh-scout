@@ -1,0 +1,139 @@
+{
+  "pid": 82988,
+  "created_matches_os": true,
+  "time": 1793900225.3947127,
+  "maya_api": 20260300,
+  "primary_user_scripts_match": true,
+  "modules": {
+    "mesh_scout_maya": {
+      "loaded": true,
+      "root": "MAYA_USER_SCRIPTS",
+      "disk_sha256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+      "anchors": {
+        "_tick": {
+          "runtime_code_sha256": "f49981e690e14fb64ec36a02712e14a1ffd9128aa44db11ec217a9f7362f4fa2",
+          "compiled_disk_anchor_equals_runtime": true
+        },
+        "start": {
+          "runtime_code_sha256": "01d247364230b696f3231b0e8efaf32aa6ea82f24f7a6200a2c6e560078d3302",
+          "compiled_disk_anchor_equals_runtime": true
+        },
+        "_convert_in_worker": {
+          "runtime_code_sha256": "5781a7d63a633dbe4af470435d38ef6791eba749fe8a89dcccbec8be15e9fbab",
+          "compiled_disk_anchor_equals_runtime": true
+        },
+        "diagnostics": {
+          "runtime_code_sha256": "c57756d3ee8ca9bd261a3395e48e669b22350f1781c34a92de80d8e9999a216c",
+          "compiled_disk_anchor_equals_runtime": true
+        }
+      }
+    },
+    "mesh_scout_receiver": {
+      "loaded": true,
+      "root": "MAYA_USER_SCRIPTS",
+      "disk_sha256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+      "anchors": {
+        "Receiver.__init__": {
+          "runtime_code_sha256": "8ff10e0dde29daf1c356fea4af4dd49628c03250f0fe590d66666981eefb3d7b",
+          "compiled_disk_anchor_equals_runtime": true
+        },
+        "Receiver.write_receipt": {
+          "runtime_code_sha256": "83266bfeaeda864dffe12ffaf668f5dc0c6da037630597e6d86ab737803ed753",
+          "compiled_disk_anchor_equals_runtime": true
+        }
+      }
+    },
+    "maya_convert": {
+      "loaded": false,
+      "root": null,
+      "disk_sha256": null,
+      "anchors": {}
+    },
+    "mesh_scout_clean_topology": {
+      "loaded": false,
+      "root": null,
+      "disk_sha256": null,
+      "anchors": {}
+    },
+    "mesh_scout_clean_blender": {
+      "loaded": false,
+      "root": null,
+      "disk_sha256": null,
+      "anchors": {}
+    },
+    "mesh_scout_clean_maya": {
+      "loaded": false,
+      "root": null,
+      "disk_sha256": null,
+      "anchors": {}
+    }
+  },
+  "module_candidates": [
+    {
+      "index": 40,
+      "module": "mesh_scout_maya",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061"
+    },
+    {
+      "index": 40,
+      "module": "mesh_scout_receiver",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db"
+    },
+    {
+      "index": 40,
+      "module": "maya_convert",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3"
+    },
+    {
+      "index": 40,
+      "module": "mesh_scout_clean_topology",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59"
+    },
+    {
+      "index": 40,
+      "module": "mesh_scout_clean_blender",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099"
+    },
+    {
+      "index": 40,
+      "module": "mesh_scout_clean_maya",
+      "root": "MAYA_USER_SCRIPTS",
+      "sha256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e"
+    }
+  ],
+  "sys_path_entries_skipped": 0,
+  "receiver": true,
+  "receiver_class_matches_loaded_module": true,
+  "thread_alive": true,
+  "socket_open": true,
+  "port": 17556,
+  "timer_present": true,
+  "timer_callback_owned": true,
+  "enabled": true,
+  "ticks": 4,
+  "last_tick_age": 11.218999999997322,
+  "busy": false,
+  "pending_receiver": false,
+  "queue": 0,
+  "ready": 0,
+  "uploads": 0,
+  "job_phase_counts": {},
+  "converter_root": "MAYA_USER_SCRIPTS",
+  "scene": {
+    "named": false,
+    "modified": false,
+    "meshes": 0,
+    "references": 0,
+    "units": "cm",
+    "up_axis": "y"
+  },
+  "bridge_lifecycle_calls": 0,
+  "mesh_scout_imports": 0,
+  "scene_write_calls": 0,
+  "new_callbacks": 0
+}

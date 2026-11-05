@@ -1,0 +1,12 @@
+{
+  "scope": "Historical isolated QA service A only; no primary endpoint",
+  "clean_job": "312fc025-98c8-4e56-af0a-553fed8f8663",
+  "clean_UI": "CLEAN_PASS",
+  "raw_job": "54d886a1-6ae6-48dd-8085-4e9e358e6176",
+  "raw_backend_receipt": "RAW_IMPORTED_WITH_WARNINGS",
+  "raw_payload_sha256": "ebe16ad1fb33a23eef07112b32db76ef927de3a6fb8a58acbb8d914310ba2ab1",
+  "raw_UI": "REVIEW_IMPORT_UNCONFIRMED",
+  "cause": "QA driver closed its ephemeral HTTP listener immediately after its second terminal job, before Chrome final receipt poll. No implicit retry occurred.",
+  "resolution": "Fresh separately authorized single-job QA service B retained listener for 15 seconds; new capture and explicit Raw reached genuine typed UI PASS.",
+  "old_cohort_limit": "Historical Clean source was a working snapshot with releaseDocument fix not yet committed at its advertised HEAD. Final service C reran one Clean from exact committed Git payload bytes."
+}

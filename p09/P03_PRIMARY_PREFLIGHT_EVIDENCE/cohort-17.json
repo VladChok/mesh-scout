@@ -1,0 +1,155 @@
+[
+  {
+    "role": "EXTENSION",
+    "file": "background.js",
+    "operation": "REPLACE",
+    "old_sha256": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+    "new_sha256": "4c2b5a60822c5c1278b340a7b6efd574467c14070ca9b400b571e7ce1636b9e5",
+    "windows_source_sha256": "803b75c6ec824effc19043870e94a122ddc2bc019f169a83464bb03cd298761b",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "direct-bridge.js",
+    "operation": "REPLACE",
+    "old_sha256": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c",
+    "new_sha256": "4b85217e644428703888744ba6f5c7fd06b0ad1d9560b32aa824858a197d05d3",
+    "windows_source_sha256": "8113e6e023d03e7140e651f0b0f52970d22ea1627a0ee9334d769ffbe606b6fb",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "direct-popup.js",
+    "operation": "REPLACE",
+    "old_sha256": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+    "new_sha256": "c2de43b64b8abfe1625d26c1d666a1fa9254789b9d8290a695fbef0b5f2476ff",
+    "windows_source_sha256": "85e23d93ae44d33373f926fcbf3f8ffcbe5c580885e6a9cc179f01a1e3ffe930",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "p03-review-content.js",
+    "operation": "CREATE",
+    "old_sha256": null,
+    "new_sha256": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+    "windows_source_sha256": "ad6001b0485dd4e2e27d11e5e60e0a0271a0b695587542011a057b579b585be0",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "popup.html",
+    "operation": "REPLACE",
+    "old_sha256": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "new_sha256": "7e02c4b2863e86fd0dc9d4371e7ffc1dd557921ee2a5ccd1dd1c592d5509cbe2",
+    "windows_source_sha256": "361aefd349301db51f6c21a906beca1441ca2cad51ee82cf1de4cf81beeb1f9f",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "review-controller.js",
+    "operation": "CREATE",
+    "old_sha256": null,
+    "new_sha256": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+    "windows_source_sha256": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "review-store.js",
+    "operation": "CREATE",
+    "old_sha256": null,
+    "new_sha256": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+    "windows_source_sha256": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "review-ui.js",
+    "operation": "CREATE",
+    "old_sha256": null,
+    "new_sha256": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+    "windows_source_sha256": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "review.css",
+    "operation": "CREATE",
+    "old_sha256": null,
+    "new_sha256": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "windows_source_sha256": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "review.html",
+    "operation": "CREATE",
+    "old_sha256": null,
+    "new_sha256": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+    "windows_source_sha256": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "ripper-bridge.js",
+    "operation": "REPLACE",
+    "old_sha256": "e94b5398f4e1c6bbbe4c206b0fcc3440b3ae23003ed3ba006bd13cff5e376ea3",
+    "new_sha256": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "windows_source_sha256": "9fe9b9b211e4812ce86a9514cb440d975ad19e43f51c516794625d114af21bfe",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "vendor/webglripper/viewer.js",
+    "operation": "REPLACE",
+    "old_sha256": "32133d98118c851b9296f6870df284e577844a138242f83257f023d28ec37568",
+    "new_sha256": "78d415c66a3ac4b7412b3b209d2537b143be2fdf0214f1e9322a8eb839b25611",
+    "windows_source_sha256": "6e7ae5a8062aa2569e35d71d21d0e68fb866a735159d9ec9813c4b91c97f570d",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "EXTENSION",
+    "file": "vendor/webglripper/webglripper.js",
+    "operation": "REPLACE",
+    "old_sha256": "42f79a569d55175119c296813be159c7f672e54eeafca09d1e41c359df381cab",
+    "new_sha256": "3c40e0a7d5c6d8cd3019469afa931cda53ff05c97344b2105728cae2520ec938",
+    "windows_source_sha256": "bdbdcfb4dde4e3c6509453268784b00691152a27dd0861598f006e2c3f4c01dc",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "MAYA_USER_SCRIPTS",
+    "file": "maya_convert.py",
+    "operation": "REPLACE",
+    "old_sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+    "new_sha256": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+    "windows_source_sha256": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "MAYA_USER_SCRIPTS",
+    "file": "mesh_scout_clean_maya.py",
+    "operation": "REPLACE",
+    "old_sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+    "new_sha256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e",
+    "windows_source_sha256": "c108eb3c920270e770c1f0cbf57ce8ae6cc007f6e3bc3a1e8fbdc323b164cb59",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "MAYA_USER_SCRIPTS",
+    "file": "mesh_scout_maya.py",
+    "operation": "REPLACE",
+    "old_sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+    "new_sha256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+    "windows_source_sha256": "12b6ca7b3cea036b3499acea813c88e991b09311b25378c434dc57d24ed33f9c",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  },
+  {
+    "role": "MAYA_USER_SCRIPTS",
+    "file": "mesh_scout_receiver.py",
+    "operation": "REPLACE",
+    "old_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+    "new_sha256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+    "windows_source_sha256": "d02f67133386f3318b871f7de02fba54fe16fdeb619524c63d6b92619ad50241",
+    "candidate_EOL": "canonical Git LF; no binary/ZIP changes"
+  }
+]

@@ -14,6 +14,8 @@ import tempfile
 import threading
 import time
 import zipfile
+import uuid
+import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
@@ -21,6 +23,63 @@ from urllib.parse import unquote
 LIMIT = 32 * 1024 * 1024
 CHUNK = 256 * 1024
 MAX_FILES = 150
+
+
+def review_provenance(value):
+    """Closed, bounded *untrusted* selection metadata; never authorization."""
+    fields = {'schema', 'session_id', 'engine', 'selected_indices', 'selected_names',
+              'selected_count', 'triangles', 'texture_count'}
+    if not isinstance(value, dict) or set(value) != fields:
+        raise ValueError('Invalid review provenance fields')
+    if len(json.dumps(value, ensure_ascii=False).encode('utf-8')) > 8192:
+        raise ValueError('Review provenance size limit')
+    if value['schema'] != 'mesh-scout-review/v1' or value['engine'] != 'webglripper-1.3.2':
+        raise ValueError('Unsupported review provenance')
+    try:
+        session = str(uuid.UUID(value['session_id']))
+    except (ValueError, TypeError, AttributeError):
+        raise ValueError('Invalid review session') from None
+    if session != value['session_id']:
+        raise ValueError('Noncanonical review session')
+    indices, names = value['selected_indices'], value['selected_names']
+    if (not isinstance(indices, list) or not 1 <= len(indices) <= 128 or
+        any(type(i) is not int or not 0 <= i <= 2**31-1 for i in indices) or
+        len(set(indices)) != len(indices)):
+        raise ValueError('Invalid review selection')
+    if not isinstance(names, list) or len(names) != len(indices):
+        raise ValueError('Invalid review names')
+    for name in names:
+        if (not isinstance(name, str) or not 1 <= len(name) <= 96 or
+            any(unicodedata.category(c).startswith('C') or c in '/\\:' for c in name)):
+            raise ValueError('Unsafe review name')
+    for key, low, high in [('selected_count', 1, 128), ('triangles', 1, 2000000), ('texture_count', 0, 150)]:
+        if type(value[key]) is not int or not low <= value[key] <= high:
+            raise ValueError('Invalid review count')
+    if value['selected_count'] != len(indices):
+        raise ValueError('Inconsistent review selection count')
+    return json.loads(json.dumps(value))
+
+
+def import_options(meta):
+    options = {}
+    if 'clean_maya' in meta:
+        if type(meta['clean_maya']) is not bool:
+            raise ValueError('clean_maya must be boolean')
+        options['clean_maya'] = meta['clean_maya']
+    if 'maya_mode' in meta:
+        if meta['maya_mode'] != 'raw_preserve' or meta.get('clean_maya') is True:
+            raise ValueError('Invalid or contradictory Maya mode')
+        if meta.get('kind') != 'glb':
+            raise ValueError('Raw preserve requires GLB')
+        options['maya_mode'] = 'raw_preserve'
+    if 'asset_name' in meta:
+        if not isinstance(meta['asset_name'], str) or not 1 <= len(meta['asset_name']) <= 160:
+            raise ValueError('Invalid asset name')
+        options['asset_name'] = meta['asset_name']
+    if 'review_provenance' in meta:
+        options['review_provenance'] = review_provenance(meta['review_provenance'])
+        options['review_provenance_trust'] = 'UNTRUSTED_SELECTION_METADATA_NOT_AUTHORIZATION'
+    return options
 
 
 def validate_image(data):
@@ -327,7 +386,8 @@ class Receiver:
             def route(self):
                 parts = self.path.split('/')
                 if self.command == 'POST' and self.path == '/v1/health':
-                    return self.reply(200, {'version': '0.6.0', 'running': True, 'protocol': 'mesh-scout/v1'})
+                    return self.reply(200, {'version': '0.6.0', 'running': True, 'protocol': 'mesh-scout/v1',
+                        'features': ['maya_raw_preserve_v1', 'review_provenance_v1']})
                 if len(parts) != 4 or not re.fullmatch('[a-f0-9-]{36}', parts[3]):
                     raise ValueError('Invalid endpoint/job ID')
                 group, jid = parts[2:]
@@ -347,24 +407,16 @@ class Receiver:
                 if group == 'uploads' and self.command == 'POST':
                     if jid in owner.jobs or len(owner.jobs) >= 200 or sum(j['status'] in ('receiving', 'queued', 'importing') for j in owner.jobs.values()) >= 5:
                         raise ValueError('Repeated job ID or session/queue limit')
-                    meta = json.loads(self.body(2048))
+                    meta = json.loads(self.body(12288))
                     if meta.get('kind') not in ('glb', 'zip') or not re.fullmatch(r'[a-zA-Z0-9._-]{1,100}', meta.get('source_host', '')):
                         raise ValueError('Invalid source metadata')
-                    import_options = {}
-                    if 'clean_maya' in meta:
-                        if type(meta['clean_maya']) is not bool:
-                            raise ValueError('clean_maya must be boolean')
-                        import_options['clean_maya'] = meta['clean_maya']
-                    if 'asset_name' in meta:
-                        if not isinstance(meta['asset_name'], str) or not 1 <= len(meta['asset_name']) <= 160:
-                            raise ValueError('Invalid asset name')
-                        import_options['asset_name'] = meta['asset_name']
+                    options = import_options(meta)
                     folder = owner.root / jid
                     folder.mkdir()
                     path = folder / ('payload.' + meta['kind'])
                     path.touch()
                     owner.uploads[jid] = {'path': path, 'folder': folder, 'size': 0, 'time': time.monotonic(),
-                                          'kind': meta['kind'], 'source_host': meta['source_host'], 'import_options': import_options}
+                                          'kind': meta['kind'], 'source_host': meta['source_host'], 'import_options': options}
                     owner.jobs[jid] = {'status': 'receiving'}
                     return self.reply(201, {'job_id': jid})
                 upload = owner.uploads[jid]

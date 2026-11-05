@@ -1,0 +1,254 @@
+{
+  "status": "PASS",
+  "gui": "NOT_RUN",
+  "http_transport": "NOT_RUN",
+  "primary_or_installed_changes": false,
+  "processes": [
+    {
+      "stage": "fixtures",
+      "executable": "node.EXE",
+      "returncode": 0,
+      "public_log_sha256": "f3f5c789432fe4fda77fc7d55ad4c84fd7280c1415be927d957cdb5260b9e4ad"
+    },
+    {
+      "stage": "cube-basic-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "674c70977fbd7eb7e22b2b1080397d15f1f13dd210ba41704c4f693d98a20c83"
+    },
+    {
+      "stage": "cube-basic-clean",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "a4499b972f6b27f0a09f8c55aa49d1a759fa5412a0de4a8cc42e2cfc50c39034"
+    },
+    {
+      "stage": "offset-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "9d909052aa43fc4e148b3cf2753a51d8732c439ad2ddb01182356fb456a8cde3"
+    },
+    {
+      "stage": "node-placement-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "8e3e3326824118c4bd7b177fe47afa96de9face5c6a7b537e19e623206ad06cd"
+    },
+    {
+      "stage": "touching-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "5b2036a9a2adb579350431da4ae973e2c1e751aeccd0cf447107a0bbfebc327f"
+    },
+    {
+      "stage": "two-textures-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "34a31f836ab4f3fcbaf34cf29a5006cd77aa12c3da554a06c3cbe7ebe9cde6d7"
+    },
+    {
+      "stage": "ambiguous-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "16315b7b306bc8cb70e871e9ee3592ef9d507e4c33550c77656d8d11e07362d5"
+    },
+    {
+      "stage": "ambiguous-clean",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "d1fb7da85545c1fbb70666c57f0eb27c2c19b58e65cf2bde32f902b6aaf4120c"
+    },
+    {
+      "stage": "ambiguous-two-png-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "69bc2956a5111d7e0076fd25234f3b16cfb8b05c77b74ae9b5966f5300f1e794"
+    },
+    {
+      "stage": "ambiguous-two-png-clean",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "518f5594a2604cd36b511a071b1ce314d6a2d2a47bbac0d22e6ef0ccacbeddc7"
+    },
+    {
+      "stage": "hightri-overlap-two-png-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "41b607e24e45713d3e50d1799b719af05dee2120dc461c0a5fc68693e3b98146"
+    },
+    {
+      "stage": "hightri-overlap-two-png-clean",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "499c94a9b739355e48fc31f51b62b6913ece9a380e5cea6ed07c83b06daed1d1"
+    },
+    {
+      "stage": "missing-uv-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "30e9b1f5bb464bc06d046ff5ff7037e5d38ebe9c2caa8b48d53bc31d3630a3cc"
+    },
+    {
+      "stage": "missing-image-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "9f0b59bae2b015a1aad872dd8310f2cd9b503fd2f2dc0648f0abe5dbb4f62998"
+    },
+    {
+      "stage": "missing-normals-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "88ed473a8abcdc53ef272070e8e40febd22e4a3cff8d9374eda9670c4bd5694a"
+    },
+    {
+      "stage": "mixed-normals-raw",
+      "executable": "blender.exe",
+      "returncode": 1,
+      "public_log_sha256": "1789b0b88a07b9f20d34fbb79ebfd31f5f33b20fec873f60adb56a582971d38d"
+    },
+    {
+      "stage": "mixed-uv-raw",
+      "executable": "blender.exe",
+      "returncode": 1,
+      "public_log_sha256": "1789b0b88a07b9f20d34fbb79ebfd31f5f33b20fec873f60adb56a582971d38d"
+    },
+    {
+      "stage": "gpu-cube-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "b03a1779c6abb77290479775769d51d8361f7733833ae205917d039b54f739a6"
+    },
+    {
+      "stage": "gpu-cube-clean",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "68f8359c9da485f712547d110725e1f2686d82984625ea8da611cbf501af7cb0"
+    },
+    {
+      "stage": "gpu-two-parts-raw",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "0eb21909ac0437f74fc99241f8e74aae92236639f97cf8b31f687942ceac40fe"
+    },
+    {
+      "stage": "mayapy",
+      "executable": "mayapy.exe",
+      "returncode": 0,
+      "public_log_sha256": "5078be9a17b5d55cf602988c53c406ced6d2ccf813477b7e734a3731697f22a7"
+    }
+  ],
+  "payload_sha256": {
+    "maya_convert.py": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c",
+    "mesh_scout_clean_maya.py": "c108eb3c920270e770c1f0cbf57ce8ae6cc007f6e3bc3a1e8fbdc323b164cb59",
+    "mesh_scout_clean_topology.py": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358",
+    "mesh_scout_maya.py": "12b6ca7b3cea036b3499acea813c88e991b09311b25378c434dc57d24ed33f9c",
+    "mesh_scout_receiver.py": "d02f67133386f3318b871f7de02fba54fe16fdeb619524c63d6b92619ad50241"
+  },
+  "gpu_handoff_report_sha256": "cb6acccae18e86650227107d7d3b5e804a23daa97564fae145c33e06aeba87cd",
+  "cases": [
+    {
+      "case": "cube-basic",
+      "mode": "raw",
+      "source_sha256": "34e3a6714a7838401ec43fb66b76f4b50472a995d5cbf0f579f894ab16a1d998"
+    },
+    {
+      "case": "cube-basic",
+      "mode": "clean",
+      "source_sha256": "34e3a6714a7838401ec43fb66b76f4b50472a995d5cbf0f579f894ab16a1d998"
+    },
+    {
+      "case": "offset",
+      "mode": "raw",
+      "source_sha256": "8b6e628af766758d1aea0407610defb4912034b8e21295be5b9a8310ee533ea5"
+    },
+    {
+      "case": "node-placement",
+      "mode": "raw",
+      "source_sha256": "4e1f5beb8c6e8d3f88422fa4d98b936c6d6bbae2d99553faa915576373d32659"
+    },
+    {
+      "case": "touching",
+      "mode": "raw",
+      "source_sha256": "05c56131261d0588cf6917b7c578e7342fdfb555655a046c2cf74310709ce9db"
+    },
+    {
+      "case": "two-textures",
+      "mode": "raw",
+      "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465"
+    },
+    {
+      "case": "ambiguous",
+      "mode": "raw",
+      "source_sha256": "4391dddaee5fe47aea0529255ebe0bf1b04c266dd63481f128b3819a63afd27a"
+    },
+    {
+      "case": "ambiguous",
+      "mode": "clean",
+      "source_sha256": "4391dddaee5fe47aea0529255ebe0bf1b04c266dd63481f128b3819a63afd27a"
+    },
+    {
+      "case": "ambiguous-two-png",
+      "mode": "raw",
+      "source_sha256": "8edccfb5a9b691ab2abbe2e57e61b2003fc25158462e0e2f99bf5fd39cfcae36"
+    },
+    {
+      "case": "ambiguous-two-png",
+      "mode": "clean",
+      "source_sha256": "8edccfb5a9b691ab2abbe2e57e61b2003fc25158462e0e2f99bf5fd39cfcae36"
+    },
+    {
+      "case": "hightri-overlap-two-png",
+      "mode": "raw",
+      "source_sha256": "0033463bfbceaf4ec926218f97ad3c11b888bb6515d4cf280679981e9c3c730e"
+    },
+    {
+      "case": "hightri-overlap-two-png",
+      "mode": "clean",
+      "source_sha256": "0033463bfbceaf4ec926218f97ad3c11b888bb6515d4cf280679981e9c3c730e"
+    },
+    {
+      "case": "missing-uv",
+      "mode": "raw",
+      "source_sha256": "44316dcd99cb426c798066473137a43f65fb9ec51d0331f23ed94db35fe41e00"
+    },
+    {
+      "case": "missing-image",
+      "mode": "raw",
+      "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca"
+    },
+    {
+      "case": "missing-normals",
+      "mode": "raw",
+      "source_sha256": "b9b239116aa5740f48186aa413ece8e1683843756eb4c81c8a30ac21fdccc5d5"
+    },
+    {
+      "case": "mixed-normals",
+      "mode": "raw",
+      "source_sha256": "4ca864260ff7a1bd9384579fc8cf3bb09e55dbb55700ebe200b3db6ecc9acfff",
+      "conversion_error": "RAW_MIXED_SOURCE_ATTRIBUTES_HOLD"
+    },
+    {
+      "case": "mixed-uv",
+      "mode": "raw",
+      "source_sha256": "96455fd37b8cb8aa614fab2bcfa50ce5a3b98d3af12f6faff9880f6d1500604c",
+      "conversion_error": "RAW_MIXED_SOURCE_ATTRIBUTES_HOLD"
+    },
+    {
+      "case": "gpu-cube",
+      "mode": "raw",
+      "source_sha256": "74586296122a6aaaa8d65cec7fa30d75c63c3bb038736c2f531cbcf0b0e097b4"
+    },
+    {
+      "case": "gpu-cube",
+      "mode": "clean",
+      "source_sha256": "74586296122a6aaaa8d65cec7fa30d75c63c3bb038736c2f531cbcf0b0e097b4"
+    },
+    {
+      "case": "gpu-two-parts",
+      "mode": "raw",
+      "source_sha256": "93d68c74f5c633786e99e9d1a590c0a0ea25691ff6891bf4f8e838177517bb79"
+    }
+  ],
+  "scene_files_created": 0
+}

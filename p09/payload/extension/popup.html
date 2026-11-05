@@ -40,6 +40,7 @@
     </div>
 
     <button id="direct-send" class="main-button">⬢ Отправить в Maya</button>
+    <p id="review-hint" class="gpu-summary">Один захват → выбор мешей → подтверждение Clean или Raw. Без скачивания.</p>
     <div id="direct-status" role="status" aria-live="polite" tabindex="0" aria-label="Статус отправки" class="connection-status">Ожидание подключения…</div>
   </section>
 
@@ -57,6 +58,7 @@
           <div id="gpu-summary" class="gpu-summary" role="status">Захват выключен</div>
           <button id="gpu" class="secondary full" disabled>Сохранить текущий WebGL-кадр</button>
           <div id="ripper-actions" class="small-actions" hidden>
+            <button id="direct-quick-send" class="secondary">Быстрая отправка без Preview</button>
             <button id="ripper-preview" class="secondary" disabled>Предпросмотр GLB</button>
             <button id="ripper-pick" class="secondary" disabled>Выбрать объект → DCC</button>
           </div>

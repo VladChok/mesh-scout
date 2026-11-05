@@ -1,0 +1,212 @@
+{
+  "transport": "in-memory QA artifact sink, no DCC receipt",
+  "headless": false,
+  "fixture_sha256": "7e90b748d6e3c11b93d7c73ee02697ec84e3ec8a582f9b56bc365d9a49d53840",
+  "cases": {
+    "cube": {
+      "result": "PASS",
+      "evidence": "cube.json",
+      "sha256": "636f00ae032b1f6639751fd1aa966a51e21b2da362566d21b1ebe403e92aa43a"
+    },
+    "two-parts": {
+      "result": "PASS",
+      "evidence": "two-parts.json",
+      "sha256": "0bbf2db091e11e14256c6306688ac5896d85502bf77fe9b1e8ce5cef589ddc89"
+    },
+    "missing-uv": {
+      "result": "PASS",
+      "evidence": "missing-uv.json",
+      "sha256": "ed3986667a39571b1cbc1897e953cc3eabf95c2b6a6d4bb0885df80792113feb"
+    },
+    "missing-texture": {
+      "result": "PASS",
+      "evidence": "missing-texture.json",
+      "sha256": "8f101281972318d2e0d2acd102621b8f74bf004a6e6936001e8c614710be1b27"
+    },
+    "no-context": {
+      "code": "CAPTURE_SOURCE_UNAVAILABLE",
+      "stage": "source_acquisition",
+      "routes": [
+        {
+          "route": "health",
+          "method": "POST"
+        }
+      ],
+      "page_events": [
+        {
+          "name": "meshscout:ripper-direct"
+        },
+        {
+          "name": "meshscout:direct-data",
+          "error": "No WebGL content."
+        },
+        {
+          "name": "ripper-state",
+          "state": "idle",
+          "text": "No WebGL content in this frame.",
+          "meshes": null,
+          "textures": null,
+          "draws": null
+        }
+      ],
+      "state_engine": "ripper",
+      "popup_text": "Clean Maya Import не выполнен · Нет результата захвата WebGL. Включи поиск и дождись отрисовки сцены."
+    },
+    "explicit-live-direct": {
+      "code": null,
+      "stage": "upload_and_import",
+      "routes": [
+        {
+          "route": "health",
+          "method": "POST"
+        },
+        {
+          "source": "/sample-triangle.glb",
+          "method": "GET",
+          "status": 200
+        },
+        {
+          "route": "uploads",
+          "method": "POST"
+        },
+        {
+          "route": "uploads",
+          "method": "PUT"
+        },
+        {
+          "route": "commit",
+          "method": "POST"
+        },
+        {
+          "route": "jobs",
+          "method": "POST"
+        }
+      ],
+      "page_events": [],
+      "state_engine": "ripper",
+      "popup_text": "Clean Maya Import не подтверждён · Получатель не поддерживает текущий протокол · Требуется ручная проверка",
+      "sha256": "000bf5c784ce42754cd849fcf0a3f5d00220dda1842ea5633f601c5648ace86e",
+      "selected": "http://127.0.0.1:57698/sample-triangle.glb"
+    },
+    "stopped-direct": {
+      "code": "SOURCE_URL_UNAVAILABLE",
+      "stage": "source_acquisition",
+      "routes": [
+        {
+          "route": "health",
+          "method": "POST"
+        },
+        {
+          "source": "/sample-triangle.glb",
+          "method": "GET",
+          "error": "TypeError"
+        }
+      ],
+      "page_events": [],
+      "state_engine": "ripper",
+      "popup_text": "Clean Maya Import не выполнен · Источник модели недоступен. Проверь страницу и выбранный файл.",
+      "diagnosis": "SOURCE_URL_UNAVAILABLE",
+      "selected": "http://127.0.0.1:57698/sample-triangle.glb"
+    },
+    "explicit-basic": {
+      "result": "PASS",
+      "evidence": "explicit-basic.json",
+      "sha256": "8c6a08f2153d886151bc163157913ca8640a41e3eff2a6a2829e8f1b71b22b65"
+    }
+  },
+  "source_files_sha256": {
+    "background.js": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+    "blender-guide.html": "e1eb22ed2d5c6d7b8cd2151404b042401621c4328e95d69aa479274355b5e445",
+    "blob-bridge.js": "bc57a1cc13df9f34958cb0df8fd2ecc6d0fc1d530bb23811236183a7aab40609",
+    "blob-hook.js": "bc7ef4bd58f2e741c65585f4e486d20f8b106d08bdaeee6101e73822dd9cad98",
+    "collector.html": "697c150679c64a1266a1e147aed93d105e0246d9991835e9695038adfc978853",
+    "collector.js": "fd81c3652532f5762a0c1b9fa8e83884637ce9bb346e284805f655ef2b334e35",
+    "detector.js": "e6a816a68a0df01440df9bb8f4f95977d84baa61954224e9306abeef9480613c",
+    "direct-bridge.js": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c",
+    "direct-page-bridge.js": "803c155b02c0e5ed1f19b94260ea68a4cfdcdaa4a05709df251017d53f2cb616",
+    "direct-popup.js": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+    "gpu-bridge.js": "afd08cbc8a0ea3c762c0246852360bcc12d78eed9656e351c55f63d31a6e7804",
+    "gpu-glb.js": "364c4ce75fff59aa7bf8761215ce6a31e945863c7f8521495f37afd84608294b",
+    "gpu-hook.js": "6fa8b2ad82c06a8fc0741a1ff3637f100f66c89c42901e64fda6fd25059275f9",
+    "LICENSE": "996dc9bdf91190394340f93f30eb1078b58814c6904c59ee24a098d54d279722",
+    "manifest.json": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "1690c7327cc4c32d1b3dbbade404f48caedec1b7d177e6261b6de90eb579800f",
+    "package-core.js": "d8c5ce6f295542a97d39466ff13c4f40dad99f86cc80519879ac05eb10b75688",
+    "popup.css": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "popup.html": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "popup.js": "b5d6b628a0b5ed07943dc6e574a3904d1554e3b4f9c40287d0d865bb3cf11234",
+    "ripper-bridge.js": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "sha256.js": "cc1d418e133eb4215cf7b112d0085beaa125309444e3bd273f587cfa03a4e74d",
+    "source-policy.js": "4d3a59ebab14d8822e1fe2ce781de26ea8a9e6b008232addb56f8a2f27d45493",
+    "zip-store.js": "ee5357fea020b8a294c68b79d1e1a0bcb4efa4e03f0e84bc62bfb254fa1e3637",
+    "vendor/webglripper/INTEGRATION.md": "ed7198b1919d6957959e9f3f7741958bdc3f2662f1041361acb18e4f3edd7a76",
+    "vendor/webglripper/LICENSE": "893fc82cc0891c56f4a60bda9a083557dcffe78a28670aae8a65f0e790343f83",
+    "vendor/webglripper/viewer.js": "e3a49b7507499f7c051a905bb146fea1fe0656fd0c3f0cfbe1e0fe7b717e6951",
+    "vendor/webglripper/webglripper.js": "4f89bec5b6aff6f90a24558a0da93d0242b289bf6e8d6f98116ea19624375080"
+  },
+  "typed_diagnostics": true,
+  "unmodified_capture_scripts": {
+    "direct-page-bridge.js": "803c155b02c0e5ed1f19b94260ea68a4cfdcdaa4a05709df251017d53f2cb616",
+    "direct-popup.js": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+    "gpu-hook.js": "6fa8b2ad82c06a8fc0741a1ff3637f100f66c89c42901e64fda6fd25059275f9",
+    "ripper-bridge.js": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "vendor/webglripper/webglripper.js": "4f89bec5b6aff6f90a24558a0da93d0242b289bf6e8d6f98116ea19624375080"
+  },
+  "qa_copy_modified_files": {
+    "background.js": {
+      "source": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+      "qa": "f0a8f6a71bdd3b0a49a8997d5667c4090db001b9b393e31c55a97b7037440c26"
+    },
+    "direct-bridge.js": {
+      "source": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c",
+      "qa": "b8e614be3f91e06460f4f6042df29b4b50b357d083260c5f4952476191033864"
+    },
+    "manifest.json": {
+      "source": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+      "qa": "1ccea18bd6015cacd35bb9c0c09aada9e6be1cd0689defdeb0edaa576e98aa4a"
+    }
+  },
+  "chrome_version": "156.0.8078.80",
+  "restored_engine_probe": {
+    "fresh": "ripper",
+    "missing": "ripper",
+    "invalid": "ripper",
+    "explicit": "basic"
+  },
+  "registered_early_scripts": [
+    {
+      "allFrames": true,
+      "id": "meshscout_main_2b16ed9c",
+      "js": [
+        "blob-hook.js",
+        "vendor/webglripper/webglripper.js",
+        "vendor/webglripper/viewer.js"
+      ],
+      "matchOriginAsFallback": true,
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "persistAcrossSessions": false,
+      "runAt": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "allFrames": true,
+      "id": "meshscout_bridge_2b16ed9c",
+      "js": [
+        "blob-bridge.js",
+        "direct-page-bridge.js",
+        "ripper-bridge.js"
+      ],
+      "matchOriginAsFallback": true,
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "persistAcrossSessions": false,
+      "runAt": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "blocked_unexpected_worker_fetches": []
+}

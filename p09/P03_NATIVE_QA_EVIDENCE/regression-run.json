@@ -1,0 +1,51 @@
+{
+  "processes": [
+    {
+      "stage": "p094-prepare",
+      "executable": "python.exe",
+      "returncode": 0,
+      "public_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "p094-blender",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "23a11aa36b947de7d80273a12bf0bef708de3c52e1858e84fda9f831f5ece929"
+    },
+    {
+      "stage": "p094-mayapy",
+      "executable": "mayapy.exe",
+      "returncode": 0,
+      "public_log_sha256": "b75d3bdcc7e289b0e391cda8c252c3434a14ec11fd84aded3e3e361737ce3d41"
+    },
+    {
+      "stage": "p096-fixtures",
+      "executable": "node.EXE",
+      "returncode": 0,
+      "public_log_sha256": "f3f5c789432fe4fda77fc7d55ad4c84fd7280c1415be927d957cdb5260b9e4ad"
+    },
+    {
+      "stage": "p096-blender",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "823c5c1fa42265cf7ab1ad20d9b257caf537a6ee9bb8db65e74ad737f8d8b4d1"
+    },
+    {
+      "stage": "p096-mayapy",
+      "executable": "mayapy.exe",
+      "returncode": 0,
+      "public_log_sha256": "55a428b4a5cb5d440a2dc0f3dcf991af88c8479600af883c302ea667eb595e6e"
+    },
+    {
+      "stage": "p096c-mayapy",
+      "executable": "mayapy.exe",
+      "returncode": 0,
+      "public_log_sha256": "b8e500fea202cbb5366bb0f7dd6e5fb65c1f7fd3716ad327974682bb5b2f2a22"
+    }
+  ],
+  "scope": "ISOLATED_NATIVE_REGRESSION",
+  "primary_changes": false,
+  "port17556_used": false,
+  "gui": "NOT_RUN",
+  "status": "PASS"
+}

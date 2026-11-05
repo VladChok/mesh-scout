@@ -1,0 +1,170 @@
+{
+  "scope": "ISOLATED_HTTP_PRODUCTION_RECEIVER_AND_REAL_MAYAPY",
+  "maya_api": 20260300,
+  "pid": 70324,
+  "port": 64736,
+  "manual_main_thread_pump": true,
+  "gui_or_mtimer_claim": false,
+  "jobs": [
+    {
+      "status": "done",
+      "job_id": "35c50eeb-df23-4575-bef0-f9df19f89ebf",
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed",
+        "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+      ],
+      "payload_sha256": "9c9d467e93b3b000ebd539f40f01a643827c7ba1cf157840f275d25574f2c218",
+      "source_host": "review",
+      "files": [
+        {
+          "path": "payload.glb",
+          "size": 2380,
+          "sha256": "9c9d467e93b3b000ebd539f40f01a643827c7ba1cf157840f275d25574f2c218"
+        }
+      ],
+      "clean_maya": true,
+      "asset_name": "CapturedAsset",
+      "review_provenance": {
+        "schema": "mesh-scout-review/v1",
+        "session_id": "1886d019-7faa-45ca-ad93-ea6a787554c0",
+        "engine": "webglripper-1.3.2",
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "selected_count": 1,
+        "triangles": 12,
+        "texture_count": 1
+      },
+      "review_provenance_trust": "UNTRUSTED_SELECTION_METADATA_NOT_AUTHORIZATION",
+      "result": "PARTIAL",
+      "clean_status": "CLEAN_PASS",
+      "clean_delivered": true,
+      "clean_reason": "CLEAN_OK",
+      "fbx_fidelity": "PARTIAL",
+      "clean_maya_receipt": {
+        "status": "SOURCE_QA_PASS",
+        "asset_name": "CapturedAsset_002",
+        "normalization_mode": "bottom_center_static_cm_Y_up",
+        "source_glb_sha256": "9c9d467e93b3b000ebd539f40f01a643827c7ba1cf157840f275d25574f2c218",
+        "source_asset_sha256": "9c9d467e93b3b000ebd539f40f01a643827c7ba1cf157840f275d25574f2c218",
+        "working_glb_sha256": "b4ad3a25e11d4123f194eba2f7ae90a29d1e1477dc389664f96ff0e02c19c3d2",
+        "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed",
+        "original_bbox": [
+          200.0,
+          -100.00001629206665,
+          -100.00001629206665,
+          400.0,
+          100.00001629206665,
+          100.00001629206665
+        ],
+        "resulting_bbox": [
+          -100.0,
+          0.0,
+          -100.00001525878906,
+          100.0,
+          200.00003051757812,
+          100.00001525878906
+        ],
+        "normalization_offset_cm": [
+          300.0,
+          -100.00001629206665,
+          0.0
+        ],
+        "world_origin": [
+          0,
+          0,
+          0
+        ],
+        "root": "|CapturedAsset_002_GEO",
+        "rotatePivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scalePivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "TRS": {
+          "translate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "meshes": [
+          {
+            "name": "|CapturedAsset_002_GEO|CapturedAsset_002_GEOShape",
+            "vertices": 8,
+            "triangles": 12,
+            "faces": 12,
+            "connected_components": 1,
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "uv_shells": 6,
+            "uv_sets": [
+              "UVMap"
+            ],
+            "hard_normal_vertices": 8,
+            "color_sets": [],
+            "hard_edges": 12,
+            "face_corner_data_sha256": "c5853b23f38922a04d431f6f3690924e2b666864099e31c3d26a81ccb52e84b0"
+          }
+        ],
+        "materials": [
+          {
+            "png_sha256": "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8",
+            "png_exists": true,
+            "color_space": "sRGB",
+            "source_material": "mat_000",
+            "shader": ":CapturedAsset_002_MAT",
+            "sg": ":CapturedAsset_002_SG",
+            "file": ":CapturedAsset_002_BaseColor_FILE",
+            "place": ":CapturedAsset_002_BaseColor_UV"
+          }
+        ],
+        "deleted_job_owned_debris_count": 7,
+        "native_shading_support": [
+          ":CapturedAsset_002_MaterialInfo_01"
+        ],
+        "job_owned_cleanup": true,
+        "basecolor": "PASS",
+        "full_pbr": "PARTIAL",
+        "warnings": [
+          "FULL_PBR_PARTIAL: only verified BaseColor; numeric/PBR factors not adapted"
+        ],
+        "old_uuid_matrix_preserved": true
+      },
+      "rollback": {
+        "status": "NOT_REQUIRED"
+      },
+      "meshes": 1,
+      "vertices": 8,
+      "uv_layers": 1,
+      "uv": 1,
+      "uv_coordinates": 24,
+      "materials": 1,
+      "images": 1,
+      "linked_images": 1,
+      "missing_assets": 0,
+      "maya_namespace": "MS_35c50eebdf234575bef0f9df19f89ebf"
+    }
+  ],
+  "old_sentinel_scene_preserved": true,
+  "status": "PASS",
+  "scene_saved": false
+}

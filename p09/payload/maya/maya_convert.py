@@ -16,9 +16,9 @@ def options(argv):
     if '--' not in argv:
         raise ValueError('Missing -- input/output')
     args = argv[argv.index('--') + 1:]
-    if args.count('--clean-maya') > 1:
+    if args.count('--clean-maya') > 1 or args.count('--raw-preserve') > 1 or ('--clean-maya' in args and '--raw-preserve' in args):
         raise ValueError('Repeated clean option')
-    args = [a for a in args if a != '--clean-maya']
+    args = [a for a in args if a not in ('--clean-maya', '--raw-preserve')]
     if len(args) != 2:
         raise ValueError('Expected exactly <source> <output-dir>')
     src, out = Path(args[0]).resolve(), Path(args[1]).resolve()
@@ -166,9 +166,31 @@ def import_gltf_material_identities(bpy, src):
     return identities
 
 
+def raw_source_preflight(src):
+    import struct
+    raw = src.read_bytes()
+    if src.suffix.lower() != '.glb' or len(raw) < 20 or raw[:4] != b'glTF':
+        raise RuntimeError('RAW_SOURCE_HOLD')
+    size, kind = struct.unpack_from('<II', raw, 12)
+    doc = json.loads(raw[20:20+size]) if kind == 0x4e4f534a else {}
+    primitives = [p for m in doc.get('meshes', []) for p in m.get('primitives', [])]
+    if (not primitives or doc.get('skins') or doc.get('animations') or
+        any(p.get('mode',4) != 4 or p.get('targets') or 'POSITION' not in p.get('attributes',{}) for p in primitives)):
+        raise RuntimeError('RAW_STATIC_TRIANGLES_HOLD')
+    # A missing attribute in one part must never disable fidelity validation
+    # of another part's authored data. Mixed availability is unsupported v1.
+    if any(len({name in p.get('attributes',{}) for p in primitives}) > 1
+           for name in ('NORMAL','TEXCOORD_0')):
+        raise RuntimeError('RAW_MIXED_SOURCE_ATTRIBUTES_HOLD')
+    return doc
+
+
 def main():
     clean = '--' in sys.argv and '--clean-maya' in sys.argv[sys.argv.index('--')+1:]
+    raw_mode = '--' in sys.argv and '--raw-preserve' in sys.argv[sys.argv.index('--')+1:]
     src, output = options(sys.argv)
+    source_doc = raw_source_preflight(src) if raw_mode else None
+    primitives = [p for m in source_doc.get('meshes', []) for p in m.get('primitives', [])] if source_doc else []
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
     identities = {}
@@ -234,6 +256,42 @@ def main():
         mat.name = alias
         if mat.name != alias:
             raise RuntimeError('FBX material alias collision: cannot remap safely')
+    raw_report = None
+    if raw_mode:
+        # Pre-FBX observations only. No welding, applying transforms, relocation,
+        # renaming geometry or derivative GLB is performed in Raw mode.
+        meshes = []
+        for obj in bpy.context.scene.objects:
+            if obj.type not in ('MESH', 'EMPTY') or obj.modifiers:
+                raise RuntimeError('RAW_STATIC_TRIANGLES_HOLD')
+            if obj.type != 'MESH':
+                continue
+            mesh = obj.data
+            mesh.calc_loop_triangles()
+            if any(len(p.vertices) != 3 for p in mesh.polygons) or len(mesh.vertices) > 2000000:
+                raise RuntimeError('RAW_STATIC_TRIANGLES_HOLD')
+            uv = mesh.uv_layers.active
+            normal_matrix = obj.matrix_world.to_3x3().inverted().transposed()
+            corners = []
+            for tri in mesh.loop_triangles:
+                material = obj.material_slots[tri.material_index].material if obj.material_slots else None
+                face = []
+                for loop_index in tri.loops:
+                    point = obj.matrix_world @ mesh.vertices[mesh.loops[loop_index].vertex_index].co
+                    normal = (normal_matrix @ mesh.corner_normals[loop_index].vector).normalized()
+                    # Blender Z-up to Maya Y-up; centimetre API coordinates.
+                    face.append({'p':[point.x*100, point.z*100, -point.y*100],
+                        'n':[normal.x, normal.z, -normal.y],
+                        'uv':list(uv.data[loop_index].uv) if uv else None})
+                corners.append({'corners':face, 'material':material.name if material else None})
+            meshes.append({'vertices':len(mesh.vertices),'triangles':corners,
+                           'matrix_world_blender':[list(row) for row in obj.matrix_world]})
+        raw_report = {'schema':'mesh-scout-raw-fbx-proof/v1','meshes':meshes,
+            'source_placement':[ {k:n[k] for k in ('mesh','children','matrix','translation','rotation','scale') if k in n}
+                                for n in source_doc.get('nodes',[])],
+            'source_has_normals':all('NORMAL' in p.get('attributes',{}) for p in primitives),
+            'source_has_uv0':all('TEXCOORD_0' in p.get('attributes',{}) for p in primitives),
+            'policy':'PRESERVE_NO_WELD_NO_WORLD_NORMALIZATION'}
     fbx = output / 'import.fbx'
     bpy.ops.export_scene.fbx(filepath=str(fbx), use_selection=False, path_mode='STRIP',
                              embed_textures=False, add_leaf_bones=False, bake_anim=False,
@@ -262,6 +320,8 @@ def main():
             'source_glb_sha256':result['source_sha256'] if src.suffix.lower()=='.glb' else None,
             'working_glb_sha256':result['working_glb_sha256'],
             'working_glb_stage':result['working_glb_stage']},indent=2),encoding='utf-8')
+    if raw_mode:
+        result['raw_preserve'] = raw_report
     (output / 'material_manifest.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print('MESH_SCOUT_MAYA_CONVERT_OK ' + json.dumps({
         'materials': len(mats), 'images': len(saved), 'warnings': len(warnings)

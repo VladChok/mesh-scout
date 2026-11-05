@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "report-only consistency/privacy review",
+  "17_before_candidate_SHA_matches_accepted_preflight": true,
+  "NOT_APPLIED_all17": true,
+  "published_independent_and_fresh_evidence_exactly_match_reviewed_artifacts": true,
+  "raw_SIDs_absolute_paths_bearer_values_detected": false,
+  "json_files_valid": 3,
+  "installed_or_GUI_process_actions": 0,
+  "corrections_required": 0
+}

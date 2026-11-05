@@ -1,0 +1,22 @@
+{
+  "source_pin": "028e110080eef83ca7e88087b5dd52cf533de56f",
+  "backup_files_verified": 40,
+  "backup_SHA_and_owner_SYSTEM_only": true,
+  "canonical_Git_LF_candidates_verified": 17,
+  "exact_delta": {
+    "extension_replace": 7,
+    "extension_create": 6,
+    "Maya_USER_replace": 4
+  },
+  "all_six_USER_APP_Maya_source_hashes_currently_equal": true,
+  "uniform_per_domain_file_DACL_owner_group_inheritance": true,
+  "SACL_unverified_no_privilege_change": true,
+  "unchanged_cohort": {
+    "extension_existing_protected_neighbors": 21,
+    "Maya_USER_protected_neighbors": 2,
+    "APP_mirror_protected_modules": 6
+  },
+  "actual_runtime_authoritative_root": "PENDING_OWNER_READONLY_PROBE",
+  "installed_writes": 0,
+  "source_tests_rerun": 0
+}

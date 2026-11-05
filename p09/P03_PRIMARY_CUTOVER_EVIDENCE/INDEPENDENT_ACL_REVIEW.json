@@ -1,0 +1,91 @@
+{
+  "observed_utc": "2026-11-05T16:40:34.928833+00:00",
+  "status": "BLOCKED_WITH_EVIDENCE",
+  "role_diffs": {
+    "EXTENSION": {
+      "count": 28,
+      "parent_changed_security_fields": [
+        "sddl",
+        "aces"
+      ],
+      "SHA_changed": 0,
+      "file_security_changed": 28,
+      "file_metadata_changed": 0,
+      "old_parent_ACE_count": 4,
+      "new_parent_ACE_count": 6
+    },
+    "MAYA_USER_SCRIPTS": {
+      "count": 6,
+      "parent_changed_security_fields": [],
+      "SHA_changed": 0,
+      "file_security_changed": 0,
+      "file_metadata_changed": 0,
+      "old_parent_ACE_count": 6,
+      "new_parent_ACE_count": 6
+    },
+    "APP_MAYA_MIRROR": {
+      "count": 6,
+      "parent_changed_security_fields": [],
+      "SHA_changed": 0,
+      "file_security_changed": 0,
+      "file_metadata_changed": 0,
+      "old_parent_ACE_count": 4,
+      "new_parent_ACE_count": 4
+    }
+  },
+  "added_EXTENSION_parent_ACEs": [
+    {
+      "allow": true,
+      "flags": 3,
+      "mask_hex": "0x1301bf",
+      "matches_old_USER_parent_exact_ACE": true,
+      "principal_already_in_old_EXTENSION": true,
+      "principal_matches_QA_foreign_owner_fixture": false,
+      "principal_matches_installed_owner": false,
+      "same_principal_in_old_USER_parent": true
+    },
+    {
+      "allow": true,
+      "flags": 3,
+      "mask_hex": "0x1301bf",
+      "matches_old_USER_parent_exact_ACE": false,
+      "principal_already_in_old_EXTENSION": false,
+      "principal_matches_QA_foreign_owner_fixture": false,
+      "principal_matches_installed_owner": false,
+      "same_principal_in_old_USER_parent": false
+    }
+  ],
+  "file_ACE_count_patterns": [
+    {
+      "old": 4,
+      "new": 5,
+      "files": 24
+    },
+    {
+      "old": 4,
+      "new": 6,
+      "files": 4
+    }
+  ],
+  "protected_unchanged": {
+    "USER_SETUP": true,
+    "PAIR": true,
+    "NATIVE_MANIFEST": true,
+    "NATIVE_HOST": true
+  },
+  "all40_SHA_unchanged": true,
+  "new_approved_backup_exists": false,
+  "new_public_prepared_exists": false,
+  "installed_stages_present": false,
+  "ACL_repair_or_rebaseline_by_reviewer": false,
+  "cause_attribution": "NOT_PROVEN_BY_READONLY_SNAPSHOT",
+  "matched_ACE_structural_context": "See relative comparisons; raw SIDs and paths intentionally omitted",
+  "default_execution_token_observation": {
+    "current_user_matches_QA_foreign_owner_fixture": true,
+    "first_added_ACE_principal_matches_current_user_or_group": false,
+    "second_added_ACE_principal_matches_current_token_group": true,
+    "raw_SIDs_published": false,
+    "attribution_limit": "group membership establishes structural association, not who changed ACLs or when"
+  },
+  "production_runner_SHA256": "e4b4110484d673ea603648fb6a8a146dd5f5848274f6e3eb5dd5c6286f625a0c"
+}

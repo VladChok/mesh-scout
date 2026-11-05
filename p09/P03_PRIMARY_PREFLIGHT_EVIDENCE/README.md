@@ -1,0 +1,3 @@
+# P03 primary preflight evidence
+
+Preparation only; no installed writes or primary UI/Bridge actions. Absolute roots, raw SDDL/SIDs, backup bytes and candidate payloads stay in protected local workspace. cohort-17.json is the precise source/target/SHA map; live-readonly.json is owner-executed. Independent cohort JSON initially awaited that snapshot; P03_PREFLIGHT_LIVE_INDEPENDENT.json resolves it. independent-scratch.json is the final strict-stage 19-case proof; earlier scratch attempts are local history, not acceptance. P03_PREFLIGHT_POSTCHECK_INDEPENDENT.json and final-disk-check.json verify unchanged installed/protected state. proposed-17-journal.json is NOT_EXECUTED. No source/GPU/DCC QA rerun occurred.
