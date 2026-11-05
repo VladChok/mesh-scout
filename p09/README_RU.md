@@ -47,6 +47,8 @@ mesh_scout_maya.start()       # Запустить текущую Maya-сесс�
 
 ## Проверки и диагностика
 
+Для изолированного запуска через Maya Toolkit см. [FORGE P06, проверка исходных GLB/glTF и повторное открытие](docs/forge-p06/FORGE_MESH_SCOUT_INTEGRATION.md).
+
 Режимы UI: `docs/P09-UI-tested.png` снят в настоящем Chromium с **имитацией API расширения**. Переключение на Maya и Blender и сохранённый выбор проверены, но реальный установленный Chrome и Windows DCC ещё не проверены.
 
 Коды: 
