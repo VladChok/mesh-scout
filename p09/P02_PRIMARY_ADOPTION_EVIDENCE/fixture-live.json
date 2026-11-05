@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-11-05T13:46:15.974209+00:00",
+  "url": "http://127.0.0.1:59503/cube.html",
+  "http_status": 200,
+  "sha256": "1fc144d2aef7a90da4ef8951cffb3e35bb37c09c4236d95598293181b988f9a7",
+  "pid": 65140,
+  "leave_live_for_owner_manual_test": true,
+  "automatic_Send": false
+}

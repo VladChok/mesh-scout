@@ -1,35 +1,47 @@
-# P02 primary cutover · safety stop
+# P02 primary Chrome adoption
 
-**BLOCKED_WITH_EVIDENCE — extension-only quiescence could not be independently confirmed. No installed file replacement was attempted.**
+**PRIMARY_P02_UI_ACCEPT_WITH_LIMITS** — exact three-file installation and actual primary Chrome no-Send UI smoke completed. Primary Maya Send remains **NOT_RUN**.
 
-Authority: [Owner-approved FRIDAY GO](https://github.com/VladChok/mesh-scout/pull/10#issuecomment-6658808253), 2026-11-05. Starting Draft PR10 HEAD **`f1b8b810367716c0e20874fbb059633de341272d`**; reviewed executable source **`c918222343d44be03e2c769b8c227a753e334aea`**. The existing three-file candidate, private recovery evidence and source acceptance were reused; no new P02 GPU/DCC research.
+2026-11-05 · Draft [PR10](https://github.com/VladChok/mesh-scout/pull/10). [Original owner GO](https://github.com/VladChok/mesh-scout/pull/10#issuecomment-6658808253) and [FRIDAY Off-image acceptance / resume](https://github.com/VladChok/mesh-scout/pull/10#issuecomment-6659279093). Starting report HEAD `1a45461dfa492ee9e702d7f3fbbf4ac401dee6c2`; reviewed executable pin **`c918222343d44be03e2c769b8c227a753e334aea`**. The earlier blocked attempt is preserved in Git history and [its evidence](P02_PRIMARY_CUTOVER_EVIDENCE/); it made zero installed writes.
 
-## Actual result
+## Installation and activation
 
-| Gate | Observation / result |
+| Gate | Actual result |
 |---|---|
-| Initial primary Chrome target | Real Windows accessibility showed Mesh Scout ID **phnlbpccdjaoiekeaideeabkmfjpmlmi**, expected unpacked `%LOCALAPPDATA%/MeshScout/extension`, `On, extension enabled`, and a visible service-worker inspect link. A new task window/owned cube tab was used; unrelated tabs/extensions were not modified. |
-| Fresh original28 guard | **PASS** after the safety stop: every installed SHA, original owner/group/DACL/control/protection and captured metadata equals the accepted private preflight snapshot. Existing original backup3 and candidate3 hashes also match. [Full28 unchanged result](P02_PRIMARY_CUTOVER_EVIDENCE/unchanged-installed.json) |
-| Quiescence | **NOT CONFIRMED**. Owner reported idle and Off twice. Tool readback did not establish a stable target-bound current Off state: it first still exposed On/service worker, then observed the owned cube tab instead. The two matching internal manager tabs could not be read through the browser connector. Current enabled/disabled state is **UNKNOWN**, not claimed On or Off. |
-| Native UI control/capture | Click failed with `coordinate input geometry is unavailable`; screenshot capture timed out; repeated keyboard operations were stopped by the driver's user-input conflict check. Fresh accessibility recovery/target rebinding did not establish the required Off proof. No blind clicks, lower-level input or hidden profile-preference edits were used. |
-| Browser connector | Bound the exact owned cube tab successfully. A focused lookup found two Mesh Scout manager tabs in the selected Chrome browser; claiming the owner-created internal tab was rejected: `Chrome internal tab cannot be claimed`. No raw CDP or profile-file workaround was attempted. [Scoped blocker evidence](P02_PRIMARY_CUTOVER_EVIDENCE/quiescence-blocker.json) |
-| Exact3 replacement / after-install SHA | **NOT_ATTEMPTED**. The known P01 originals remain installed. No destination stages, new production backup or apply script was created after the quiescence gate failed. Prior private backups remain intact. |
-| Mesh Scout Reload / final primary popup UI | **NOT_RUN**. No false installed-P02 UI PASS. No successful screenshot of the native extension popup or Off control was obtained. |
-| Maya / model Send | **NOT_RUN**. No scene, Bridge, receiver, Timer, pairing, Native Messaging or registry actions. No automatic Send. |
-| Cleanup | Owned fixture PID6032 exited0 via its stop marker; its port50437 closed. Only the owned temporary cube tab was closed. User-created manager tabs were left alone. No process was forcibly ended. |
+| Off/quiescence | FRIDAY inspected the owner's actual screenshot: exactID, Off/gray-left toggle, No active views. Accepted as **FRIDAY's direct-image attestation**, not local capture or an image attached to GitHub. Owner explicitly instructed resume. Mesh Scout was not enabled before3/3. Windows accessibility subsequently also showed Off/No active views after the swap, before activation. |
+| Fresh original28 / backup | PASS. New owner+SYSTEM-private backup **20261105-resume-cutover**: original3 bytes, per-file SDDL/DACL/owner/group/control, Win32 creation/write times/attributes, and candidate3. Older backups retained; fresh original28 and all backup/candidate hashes verified. |
+| Exact3 replacement | PASS. Only background.js, direct-bridge.js, direct-popup.js. Same-parent actual-volume stages checked against each original target security/attributes and candidate SHA; durable INTENT before ReplaceFile, full postchecks before VERIFIED. No installed ACL setter/reset or private-stage ACL transfer. Creation times/attributes preserved, new write times/sizes recorded. |
+| Full28 after activation | PASS. Exact3 candidateSHA/original security; protected25 **full snapshots unchanged**. Parent security preserved, no stages remain. No retry or rollback required. [Installed result](P02_PRIMARY_ADOPTION_EVIDENCE/installed-after.json) |
+| Independent review | Actual child reviewed helper before execution, tested ReplaceFile creation/security behavior in own scratch, then read actual installed28/private journal/backup/candidate. File audit PASS. [Source review](P02_PRIMARY_ADOPTION_EVIDENCE/RESUME_SOURCE_REVIEW.md), [post-apply audit](P02_PRIMARY_ADOPTION_EVIDENCE/POST_APPLY_REVIEW.json) |
+| On / code activation | Owner performed **Mesh Scout-only Off→On**, requested as a minimal workaround for unreliable native input. This cold activation loaded the new cohort. Actual native toolbar popup subsequently observed; **no separate Reload-button click claimed**. Chrome left with usable Mesh Scout enabled. |
+| Actual native UI | PASS for observed no-Send scope. Exact extension popup URL; one found model yet default **current WebGL scene · WebGL Ripper**; target Maya2026, Clean option, Find/Send and auto-pair-ready status. Expanded modes show **WebGL Ripper · Better for textures** / **Advanced Ripper: idle**; expanded files/Network expose Network and GLB. [Native UI evidence](P02_PRIMARY_ADOPTION_EVIDENCE/ui-observation.json) |
 
-## Why this is a STOP
+## Verified installed SHA-256
 
-FRIDAY explicitly requires proven Mesh Scout-only quiescence before the first file write to exclude mixed-generation service-worker wake. Owner GO authorizes the cutover but does not remove that safety gate. Repeated owner Off reports were preserved as evidence; they do not resolve conflicting/unavailable target-bound tool readback. Asking for the same confirmation a third time would not fix the technical limitation.
+| File | Installed SHA-256 |
+|---|---|
+| background.js | `dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05` |
+| direct-bridge.js | `b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c` |
+| direct-popup.js | `bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37` |
 
-The stop occurred before mutation, so **no installed rollback is needed**. The exact current original-byte/security state remains intact. The SACL limitation is unchanged: **UNVERIFIED_NO_PRIVILEGE_REQUEST**. It is not the newly encountered blocker.
+These retain the exact previously tested Windows bytes; [canonical Git/EOL mapping](P02_PRIMARY_PREFLIGHT_EVIDENCE/cohort.json) is explicit. The executed helper SHA **02bec9d2b81c1dd03032d92ba5bfd7d1dbbcddcc09f9fb0afbac17a2a5b786bc** matches its [archived source](P02_PRIMARY_ADOPTION_EVIDENCE/executed-cutover-helper.py.txt). That archive records its original workspace execution context, is not an installed payload and is not a new deployment entry point. Raw backups/SDDL/SIDs/journal remain private. [Execution scope](P02_PRIMARY_ADOPTION_EVIDENCE/execution-scope.json)
 
-## Minimum recovery and owner testing
+## Limits
 
-Resume only when one unambiguous manager surface in the intended owner Chrome profile yields a reliable fresh readback showing Mesh Scout disabled, with the exact ID/root and no active transfer. A reliable native screenshot/accessible Off state or a directly supplied clear owner screenshot can resolve the visual-state ambiguity; an unsupported internal-tab API must not be bypassed. Then refresh all28 guards and private backup, complete the same approved three-file sequence, enable/reload only Mesh Scout, and inspect the actual installed popup without Send. Existing Owner GO remains recorded; it is not necessary to repeat the approved scope unless scope changes.
+- Native Windows screenshot capture still times out. UI evidence is **actual primary-app accessibility text**, not a mock or synthesized image. No successful primary popup screenshot is claimed; the Off photo was supplied to FRIDAY and is not attached here.
+- Primary smoke observed current selections and controls without Send/preview, engine/direct-file changes or recipient/preference cycling. Explicit Basic/direct-choice behavior reuses accepted P02 source/isolated Chrome QA; it was not re-exercised in primary. Clean is present; saved checked value was **not independently extracted**. No manual Chrome storage edits or token inspection.
+- Auto-pair-ready visible does not establish Receiver/Timer health. No Maya command, scene read/reset/save, Bridge action/restart, registry/Native Messaging/config edit or automatic Send. No primary Maya E2E PASS.
+- **SACL: UNVERIFIED_NO_PRIVILEGE_REQUEST**; no privileges or owner/group/SACL setters. All accessible original security checks passed. Version remains0.9.0; SHA/cold activation/current-scene default, not version alone, identify installed P02. Prior BaseColor/static/top-frame and PBR/FBX limits remain.
 
-**Do not start a P02 owner smoke on the basis of this report: P02 was not installed.** When the control problem is resolved and UI installation actually passes, provide a fresh live owned cube address and short owner-only instructions for a disposable Maya scene and one manual Advanced → Clean Send. The fixture from this failed attempt is stopped; old61314 and stopped50437 are not valid test links. The agent must not reset/save a scene or Send automatically.
+## Owner manual Maya test
 
-Because files remain P01, the owner may return only Mesh Scout to On if they want to keep using that existing version. This report does not claim it was re-enabled or restored by automation.
+Live owned UV-cube: **http://127.0.0.1:59503/cube.html**. Checked HTTP200/exact qualified fixture SHA **1fc144d2aef7a90da4ef8951cffb3e35bb37c09c4236d95598293181b988f9a7**. Scoped server PID65140 intentionally remains live for the requested immediate manual test; no recurring agent. [Live check](P02_PRIMARY_ADOPTION_EVIDENCE/fixture-live.json)
 
-**FRIDAY handoff: BLOCKED_WITH_EVIDENCE.** One independent reviewer checked the safety disposition and unchanged-install evidence. No primary source/ACL replacement, extension Reload, Maya Send, installer, permissions reset, Structura change, merge or release. Stop for the exact GUI/quiescence recovery above; do not repeat accepted P02 research.
+1. In Maya open an **empty/disposable scene**, preserving any valued existing work.
+2. Open the cube in ordinary Chrome; in Mesh Scout click **«Найти на странице»** once and let the owned page reload.
+3. Keep **«Текущая WebGL-сцена · WebGL Ripper»**, Maya2026, **Clean Maya Import** enabled; engine **WebGL Ripper · Лучше для текстур**.
+4. Owner clicks **«Отправить в Maya» once**. Check the textured cube and report the final popup status. On error do not repeat Send.
+
+The popup's top **OFF** means this tab's capture is not armed; it is **not** the Chrome extension-disabled state. Find arms its permitted hook. No owner or agent Send was observed during installation.
+
+**FRIDAY handoff: PRIMARY_P02_UI_ACCEPT_WITH_LIMITS.** Three files installed, original security/protected25 preserved, independent file audit and [final observed-scope review](P02_PRIMARY_ADOPTION_EVIDENCE/FINAL_PRIMARY_UI_REVIEW.md) passed, actual primary native popup inspected without Send; owner test page ready. No installer/uninstaller, merge, public release, Structura change or repeated source research. A user-initiated Maya result is a separate next step.

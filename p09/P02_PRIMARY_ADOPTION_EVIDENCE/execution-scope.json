@@ -1,0 +1,20 @@
+{
+  "helper_sha256": "02bec9d2b81c1dd03032d92ba5bfd7d1dbbcddcc09f9fb0afbac17a2a5b786bc",
+  "source_pin": "c918222343d44be03e2c769b8c227a753e334aea",
+  "starting_PR_head": "1a45461dfa492ee9e702d7f3fbbf4ac401dee6c2",
+  "original_GO": 6658808253,
+  "FRIDAY_direct_image_attestation": 6659279093,
+  "image_attached_to_GitHub": false,
+  "local_Off_observation_after_swap": "Off and No active views subsequently visible in actual UIA",
+  "actual_replacements": 3,
+  "full28_after_owner_On": "PASS",
+  "protected25_full_snapshots": "PASS",
+  "backup_identifier": "20261105-resume-cutover",
+  "new_backup_before_swap": true,
+  "Maya_or_Bridge_operations": 0,
+  "automatic_Send": 0,
+  "registry_native_pair_edits": 0,
+  "actual_installed_ACL_setters": 0,
+  "rollback": "NOT_REQUIRED",
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST"
+}
