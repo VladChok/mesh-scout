@@ -1,0 +1,54 @@
+{
+  "source_head": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "runtime_cohort_sha256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "critical_files": {
+    "background.js": {
+      "expected": "43f352bd7157d49080f3448e0ae1a302ca0c9ce10117143ba9764d3a0a690fb6",
+      "tested": "43f352bd7157d49080f3448e0ae1a302ca0c9ce10117143ba9764d3a0a690fb6",
+      "match": true
+    },
+    "recovery-codec.js": {
+      "expected": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "tested": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "match": true
+    },
+    "recovery-core.js": {
+      "expected": "49933e77bcc2a703aa5b17a95294523cc54484c04188939a5a0e88c45abfc2ab",
+      "tested": "49933e77bcc2a703aa5b17a95294523cc54484c04188939a5a0e88c45abfc2ab",
+      "match": true
+    },
+    "recovery-probe.py": {
+      "expected": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+      "tested": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+      "match": true
+    },
+    "recovery-ui.js": {
+      "expected": "1fb1af7aeef0facaed3fc5be8113c254f768e955748ebdda9c450ceda06e7ce9",
+      "tested": "1fb1af7aeef0facaed3fc5be8113c254f768e955748ebdda9c450ceda06e7ce9",
+      "match": true
+    },
+    "recovery.html": {
+      "expected": "64d0fb7f9be5ca7e754e0a9f4a99bd0eff9a7ace06d5da48d029723095257599",
+      "tested": "64d0fb7f9be5ca7e754e0a9f4a99bd0eff9a7ace06d5da48d029723095257599",
+      "match": true
+    },
+    "review-controller.js": {
+      "expected": "ab9711a4841fd9994e693fc825dc5fdb0d988380ac8e3d5272ac4f38f87ed25e",
+      "tested": "ab9711a4841fd9994e693fc825dc5fdb0d988380ac8e3d5272ac4f38f87ed25e",
+      "match": true
+    },
+    "review-store.js": {
+      "expected": "5bccba20958bab4fe6849a499867e8edbccb5c02d00a29732349cbec7457ff44",
+      "tested": "5bccba20958bab4fe6849a499867e8edbccb5c02d00a29732349cbec7457ff44",
+      "match": true
+    }
+  },
+  "all_critical_exact_Git_bytes": true,
+  "total_Git_payload_files": 40,
+  "QA_modified_files": {
+    "manifest.json": "8443c05ebf5f0799da4bace430416e2eab4408425c9a3e56e320d3b5a1cb217e"
+  },
+  "production_Maya_or_Receiver_access": false,
+  "signed_idle_health": "EXPLICIT_TEST_STUB",
+  "private_root_owner_SYSTEM_only": true
+}

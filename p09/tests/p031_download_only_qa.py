@@ -30,8 +30,9 @@ def main(a):
   for name in ['popup.html','popup.js','direct-popup.js']:
    data=(repo/'p09/payload/extension'/name).read_bytes();(ext/name).write_bytes(data);source[name]=hashlib.sha256(data).hexdigest()
  m=json.loads((ext/'manifest.json').read_text('utf8'));m['permissions'].remove('nativeMessaging');m['host_permissions']=['http://127.0.0.1/*'];(ext/'manifest.json').write_text(json.dumps(m),encoding='utf8')
- p=ext/'background.js';p.write_text(FENCE+p.read_text('utf8'),encoding='utf8')
- source_changes={'manifest.json':hashlib.sha256((ext/'manifest.json').read_bytes()).hexdigest(),'background.js':hashlib.sha256(p.read_bytes()).hexdigest()}
+ # Recovery pins background.js itself: do not alter its file bytes for QA.
+ # Install a passive observer and explicit fetch fence in this disposable worker.
+ source_changes={'manifest.json':hashlib.sha256((ext/'manifest.json').read_bytes()).hexdigest()}
  codec=(repo/'p09/experiments/p031_single_session_archive/state_codec.js').read_text('utf8')
  with server.server() as http:
   threading.Thread(target=http.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{http.server_port}'
@@ -41,7 +42,10 @@ def main(a):
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith((origin+'/','chrome-extension://','blob:','data:')) else r.abort())
     ident=ctx.browser.new_browser_cdp_session().send('Extensions.loadUnpacked',{'path':str(ext)})['id'];sw=ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event('serviceworker')
     assert sw.evaluate("typeof chrome.runtime.sendNativeMessage==='undefined'")
-    sw.evaluate(codec+';globalThis.dlCodec=createP031StateCodec();globalThis.dlRead='+READ_DB+';void 0;')
+    observer=FENCE.replace('const dlQA=', 'globalThis.dlQA=').replace("const dlAdd=chrome.runtime.onMessage.addListener.bind(chrome.runtime.onMessage);\nchrome.runtime.onMessage.addListener=f=>dlAdd((m,s,r)=>{dlQA.messages.push(String(m?.type));return f(m,s,r)});", "chrome.runtime.onMessage.addListener(m=>{dlQA.messages.push(String(m?.type));return false;});")
+    sw.evaluate(observer+';void 0;')
+    if not sw.evaluate("typeof createP031StateCodec==='function'"):sw.evaluate(codec+';void 0;')
+    sw.evaluate('globalThis.dlCodec=createP031StateCodec();globalThis.dlRead='+READ_DB+';void 0;')
     sw.evaluate("""async b=>{const snap=dlCodec.decode(b.dbGraph);await dlRead();const db=await new Promise((a,z)=>{const r=indexedDB.open('mesh-scout-review-v1',1);r.onsuccess=()=>a(r.result);r.onerror=z});try{await new Promise((a,z)=>{const tx=db.transaction(['sessions','chunks'],'readwrite');for(const s of snap.stores)for(const row of s.values)tx.objectStore(s.name).add(row);tx.oncomplete=a;tx.onerror=tx.onabort=z});}finally{db.close()}await chrome.storage.session.set(dlCodec.decode(b.sessionGraph));await chrome.storage.local.set({meshScoutDccTarget:'maya'});} """,backup)
     assert sw.evaluate('async()=>dlCodec.hash(await dlRead())')==backup['dbSHA']
     if a.gate_b_staging:sw.evaluate('chrome.storage.local.set({bridgeToken:"qa-only-recovery-key-000000000000000000000000000000"})')

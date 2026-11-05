@@ -18,7 +18,7 @@ source_hashes={p.relative_to(ext).as_posix():hashlib.sha256(p.read_bytes()).hexd
 manifest=json.loads((ext/'manifest.json').read_text('utf8'));manifest['permissions'].remove('nativeMessaging');manifest['host_permissions']=[];(ext/'manifest.json').write_text(json.dumps(manifest),encoding='utf8')
 guard_env={**os.environ,'P031_QA_PRIVATE_PARENT':str(A.private_runtime)}
 acl_check=r'''$a=Get-Acl -LiteralPath $env:P031_QA_PRIVATE_PARENT;$sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value;$ids=@($a.Access|ForEach-Object{$_.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value});if(-not $a.AreAccessRulesProtected -or $ids.Count -ne 2 -or $sid -notin $ids -or 'S-1-5-18' -notin $ids -or @($a.Access|Where-Object{$_.AccessControlType -ne 'Allow'}).Count){throw 'PRIVATE_RUNTIME_ACL_HOLD'};'OWNER_SYSTEM_ONLY' '''
-assert subprocess.check_output(['powershell','-NoProfile','-Command',acl_check],env=guard_env,text=True).strip()=='OWNER_SYSTEM_ONLY'
+assert subprocess.check_output([shutil.which('pwsh') or 'powershell','-NoProfile','-Command',acl_check],env=guard_env,text=True).strip()=='OWNER_SYSTEM_ONLY'
 profile=private/'profile';report={'scope':'PRODUCTION_CANDIDATE_HEADLESS_ISOLATED_IDB_ONLY','receiver_idle_proof':'SIGNED_TEST_STUB_NOT_ACTUAL_MAYA','tests':[],'primary_changes':False,'private_runtime_owner_system_acl_verified':True,'source_files_sha256':source_hashes,'source_git_head':A.git_head,'qa_modified_files':{'manifest.json':hashlib.sha256((ext/'manifest.json').read_bytes()).hexdigest()}}
 with sync_playwright() as pw:
  def launch():
@@ -140,4 +140,5 @@ with sync_playwright() as pw:
   report.update(status='PASS',browser=ctx.browser.version,headless=True,real_Maya_probe_executed=False,last_profile_stub_health_requests=sw.evaluate('__qaHealth'),native_bootstrap_calls=sw.evaluate('__qaBootstrap'),final_dbSHA=digest())
  finally:ctx.close()
 (A.out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf8');print(json.dumps({'status':report['status'],'tests':len(report['tests']),'scope':report['scope']}))
+
 

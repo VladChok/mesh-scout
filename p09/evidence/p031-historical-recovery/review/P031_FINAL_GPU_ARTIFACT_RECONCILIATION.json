@@ -1,0 +1,60 @@
+{
+  "status": "PASS_INDEPENDENT_ARTIFACT_BYTES_STRUCTURE",
+  "scope": "LOCAL_READS_ONLY_NO_RUNTIME_RETEST",
+  "time_utc": "2026-11-05T23:28:30.459799+00:00",
+  "artifacts": [
+    {
+      "source_rehearsal": "dls2",
+      "GLB_SHA256": "2904cf532ec46b5599971f3753c965cc4df24e5b7bcad682adbaa6e4091b44cb",
+      "bytes": 2376,
+      "meshes": 1,
+      "triangles": 12,
+      "position_UV_normal_rows": [
+        24,
+        24,
+        24
+      ],
+      "unique_positions": 8,
+      "embeddedPNG_SHA256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "bounds": [
+        [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_rehearsal": "dlf2",
+      "GLB_SHA256": "78bede06ffdfe2d7a2697a7592ddca36e366536a91d44d3494154cbadbc72cd3",
+      "bytes": 2376,
+      "meshes": 1,
+      "triangles": 12,
+      "position_UV_normal_rows": [
+        24,
+        24,
+        24
+      ],
+      "unique_positions": 8,
+      "embeddedPNG_SHA256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "bounds": [
+        [
+          -1.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          2.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "claim_limit": "One owned cube; root authored-corner oracle independently evidenced by source harness, not generalized third-party coverage. No DCC result inferred."
+}

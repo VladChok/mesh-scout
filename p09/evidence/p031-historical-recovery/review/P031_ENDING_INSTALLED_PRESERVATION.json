@@ -1,0 +1,21 @@
+{
+  "status": "PASS_INSTALLED_PRESERVATION_READONLY",
+  "time_utc": "2026-11-05T23:28:47.234074+00:00",
+  "baseline_after_private_SHA256": "038abf829faaf30d145af0903d4b75fab20c94d3b58c339e0dfe5126da557113",
+  "installed_files": 34,
+  "protected_files": 14,
+  "checks": {
+    "exact_installed34_closed_names": true,
+    "all34_SHA_equal": true,
+    "all34_security_equal": true,
+    "all34_FileIDs_equal": true,
+    "root_security_equal": true,
+    "nested_directory_set_security_equal": true,
+    "protected14_closed_names": true,
+    "protected14_SHA_security_equal": true,
+    "protected14_full_snapshot_equal": true
+  },
+  "installed_writes": 0,
+  "GUI_Maya_Chrome_IDB_registry_or_lifecycle_actions": 0,
+  "new_permission_grants": 0
+}
