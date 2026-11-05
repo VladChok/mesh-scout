@@ -1,0 +1,107 @@
+{
+  "started_utc": "2026-11-05T11:41:56.123731+00:00",
+  "payload_sha256": {
+    "maya_convert.py": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+    "mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c",
+    "mesh_scout_clean_maya.py": "6ef2ecba1acde669169d81a65cf778bccd37c6fa6bb20dae0914408497e95873",
+    "mesh_scout_clean_topology.py": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358",
+    "mesh_scout_maya.py": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+    "mesh_scout_receiver.py": "67c1e35c50e09b0062a01c7720310338597b871f89e11633bac64ee81ed1c103"
+  },
+  "gui": "NOT_RUN",
+  "http_transport": "NOT_RUN",
+  "processes": [
+    {
+      "stage": "fixture-generator",
+      "executable": "node.EXE",
+      "returncode": 0,
+      "public_log_sha256": "f3f5c789432fe4fda77fc7d55ad4c84fd7280c1415be927d957cdb5260b9e4ad"
+    },
+    {
+      "stage": "blender-two-textures",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "dbeca723869bf799b6d9f580c105c4dc925ac2931f87e18ba5c1ab58eb16f62e"
+    },
+    {
+      "stage": "blender-missing-uv",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "1d742da410ce141ae29a0fb755c2dbfeee5ceae868fdb72d47f502d155a99c01"
+    },
+    {
+      "stage": "blender-missing-image",
+      "executable": "blender.exe",
+      "returncode": 0,
+      "public_log_sha256": "8f507a4892a74cf5a35096c5bbc09a5001912a8ac2d48fd0385ae35b22b6268c"
+    },
+    {
+      "stage": "mayapy",
+      "executable": "mayapy.exe",
+      "returncode": 0,
+      "public_log_sha256": "08fb94f4830238f3ce2a0f9334addf8c55144273f3f35f883a7de78a0b15a86f"
+    }
+  ],
+  "blender": {
+    "version": "5.2.3",
+    "build": "e13b728c6880"
+  },
+  "cases": [
+    {
+      "case": "two-textures",
+      "source_kind": "owned-offline-P09.6-control",
+      "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+      "parts": 2,
+      "expected_reason": null,
+      "embedded_png_sha256": [
+        "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7",
+        "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6"
+      ],
+      "converted_files_sha256": {
+        "clean_working.glb": "201207d178209af05ac39e0ddd08bfe3959d84b47c8a4f505d0e12beae599032",
+        "import.fbx": "5d14a70c24642b10f1e5ab140d42e14d59bf40c196006731aa7ee78c8f206cd2",
+        "material_manifest.json": "f6d9d07e42cc9e089350e54b1b874df2fe1acae3b866b31a0451d02389d4dea2",
+        "mesh_scout_weld_report.json": "e5ea36d21615183a1e9f6702c804eb092b8a64d7d77ad82064d23ef1667df3ee",
+        "textures/0e8d261b5685adf0124b6667.png": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+        "textures/f98da5e423d2134c6aefb635.png": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+      },
+      "weld_status": "PASS"
+    },
+    {
+      "case": "missing-uv",
+      "source_kind": "owned-offline-P09.6-control",
+      "source_sha256": "44316dcd99cb426c798066473137a43f65fb9ec51d0331f23ed94db35fe41e00",
+      "parts": 0,
+      "expected_reason": "CLEAN_SOURCE_ATTRIBUTES_HOLD",
+      "embedded_png_sha256": [
+        "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+      ],
+      "converted_files_sha256": {
+        "clean_working.glb": "28d2a0050e1229eaf2006a87299fb3cf2ae503be0ee6817bd2f382136b230dc1",
+        "import.fbx": "6b29df66564c5bba5868121174c75b3bfb8e7ba1722beeeb4161fb4b1da949d7",
+        "material_manifest.json": "e41139bbcffc0ad9c220ed6cee84ed309ee7a70128aa1fbf61c859105b2c6c48",
+        "mesh_scout_weld_report.json": "df3b1dbac7a3ac2ae5ac28c53bd660b57e37adf2d9988aac0dbe33c3927046b5",
+        "textures/f98da5e423d2134c6aefb635.png": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+      },
+      "weld_status": "HOLD"
+    },
+    {
+      "case": "missing-image",
+      "source_kind": "owned-offline-P09.6-control",
+      "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+      "parts": 0,
+      "expected_reason": "MATERIAL_HOLD",
+      "embedded_png_sha256": [],
+      "converted_files_sha256": {
+        "clean_working.glb": "14bd3a605e2e06de4a589681f5edfb98423a7a5424eeaad592f8aa80679e1683",
+        "import.fbx": "3f432df2b774567190c402a8d189d5b7b4fe68a988cd2aacc834edf0440c5361",
+        "material_manifest.json": "e8bca7c9d06c2857aff711c975dad1409f07dabf4a5f434ac4b8f1f5d62fcfb3",
+        "mesh_scout_weld_report.json": "b41e4f64e825c38cc484258e6884cb596e47bf978bca0f06f92c8f93b70f7b35"
+      },
+      "weld_status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "scene_files_created": 0,
+  "finished_utc": "2026-11-05T11:42:02.071149+00:00"
+}

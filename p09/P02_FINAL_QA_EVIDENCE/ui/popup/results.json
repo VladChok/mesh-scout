@@ -1,0 +1,412 @@
+{
+  "browser": "156.0.8078.80",
+  "transport": "worker-boundary fixtures; no Maya E2E claim",
+  "checks": [
+    {
+      "name": "primary actions, status and advanced summary fit the visible viewport",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "footer reachable by native vertical scrolling",
+      "pass": true,
+      "detail": 616
+    },
+    {
+      "name": "real extension origin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "empty catalog selects the current Advanced scene",
+      "pass": true,
+      "detail": "Текущая WebGL-сцена · WebGL Ripper"
+    },
+    {
+      "name": "370px viewport",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "two default visible buttons",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "clean defaults unchecked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Find actually reloads owned tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Find enables capture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "single detected GLB selects the current Advanced scene",
+      "pass": true,
+      "detail": "Текущая WebGL-сцена · WebGL Ripper"
+    },
+    {
+      "name": "multiple detected files select the current Advanced scene",
+      "pass": true,
+      "detail": "Текущая WebGL-сцена · WebGL Ripper"
+    },
+    {
+      "name": "explicit file survives changed catalog and repeated polls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "opening, Find, selection and polls did not send",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "two immediate clicks dispatched exactly once",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "explicit Send passed only selected file to boundary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "explicit Send did not reload page",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "removing the explicit choice visibly restores the current scene",
+      "pass": true,
+      "detail": "Текущая WebGL-сцена · WebGL Ripper"
+    },
+    {
+      "name": "vanished choice did not send",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clean preference survives popup reopen",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clean hidden for Blender",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Blender Send label",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "default scene uses Advanced for explicit Blender Send",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel calls boundary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clean preference retained after Blender",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "short pairing key rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "non-HTTPS origin rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "pairing feedback matches Maya",
+      "pass": true,
+      "detail": "Код сохранён. Получатель: Maya."
+    },
+    {
+      "name": "fixture key stored only QA and field cleared",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "addon download invoked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "explicit Basic engine is visible in source selector",
+      "pass": true,
+      "detail": "Текущая WebGL-сцена · Basic GPU"
+    },
+    {
+      "name": "Basic scene send reaches Basic boundary without a reload",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Basic frame button available",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Textures tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "keyboard Network tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Network tab",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Network search",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "promote request",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "URL copy invokes owned clipboard stub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "source download invokes Chrome stub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "download all invokes Chrome stub",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "index JSON downloaded",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "active Send locks all submission controls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "current Maya scene reaches Advanced boundary with Clean enabled",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "terminal success unlocks target",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "success fidelity caveat",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "worker rejection persists across polls of prior success",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stale explicit Send never starts another source",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stale explicit Send restores the visible Advanced choice",
+      "pass": true,
+      "detail": "Текущая WebGL-сцена · WebGL Ripper"
+    },
+    {
+      "name": "HOLD safe text",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rollback HOLD manual review",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Maya receipt not shown as Blender status",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "long filename no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "cancel reachable at 420px",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "expanded narrow popup has no horizontal scroll",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "status keyboard scroll reachable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Stop capture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Clear list",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all action commands reached actual worker",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no popup JS errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "installed extension hashes unchanged",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "native toolbar action popup captured",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no worker fetch or native host invocation",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-empty.png",
+    "02-detected-clean-off.png",
+    "17-multiple-default.png",
+    "18-explicit-file.png",
+    "19-vanished-choice.png",
+    "03-clean-on.png",
+    "04-blender.png",
+    "05-advanced-ripper.png",
+    "20-basic-source.png",
+    "06-basic.png",
+    "07-network-tools.png",
+    "08-sending.png",
+    "09-success-fixture.png",
+    "15-rejected-send-fixture.png",
+    "10-clean-hold-fixture.png",
+    "11-rollback-hold-fixture.png",
+    "12-long-filename.png",
+    "13-narrow-height.png",
+    "14-narrow-cancel.png",
+    "16-native-action-popup.png"
+  ],
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "default_height": 616,
+  "keyboard_next": "direct-status",
+  "commands": [
+    "BRIDGE_AUTO_SETUP",
+    "CAPTURE_GPU",
+    "CLEAR",
+    "DIRECT_CANCEL",
+    "DIRECT_RIPPER_PICK",
+    "DIRECT_SEND",
+    "DOWNLOAD",
+    "DOWNLOAD_ALL",
+    "GET_PACKAGE_ITEM",
+    "GET_STATE",
+    "OPEN_PACKAGE",
+    "P01_QA_DOWNLOAD",
+    "PROMOTE_REQUEST",
+    "RIPPER_TRIGGER",
+    "SCAN_DOM",
+    "SET_GPU_ENGINE",
+    "START_CAPTURE",
+    "STOP_CAPTURE"
+  ],
+  "mock_sends": [
+    {
+      "target": "maya",
+      "source": "GLB",
+      "engine": "ripper",
+      "cleanMayaOption": false
+    },
+    {
+      "target": "blender",
+      "source": "current-scene",
+      "engine": "ripper",
+      "cleanMayaOption": true
+    },
+    {
+      "target": "maya",
+      "source": "current-scene",
+      "engine": "ripper-pick",
+      "cleanMayaOption": false
+    },
+    {
+      "target": "maya",
+      "source": "current-scene",
+      "engine": "basic",
+      "cleanMayaOption": true
+    },
+    {
+      "target": "maya",
+      "source": "current-scene",
+      "engine": "ripper",
+      "cleanMayaOption": true
+    }
+  ],
+  "source_files": {
+    "popup.html": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "popup.css": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "popup.js": "b5d6b628a0b5ed07943dc6e574a3904d1554e3b4f9c40287d0d865bb3cf11234",
+    "direct-popup.js": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+    "manifest.json": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+    "background.js": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+    "direct-bridge.js": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c"
+  },
+  "installed_extension_unchanged": true,
+  "action_popup_target_type": "page",
+  "blocked_fetches": 0,
+  "blocked_native": 0
+}

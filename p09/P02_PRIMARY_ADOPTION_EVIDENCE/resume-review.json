@@ -1,0 +1,19 @@
+{
+  "phase": "SOURCE_BEFORE_APPLY",
+  "source_verdict": "PASS",
+  "helper_sha256": "02bec9d2b81c1dd03032d92ba5bfd7d1dbbcddcc09f9fb0afbac17a2a5b786bc",
+  "off_gate_source": "FRIDAY direct-image attestation6659279093",
+  "original_image_seen_by_reviewer": false,
+  "local_GUI_readback_by_reviewer": false,
+  "Windows_API_own_scratch": {
+    "old_creation_preserved": true,
+    "stage_creation_distinct": true,
+    "security_preserved": true,
+    "payload_is_candidate": true
+  },
+  "reviewer_installed_writes": 0,
+  "reviewer_GUI_actions": 0,
+  "reviewer_receiver_requests": 0,
+  "post_apply_verdict": "PENDING_ROOT_EVIDENCE",
+  "primary_UI_verdict": "PENDING_ROOT_EVIDENCE"
+}

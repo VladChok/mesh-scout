@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-11-05T13:25:27.780326+00:00",
+  "owned_fixture_pid": 6032,
+  "owned_fixture_port": 50437,
+  "graceful_exit": 0,
+  "listener_closed": true,
+  "owned_cube_tab_closed": true,
+  "user_manager_tabs_left_untouched": true,
+  "current_extension_On_Off": "UNKNOWN_TO_EXECUTOR",
+  "forced_process_termination": false
+}

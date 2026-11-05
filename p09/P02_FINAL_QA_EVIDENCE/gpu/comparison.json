@@ -1,0 +1,84 @@
+{
+  "candidate": "c918222343d44be03e2c769b8c227a753e334aea",
+  "cases": {
+    "cube": {
+      "previous_raw_sha256": "c3c7c24335115f08e4df8d2847ca670db0dfb8b4ed069a8f62a86ab9a8189261",
+      "candidate_raw_sha256": "c19183b8283ba275512dbcd43b40fcf5d23b4a3b7696ffe097052cb3625941a0",
+      "raw_equal": false,
+      "capture_dates": [
+        "2026-11-05T11:36:17.034Z",
+        "2026-11-05T11:53:38.572Z"
+      ],
+      "gltf_json_equal_excluding_capture_date": true,
+      "bin_chunk_sha256": "4bede4ea1dad3fcd18ac6f0932661bef95741ebec1567cc7beefef029f506c1e",
+      "bin_chunk_bytes": 948,
+      "bin_chunks_equal": true,
+      "readback_png_sha256": [
+        "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+      ]
+    },
+    "two-parts": {
+      "previous_raw_sha256": "2c9b545648f6e2ade0c6c3d79ab4572bdc611fed4d2200c7b9a88d44cd835ae7",
+      "candidate_raw_sha256": "b279885925d150993c05890d347ed3ec064b7607749f431deb5f4d81165a1744",
+      "raw_equal": false,
+      "capture_dates": [
+        "2026-11-05T11:36:18.735Z",
+        "2026-11-05T11:53:40.412Z"
+      ],
+      "gltf_json_equal_excluding_capture_date": true,
+      "bin_chunk_sha256": "023ce1ffae73806323c79965f872b2b0b220a26512ed10f4b7ce9ab9df47b9d1",
+      "bin_chunk_bytes": 1896,
+      "bin_chunks_equal": true,
+      "readback_png_sha256": [
+        "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+        "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+      ]
+    },
+    "missing-uv": {
+      "previous_raw_sha256": "40edf6fdd493a4c03f5b7c211cac768b14cfdd8ad68fd85c1f2e34fe4596659d",
+      "candidate_raw_sha256": "91dc1baa4d691e45d8cbf7e8c599afbc76edae2953d15a509283ad8b20e28aca",
+      "raw_equal": false,
+      "capture_dates": [
+        "2026-11-05T11:36:20.768Z",
+        "2026-11-05T11:53:42.438Z"
+      ],
+      "gltf_json_equal_excluding_capture_date": true,
+      "bin_chunk_sha256": "1d2a34e5fb6704cf6cc29d1730b156084c1e0b203b4cb1127e10db0c6ba4575f",
+      "bin_chunk_bytes": 756,
+      "bin_chunks_equal": true,
+      "readback_png_sha256": [
+        "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+      ]
+    },
+    "missing-texture": {
+      "previous_raw_sha256": "5a0156fe02691138977837158050a68199fdcf2c96cce1d82e65ab3eb141a7f1",
+      "candidate_raw_sha256": "0f7aae3d1667efad8c91a91b2f55835e71d741b8c05f47507c13243697bb1b15",
+      "raw_equal": false,
+      "capture_dates": [
+        "2026-11-05T11:36:22.807Z",
+        "2026-11-05T11:53:44.478Z"
+      ],
+      "gltf_json_equal_excluding_capture_date": true,
+      "bin_chunk_sha256": "c310dfd40534799070d6ca09ade14c57d12aea22eaab9e950312c02aa5ea95f6",
+      "bin_chunk_bytes": 840,
+      "bin_chunks_equal": true,
+      "readback_png_sha256": []
+    },
+    "explicit-basic": {
+      "previous_raw_sha256": "4e4e5708ba2f510492cbd082f62280a5ad4e2b3f9aaab4afc21dcac75dcc86c8",
+      "candidate_raw_sha256": "4e4e5708ba2f510492cbd082f62280a5ad4e2b3f9aaab4afc21dcac75dcc86c8",
+      "raw_equal": true,
+      "capture_dates": [
+        null,
+        null
+      ],
+      "gltf_json_equal_excluding_capture_date": true,
+      "bin_chunk_sha256": "b8eb1dd1869e16b43a8f39f409db1efcf766828b55c388517d4cc01f832e44d8",
+      "bin_chunk_bytes": 980,
+      "bin_chunks_equal": true,
+      "readback_png_sha256": [
+        "ddc39c56bee488332bae6ace3519b5d2417bd39aac1f955ee8d1a3bc8396f01e"
+      ]
+    }
+  }
+}

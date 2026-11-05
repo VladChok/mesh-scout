@@ -1,0 +1,60 @@
+{
+  "candidate": "c918222343d44be03e2c769b8c227a753e334aea",
+  "method": "actual Chrome storage.session, CDP worker eviction, extension GET_STATE after wake",
+  "old_target_disappeared": true,
+  "snapshot_invisible_to_old_worker_before_eviction": true,
+  "target_id_reused": true,
+  "cases": [
+    {
+      "case": "fresh",
+      "snapshot": null,
+      "expected": "ripper",
+      "actual": "ripper",
+      "enabled": false
+    },
+    {
+      "case": "missing",
+      "snapshot": {},
+      "expected": "ripper",
+      "actual": "ripper",
+      "enabled": true
+    },
+    {
+      "case": "invalid",
+      "snapshot": {
+        "engine": "retired"
+      },
+      "expected": "ripper",
+      "actual": "ripper",
+      "enabled": true
+    },
+    {
+      "case": "explicit-basic",
+      "snapshot": {
+        "engine": "basic"
+      },
+      "expected": "basic",
+      "actual": "basic",
+      "enabled": true
+    },
+    {
+      "case": "explicit-ripper",
+      "snapshot": {
+        "engine": "ripper"
+      },
+      "expected": "ripper",
+      "actual": "ripper",
+      "enabled": true
+    },
+    {
+      "case": "null",
+      "snapshot": {
+        "engine": null
+      },
+      "expected": "ripper",
+      "actual": "ripper",
+      "enabled": true
+    }
+  ],
+  "chrome": "156.0.8078.80"
+}

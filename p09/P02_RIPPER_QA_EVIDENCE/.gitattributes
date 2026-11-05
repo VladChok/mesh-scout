@@ -1,0 +1,2 @@
+# Preserve the exact captured sidecar bytes referenced by the downstream DCC receipts.
+*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

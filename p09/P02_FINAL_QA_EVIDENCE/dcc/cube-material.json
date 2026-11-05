@@ -1,0 +1,93 @@
+{
+  "format": "maya-fbx-bridge-v2",
+  "source": "cube.glb",
+  "generated_fbx": "import.fbx",
+  "source_sha256": "c19183b8283ba275512dbcd43b40fcf5d23b4a3b7696ffe097052cb3625941a0",
+  "source_format": ".glb",
+  "images": [
+    {
+      "name": "f43c14242c54032722050959.png",
+      "sha256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "size": 108
+    }
+  ],
+  "materials": [
+    {
+      "name": "mat_000",
+      "fbx_name": "MSMATP0900009B2D4131B0BA",
+      "textures": {
+        "baseColor": "f43c14242c54032722050959.png"
+      },
+      "source_material_index": 0,
+      "blender_name": "mat_000"
+    }
+  ],
+  "warnings": [
+    "FBX intermediary: topology/shader fidelity not guaranteed"
+  ],
+  "conversion": "PARTIAL",
+  "clean_maya": {
+    "status": "PASS",
+    "meshes": [
+      {
+        "algorithm": "unique_opposite_closed_boundary_cover_v1",
+        "before": {
+          "vertices": 24,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 6,
+          "boundary_edges": 24,
+          "nonmanifold_edges": 0
+        },
+        "local_position_tolerance": 3.4641016151377545e-07,
+        "status": "PASS",
+        "merges": 16,
+        "paired_edges": 12,
+        "after": {
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 6
+        },
+        "source_object": "mesh_000",
+        "corner_uv_materials_preserved": true,
+        "corner_normals_preserved": true,
+        "color_sets": [],
+        "source_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "working_mesh_sha256": "f6a7b6c9bcb4cc047883e9052bac3f1bc7c331f67b740c28597aa187f97a2963"
+      }
+    ],
+    "warnings": []
+  },
+  "working_glb_sha256": "1656e3563ad8395d3ac7750211a8025e9377bccc8dd4625ce0c203a503aa5196",
+  "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed",
+  "weld_report": "mesh_scout_weld_report.json"
+}

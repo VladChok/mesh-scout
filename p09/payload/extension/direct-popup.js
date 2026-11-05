@@ -1,11 +1,8 @@
 'use strict';
 function meshScoutStatusText(value){
-  const receipt=value?.receipt;
-  const clean=value?.cleanRequested===true||receipt?.clean_maya===true||Boolean(receipt?.clean_status);
-  const warnings=Array.isArray(receipt?.warnings)?receipt.warnings:[];
-  // Clean status is already localized and reason-allowlisted by the worker.
-  // Raw warnings can contain source names/paths; keep them out of clean UI.
-  return String(value?.text||'')+(!clean&&warnings.length?'\n'+warnings.join('\n'):'');
+  // Worker text includes warning counts. Asset-supplied warnings can contain
+  // private URLs/paths even on successful non-Clean imports.
+  return String(value?.text||'');
 }
 (() => {
   const $=id=>document.getElementById(id);let tabId,signature='',submitting=false,lastStatus,ignoredStatus;
@@ -39,13 +36,14 @@ function meshScoutStatusText(value){
     if(!tabId)return;
     const res=await chrome.runtime.sendMessage({type:'GET_STATE',tabId});
     const items=[...(res.result?.models||[]),...(res.result?.resources||[])].filter(x=>['GLB','GLTF','OBJ','BIN','FBX'].includes(x.format));
-    const sig=JSON.stringify(items.map(x=>[x.url,x.filename,x.format]));
+    const engine=res.result?.engine==='basic'?'Basic GPU':'WebGL Ripper';
+    const sig=JSON.stringify([engine,items.map(x=>[x.url,x.filename,x.format])]);
     if(sig!==signature){signature=sig;const sel=$('direct-model'),previous=sel.value;
-      sel.replaceChildren(new Option('Текущая WebGL-сцена (весь кадр)',''));
+      // A discovered GLB is NOT necessarily the WebGL scene: it may be stale or lack UV/PNG.
+      // Prioritize actual GPU capture unless the owner explicitly selects a downloadable file.
+      sel.replaceChildren(new Option('Текущая WebGL-сцена · '+engine,''));
       for(const item of items)sel.add(new Option(`${item.filename} · ${item.format}`,item.url));
-      if(items.length===1)sel.value=items[0].url;
-      else if(items.some(x=>x.url===previous))sel.value=previous;
-      else if(items.length>1){const o=new Option('Выбери одну модель или текущий кадр','choose');sel.add(o,0);sel.value='choose';}
+      sel.value=items.some(x=>x.url===previous)?previous:'';
     }
     const {directStatus}=await chrome.storage.session.get('directStatus');
     lastStatus=directStatus;

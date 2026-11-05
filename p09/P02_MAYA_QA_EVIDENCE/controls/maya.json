@@ -1,0 +1,186 @@
+{
+  "versions": {
+    "maya_product": "2026",
+    "maya_api": 20260300,
+    "fbx": "2020.3.9",
+    "python": "3.11.9"
+  },
+  "cases": [
+    {
+      "case": "two-textures",
+      "job_id": "ca6652f4-ec80-4e80-9780-c3964b395276",
+      "source_kind": "owned-offline-P09.6-control",
+      "clean_status": "CLEAN_PASS",
+      "clean_reason": "CLEAN_OK",
+      "rollback": "NOT_REQUIRED",
+      "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+      "status": "PASS",
+      "new_nodes": 15,
+      "scene_named": false,
+      "old_uuid_count": 60,
+      "before_snapshot_file": "two-textures-scene-before.json",
+      "before_snapshot_sha256": "7dee4cd4f627b39fe70b6fc432e9211a5f2faa137ec6fb918a9170123a178dfb",
+      "after_old_subset_sha256": "7dee4cd4f627b39fe70b6fc432e9211a5f2faa137ec6fb918a9170123a178dfb",
+      "receipt_disk_matches_memory": true,
+      "root": "|CapturedAsset_002_GRP",
+      "root_TRS": {
+        "translate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pivots": {
+        "rotatePivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scalePivot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bbox_cm": [
+        -250.0,
+        0.0,
+        -100.0000228881836,
+        250.0,
+        300.0000305175781,
+        100.0000228881836
+      ],
+      "meshes": [
+        {
+          "name": "|CapturedAsset_002_GRP|CapturedAsset_002_PartA_GEO|CapturedAsset_002_PartA_GEOShape",
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 6,
+          "hard_edges": 12,
+          "api_uv_shells": 6,
+          "sha256": "04967dc46b3f24aa8fe7cf53174c8990ee9aa6a19c6c80f326c592fe02b3dfbe",
+          "assigned_png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+        },
+        {
+          "name": "|CapturedAsset_002_GRP|CapturedAsset_002_PartB_GEO|CapturedAsset_002_PartB_GEOShape",
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 6,
+          "hard_edges": 12,
+          "api_uv_shells": 6,
+          "sha256": "ccad436e35174a996c08e3600f2766d9de25cdc36c8d3670de815861cb283479",
+          "assigned_png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6"
+        }
+      ],
+      "materials": [
+        {
+          "shader": "CapturedAsset_002_01_MAT",
+          "shading_group": "CapturedAsset_002_01_SG",
+          "file": "CapturedAsset_002_01_BaseColor_FILE",
+          "texture": "f98da5e423d2134c6aefb635.png",
+          "exists": true,
+          "color_space": "sRGB",
+          "png_sha256": "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+        },
+        {
+          "shader": "CapturedAsset_002_02_MAT",
+          "shading_group": "CapturedAsset_002_02_SG",
+          "file": "CapturedAsset_002_02_BaseColor_FILE",
+          "texture": "0e8d261b5685adf0124b6667.png",
+          "exists": true,
+          "color_space": "sRGB",
+          "png_sha256": "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6"
+        }
+      ],
+      "new_node_types": {
+        "transform": 3,
+        "standardSurface": 2,
+        "shadingEngine": 2,
+        "materialInfo": 2,
+        "file": 2,
+        "place2dTexture": 2,
+        "mesh": 2
+      },
+      "new_node_names": [
+        "CapturedAsset_002_01_BaseColor_FILE",
+        "CapturedAsset_002_01_BaseColor_UV",
+        "CapturedAsset_002_01_MAT",
+        "CapturedAsset_002_01_SG",
+        "CapturedAsset_002_02_BaseColor_FILE",
+        "CapturedAsset_002_02_BaseColor_UV",
+        "CapturedAsset_002_02_MAT",
+        "CapturedAsset_002_02_SG",
+        "CapturedAsset_002_MaterialInfo_01",
+        "CapturedAsset_002_MaterialInfo_02",
+        "|CapturedAsset_002_GRP",
+        "|CapturedAsset_002_GRP|CapturedAsset_002_PartA_GEO",
+        "|CapturedAsset_002_GRP|CapturedAsset_002_PartA_GEO|CapturedAsset_002_PartA_GEOShape",
+        "|CapturedAsset_002_GRP|CapturedAsset_002_PartB_GEO",
+        "|CapturedAsset_002_GRP|CapturedAsset_002_PartB_GEO|CapturedAsset_002_PartB_GEOShape"
+      ],
+      "corner_check": {
+        "corners": 72,
+        "triangles": 24,
+        "position_max_error_cm": 3.2584135624347255e-05,
+        "uv_convention": "Maya(U,V)=(glTF.U,1-glTF.V)",
+        "uv_max_error": 0.0,
+        "normal_min_dot": 0.9999999999999618,
+        "position_tolerance_cm": 0.001,
+        "uv_tolerance": 1e-05,
+        "normal_dot_threshold": 0.9999
+      }
+    },
+    {
+      "case": "missing-uv",
+      "job_id": "782e4613-5c02-4d65-b3cd-026da7ce4484",
+      "source_kind": "owned-offline-P09.6-control",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "CLEAN_SOURCE_ATTRIBUTES_HOLD",
+      "rollback": "PASS",
+      "source_sha256": "44316dcd99cb426c798066473137a43f65fb9ec51d0331f23ed94db35fe41e00",
+      "status": "PASS",
+      "new_nodes": 0,
+      "scene_named": false,
+      "old_uuid_count": 75,
+      "before_snapshot_file": "missing-uv-scene-before.json",
+      "before_snapshot_sha256": "af92529fd3b64a315f39882123ee439b1f7d6e55c93082520a334eca38096909",
+      "after_old_subset_sha256": "af92529fd3b64a315f39882123ee439b1f7d6e55c93082520a334eca38096909",
+      "receipt_disk_matches_memory": true
+    },
+    {
+      "case": "missing-image",
+      "job_id": "30c17266-3a73-4f6b-8e95-317d994cb6a3",
+      "source_kind": "owned-offline-P09.6-control",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "MATERIAL_HOLD",
+      "rollback": "PASS",
+      "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+      "status": "PASS",
+      "new_nodes": 0,
+      "scene_named": false,
+      "old_uuid_count": 75,
+      "before_snapshot_file": "missing-uv-scene-before.json",
+      "before_snapshot_sha256": "af92529fd3b64a315f39882123ee439b1f7d6e55c93082520a334eca38096909",
+      "after_old_subset_sha256": "af92529fd3b64a315f39882123ee439b1f7d6e55c93082520a334eca38096909",
+      "receipt_disk_matches_memory": true
+    }
+  ]
+}

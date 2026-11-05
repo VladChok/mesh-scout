@@ -1,0 +1,14 @@
+{
+  "fixture_sha256": "1fc144d2aef7a90da4ef8951cffb3e35bb37c09c4236d95598293181b988f9a7",
+  "server_source_sha256": "4698d6de00e4be60ba2258da2743c646aade0fb4ae55f13f195aee27e13e5bde",
+  "http_status": 200,
+  "owned_loopback_only": true,
+  "body_equals_frozen_fixture": true,
+  "cache": "no-store",
+  "lifecycle": "bounded startup/GET/shutdown",
+  "Chrome_GPU_run": "NOT_RUN_PREFLIGHT",
+  "Maya_Send": "NOT_RUN_NOT_AUTHORIZED",
+  "future_route": "/cube.html",
+  "future_port": "fresh ephemeral port emitted after owner GO",
+  "server_stopped_after_probe": true
+}

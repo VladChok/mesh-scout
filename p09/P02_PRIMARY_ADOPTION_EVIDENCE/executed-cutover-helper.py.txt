@@ -1,0 +1,101 @@
+"""One owner-approved exact-three cutover. No UI, DCC, registry or ACL setters.
+No automatic rollback or retry. Only fresh guarded apply and later verify.
+"""
+from pathlib import Path
+import argparse,datetime,json,os,sys,uuid
+ROOT=Path(__file__).resolve().parents[2]
+REPO=ROOT/'work/repo';sys.path.insert(0,str(REPO/'p09/tests'))
+import p02_primary_preflight as p
+PRIVATE=ROOT/'work/p02-primary-preflight/private/20261105-resume-cutover'
+PUBLIC=ROOT/'work/p02-primary-cutover/resume-public'
+NAMES=p.NAMES
+
+def journal_write(data):
+    target=PRIVATE/'cutover-journal.private.json'
+    temporary=PRIVATE/('journal-'+uuid.uuid4().hex+'.tmp')
+    p.write(temporary,data);os.replace(temporary,target)
+
+def load_guard():
+    m=p.read(PRIVATE/'manifest.private.json')
+    root=p.no_reparse(Path(os.environ['LOCALAPPDATA'])/'MeshScout/extension')
+    p.require(str(root)==m['root'] and m['source_pin']==p.PIN,'ROOT_OR_SOURCE_CHANGED')
+    p.require(root.stat().st_dev==PRIVATE.stat().st_dev,'VOLUME_CHANGED')
+    before=m['installed'];p.require(len(before)==28,'BASELINE_COHORT')
+    cohort={v['file']:v for v in p.read(REPO/'p09/P02_PRIMARY_PREFLIGHT_EVIDENCE/cohort.json')}
+    p.require(set(cohort)==set(NAMES),'EXACT_THREE_SCOPE')
+    for n in NAMES:
+        p.require(p.acl.sha(PRIVATE/'backup'/n)==before[n]['sha256']==cohort[n]['before_sha256'],'ORIGINAL_BACKUP_CHANGED')
+        p.require(p.acl.sha(PRIVATE/'candidate'/n)==m['candidate_sha256'][n]==cohort[n]['candidate_sha256'],'CANDIDATE_CHANGED')
+        rel='p09/payload/extension/'+n
+        p.require(p.git('show',p.PIN+':'+rel)==p.git('show','HEAD:'+rel),'SOURCE_BLOB_CHANGED')
+    protected=p.snap(PRIVATE)
+    p.require(protected['protected'] and protected['owner']==before[NAMES[0]]['owner'],'BACKUP_OWNER_CHANGED')
+    for f in [PRIVATE,PRIVATE/'manifest.private.json',PRIVATE/'backup',PRIVATE/'candidate',*(PRIVATE/'backup').iterdir(),*(PRIVATE/'candidate').iterdir()]:
+        sd=p.snap(f);p.require(len(sd['aces'])==2 and {a['sid'] for a in sd['aces']}=={'S-1-5-18',protected['owner']} and all(a['type']==0 for a in sd['aces']),'BACKUP_PRIVACY_CHANGED')
+    return root,m
+
+def guard(root,m,expected,owned_stage=None):
+    p.require(p.same_security(p.snap(root),m['parent']),'PARENT_SECURITY_CHANGED')
+    now=p.inventory(root)
+    if owned_stage:
+        name,stage=owned_stage
+        p.require(now.pop(name,None)==stage,'OWN_STAGE_CHANGED')
+    p.require(now==expected,'FOREIGN_FILE_SECURITY_METADATA_OR_COHORT_EDIT')
+    return now
+
+def apply():
+    p.require(not (PRIVATE/'cutover-journal.private.json').exists(),'APPLY_ALREADY_ATTEMPTED_NO_AUTO_RETRY')
+    p.require(not PUBLIC.exists(),'PUBLIC_EXPORT_ALREADY_EXISTS')
+    root,m=load_guard();expected=dict(m['installed']);guard(root,m,expected)
+    proof=p.read(PRIVATE/'off-gate.private.json')
+    p.require(proof=={'authority_comment':6659279093,'owner_resume_instruction':True,'extension_id':p.ID,'image_state':'Off','image_views':'No active views','local_image_capture':False,'source':'FRIDAY direct-image attestation; image not attached to GitHub','instruction_keep_Off_until_complete':True},'MISSING_ACCEPTED_OFF_GATE')
+    state={'status':'APPLYING','started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'authority_comment':6659279093,'off_gate':proof,'entries':[]}
+    journal_write(state)
+    try:
+        for n in NAMES:
+            guard(root,m,expected);target=root/n
+            p.require(target.parent==root,'TARGET_SCOPE')
+            raw=(PRIVATE/'candidate'/n).read_bytes()
+            p.require(p.digest(raw)==m['candidate_sha256'][n],'CANDIDATE_READ_CHANGED')
+            stage=root/('.meshscout-p02-'+uuid.uuid4().hex+'.stage')
+            p.bytes_copy(raw,stage);p.no_reparse(stage);stage_snap=p.snap(stage)
+            p.require(stage.parent==target.parent and stage.stat().st_dev==target.stat().st_dev,'STAGE_NOT_SAME_PARENT_VOLUME')
+            p.require(stage_snap['sha256']==m['candidate_sha256'][n] and p.same_security(stage_snap,expected[n]),'STAGE_BYTES_OR_ORIGINAL_SECURITY_DIFFERS')
+            p.require(stage_snap['metadata']['attributes']==expected[n]['metadata']['attributes'],'STAGE_ATTRIBUTES_DIFFER')
+            if expected[n].get('sacl_readable'):
+                p.require(stage_snap.get('sacl_readable') and stage_snap['sacl_sddl']==expected[n]['sacl_sddl'],'STAGE_AUDIT_DIFFERS')
+            guard(root,m,expected,(stage.name,stage_snap))
+            entry={'file':n,'phase':'INTENT','before':expected[n],'candidate_sha256':m['candidate_sha256'][n],'stage_name':stage.name}
+            state['entries'].append(entry);journal_write(state)
+            p.acl.replace_file(target,stage)
+            after=p.snap(target)
+            p.require(after['sha256']==m['candidate_sha256'][n] and p.same_security(after,expected[n]),'AFTER_SHA_OR_SECURITY_MISMATCH')
+            p.require(after['metadata']['attributes']==expected[n]['metadata']['attributes'],'AFTER_ATTRIBUTES_MISMATCH')
+            p.require(after['file_times']['creation']==expected[n]['file_times']['creation'],'AFTER_CREATION_TIME_MISMATCH')
+            if expected[n].get('sacl_readable'):
+                p.require(after.get('sacl_readable') and after['sacl_sddl']==expected[n]['sacl_sddl'],'AFTER_AUDIT_MISMATCH')
+            expected[n]=after;guard(root,m,expected)
+            entry['after']=after;entry['phase']='VERIFIED';journal_write(state)
+        guard(root,m,expected)
+        p.write(PRIVATE/'installed-after.private.json',{'files':expected,'parent':p.snap(root)})
+        state['status']='FILES_INSTALLED_VERIFIED_RELOAD_PENDING';journal_write(state)
+        PUBLIC.mkdir(exist_ok=False)
+        rows={n:{'sha256':v['sha256'],'security_matches_original':p.same_security(v,m['installed'][n]),'protected_original_snapshot_unchanged':n not in NAMES and v==m['installed'][n]} for n,v in expected.items()}
+        p.write(PUBLIC/'installed-after.json',{'status':state['status'],'extension_id':p.ID,'source_pin':p.PIN,'changed_files':list(NAMES),'cohort_count':28,'protected_count':25,'files':rows,'three_original_creation_times_and_attributes_preserved':True,'all_original_DACL_owner_group_control_preserved':True,'installed_ACL_setter_calls':0,'same_parent_same_volume_stages':3,'journal_entries_verified':3,'off_gate_evidence':'FRIDAY image attestation6659279093; not local capture','Chrome_enable_reload':'PENDING','Maya_Send':'NOT_RUN_NOT_AUTHORIZED','SACL':'UNVERIFIED_NO_PRIVILEGE_REQUEST'})
+        print(json.dumps({'phase':state['status'],'changed':3,'protected':25,'original_security':'PASS','full28':'PASS'}))
+    except Exception as e:
+        state['status']='HOLD_NO_AUTO_RETRY';state['error_type']=type(e).__name__;state['safe_code']=str(e) if isinstance(e,p.acl.GuardError) else 'OS_OR_RUNTIME_RESULT_REQUIRES_RECONCILIATION'
+        journal_write(state);raise
+
+def verify():
+    root,m=load_guard();after=p.read(PRIVATE/'installed-after.private.json')
+    p.require(p.read(PRIVATE/'cutover-journal.private.json')['status']=='FILES_INSTALLED_VERIFIED_RELOAD_PENDING','NOT_INSTALLED_VERIFIED')
+    guard(root,m,after['files'])
+    print(json.dumps({'phase':'INSTALLED_28_REVERIFIED','three_sha':'PASS','all_original_security':'PASS','protected25_full_snapshots':'PASS'}))
+
+if __name__=='__main__':
+    a=argparse.ArgumentParser();a.add_argument('mode',choices=['apply','verify']);args=a.parse_args()
+    try:{'apply':apply,'verify':verify}[args.mode]()
+    except Exception as error:
+        print('CUTOVER_HOLD '+type(error).__name__+': '+(str(error) if isinstance(error,p.acl.GuardError) else 'inspect private journal; no retry'))
+        raise SystemExit(1)

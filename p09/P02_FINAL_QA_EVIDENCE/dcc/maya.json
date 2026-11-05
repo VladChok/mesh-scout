@@ -1,0 +1,297 @@
+{
+  "versions": {
+    "maya_product": "2026",
+    "maya_api": 20260300,
+    "fbx": "2020.3.9",
+    "python": "3.11.9"
+  },
+  "cases": [
+    {
+      "case": "cube",
+      "job_id": "ea287354-777e-49ec-b323-1b2eab5d1fcd",
+      "source_kind": "browser-worker-handoff",
+      "clean_status": "CLEAN_PASS",
+      "clean_reason": "CLEAN_OK",
+      "rollback": "NOT_REQUIRED",
+      "source_sha256": "c19183b8283ba275512dbcd43b40fcf5d23b4a3b7696ffe097052cb3625941a0",
+      "status": "PASS",
+      "new_nodes": 7,
+      "scene_named": false,
+      "old_uuid_count": 60,
+      "before_snapshot_file": "cube-scene-before.json",
+      "before_snapshot_sha256": "abef8af80baa0481f7abb3fa0aa0ad05371dc59baf2fec6d84377a976a38c6bb",
+      "after_old_subset_sha256": "abef8af80baa0481f7abb3fa0aa0ad05371dc59baf2fec6d84377a976a38c6bb",
+      "receipt_disk_matches_memory": true,
+      "root": "|CapturedAsset_002_GEO",
+      "root_TRS": {
+        "translate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pivots": {
+        "rotatePivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scalePivot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bbox_cm": [
+        -100.0,
+        0.0,
+        -100.00001525878906,
+        100.0,
+        200.00003051757812,
+        100.00001525878906
+      ],
+      "meshes": [
+        {
+          "name": "|CapturedAsset_002_GEO|CapturedAsset_002_GEOShape",
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 6,
+          "hard_edges": 12,
+          "api_uv_shells": 6,
+          "sha256": "c5853b23f38922a04d431f6f3690924e2b666864099e31c3d26a81ccb52e84b0",
+          "assigned_png_sha256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+        }
+      ],
+      "materials": [
+        {
+          "shader": "CapturedAsset_002_MAT",
+          "shading_group": "CapturedAsset_002_SG",
+          "file": "CapturedAsset_002_BaseColor_FILE",
+          "texture": "f43c14242c54032722050959.png",
+          "exists": true,
+          "color_space": "sRGB",
+          "png_sha256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+        }
+      ],
+      "new_node_types": {
+        "standardSurface": 1,
+        "shadingEngine": 1,
+        "materialInfo": 1,
+        "file": 1,
+        "place2dTexture": 1,
+        "transform": 1,
+        "mesh": 1
+      },
+      "new_node_names": [
+        "CapturedAsset_002_BaseColor_FILE",
+        "CapturedAsset_002_BaseColor_UV",
+        "CapturedAsset_002_MAT",
+        "CapturedAsset_002_MaterialInfo_01",
+        "CapturedAsset_002_SG",
+        "|CapturedAsset_002_GEO",
+        "|CapturedAsset_002_GEO|CapturedAsset_002_GEOShape"
+      ],
+      "corner_check": {
+        "corners": 36,
+        "triangles": 12,
+        "position_max_error_cm": 3.2584135624347255e-05,
+        "uv_convention": "Maya(U,V)=(glTF.U,1-glTF.V)",
+        "uv_max_error": 0.0,
+        "normal_min_dot": 0.999999999999984,
+        "position_tolerance_cm": 0.001,
+        "uv_tolerance": 1e-05,
+        "normal_dot_threshold": 0.9999
+      }
+    },
+    {
+      "case": "two-parts",
+      "job_id": "5fa79107-74c0-4674-a582-76244ff9f645",
+      "source_kind": "browser-worker-handoff",
+      "clean_status": "CLEAN_PASS",
+      "clean_reason": "CLEAN_OK",
+      "rollback": "NOT_REQUIRED",
+      "source_sha256": "b279885925d150993c05890d347ed3ec064b7607749f431deb5f4d81165a1744",
+      "status": "PASS",
+      "new_nodes": 15,
+      "scene_named": false,
+      "old_uuid_count": 67,
+      "before_snapshot_file": "two-parts-scene-before.json",
+      "before_snapshot_sha256": "d6e2beb755052c6486117eea111e1a84b21f0e281f49aefea27e14442ab93717",
+      "after_old_subset_sha256": "d6e2beb755052c6486117eea111e1a84b21f0e281f49aefea27e14442ab93717",
+      "receipt_disk_matches_memory": true,
+      "root": "|CapturedAsset_003_GRP",
+      "root_TRS": {
+        "translate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pivots": {
+        "rotatePivot": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scalePivot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bbox_cm": [
+        -250.0,
+        0.0,
+        -100.00001525878906,
+        250.0,
+        200.00003051757812,
+        100.00001525878906
+      ],
+      "meshes": [
+        {
+          "name": "|CapturedAsset_003_GRP|CapturedAsset_003_Part01_GEO|CapturedAsset_003_Part01_GEOShape",
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 6,
+          "hard_edges": 12,
+          "api_uv_shells": 6,
+          "sha256": "81d025456ea5a8473767230a7f3d41a21a8ebac4c4a9afdb8cfbf3993547f4d0",
+          "assigned_png_sha256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+        },
+        {
+          "name": "|CapturedAsset_003_GRP|CapturedAsset_003_Part02_GEO|CapturedAsset_003_Part02_GEOShape",
+          "vertices": 8,
+          "triangles": 12,
+          "faces": 12,
+          "connected_components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "uv_shells": 6,
+          "hard_edges": 12,
+          "api_uv_shells": 6,
+          "sha256": "aac004e0ad3a265cbee4be04513bd92886296c6030e1092fbc7eaccdcabbbb0c",
+          "assigned_png_sha256": "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+        }
+      ],
+      "materials": [
+        {
+          "shader": "CapturedAsset_003_01_MAT",
+          "shading_group": "CapturedAsset_003_01_SG",
+          "file": "CapturedAsset_003_01_BaseColor_FILE",
+          "texture": "f43c14242c54032722050959.png",
+          "exists": true,
+          "color_space": "sRGB",
+          "png_sha256": "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+        },
+        {
+          "shader": "CapturedAsset_003_02_MAT",
+          "shading_group": "CapturedAsset_003_02_SG",
+          "file": "CapturedAsset_003_02_BaseColor_FILE",
+          "texture": "77e8be07083adb42970ccae3.png",
+          "exists": true,
+          "color_space": "sRGB",
+          "png_sha256": "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+        }
+      ],
+      "new_node_types": {
+        "transform": 3,
+        "standardSurface": 2,
+        "shadingEngine": 2,
+        "materialInfo": 2,
+        "file": 2,
+        "place2dTexture": 2,
+        "mesh": 2
+      },
+      "new_node_names": [
+        "CapturedAsset_003_01_BaseColor_FILE",
+        "CapturedAsset_003_01_BaseColor_UV",
+        "CapturedAsset_003_01_MAT",
+        "CapturedAsset_003_01_SG",
+        "CapturedAsset_003_02_BaseColor_FILE",
+        "CapturedAsset_003_02_BaseColor_UV",
+        "CapturedAsset_003_02_MAT",
+        "CapturedAsset_003_02_SG",
+        "CapturedAsset_003_MaterialInfo_01",
+        "CapturedAsset_003_MaterialInfo_02",
+        "|CapturedAsset_003_GRP",
+        "|CapturedAsset_003_GRP|CapturedAsset_003_Part01_GEO",
+        "|CapturedAsset_003_GRP|CapturedAsset_003_Part01_GEO|CapturedAsset_003_Part01_GEOShape",
+        "|CapturedAsset_003_GRP|CapturedAsset_003_Part02_GEO",
+        "|CapturedAsset_003_GRP|CapturedAsset_003_Part02_GEO|CapturedAsset_003_Part02_GEOShape"
+      ],
+      "corner_check": {
+        "corners": 72,
+        "triangles": 24,
+        "position_max_error_cm": 3.2584135624347255e-05,
+        "uv_convention": "Maya(U,V)=(glTF.U,1-glTF.V)",
+        "uv_max_error": 0.0,
+        "normal_min_dot": 0.999999999999984,
+        "position_tolerance_cm": 0.001,
+        "uv_tolerance": 1e-05,
+        "normal_dot_threshold": 0.9999
+      }
+    },
+    {
+      "case": "missing-uv",
+      "job_id": "2da0c14e-8422-44f5-86b5-5d91df054668",
+      "source_kind": "browser-worker-handoff",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "CLEAN_SOURCE_ATTRIBUTES_HOLD",
+      "rollback": "PASS",
+      "source_sha256": "91dc1baa4d691e45d8cbf7e8c599afbc76edae2953d15a509283ad8b20e28aca",
+      "status": "PASS",
+      "new_nodes": 0,
+      "scene_named": false,
+      "old_uuid_count": 82,
+      "before_snapshot_file": "missing-uv-scene-before.json",
+      "before_snapshot_sha256": "2fd71ef0c4c32f1120152a98edff037a546cc14fa6e6be49128dcf95df7c25a7",
+      "after_old_subset_sha256": "2fd71ef0c4c32f1120152a98edff037a546cc14fa6e6be49128dcf95df7c25a7",
+      "receipt_disk_matches_memory": true
+    },
+    {
+      "case": "missing-texture",
+      "job_id": "812537aa-762e-48f0-af9e-0b60dad74651",
+      "source_kind": "browser-worker-handoff",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "MATERIAL_HOLD",
+      "rollback": "PASS",
+      "source_sha256": "0f7aae3d1667efad8c91a91b2f55835e71d741b8c05f47507c13243697bb1b15",
+      "status": "PASS",
+      "new_nodes": 0,
+      "scene_named": false,
+      "old_uuid_count": 82,
+      "before_snapshot_file": "missing-uv-scene-before.json",
+      "before_snapshot_sha256": "2fd71ef0c4c32f1120152a98edff037a546cc14fa6e6be49128dcf95df7c25a7",
+      "after_old_subset_sha256": "2fd71ef0c4c32f1120152a98edff037a546cc14fa6e6be49128dcf95df7c25a7",
+      "receipt_disk_matches_memory": true
+    }
+  ]
+}

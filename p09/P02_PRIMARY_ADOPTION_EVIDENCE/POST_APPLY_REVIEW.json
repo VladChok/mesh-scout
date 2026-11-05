@@ -1,0 +1,25 @@
+{
+  "phase": "POST_APPLY_READONLY_REVIEW",
+  "verdict": "FILES_INSTALLED_VERIFIED_UI_PENDING",
+  "observed_utc": "2026-11-05T13:40:04.494716+00:00",
+  "actual_installed_content_security_read_by_reviewer": true,
+  "cohort_count": 28,
+  "candidate_three_match_reviewed_windows_SHA": true,
+  "three_original_security_creation_attributes_preserved": true,
+  "protected25_full_snapshots_equal": true,
+  "journal_three_INTENT_to_VERIFIED_consistent": true,
+  "old_backup_and_candidate_three_intact": true,
+  "owned_stage_files_remaining": 0,
+  "parent_security_preserved": true,
+  "helper_sha256": "02bec9d2b81c1dd03032d92ba5bfd7d1dbbcddcc09f9fb0afbac17a2a5b786bc",
+  "authority_off_gate": "FRIDAY image attestation6659279093, not reviewer image capture",
+  "reviewer_installed_writes": 0,
+  "reviewer_GUI_actions": 0,
+  "reviewer_receiver_requests": 0,
+  "UI_acceptance": "NOT_GRANTED_PENDING_ROOT_OBSERVATION",
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "evidence_sha256": {
+    "installed-after.json": "9132125eb0c6e986f9e776a7c5843534076cf72422eb3de2033fe018b616c97d"
+  },
+  "private_journal_sha256": "ca76d9e829c7db4773361504f63bc43715918b091468ba90b00fc3507a2022b9"
+}

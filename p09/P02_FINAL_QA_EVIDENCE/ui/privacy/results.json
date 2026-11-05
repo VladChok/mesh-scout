@@ -1,0 +1,26 @@
+{
+  "sha": "c918222343d44be03e2c769b8c227a753e334aea",
+  "checks": [
+    {
+      "target": "maya",
+      "warnings_count": 2,
+      "private_body_canaries_visible": false,
+      "status": "Импортировано с предупреждениями · Мешей: 1 · UV: 0 · Текстур: 0 · Привязано: 0 · Отсутствует файлов: 2 · Предупреждений: 2",
+      "png_sha256": "e997f722c22cc17e9db6d08e767238a2ce948ffc5b1a763489c02e0c6f3ed63b"
+    },
+    {
+      "target": "blender",
+      "warnings_count": 2,
+      "private_body_canaries_visible": false,
+      "status": "Импортировано с предупреждениями · Мешей: 1 · UV: 0 · Текстур: 0 · Привязано: 0 · Предупреждений: 2",
+      "png_sha256": "506cbb0399741d288632abe66d09e02d52564abf4c04eb3a360ef7615d5c4430"
+    }
+  ],
+  "transport": "synthetic non-Clean terminal receipts",
+  "counters": {
+    "fetches": 0,
+    "native": 0,
+    "sends": 0
+  },
+  "browser": "156.0.8078.80"
+}

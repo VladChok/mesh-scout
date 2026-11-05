@@ -1,0 +1,45 @@
+{
+  "cube": {
+    "raw_sha256": "c3c7c24335115f08e4df8d2847ca670db0dfb8b4ed069a8f62a86ab9a8189261",
+    "png_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+    ],
+    "gpu_max_error": 1.1175870895385742e-08,
+    "native_old_uuids": 60,
+    "new_nodes": 7,
+    "native_corners": 36,
+    "position_max_error_cm": 3.2584135624347255e-05,
+    "uv_max_error": 0,
+    "normal_min_dot": 0.999999999999984
+  },
+  "two-parts": {
+    "raw_sha256": "2c9b545648f6e2ade0c6c3d79ab4572bdc611fed4d2200c7b9a88d44cd835ae7",
+    "png_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+    ],
+    "gpu_max_error": 1.1175870895385742e-08,
+    "native_old_uuids": 67,
+    "new_nodes": 15,
+    "native_corners": 72,
+    "position_max_error_cm": 3.2584135624347255e-05,
+    "uv_max_error": 0,
+    "normal_min_dot": 0.999999999999984
+  },
+  "missing-uv": {
+    "raw_sha256": "40edf6fdd493a4c03f5b7c211cac768b14cfdd8ad68fd85c1f2e34fe4596659d",
+    "png_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+    ],
+    "gpu_max_error": 0,
+    "native_old_uuids": 82,
+    "new_nodes": 0
+  },
+  "missing-texture": {
+    "raw_sha256": "5a0156fe02691138977837158050a68199fdcf2c96cce1d82e65ab3eb141a7f1",
+    "png_sha256": [],
+    "gpu_max_error": 1.1175870895385742e-08,
+    "native_old_uuids": 82,
+    "new_nodes": 0
+  }
+}

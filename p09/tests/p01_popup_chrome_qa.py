@@ -2,7 +2,7 @@
 Mock only DirectBridge methods at the worker boundary before opening popup.
 Never uses the owner's Chrome profile, installed extension or Maya.
 """
-import sys, os, json, hashlib, threading, argparse, base64
+import os, json, hashlib, threading, argparse, base64, tempfile
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
@@ -28,29 +28,36 @@ def check(name, condition, detail=None):
     report['checks'].append({'name':name,'pass':bool(condition), 'detail':detail})
     if not condition and not args.audit: raise AssertionError(name+': '+str(detail))
 
-with sync_playwright() as p:
-    profile=OUT/'private-profile'
+with tempfile.TemporaryDirectory(prefix='mesh-scout-popup-') as private, sync_playwright() as p:
+    profile=Path(private)/'profile'
     ctx=p.chromium.launch_persistent_context(str(profile),
         executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=False,
         ignore_default_args=['--disable-extensions'],args=['--enable-unsafe-extension-debugging'],
-        env={**os.environ,'LOCALAPPDATA':str(OUT/'private-local')},viewport={'width':370,'height':600})
+        env={**os.environ,'LOCALAPPDATA':str(Path(private)/'local')},viewport={'width':370,'height':600})
     try:
         report['browser']=ctx.browser.version
         # Own test profile only; no installed owner extension management.
+        ctx.route('**/*',lambda route: route.continue_() if route.request.url.startswith((URL,'chrome-extension://')) else route.abort())
         cdp=ctx.browser.new_browser_cdp_session()
         result=cdp.send('Extensions.loadUnpacked',{'path':str(EXT)})
         ext_id=result['id'];report['extension_id']=ext_id
         sw=ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event('serviceworker')
         # Deny every external connection at browser routing and worker fetch boundaries.
-        ctx.route('**/*',lambda route: route.continue_() if route.request.url.startswith((URL,'chrome-extension://')) else route.abort())
         sw.evaluate('''() => {
-          globalThis.qa={messages:[],blocked:[],sends:[],downloads:[],busy:false,nextReceipt:null,rejectSend:false};
-          globalThis.fetch=async url=>{qa.blocked.push(String(url));throw Error('QA network fence');};
-          chrome.runtime.sendNativeMessage=async()=>{throw Error('QA forbids native host');};
+          globalThis.qa={messages:[],blockedFetches:0,blockedNative:0,sends:[],downloads:[],busy:false,dropSelectedOnSend:false};
+          globalThis.fetch=async()=>{qa.blockedFetches++;throw Error('QA network fence');};
+          const blockNative=()=>{qa.blockedNative++;throw Error('QA native fence');};
+          chrome.runtime.sendNativeMessage=blockNative;
+          chrome.runtime.connectNative=blockNative;
           const original=handleMessage;
           handleMessage=async m=>{qa.messages.push(m);
             if(m.type==='P01_QA_DOWNLOAD'){qa.downloads.push(m.options);return {downloadId:qa.downloads.length};}
-            if(m.type==='DIRECT_SEND'&&qa.rejectSend)throw Error('QA: выбранная модель исчезла');
+            if(m.type==='DIRECT_SEND'&&qa.dropSelectedOnSend){
+              qa.dropSelectedOnSend=false;
+              const state=stateCache.get(m.tabId);
+              state.models=state.models.filter(item=>item.url!==m.url);
+              await storeState(state);
+            }
             return original(m);};
           DirectBridge.bootstrap=async()=>({paired:true,source:'owned-fixture'});
           DirectBridge.busy=()=>qa.busy;
@@ -73,11 +80,20 @@ with sync_playwright() as p:
         def open_popup():
             popup.goto(f'chrome-extension://{ext_id}/popup.html?tab={tab_id}')
             popup.wait_for_timeout(850)
-        def shot(name, full=True):
+        def shot(name):
             popup.locator('#toast:not(.show)').wait_for(state='attached')
-            popup.screenshot(path=str(OUT/(name+'.png')),full_page=full)
+            # Full-page captures can omit Chrome's scrollbar and produce a
+            # 355px image even when the visible popup is exactly 370px wide.
+            png=popup.screenshot(path=str(OUT/(name+'.png')))
+            assert int.from_bytes(png[16:20],'big')==370,name
             report['screenshots'].append(name+'.png')
         def settle(): popup.wait_for_timeout(1550)
+        def send_count():
+            return sw.evaluate("qa.messages.filter(m=>m.type==='DIRECT_SEND').length")
+        def check_scene(name, engine):
+            source=popup.locator('#direct-model')
+            selected=source.locator('option:checked').inner_text()
+            check(name,source.input_value()=='' and selected=='Текущая WebGL-сцена · '+engine,selected)
         def state(models=None, resources=None, requests=None):
             sw.evaluate('''async ([id,url,models,resources,requests])=>{
               const state=stateCache.get(id)||blankState(id,url);
@@ -88,8 +104,22 @@ with sync_playwright() as p:
               text:DirectBridge.formatReceipt(receipt,'maya',true),receipt,error:receipt.status!=='done'}})}''',receipt);settle()
         open_popup();shot('01-empty')
         report['default_height']=popup.evaluate('document.documentElement.scrollHeight')
-        check('default fits 600px',report['default_height']<=600,report['default_height'])
+        check('primary actions, status and advanced summary fit the visible viewport',
+              popup.evaluate('''['#start','#direct-send','#direct-status','#advanced-settings > summary'].every(selector=>{
+                const rect=document.querySelector(selector).getBoundingClientRect();
+                return rect.top>=0 && rect.bottom<=innerHeight;
+              })'''))
+        check('footer reachable by native vertical scrolling',
+              popup.evaluate('''() => {
+                const root=document.scrollingElement, start=root.scrollTop;
+                root.scrollTop=root.scrollHeight;
+                const rect=document.querySelector('footer').getBoundingClientRect();
+                root.scrollTop=start;
+                return rect.top>=0 && rect.bottom<=innerHeight;
+              }'''), report['default_height'])
         check('real extension origin',popup.url.startswith('chrome-extension://'+ext_id))
+        check_scene('empty catalog selects the current Advanced scene','WebGL Ripper')
+        check('370px viewport',popup.evaluate('innerWidth')==370)
         check('two default visible buttons',popup.locator('button:visible').count()==2)
         check('clean defaults unchecked',not popup.locator('#clean-maya').is_checked())
         check('no horizontal overflow',popup.evaluate('document.documentElement.scrollWidth<=370'))
@@ -101,7 +131,28 @@ with sync_playwright() as p:
         tex={'url':URL+'albedo.png','filename':'albedo.png','format':'PNG','source':'network','bytes':512}
         req={'url':URL+'mesh.bin','filename':'mesh.bin','format':'BIN','candidate':True,'mime':'application/octet-stream','bytes':512}
         state([item],[tex],[req]);shot('02-detected-clean-off')
-        check('single model selected',popup.locator('#direct-model').input_value()==item['url'])
+        check_scene('single detected GLB selects the current Advanced scene','WebGL Ripper')
+        other={**item,'url':URL+'second.obj','filename':'second.obj','format':'OBJ'}
+        state([item,other],[tex],[req]);shot('17-multiple-default')
+        check_scene('multiple detected files select the current Advanced scene','WebGL Ripper')
+        popup.locator('#direct-model').select_option(item['url'])
+        state([other,item],[tex],[req]);shot('18-explicit-file')
+        check('explicit file survives changed catalog and repeated polls',popup.locator('#direct-model').input_value()==item['url'])
+        check('opening, Find, selection and polls did not send',send_count()==0)
+        # These two DOM clicks exercise the synchronous popup lock before any
+        # worker response. The service worker routes only to our DirectBridge double.
+        before=site.evaluate('performance.timeOrigin')
+        popup.locator('#direct-send').evaluate('(button)=>{button.click();button.click()}');settle()
+        check('two immediate clicks dispatched exactly once',send_count()==1 and sw.evaluate('qa.sends.length')==1)
+        check('explicit Send passed only selected file to boundary',sw.evaluate('qa.sends.at(-1).item.url')==item['url'])
+        check('explicit Send did not reload page',site.evaluate('performance.timeOrigin')==before)
+        sw.evaluate("async()=>{qa.busy=false;await chrome.storage.session.remove('directStatus')}")
+        open_popup()
+        popup.locator('#direct-model').select_option(item['url'])
+        state([other],[tex],[req]);shot('19-vanished-choice')
+        check_scene('removing the explicit choice visibly restores the current scene','WebGL Ripper')
+        check('vanished choice did not send',send_count()==1)
+        state([item],[tex],[req])
         popup.locator('#clean-maya').check();popup.locator('.asset-name-options > summary').click()
         popup.locator('#clean-asset-name').fill('ArtistCube');shot('03-clean-on')
         open_popup();check('Clean preference survives popup reopen',popup.locator('#clean-maya').is_checked())
@@ -109,7 +160,8 @@ with sync_playwright() as p:
         check('Clean hidden for Blender',popup.locator('#clean-options').is_hidden())
         check('Blender Send label','Blender' in popup.locator('#direct-send').inner_text())
         popup.locator('#direct-send').click();settle()
-        check('Blender mock Send routing',sw.evaluate('qa.sends.at(-1).target')=='blender')
+        check('default scene uses Advanced for explicit Blender Send',
+              sw.evaluate("qa.sends.at(-1).target==='blender' && qa.sends.at(-1).item===null && qa.sends.at(-1).engine==='ripper'"))
         # Cancel remains in diagnostic tools with original semantics.
         popup.locator('#advanced-settings > summary').click()
         groups=popup.locator('.tool-group > summary');groups.nth(2).click()
@@ -129,12 +181,21 @@ with sync_playwright() as p:
         check('fixture key stored only QA and field cleared',popup.locator('#pair-token').input_value()=='')
         popup.locator('#bridge-guide').click();popup.locator('#bridge-addon').click()
         check('addon download invoked',sw.evaluate('qa.downloads.length')==1)
-        groups.nth(2).click();groups.nth(0).click();shot('05-advanced-ripper')
+        groups.nth(2).click();groups.nth(0).click()
+        popup.locator('#ripper-actions').scroll_into_view_if_needed();shot('05-advanced-ripper')
         popup.locator('#ripper-preview').click();popup.locator('#ripper-pick').click();settle()
         sw.evaluate('async()=>{qa.busy=false;await chrome.storage.session.set({directStatus:{target:"maya",text:"Отменено"}})}');settle()
         popup.locator('#gpu-engine').select_option('basic');settle()
+        check_scene('explicit Basic engine is visible in source selector','Basic GPU')
+        popup.evaluate('window.scrollTo(0,0)');shot('20-basic-source')
+        before=site.evaluate('performance.timeOrigin')
+        popup.locator('#direct-send').click();settle()
+        check('Basic scene send reaches Basic boundary without a reload',
+              sw.evaluate("qa.sends.at(-1).item===null && qa.sends.at(-1).engine==='basic'") and site.evaluate('performance.timeOrigin')==before)
+        sw.evaluate('async()=>{qa.busy=false;await chrome.storage.session.set({directStatus:{target:"maya",text:"Отменено"}})}');settle()
         check('Basic frame button available',popup.locator('#gpu').is_visible() and popup.locator('#gpu').is_enabled())
-        shot('06-basic');popup.locator('#gpu').click();popup.locator('#scan').click();settle()
+        popup.locator('#gpu').scroll_into_view_if_needed();shot('06-basic')
+        popup.locator('#gpu').click();popup.locator('#scan').click();settle()
         popup.locator('#gpu-engine').select_option('ripper');settle()
         groups.nth(0).click();groups.nth(1).click()
         popup.locator('#tab-resources').click();check('Textures tab',popup.locator('#items').inner_text().find('albedo.png')>=0)
@@ -156,17 +217,26 @@ with sync_playwright() as p:
         popup.locator('#items .mini-button').filter(has_text='ZIP').first.click()
         with popup.expect_download() as download: popup.locator('#export').click()
         check('index JSON downloaded',download.value.suggested_filename.startswith('mesh-scout-index-'))
-        shot('07-network-tools');groups.nth(1).click();popup.locator('#advanced-settings > summary').click()
+        popup.locator('#items').scroll_into_view_if_needed();shot('07-network-tools')
+        groups.nth(1).click();popup.locator('#advanced-settings > summary').click()
         state([item],[tex],[req]);popup.locator('#direct-send').click();settle();shot('08-sending')
-        check('active Send locks target',popup.locator('#send-target').is_disabled())
+        check('active Send locks all submission controls',
+              all(popup.locator('#'+key).is_disabled() for key in ['direct-send','send-target','direct-model','clean-maya','clean-asset-name']))
+        check('current Maya scene reaches Advanced boundary with Clean enabled',
+              sw.evaluate("qa.sends.at(-1).target==='maya' && qa.sends.at(-1).item===null && qa.sends.at(-1).engine==='ripper' && qa.sends.at(-1).options.cleanMaya===true"))
         # Do not click a disabled control: checked as state rather than bypassing it.
         receipt={'status':'done','clean_maya':True,'clean_status':'CLEAN_PASS','clean_delivered':True,'rollback':{'status':'NOT_REQUIRED'},'meshes':1,'linked_images':1,'result':'PARTIAL'}
         terminal(receipt);shot('09-success-fixture')
         check('terminal success unlocks target',popup.locator('#send-target').is_enabled())
         check('success fidelity caveat','fidelity PARTIAL' in popup.locator('#direct-status').inner_text())
-        sw.evaluate('qa.rejectSend=true');popup.locator('#direct-send').click();settle()
-        check('rejected Send not overwritten by old success','QA: выбранная модель исчезла'==popup.locator('#direct-status').inner_text())
-        shot('15-rejected-send-fixture');sw.evaluate('qa.rejectSend=false')
+        popup.locator('#direct-model').select_option(item['url'])
+        accepted=sw.evaluate('qa.sends.length')
+        sw.evaluate('qa.dropSelectedOnSend=true');popup.locator('#direct-send').click();settle()
+        check('worker rejection persists across polls of prior success',
+              popup.locator('#direct-status').inner_text()=='Выбранная модель исчезла; обнови список')
+        check('stale explicit Send never starts another source',sw.evaluate('qa.sends.length')==accepted)
+        check_scene('stale explicit Send restores the visible Advanced choice','WebGL Ripper')
+        shot('15-rejected-send-fixture')
         hold={**receipt,'status':'error','clean_status':'CLEAN_HOLD','clean_delivered':False,'clean_reason':'MATERIAL_HOLD','rollback':{'status':'PASS'},'warnings':['PRIVATE_PATH_MUST_NOT_RENDER']}
         terminal(hold);shot('10-clean-hold-fixture')
         check('HOLD safe text','не выполнен' in popup.locator('#direct-status').inner_text() and 'PRIVATE_PATH' not in popup.locator('#direct-status').inner_text())
@@ -176,12 +246,13 @@ with sync_playwright() as p:
         check('Maya receipt not shown as Blender status','Clean Maya' not in popup.locator('#direct-status').inner_text())
         popup.locator('#send-target').select_option('maya');settle()
         long_item={**item,'filename':'Очень_длинное_имя_модели_с_Unicode_'*6+'.glb'}
-        state([long_item],[tex],[req]);shot('12-long-filename')
+        state([long_item],[tex],[req])
+        popup.locator('#direct-model').select_option(long_item['url']);shot('12-long-filename')
         check('long filename no horizontal overflow',popup.evaluate('document.documentElement.scrollWidth<=370'))
-        popup.set_viewport_size({'width':370,'height':420});shot('13-narrow-height',False)
+        popup.set_viewport_size({'width':370,'height':420});shot('13-narrow-height')
         popup.locator('#advanced-settings > summary').click();groups.nth(2).click()
         popup.locator('#direct-cancel').scroll_into_view_if_needed()
-        shot('14-narrow-cancel',False)
+        shot('14-narrow-cancel')
         check('cancel reachable at 420px',popup.locator('#direct-cancel').is_visible())
         check('expanded narrow popup has no horizontal scroll',popup.evaluate('document.documentElement.scrollWidth<=window.innerWidth'))
         popup.locator('#advanced-settings > summary').click()
@@ -194,9 +265,7 @@ with sync_playwright() as p:
         calls=sw.evaluate('qa.messages.map(m=>m.type)');report['commands']=sorted(set(calls))
         expected={'START_CAPTURE','DIRECT_SEND','DIRECT_CANCEL','SCAN_DOM','SET_GPU_ENGINE','RIPPER_TRIGGER','DIRECT_RIPPER_PICK','CAPTURE_GPU','PROMOTE_REQUEST','DOWNLOAD','DOWNLOAD_ALL','OPEN_PACKAGE','CLEAR','STOP_CAPTURE'}
         check('all action commands reached actual worker',expected.issubset(set(calls)),sorted(expected-set(calls)))
-        report['mock_sends']=sw.evaluate('qa.sends.map(({target,engine,options})=>({target,engine,cleanMaya:options.cleanMaya===true}))')
-        report['blocked_fetches']=sw.evaluate('qa.blocked')
-        check('no worker fetch to DCC/native',not report['blocked_fetches'])
+        report['mock_sends']=sw.evaluate("qa.sends.map(({target,item,engine,options})=>({target,source:item?.format||'current-scene',engine,cleanMayaOption:options.cleanMaya===true}))")
         check('no popup JS errors',not report['errors'],report['errors'])
         report['source_files']={f:hashlib.sha256((EXT/f).read_bytes()).hexdigest() for f in ['popup.html','popup.css','popup.js','direct-popup.js','manifest.json','background.js','direct-bridge.js']}
         report['installed_extension_unchanged']=before_hash=={name:hashlib.sha256((installed/name).read_bytes()).hexdigest() for name in protected}
@@ -221,6 +290,9 @@ with sync_playwright() as p:
             (OUT/'16-native-action-popup.png').write_bytes(base64.b64decode(message['result']['data']))
         report['screenshots'].append('16-native-action-popup.png')
         check('native toolbar action popup captured',(OUT/'16-native-action-popup.png').stat().st_size>1000)
+        report['blocked_fetches']=sw.evaluate('qa.blockedFetches')
+        report['blocked_native']=sw.evaluate('qa.blockedNative')
+        check('no worker fetch or native host invocation',report['blocked_fetches']==report['blocked_native']==0)
     finally:
         (OUT/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf-8')
         ctx.close();server.shutdown()

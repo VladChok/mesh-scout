@@ -45,7 +45,7 @@ test('actual upload polling retains terminal error receipt, stops once, and mark
    chrome:{storage:{local:{get:async()=>({bridgeToken:'b'.repeat(40)})},session:{set:async x=>statuses.push(x.directStatus)}}},
    fetch:async url=>{requests.push(url);return {ok:true,status:200,json:async()=>url.includes('/jobs/')?receipt:{}};}};
   const instrumented=source.replace('return {start,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};',
-   "return {formatReceipt,upload,begin:()=>{running={target:'maya',cleanMaya:true,assetName:'Owned',controller:new AbortController()}}};");
+   "return {formatReceipt,upload,begin:()=>{latestJob=running={target:'maya',cleanMaya:true,assetName:'Owned',controller:new AbortController()}}};");
   const api=vm.runInNewContext(instrumented+'\nDirectBridge;',context);api.begin();
   const result=await api.upload(new Blob([new Uint8Array([1,2,3])]),'glb','owned');
   assert.equal(result,receipt);assert.equal(requests.filter(x=>x.includes('/jobs/')).length,1);
@@ -53,12 +53,12 @@ test('actual upload polling retains terminal error receipt, stops once, and mark
   if(receipt!==pass)assert.doesNotMatch(statuses.at(-1).text,/Импортировано|завершён/);
  }
 });
-test('actual popup renderer never appends raw warnings for clean or old-bridge clean requests',()=>{
+test('actual popup renderer never appends asset-supplied raw warnings for any recipient',()=>{
  const popup=fs.readFileSync(require.resolve('../payload/extension/direct-popup.js'),'utf8');
  const render=vm.runInNewContext(popup.slice(0,popup.indexOf('(() => {'))+'\nmeshScoutStatusText;',{});
  for(const value of [{cleanRequested:true,receipt:{}},{receipt:{clean_maya:true}},{receipt:{clean_status:'HOLD'}}]){
   value.text='Безопасный статус';value.receipt.warnings=['PRIVATE_PATH_TOKEN'];
   assert.equal(render(value),'Безопасный статус');
  }
- assert.equal(render({text:'Legacy',receipt:{warnings:['existing warning']}}),'Legacy\nexisting warning');
+ for(const target of ['maya','blender'])assert.equal(render({text:'Legacy · Предупреждений: 1',target,receipt:{warnings:['https://private.example/?token=SECRET']}}),'Legacy · Предупреждений: 1');
 });

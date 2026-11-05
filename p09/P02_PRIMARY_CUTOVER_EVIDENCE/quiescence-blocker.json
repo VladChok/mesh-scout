@@ -1,0 +1,28 @@
+{
+  "source_pin": "c918222343d44be03e2c769b8c227a753e334aea",
+  "approved_PR_head": "f1b8b810367716c0e20874fbb059633de341272d",
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "initial_UI_verified": {
+    "loaded_root_expected": true,
+    "enabled": true,
+    "service_worker_visible": true
+  },
+  "owner_reports": {
+    "Send_capture_idle": true,
+    "Off_confirmed_twice": true
+  },
+  "independent_current_disabled_observation": "NOT_CONFIRMED",
+  "native_UI_errors": [
+    "coordinate input geometry is unavailable",
+    "window capture timed out: timed out waiting on channel",
+    "user input was detected in this window; call get_window_state before continuing"
+  ],
+  "relevant_browser_manager_matches": 2,
+  "browser_manager_read": "Chrome internal tab cannot be claimed",
+  "bypass_attempted": false,
+  "unsafe_file_replace_attempted": false,
+  "verdict": "BLOCKED_WITH_EVIDENCE",
+  "gate": "MeshScout-only quiescence must be independently observable before first installed write",
+  "native_capture_attempts": 2,
+  "final_capture_result": "timeout after exact-window rebinding"
+}

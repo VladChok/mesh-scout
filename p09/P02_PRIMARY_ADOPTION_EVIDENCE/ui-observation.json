@@ -1,0 +1,22 @@
+{
+  "evidence_kind": "Actual primary Chrome native Windows accessibility; owner operated On and expanded disclosures",
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "enabled_after_three_file_swap": "Owner On action plus actual toolbar popup observed",
+  "activation": "Off to On cold activation of newly installed bytes; no separate Reload click claimed",
+  "found_models": 1,
+  "default_current_scene_ripper": true,
+  "target_maya": true,
+  "clean_option_visible": true,
+  "advanced_engine_selected": true,
+  "network_visible": true,
+  "idle_status_visible": true,
+  "send_clicked_by_agent": false,
+  "owner_reported_no_send": true,
+  "capture_badge": "OFF means this tab's capture is not armed; not extension-disabled",
+  "primary_engine_or_target_cycling": "NOT_RUN; no saved preference edits",
+  "clean_checked_value": "NOT_INDEPENDENTLY_EXTRACTED; checkbox present",
+  "pairing_status": "Auto-pair-ready visible; token/native configuration not inspected or edited",
+  "native_popup_screenshot": "UNAVAILABLE_WINDOW_CAPTURE_TIMEOUT; no synthetic screenshot substituted",
+  "core_text": "Mesh Scout.\n3D из браузера в Maya\n￼\n127.0.0.1\nOFF\n1. Найти 3D\nМодели и WebGL-сцены\n⌕ Найти на странице\n1\nмоделей\n·\n0\nресурсов\n2. Отправить\nВыбери модель и программу\nМодель\nЧто отправить\nПолучатель\nКуда отправить\n￼\nClean Maya Import\nСвязная геометрия, UV-швы, пивот в нуле и BaseColor.\nИмя модели (необязательно)\n⬢ Отправить в Maya\n🟢 Автосопряжение готово. Запусти Maya.\n▸\nДополнительные инструменты\nЗахват · Файлы · Настройки\nЛокально · без облака\nИспользуй модели с разрешения\n￼",
+  "native_popup_rows": "\t\t\t\t\t\t\t\t\t686 document Mesh Scout Value: chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi/popup.html ID: RootWebArea\n\t\t\t\t\t\t\t\t\t\t\t\t698 button ⌕ Найти на странице ID: start\n\t\t\t\t\t\t\t\t\t\t\t\t707 combo box (settable, string) Что отправить Value: Текущая WebGL-сцена · WebGL Ripper ID: direct-model\n\t\t\t\t\t\t\t\t\t\t\t\t709 combo box (settable, string) Куда отправить Value: Maya 2026 ID: send-target\n\t\t\t\t\t\t\t\t\t\t\t\t710 check box (settable, string) Clean Maya Import ID: clean-maya\n\t\t\t\t\t\t\t\t\t\t\t\t711 text Clean Maya Import\n\t\t\t\t\t\t\t\t\t\t\t\t716 button ⬢ Отправить в Maya ID: direct-send\n\t\t\t\t\t\t\t\t\t\t\t\t717 status Статус отправки ID: direct-status\n\t\t\t\t\t\t\t\t\t\t\t\t\t718 text 🟢 Автосопряжение готово. Запусти Maya.\n\t\t\t\t\t\t\t\t\t\t\t\t720 disclosure triangle ▾ Дополнительные инструменты Захват · Файлы · Настройки\n\t\t\t\t\t\t\t\t\t\t\t\t\t731 disclosure triangle Режимы WebGL-захвата\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t743 combo box (settable, string) Движок захвата Value: WebGL Ripper · Лучше для текстур ID: gpu-engine\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t745 text Advanced Ripper: idle · Нажми «Отправить» или «Предпросмотр GLB». Для статичной сцены подвигай камеру.\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t746 button (disabled) Предпросмотр GLB ID: ripper-preview\n\t\t\t\t\t\t\t\t\t\t\t\t\t734 disclosure triangle Найденные файлы и Network\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t756 tab item (selectable) Network ID: tab-requests\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t760 text GLB"
+}

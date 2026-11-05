@@ -1,0 +1,20 @@
+{
+  "decision": "BLOCKED_WITH_EVIDENCE",
+  "gate": "PROVEN_EXTENSION_ONLY_QUIESCENCE_BEFORE_WRITE",
+  "gate_proven": false,
+  "reason": "Fresh manager state could not be reconciled and bound to one intended owner-profile target after native input/capture failures",
+  "production_apply_reviewed": false,
+  "current_installed_inventory_independently_read": false,
+  "reviewer_installed_writes": 0,
+  "reviewer_GUI_actions": 0,
+  "reviewer_receiver_requests": 0,
+  "root_final_inventory_and_backup_proof": "REVIEWED_SANITIZED_ROOT_EVIDENCE",
+  "published_28_SHA_vs_frozen_preflight": "PASS_EXACT_MATCH",
+  "published_root_security_metadata_results": "ALL_28_MATCH",
+  "root_reported_installed_writes": 0,
+  "root_reported_production_apply": "NOT_ATTEMPTED",
+  "root_reported_old_backup_and_candidate_integrity": true,
+  "enabled_state_claim": "UNKNOWN_TO_EXECUTOR",
+  "repeat_blind_input_or_profile_bypass": "PROHIBITED",
+  "minimal_recovery": "Unique intended primary-profile manager plus reliable fresh Off observation, then fresh guards"
+}

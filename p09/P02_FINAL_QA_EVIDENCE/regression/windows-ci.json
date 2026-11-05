@@ -1,0 +1,78 @@
+{
+  "run_id": 42022896778,
+  "source_sha": "c918222343d44be03e2c769b8c227a753e334aea",
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42022896778",
+  "jobs": [
+    {
+      "id": 127229802384,
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python P09 tests (no Maya GUI)",
+          "conclusion": "success"
+        },
+        {
+          "name": "JavaScript P09 tests and syntax (no Chrome GUI)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Legacy P06/P07 and extractor regression",
+          "conclusion": "success"
+        },
+        {
+          "name": "Go native host tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build unsigned P09 installer candidate (do not install)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Go installer source tests (no installation)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "excerpts": [
+    "2026-11-05T11:56:15.4156876Z Ran 59 tests in 12.145s",
+    "2026-11-05T11:56:15.4157608Z OK",
+    "2026-11-05T11:56:24.4356523Z Ran 19 tests in 4.808s",
+    "2026-11-05T11:56:24.4376207Z OK",
+    "2026-11-05T11:56:53.1302979Z ok  \tmeshscout/nativehost\t0.023s",
+    "2026-11-05T11:57:09.0140460Z <CI_BUILD>/MeshScout-Setup-P09.exe 5535744 af416d39a2a6adcb133d337e996bc4bfe2d299d6dd7c57160fac535f93bd8344",
+    "2026-11-05T11:57:13.5169082Z ok  \tmeshscout/installer\t0.311s"
+  ]
+}

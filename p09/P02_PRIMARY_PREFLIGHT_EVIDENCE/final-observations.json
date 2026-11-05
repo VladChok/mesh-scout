@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-11-05T13:01:24.089894+00:00",
+  "owner_confirmed": {
+    "enabled": true,
+    "loaded_root_matches_expected": true,
+    "Send_and_capture_idle": true,
+    "method": "fresh direct user response in this task; no Chrome profile scrape"
+  },
+  "installed_28_final_snapshot_equals_before": true,
+  "installed_28_matches_accepted_P01_recovery_snapshot": true,
+  "backup_and_candidate_three_SHA_reverified": true,
+  "backup_owner_matches_installed_owner": true,
+  "backup_owner_SYSTEM_only": true,
+  "backup_parent_protected": true,
+  "private_backup_identifier": "20261105-preflight-final",
+  "old_P01_backup": "retained unchanged",
+  "private_manifest_sha256": "59df35fc73a81ce097bebadd46490a714d9cc66e376c79008942d56d87dd1ec8",
+  "passive_listener": {
+    "address": "127.0.0.1",
+    "port": 17556,
+    "pid": 36828,
+    "executable": "maya.exe",
+    "created_utc": "2026-11-05T09:54:02.5153960Z",
+    "receiver_or_timer_health": "NOT_QUERIED",
+    "method": "passive OS listener/process inventory only"
+  },
+  "installed_writes": 0,
+  "Reload_Send_Chrome_Maya_GUI": "NOT_RUN",
+  "production_authorization": "HOLD"
+}
