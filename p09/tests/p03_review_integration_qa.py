@@ -91,7 +91,7 @@ def main(args):
     sw.evaluate('t=>chrome.storage.local.set({bridgeToken:t})',token);report['chrome_version']=ctx.browser.version
     site=ctx.new_page();site.add_init_script(qa.MONITOR);site.goto(origin+'/two-parts.html');tab=sw.evaluate('async u=>(await chrome.tabs.query({})).find(t=>t.url===u).id',site.url)
     popup=ctx.new_page();popup.goto(f'chrome-extension://{ident}/popup.html?tab={tab}');popup.locator('#start').click()
-    qa.oracle.wait_for(lambda:site.evaluate('window.ownedDraw?.().parts[0].draws>=3'),site)
+    site.wait_for_function('window.ownedDraw?.().parts[0].draws>=3')
     qa.oracle.wait_for(lambda:popup.locator('#capture-status').inner_text()=='ON',popup)
     download=[];site.on('download',lambda d:download.append(d))
     def msg(page,type,**extra):return page.evaluate('m=>chrome.runtime.sendMessage(m)',{'type':type,**extra})
@@ -134,7 +134,7 @@ def main(args):
     busy=msg(popup,'P03_REVIEW_START',tabId=tab);assert busy['error']=='REVIEW_BUSY' and busy['review']['id']==sid
     assert msg(popup,'P03_REVIEW_RESUME',sessionId=sid)['ok'];assert row(sid)['next']==0
     report['cases']['capturing-busy-resume']={'status':'PASS','same_session':sid,'new_capture':False,'new_jobs':0}
-    
+
     worker().evaluate('globalThis.__p03QaClockOffset=121000');button('Отправить выбранное в Maya');qa.oracle.wait_for(lambda:row(sid)['phase']=='staged',review)
     logical=row(sid);assert logical['transferStarted']-logical['created']>=121000
     report['cases']['long-review-logical-clock']={'status':'PASS','elapsed_logical_ms':logical['transferStarted']-logical['created'],'no_DCC_before_confirm':None if args.endpoint else len(sink.qa['events'])==before}
