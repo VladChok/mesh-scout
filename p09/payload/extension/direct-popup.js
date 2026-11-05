@@ -10,9 +10,36 @@ function meshScoutStatusText(value){
   const labels={blender:'Blender',maya:'Maya'};
   chrome.storage.local.get('meshScoutCleanMaya').then(s=>$('clean-maya').checked=s.meshScoutCleanMaya===true);
   $('clean-maya').addEventListener('change',()=>chrome.storage.local.set({meshScoutCleanMaya:$('clean-maya').checked===true}));
+  let pendingReview;
+  const reviewContext=()=>target==='maya'&&captureEngine==='ripper'&&!$('direct-model').value;
+  const phaseText={arming:'Подготовка Preview. Дождись открытия.',capturing:'Preview уже открыт. Выбери меши в нём.',
+    transferring:'Выбор передаётся. Дождись завершения.',assembling:'Выбор проверяется. Дождись завершения.',
+    staged:'Выбор уже готов. Вернись к подтверждению Clean или Raw.',held:'HOLD · Импорт не выполнен. Вернись к результату, доступному режиму или отмене.',
+    importing:'HOLD · Импорт выполняется. Новая отправка заблокирована.',cancelling:'HOLD · Отмена ещё не подтверждена.',
+    unconfirmed:'HOLD · Результат импорта неизвестен. Нужна сверка Receiver.',bridge_busy:'HOLD · Другая отправка выполняется.',
+    unknown:'HOLD · Неизвестное задание сохранено. Нужна диагностика.',multiple:'HOLD · Несколько незавершённых заданий. Нужна диагностика.'};
+  function showReview(info){
+    pendingReview=info;
+    if($('review-resume'))$('review-resume').hidden=!info?.canResume;
+    if(!info||info.phase==='idle')return;
+    ignoredStatus=JSON.stringify(lastStatus);
+    $('direct-status').textContent=(phaseText[info.phase]||'HOLD · Состояние Preview не подтверждено.')+
+      (info.id?' Сессия: '+info.id:'')+(info.receiverJobId?' Job: '+info.receiverJobId:'');
+  }
+  if($('review-resume'))$('review-resume').onclick=async()=>{
+    const r=await chrome.runtime.sendMessage({type:'P03_REVIEW_RESUME',sessionId:pendingReview?.id});
+    if(r?.ok)showReview(r.result);
+    else{ $('review-resume').hidden=true;$('direct-status').textContent='HOLD · Preview недоступен. Ничего не отправлено. Отмена — в окне подтверждения.'; }
+  };
+  // Both popup entry points use this exact operation, never a second capture/fallback.
+  globalThis.meshScoutOpenMayaPreview=async()=>{
+    if(!reviewContext())return false;
+    await submit(false);return true;
+  };
   function updateTarget(){
     const review=target==='maya'&&captureEngine==='ripper'&&!$('direct-model').value;
-    $('direct-send').textContent=review?'Предпросмотр → Maya':'⬢ Отправить в '+labels[target];
+    $('direct-send').textContent=review?'3D Preview → Maya':'⬢ Отправить в '+labels[target];
+    $('ripper-preview').textContent=review?'3D Preview → Maya':'Предпросмотр GLB';
     $('direct-status').textContent='Получатель: '+labels[target];
     $('clean-options').hidden=target!=='maya'||review;
     if($('review-hint'))$('review-hint').hidden=!review;
@@ -53,6 +80,8 @@ function meshScoutStatusText(value){
     lastStatus=directStatus;
     const active=Boolean(directStatus?.text&&!directStatus.receipt&&!directStatus.error&&directStatus.text!=='Отменено');
     setBusy(submitting||active);
+    const reviewState=await chrome.runtime.sendMessage({type:'P03_REVIEW_STATUS'});
+    if(reviewState?.ok){const info=reviewState.result;showReview(info.phase==='bridge_busy'&&!reviewContext()?{phase:'idle'}:info);if(info.phase!=='idle'&&(info.id||reviewContext()))return;}
     if(JSON.stringify(directStatus)===ignoredStatus)return;
     if(directStatus&&directStatus.target===target)$('direct-status').textContent=meshScoutStatusText(directStatus);
     else if(active)$('direct-status').textContent='Отправка в '+(labels[directStatus.target]||'DCC')+' · '+meshScoutStatusText(directStatus);
@@ -71,7 +100,7 @@ function meshScoutStatusText(value){
       const r=await chrome.runtime.sendMessage({type:review?'P03_REVIEW_START':'DIRECT_SEND',tabId,url:$('direct-model').value,target,
         cleanMaya:$('clean-maya').checked===true,assetName:$('clean-asset-name').value.trim()});
       submitting=false;
-      if(!r.ok){ignoredStatus=JSON.stringify(lastStatus);setBusy(false);$('direct-status').textContent=r.error;return;}
+      if(!r.ok){ignoredStatus=JSON.stringify(lastStatus);setBusy(false);if(r.error==='REVIEW_BUSY'){showReview(r.review||{phase:'bridge_busy'});}else $('direct-status').textContent=r.error;return;}
       if(review){setBusy(false);$('direct-status').textContent='Выбери меши в Preview. Затем подтверди Clean или Raw в окне расширения.';return;}
       await refresh();
     }catch(_){ignoredStatus=JSON.stringify(lastStatus);submitting=false;setBusy(false);$('direct-status').textContent='Нет ответа расширения. Проверь диагностику.';}

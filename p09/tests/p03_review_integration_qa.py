@@ -100,11 +100,19 @@ def main(args):
      p=site.evaluate("t=>{const b=[...__p03Root.querySelectorAll('button')].find(b=>b.textContent===t);const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}",text);site.mouse.click(**p)
     def start():
      site.bring_to_front();qa.oracle.wait_for(lambda:not popup.locator('#direct-send').is_disabled(),popup)
-     popup.locator('#direct-send').click();site.bring_to_front()
+     if args.advanced_entry:
+      popup.locator('#advanced-settings').evaluate('(e)=>{e.open=true;e.querySelector("details").open=true}')
+      popup.locator('#ripper-preview').click()
+     else:popup.locator('#direct-send').click()
+     site.bring_to_front()
      qa.oracle.wait_for(lambda:site.evaluate('!!window.__p03Root?.querySelector("button[data-action=maya]")?.isConnected'),site)
      rows=popup.evaluate('()=>new Promise((resolve,reject)=>{const o=indexedDB.open("mesh-scout-review-v1",1);o.onsuccess=()=>{const r=o.result.transaction("sessions").objectStore("sessions").getAll();r.onsuccess=()=>{resolve(r.result);o.result.close()};r.onerror=reject};o.onerror=reject})');current=next(r for r in rows if r['phase']=='capturing');sid=current['id']
      qa.oracle.wait_for(lambda:any(p.url.endswith('session='+sid) for p in ctx.pages),site)
-     review=next(p for p in ctx.pages if p.url.endswith('session='+sid));return sid,review
+     review=next(p for p in ctx.pages if p.url.endswith('session='+sid))
+     assert site.evaluate('!!__p03Root.querySelector("button[data-action=download]") && !!__p03Root.querySelector("button[data-action=maya]")')
+     if args.advanced_entry and not (out/'advanced-unified-viewer.png').exists():
+      site.screenshot(path=str(out/'advanced-unified-viewer.png'));popup.screenshot(path=str(out/'advanced-popup-entry.png'))
+     return sid,review
     keyboard_proofs=[]
     def stage():
      sid,review=start();button('None');point=site.evaluate('()=>{const b=__p03Root.querySelectorAll(".item")[1];const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}');site.mouse.click(**point)
@@ -123,12 +131,21 @@ def main(args):
       keyboard_proofs.append({'focus':'maya','activation':'real keyboard Enter','phase':staged_row['phase'],'sha256':staged_row['sha256'],'selected_indices':staged_row['selection']['selected_indices'],'staged_chunks':staged_row['next'],'downloads_delta':0})
      return sid,review
     before=len(sink.qa['events']);sid,review=start();assert len(sink.qa['events'])==before
+    busy=msg(popup,'P03_REVIEW_START',tabId=tab);assert busy['error']=='REVIEW_BUSY' and busy['review']['id']==sid
+    assert msg(popup,'P03_REVIEW_RESUME',sessionId=sid)['ok'];assert row(sid)['next']==0
+    report['cases']['capturing-busy-resume']={'status':'PASS','same_session':sid,'new_capture':False,'new_jobs':0}
+    
     worker().evaluate('globalThis.__p03QaClockOffset=121000');button('Отправить выбранное в Maya');qa.oracle.wait_for(lambda:row(sid)['phase']=='staged',review)
     logical=row(sid);assert logical['transferStarted']-logical['created']>=121000
     report['cases']['long-review-logical-clock']={'status':'PASS','elapsed_logical_ms':logical['transferStarted']-logical['created'],'no_DCC_before_confirm':None if args.endpoint else len(sink.qa['events'])==before}
     msg(review,'P03_REVIEW_CANCEL',sessionId=sid);worker().evaluate('globalThis.__p03QaClockOffset=0');review.close()
     sid,review=stage();staged=row(sid);assert staged['selection']['selected_indices']==[1];assert not sink.qa['jobs'];assert not download
     review.screenshot(path=str(out/'trusted-staged.png'))
+    busy=msg(popup,'P03_REVIEW_START',tabId=tab);assert busy['error']=='REVIEW_BUSY' and busy['review']['phase']=='staged'
+    resumed=msg(popup,'P03_REVIEW_RESUME',sessionId=sid);assert resumed['ok'] and row(sid)['sha256']==staged['sha256'] and row(sid)['attempts']==[]
+    qa.oracle.wait_for(lambda:not popup.locator('#review-resume').is_hidden(),popup);popup.screenshot(path=str(out/'popup-return-preview.png'))
+    popup.locator('#review-resume').click();assert row(sid)['sha256']==staged['sha256']
+    report['cases']['staged-busy-resume']={'status':'PASS','same_session':sid,'sha256':staged['sha256'],'new_jobs':0,'no_bytes_cleared':True}
     report['cases']['trusted-stage']={'status':'PASS','sha256':staged['sha256'],'selection':staged['selection'],'document_bound':bool(staged['documentId']),'bytes':staged['size'],'no_health_or_upload':None if args.endpoint else not sink.qa['events'],'downloads':0}
     assert msg(popup,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=staged['sha256'],mode='clean')['error']=='REVIEW_UNTRUSTED'
     assert msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256='0'*64,mode='clean')['error']=='REVIEW_REPLAY_HOLD'
@@ -208,4 +225,4 @@ def main(args):
   site_server.shutdown();sink.shutdown()
  print(json.dumps({'status':'PASS','report':str(out/'report.json'),'cases':list(report['cases'])}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');p.add_argument('--acceptance-edges',action='store_true');main(p.parse_args())
+ p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');p.add_argument('--acceptance-edges',action='store_true');p.add_argument('--advanced-entry',action='store_true');main(p.parse_args())

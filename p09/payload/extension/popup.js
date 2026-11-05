@@ -174,7 +174,11 @@ function attachActions(){
     }catch(e){notice(e.message,true);await reloadState(true);}
   });
   el('ripper-preview').addEventListener('click',async()=>{
-    try{await ask('RIPPER_TRIGGER',{action:'preview'});notice('Риппер записывает следующий кадр; выбери меши на странице.');}
+    try{
+      // Same trusted P03 entry as the primary button; legacy Download stays available.
+      if(await globalThis.meshScoutOpenMayaPreview?.())return;
+      await ask('RIPPER_TRIGGER',{action:'preview'});notice('Риппер записывает следующий кадр; выбери меши на странице.');
+    }
     catch(e){notice(e.message,true);}
   });
   el('ripper-pick').addEventListener('click',async()=>{
