@@ -1,11 +1,8 @@
 'use strict';
 function meshScoutStatusText(value){
-  const receipt=value?.receipt;
-  const clean=value?.cleanRequested===true||receipt?.clean_maya===true||Boolean(receipt?.clean_status);
-  const warnings=Array.isArray(receipt?.warnings)?receipt.warnings:[];
-  // Clean status is already localized and reason-allowlisted by the worker.
-  // Raw warnings can contain source names/paths; keep them out of clean UI.
-  return String(value?.text||'')+(!clean&&warnings.length?'\n'+warnings.join('\n'):'');
+  // Worker text includes warning counts. Asset-supplied warnings can contain
+  // private URLs/paths even on successful non-Clean imports.
+  return String(value?.text||'');
 }
 (() => {
   const $=id=>document.getElementById(id);let tabId,signature='',submitting=false,lastStatus,ignoredStatus;

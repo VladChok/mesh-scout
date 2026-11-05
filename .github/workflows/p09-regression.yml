@@ -5,6 +5,7 @@ on:
     branches:
       - codex/p09-windows-qa-20261103
       - codex/mesh-scout-popup-simplify-p01
+      - codex/mesh-scout-ripper-first-p02
 
 permissions:
   contents: read

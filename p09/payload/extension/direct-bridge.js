@@ -2,7 +2,7 @@
 const DirectBridge = (() => {
   const LIMIT=32*1024*1024, CHUNK=256*1024;
   const ENDPOINTS=Object.freeze({blender:'http://127.0.0.1:17553/v1',maya:'http://127.0.0.1:17556/v1'});
-  let running=null;
+  let running=null,latestJob=null;
   const pending=new Map();
   const NATIVE_HOST='com.meshscout.bridge';
   // Diagnostic vocabulary only: never expose page errors, source paths or keys.
@@ -13,6 +13,7 @@ const DirectBridge = (() => {
     CAPTURE_TRANSFER_INVALID:'Данные захвата WebGL не прошли проверку.',
     SOURCE_DATA_INVALID:'Исходные данные модели не прошли проверку.',
     OPERATION_CANCELLED:'Отменено',
+    CANCELLATION_UNCONFIRMED:'Отмена не подтверждена. Импорт мог уже начаться; проверь выбранную программу.',
     RECEIVER_UNAVAILABLE:'Получатель не подтвердил подключение. Проверь выбранную программу и Bridge.',
     TRANSFER_RESULT_UNCONFIRMED:'Не удалось подтвердить результат передачи. Проверь состояние задания.'
   });
@@ -31,7 +32,8 @@ const DirectBridge = (() => {
   }
 
   async function status(value,job=running){
-    if(job&&running&&job!==running)return;
+    if(job&&job!==latestJob)return;
+    if(job?.cancelRequested&&!['OPERATION_CANCELLED','CANCELLATION_UNCONFIRMED'].includes(value.code))return;
     await chrome.storage.session.set({directStatus:{...value,target:job?.target||'blender',cleanRequested:job?.cleanMaya===true,stage:job?.stage||null}});
   }
   async function request(path,options={},job=running){
@@ -39,15 +41,16 @@ const DirectBridge = (() => {
     let {bridgeToken}=await chrome.storage.local.get('bridgeToken');
     if(!bridgeToken){await bootstrap();bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;}
     try {
+      signal?.throwIfAborted();
       let r=await fetch(ENDPOINTS[target]+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
         signal:AbortSignal.any([AbortSignal.timeout(12000),...(signal?[signal]:[])])});
       // An installer repair may have rotated the key. Retry health only to avoid repeating an upload.
       if(r.status===403 && path==='/health'){
         try{await bootstrap(true);bridgeToken=(await chrome.storage.local.get('bridgeToken')).bridgeToken;
           r=await fetch(ENDPOINTS[target]+path,{method:'POST',...options,headers:{Authorization:'Bearer '+bridgeToken,...options.headers},
-            signal:AbortSignal.timeout(12000)});}catch(_){}
+            signal:AbortSignal.any([AbortSignal.timeout(12000),...(signal?[signal]:[])])});}catch(_){}
       }
-      const data=await r.json();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;
+      const data=await r.json();signal?.throwIfAborted();if(!r.ok)throw Error(data.error||'Bridge HTTP '+r.status);return data;
     }catch(e){if(e instanceof TypeError)throw Error((target==='maya'?'Maya':'Blender')+' не запущена или Bridge не активен. Открой DCC после установки.');throw e;}
   }
   async function fetchAsset(url){
@@ -240,7 +243,7 @@ const DirectBridge = (() => {
   async function start(tabId,item,candidates=[],engine='basic',target='blender',options={}){
     if(!['blender','maya'].includes(target))throw Error('Unknown DCC target');
     if(running)throw Error('Передача уже выполняется');
-    const job=running={controller:new AbortController(),target,stage:'receiver_health'};
+    const job=latestJob=running={controller:new AbortController(),target,stage:'receiver_health'};
     try{
       const saved=await chrome.storage.local.get('meshScoutCleanMaya');
       running.cleanMaya=target==='maya'&&(options.cleanMaya??saved.meshScoutCleanMaya)===true;
@@ -280,26 +283,36 @@ const DirectBridge = (() => {
       running.stage='upload_and_import';
       return await upload(payload.blob,payload.kind,new URL(tab.url).hostname);
     }catch(e){
+      // cancel() owns the only cancellation verdict. Keep this job busy until
+      // its acknowledgement settles; an aborted poll cannot prove rollback.
+      if(job.cancelRequested){await job.cancelPromise;throw e;}
       const code=job.cancelRequested?'OPERATION_CANCELLED':Object.hasOwn(FAILURE_TEXT,e?.meshScoutFailure)?e.meshScoutFailure:
         job.stage==='receiver_health'?'RECEIVER_UNAVAILABLE':
         job.stage==='source_acquisition'?'SOURCE_DATA_INVALID':'TRANSFER_RESULT_UNCONFIRMED';
       const text=code==='OPERATION_CANCELLED'?'Отменено':job.cleanMaya?
         (job.stage==='upload_and_import'?'Clean Maya Import не подтверждён · ':'Clean Maya Import не выполнен · ')+FAILURE_TEXT[code]:
-        Object.hasOwn(FAILURE_TEXT,e?.meshScoutFailure)?FAILURE_TEXT[code]:String(e.message||e);
+        FAILURE_TEXT[code];
       await status({text,error:code!=='OPERATION_CANCELLED',code},job);throw e;
     }
-    finally{if(running===job)running=null;}
+    finally{if(job.cancelPromise)await job.cancelPromise;if(running===job)running=null;}
   }
   async function cancel(){
     if(!running)return;
-    const current=running,id=current.id;current.cancelRequested=true;current.controller.abort();
+    const current=running,id=current.id;
+    if(current.cancelPromise)return current.cancelPromise;
+    current.cancelRequested=true;current.controller.abort();
     for(const [rid,p] of pending){clearTimeout(p.timer);p.reject(failure('OPERATION_CANCELLED'));pending.delete(rid);}
-    current.controller=new AbortController();
-    if(id){
-      try{await request('/cancel/'+id,{method:'POST'},current);}
-      catch(e){await status({text:'Отмена не подтверждена. Импорт мог уже начаться; проверь выбранную программу.',error:true},current);return;}
-    }
-    await status({text:'Отменено'},current);
+    current.cancelPromise=(async()=>{
+      let confirmed=!id;
+      if(id){
+        // A separate bounded request must never revive the upload controller.
+        const cancelContext={target:current.target,controller:new AbortController()};
+        try{confirmed=(await request('/cancel/'+id,{method:'POST'},cancelContext))?.status==='cancelled';}catch(_){}
+      }
+      const code=confirmed?'OPERATION_CANCELLED':'CANCELLATION_UNCONFIRMED';
+      await status({text:FAILURE_TEXT[code],error:!confirmed,code},current);
+    })();
+    return current.cancelPromise;
   }
   return {start,cancel,chunk,request,bootstrap,formatReceipt,busy:()=>!!running};
 })();
