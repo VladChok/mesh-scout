@@ -1,0 +1,220 @@
+{
+  "topic": "Mesh Scout FORGE intake, independent QA process",
+  "host": "Maya 2026.3, Windows",
+  "preexisting_job_resolved": true,
+  "browser_gui": "NOT_VERIFIED",
+  "visual_review": "NOT_VERIFIED",
+  "tests": {
+    "python": 78,
+    "node": 26,
+    "skipped": 0
+  },
+  "samples": {
+    "ScoutSolid": {
+      "producer": {
+        "profile": "CLEAN_STRICT",
+        "source_sha256": "08203d53b7cc0612fa8f76dc5870a37da4182d18a4b831adfe20da5b83e9f513",
+        "status": "VERIFIED_IMPORT_AWAITING_REOPEN",
+        "meshes": 2,
+        "triangles": 8,
+        "textures": [
+          "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+          "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf"
+        ],
+        "contract_sha256": "4aaab1c804ee67c2b0d26658a354bd940221f091f7e9bd202122089f2c314029",
+        "job_id": "6c694564-e751-4548-8307-482e9e7bc245",
+        "receipt_sha256": "8fc927c2e1ecef7b5e52f80f45c8b70e206adbf84926b834ab22dd20a2c7a6f4",
+        "bridge_version": "0.6.0",
+        "world_normalization": "bottom_center_static_cm_Y_up",
+        "source_to_clean": [
+          {
+            "source_node": 0,
+            "shape_uuid": "B8191A0B-4EC2-998E-C278-42A0CDACDD00",
+            "vertex_ids": 4,
+            "ordered_triangles": 4,
+            "corner_uv_max_error": 2.2351741790771484e-08,
+            "min_normal_dot": 0.9999999985162944,
+            "max_world_delta_cm": 1.6292067812173627e-05,
+            "basecolor_sha256": "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+            "shader": "ForgeAsset_01_MAT",
+            "shape": "|ForgeAsset_GRP|ForgeAsset_Panel1_GEO|ForgeAsset_Panel1_GEOShape",
+            "source_material": {
+              "sha256": "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+              "metallic": 0,
+              "roughness": 0.2,
+              "double_sided": true,
+              "name": "PanelMat1"
+            }
+          },
+          {
+            "source_node": 1,
+            "shape_uuid": "7BAE351B-472E-219A-0674-FD8BCA7B088F",
+            "vertex_ids": 4,
+            "ordered_triangles": 4,
+            "corner_uv_max_error": 2.2351741790771484e-08,
+            "min_normal_dot": 0.9999999641035373,
+            "max_world_delta_cm": 1.6292067812173627e-05,
+            "basecolor_sha256": "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf",
+            "shader": "ForgeAsset_02_MAT",
+            "shape": "|ForgeAsset_GRP|ForgeAsset_Panel2_GEO|ForgeAsset_Panel2_GEOShape",
+            "source_material": {
+              "sha256": "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf",
+              "metallic": 0,
+              "roughness": 0.2,
+              "double_sided": true,
+              "name": "PanelMat2"
+            }
+          }
+        ],
+        "welds": 0,
+        "process": 45172
+      },
+      "fresh_process": {
+        "status": "VERIFIED_THIS_PROCESS",
+        "contract_sha256": "4aaab1c804ee67c2b0d26658a354bd940221f091f7e9bd202122089f2c314029",
+        "scene_sha256": "8777e4386585123059b374c91710f72ac0c110d9e4d8574d4c3c17a439d7eca0",
+        "snapshot_sha256": "3aca4aa28a43dab016a00f8e31fd9b20bbdc5a4f2d9e1c20c5c054d8b62a141e",
+        "pid": 49064
+      }
+    },
+    "ScoutExternal": {
+      "producer": {
+        "profile": "CLEAN_STRICT",
+        "source_sha256": "8a1d7efcb9e39e1b5b5d906c6feb1cb0539aa127b352f175812631a214b31a99",
+        "status": "VERIFIED_IMPORT_AWAITING_REOPEN",
+        "meshes": 2,
+        "triangles": 8,
+        "textures": [
+          "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+          "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf"
+        ],
+        "contract_sha256": "8636cc7edd7f1982e1deff5d9890aa439abc18a222ace228b3a710bca8d6755e",
+        "job_id": "dbd9911c-6222-47dd-9ed1-2cfc534f17f7",
+        "receipt_sha256": "be565b06d376e9e33cfd5be96895d84f517c93bd63504bbfc9816bf8897b66f9",
+        "bridge_version": "0.6.0",
+        "world_normalization": "bottom_center_static_cm_Y_up",
+        "source_to_clean": [
+          {
+            "source_node": 0,
+            "shape_uuid": "1A98924A-428E-5510-4B6F-F7B3EEFC78A8",
+            "vertex_ids": 4,
+            "ordered_triangles": 4,
+            "corner_uv_max_error": 2.2351741790771484e-08,
+            "min_normal_dot": 0.9999999985162944,
+            "max_world_delta_cm": 1.6292067812173627e-05,
+            "basecolor_sha256": "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+            "shader": "ForgeAsset_01_MAT",
+            "shape": "|ForgeAsset_GRP|ForgeAsset_Panel1_GEO|ForgeAsset_Panel1_GEOShape",
+            "source_material": {
+              "sha256": "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+              "metallic": 0,
+              "roughness": 0.2,
+              "double_sided": true,
+              "name": "PanelMat1"
+            }
+          },
+          {
+            "source_node": 1,
+            "shape_uuid": "4D389B88-4BDB-62A6-9B7A-FA94FEA354AA",
+            "vertex_ids": 4,
+            "ordered_triangles": 4,
+            "corner_uv_max_error": 2.2351741790771484e-08,
+            "min_normal_dot": 0.9999999641035373,
+            "max_world_delta_cm": 1.6292067812173627e-05,
+            "basecolor_sha256": "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf",
+            "shader": "ForgeAsset_02_MAT",
+            "shape": "|ForgeAsset_GRP|ForgeAsset_Panel2_GEO|ForgeAsset_Panel2_GEOShape",
+            "source_material": {
+              "sha256": "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf",
+              "metallic": 0,
+              "roughness": 0.2,
+              "double_sided": true,
+              "name": "PanelMat2"
+            }
+          }
+        ],
+        "welds": 0,
+        "process": 42892
+      },
+      "fresh_process": {
+        "status": "VERIFIED_THIS_PROCESS",
+        "contract_sha256": "8636cc7edd7f1982e1deff5d9890aa439abc18a222ace228b3a710bca8d6755e",
+        "scene_sha256": "3bc0f0b9372c8a48aa74f7e9bf8c4ad92a1b59dfb58218fda97392e6685cd515",
+        "snapshot_sha256": "15daf4b03af3ce19869eb2a7342e82ca555900602005094a031f4be8db284641",
+        "pid": 52820
+      }
+    }
+  },
+  "original_files": {
+    "ForgeBrackets.gltf": "9b85b1f4ed4ecb4fe002c527f1a2c5b1e1f91d1ec1a3f6aea4bea0319a508776",
+    "geometry.bin": "2b4e7c162b89b0990467c54ebbc3e7ab9e502f1709e89dcc4055c7c8fcaaf4f1",
+    "maps/panel1.png": "9bc5633c67e077c9f3258a644e2a06a2d99fea4509f4aac242db330eff886f99",
+    "maps/panel2.png": "d1a756daa696b1719858b0945c29f30499cb18fb06693e7bcdbe8ea9f7c952bf"
+  },
+  "controls": {
+    "Duck": {
+      "source_sha256": "65bf938f54d6073e619e76e007820bbf980cdc3dc0daec0d94830ffc4ae54ab5",
+      "preflight": "HOLD_BUFFER_OR_SAMPLER",
+      "guard": "HOLD",
+      "reason": [
+        "TOPOLOGY_WELD_HOLD: FORGE_REQUIRES_IDENTITY"
+      ],
+      "proposed_merges": [
+        291
+      ]
+    },
+    "Cube": {
+      "source_sha256": "1f1a09502adf836c56c8e29011036dedfaff84a653310bec5f374f7ecf3be4ab",
+      "preflight": "HOLD_UNSUPPORTED_FIELDS",
+      "guard": "HOLD",
+      "reason": [
+        "TOPOLOGY_WELD_HOLD: FORGE_REQUIRES_IDENTITY"
+      ],
+      "proposed_merges": [
+        16
+      ]
+    },
+    "TwoParts": {
+      "source_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+      "preflight": "HOLD_UNSUPPORTED_FIELDS",
+      "guard": "HOLD",
+      "reason": [
+        "TOPOLOGY_WELD_HOLD: FORGE_REQUIRES_IDENTITY"
+      ],
+      "proposed_merges": [
+        16,
+        16
+      ]
+    },
+    "FaceMaterials": {
+      "source_sha256": "58ed769540f5e48e7550f6e915d68e4dcb4dc023b68070d5a7552df8e8add238",
+      "preflight": "HOLD_UNSUPPORTED_FIELDS",
+      "guard": "HOLD",
+      "reason": [
+        "TOPOLOGY_WELD_HOLD: FORGE_REQUIRES_IDENTITY"
+      ],
+      "proposed_merges": [
+        16
+      ]
+    },
+    "Avocado": {
+      "source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "preflight": {
+        "profile": "PRESERVE_VERIFIED",
+        "source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+        "status": "PREFLIGHT_ONLY",
+        "meshes": 1,
+        "triangles": 682,
+        "textures": [
+          "25783c211761b7e32497fdd3e2490f3bac05b738e5e2bc62fc5b78a270bb4e50",
+          "33ee80f7ccfd36825acfbd5ef0a51326bea49e33efed852dca44798798bd6901",
+          "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f"
+        ]
+      }
+    },
+    "WaterBottle": {
+      "source_sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+      "preflight": "HOLD_OCCLUSION_INDIRECT_ONLY_EMISSIVE_PROFILE_MIXED_HANDEDNESS_WITHIN_FACE"
+    }
+  }
+}

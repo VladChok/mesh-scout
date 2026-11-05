@@ -24,6 +24,19 @@ def _at(items, index):
     return items[index]
 
 
+def strict_json(raw):
+    def object_pairs(pairs):
+        obj = {}
+        for key, value in pairs:
+            require(key not in obj, 'DUPLICATE_JSON_KEY')
+            obj[key] = value
+        return obj
+
+    def invalid_number(_):
+        raise ValueError('HOLD_INVALID_JSON_NUMBER')
+    return json.loads(raw, object_pairs_hook=object_pairs, parse_constant=invalid_number)
+
+
 def inspect_glb(path, pin):
     """Decode only one static, embedded, indexed triangle primitive. Reject other semantics."""
     try:
@@ -34,9 +47,8 @@ def inspect_glb(path, pin):
         raise ValueError('HOLD_INVALID_GLB') from exc
 
 
-def _inspect_glb(path, pin):
+def read_embedded_glb(path, pin):
     import numpy as np
-    from mesh_scout_clean_topology import seam_plan
     path = Path(path)
     require(0 < path.stat().st_size <= MAX_BYTES, 'SIZE')
     raw = path.read_bytes()
@@ -44,32 +56,15 @@ def _inspect_glb(path, pin):
     require(len(raw) >= 28 and struct.unpack_from('<4sII', raw) == (b'glTF', 2, len(raw)), 'GLB')
     size, kind = struct.unpack_from('<I4s', raw, 12)
     require(kind == b'JSON' and size <= 1024*1024 and size % 4 == 0 and 28+size <= len(raw), 'JSON_CHUNK')
-    d = json.loads(raw[20:20+size])
+    d = strict_json(raw[20:20+size])
     length, kind = struct.unpack_from('<I4s', raw, 20+size)
     binary = memoryview(raw)[28+size:]
     require(kind == b'BIN\0' and length == len(binary), 'BIN_CHUNK')
-    _keys(d, 'asset scene scenes nodes meshes materials textures images buffers bufferViews accessors samplers')
     _keys(d['asset'], 'version generator copyright')
     require(d['asset']['version'] == '2.0' and len(d['buffers']) == 1, 'VERSION')
     _keys(d['buffers'][0], 'byteLength')
     limit = d['buffers'][0]['byteLength']
     require(type(limit) is int and 0 <= length-limit <= 3 and not d.get('samplers'), 'BUFFER_OR_SAMPLER')
-    require(d.get('scene',0) == 0 and len(d['scenes']) == len(d['nodes']) == len(d['meshes']) == 1
-            and d['scenes'][0] == {'nodes':[0]}, 'HIERARCHY_PROFILE')
-    node, mesh = d['nodes'][0], d['meshes'][0]
-    _keys(node, 'name mesh rotation translation')
-    _keys(mesh, 'name primitives')
-    require(node['mesh'] == 0 and re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,48}',node['name'])
-            and len(mesh['primitives']) == 1, 'NODE_OR_PRIMITIVE')
-    q = np.array(node.get('rotation',[0,0,0,1]),dtype=float)
-    tr = np.array(node.get('translation',[0,0,0]),dtype=float)
-    require(q.shape == (4,) and abs(np.linalg.norm(q)-1) <= 1e-6
-            and tr.shape == (3,) and np.isfinite(tr).all(), 'NODE_TRS')
-    prim = mesh['primitives'][0]
-    _keys(prim, 'attributes indices material mode')
-    require(prim.get('mode',4) == 4 and prim['material'] == 0 and len(d['materials']) == 1, 'PRIMITIVE')
-    require(set(prim['attributes']) == {'POSITION','NORMAL','TANGENT','TEXCOORD_0'}, 'ATTRIBUTE_PROFILE')
-
     def view(index):
         v = _at(d['bufferViews'],index)
         _keys(v,'buffer byteOffset byteLength byteStride target name')
@@ -91,6 +86,30 @@ def _inspect_glb(path, pin):
         require(type(stride) is int and width*item <= stride <= 252 and stride%item == 0 and
                 type(off) is int and off >= 0 and off+(n-1)*stride+width*item <= len(data), 'ACCESSOR_RANGE')
         return np.ndarray((n,width),dtype=dtype,buffer=data,offset=off,strides=(stride,item)).copy()
+
+    return d, view, array
+
+
+def _inspect_glb(path, pin):
+    import numpy as np
+    from mesh_scout_clean_topology import seam_plan
+    d, view, array = read_embedded_glb(path, pin)
+    _keys(d, 'asset scene scenes nodes meshes materials textures images buffers bufferViews accessors samplers')
+    require(d.get('scene',0) == 0 and len(d['scenes']) == len(d['nodes']) == len(d['meshes']) == 1
+            and d['scenes'][0] == {'nodes':[0]}, 'HIERARCHY_PROFILE')
+    node, mesh = d['nodes'][0], d['meshes'][0]
+    _keys(node, 'name mesh rotation translation')
+    _keys(mesh, 'name primitives')
+    require(node['mesh'] == 0 and re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,48}',node['name'])
+            and len(mesh['primitives']) == 1, 'NODE_OR_PRIMITIVE')
+    q = np.array(node.get('rotation',[0,0,0,1]),dtype=float)
+    tr = np.array(node.get('translation',[0,0,0]),dtype=float)
+    require(q.shape == (4,) and abs(np.linalg.norm(q)-1) <= 1e-6
+            and tr.shape == (3,) and np.isfinite(tr).all(), 'NODE_TRS')
+    prim = mesh['primitives'][0]
+    _keys(prim, 'attributes indices material mode')
+    require(prim.get('mode',4) == 4 and prim['material'] == 0 and len(d['materials']) == 1, 'PRIMITIVE')
+    require(set(prim['attributes']) == {'POSITION','NORMAL','TANGENT','TEXCOORD_0'}, 'ATTRIBUTE_PROFILE')
 
     attrs = {k:array(prim['attributes'][k],n) for k,n in
              [('POSITION',3),('NORMAL',3),('TANGENT',4),('TEXCOORD_0',2)]}

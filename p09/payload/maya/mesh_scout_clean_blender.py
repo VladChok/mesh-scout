@@ -1,6 +1,7 @@
 """Opt-in working-mesh adaptation; called only in the isolated converter."""
 import hashlib
 import json
+import os
 from mesh_scout_clean_topology import seam_plan, metrics
 
 
@@ -28,6 +29,14 @@ def apply(bpy):
     if any(mapping is None for _,_,mapping,_ in plans):
         return {'status':'HOLD','meshes':[dict(report,source_object=obj.name) for obj,_,_,report in plans],
                 'warnings':[r['reason'] for _,_,_,r in plans if r['status']=='HOLD']}
+    # FORGE runs a private child process with this operator policy. Check every
+    # object before the first working-mesh allocation or assignment.
+    if os.environ.get('MESHSCOUT_FORGE_NO_WELD') == '1':
+        for obj, state, mapping, report in plans:
+            report['forge_weld_policy'] = 'IDENTITY_ONLY'
+            if report['merges'] or mapping != list(range(len(state['points']))):
+                return {'status':'HOLD','meshes':[dict(r,source_object=o.name) for o,_,_,r in plans],
+                        'warnings':['TOPOLOGY_WELD_HOLD: FORGE_REQUIRES_IDENTITY']}
     reports=[]
     for obj,state,mapping,report in plans:
         if report['merges']:
