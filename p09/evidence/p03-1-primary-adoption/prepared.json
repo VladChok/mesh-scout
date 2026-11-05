@@ -1,0 +1,21 @@
+{
+  "status": "FRESH_BACKUP_AND_SCRATCH_ROLLBACK_PASS",
+  "time": "2026-11-05T20:55:15.735192+00:00",
+  "installed_files": 34,
+  "candidates": 6,
+  "backup_SHA_verified": true,
+  "backup_owner_SYSTEM_only": true,
+  "no_admin": true,
+  "protected_file_count": 14,
+  "scratch": {
+    "status": "PASS",
+    "files": 6,
+    "normal_update_and_full_restore": true,
+    "partial_write_fault_restore": true,
+    "ACL_and_file_identity_preserved": true,
+    "untouched_neighbor_preserved": true,
+    "installed_writes": 0
+  },
+  "loaded_root_matches_expected": true,
+  "installed_writes": 0
+}

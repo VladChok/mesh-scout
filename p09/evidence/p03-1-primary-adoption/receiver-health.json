@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-05T20:55:41.286001+00:00",
+  "HTTP": 200,
+  "running": true,
+  "protocol": "mesh-scout/v1",
+  "features": [
+    "maya_raw_preserve_v1",
+    "review_provenance_v1"
+  ],
+  "scope": "AUTHENTICATED_HEALTH_ONLY_NO_JOB_UPLOAD_OR_BRIDGE_LIFECYCLE"
+}
