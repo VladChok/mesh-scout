@@ -815,6 +815,9 @@ function recordTurntable(view, canvas, onProgress, seconds = 6) {
 	});
 }
 
+// Mesh Scout P03 adapter: this action only stages bytes; trusted extension UI confirms import.
+let reviewCancel = null;
+function cancelReview(rid) { if (reviewCancel?.rid === rid) reviewCancel.close(); }
 function open(data) {
 	return new Promise(resolve => {
 		// Overlays can't be seen on top of a fullscreen element, and a locked pointer can't reach them
@@ -864,18 +867,33 @@ function open(data) {
 		compactBox.type = 'checkbox';
 		compactBox.checked = !!data.compact;
 		append(compactLabel, compactBox, document.createTextNode(t('Smaller GLB (compressed geometry, JPEG textures)')));
+		const review = typeof data.reviewRid === 'string';
 		const actions = element('div', 'actions');
 		const cancelButton = element('button', '', t('Cancel'));
 		const downloadButton = element('button', 'primary', t('Download'));
+		const mayaButton = element('button', 'primary', 'Отправить выбранное в Maya');
+		mayaButton.dataset.action = 'maya';
+		downloadButton.dataset.action = 'download';
+		cancelButton.dataset.action = 'cancel';
 		append(actions, cancelButton, downloadButton);
-		append(aside, header, tools, list, formatLabel, formats, compactLabel, actions);
+		if (review) {
+			append(actions, mayaButton);
+			actions.style.flexWrap = 'wrap';
+			mayaButton.style.flex = '1 1 100%';
+			formatLabel.hidden = formats.hidden = compactLabel.hidden = true;
+			compactBox.checked = false;
+		}
+		append(aside, header, tools, list);
+		if (!review) append(aside, formatLabel, formats, compactLabel);
+		else append(aside, element('div', 'meta', 'Подготовка без импорта. Затем подтвердите отправку в окне расширения.'));
+		append(aside, actions);
 		append(backdrop, stage, aside);
 		append(root, backdrop);
 
 		const view = openView = new View(canvas, data);
 		if (!view.gl)
 			append(stage, element('div', 'fallback', t('3D preview is not available in this browser. The list still works.')));
-		let format = data.format;
+		let format = review ? 'glb' : data.format;
 		const items = [];
 
 		const refresh = () => {
@@ -884,6 +902,11 @@ function open(data) {
 			meta.textContent = t('{selected} selected · {triangles}', { selected: selected.length, triangles: plural(triangles, 'triangle|triangles') });
 			downloadButton.textContent = selected.length ? t('Download {n}', { n: selected.length }) : t('Download');
 			downloadButton.disabled = !selected.length;
+			mayaButton.disabled = !selected.length;
+			if (review) {
+				downloadButton.textContent = 'Скачать GLB';
+				meta.textContent += ' · ' + selected.filter(m => m.texture).length + '/' + selected.length + ' BaseColor';
+			}
 			for (const [index, item] of items.entries()) {
 				item.checkbox.checked = data.meshes[index].selected;
 				item.row.classList.toggle('off', !data.meshes[index].selected);
@@ -991,7 +1014,7 @@ function open(data) {
 				!data.meshes.some(mesh => mesh.selected))
 				return;
 			recording = true;
-			for (const button of [allButton, noneButton, invertButton, frameButton, videoButton, downloadButton])
+			for (const button of [allButton, noneButton, invertButton, frameButton, videoButton, downloadButton, mayaButton])
 				button.disabled = true;
 			try {
 				const blob = await recordTurntable(view, canvas, (left) => { videoButton.textContent = t('● {left} s', { left }); });
@@ -1095,6 +1118,7 @@ function open(data) {
 			if (closed)
 				return;
 			closed = true;
+			if (reviewCancel?.rid === data.reviewRid) reviewCancel = null;
 			apply(native.removeEventListener, window, ['keydown', onKey, true]);
 			if (observer)
 				observer.disconnect();
@@ -1107,12 +1131,15 @@ function open(data) {
 			host.remove();
 			resolve(result);
 		};
-		const finish = () => close({
+		const finish = (action = 'download') => close({
+			action,
 			selected: data.meshes.map((mesh, index) => (mesh.selected ? index : -1)).filter(index => index >= 0),
 			format,
-			compact: compactBox.checked
+			compact: review ? false : compactBox.checked
 		});
-		downloadButton.addEventListener('click', finish);
+		downloadButton.addEventListener('click', () => finish('download'));
+		mayaButton.addEventListener('click', () => { if (!mayaButton.disabled) finish('maya'); });
+		if (review) reviewCancel = {rid: data.reviewRid, close: () => close(null)};
 		cancelButton.addEventListener('click', () => close(null));
 
 		refresh();
@@ -1163,5 +1190,5 @@ async function thumbnails(meshes, flipV, size = 64) {
 	}
 }
 
-registry.registerViewer({ open, hint, thumbnails, update });
+registry.registerViewer({ open, hint, thumbnails, update, cancelReview });
 })();

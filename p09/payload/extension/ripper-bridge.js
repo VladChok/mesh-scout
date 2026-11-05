@@ -13,10 +13,10 @@
     weld_vertices: true, export_vertex_colors: true, default_texture_res: '4096x4096',
     is_debug_mode: false
   });
-  const toPage = (type, settings = base, bridgeRid = null) => {
+  const toPage = (type, settings = base, bridgeRid = null, reviewRid = null) => {
     document.dispatchEvent(new CustomEvent(COMMAND, {detail: JSON.stringify({
       type, settings: {...base, ...settings, export_format: 'glb', glb_compact: false},
-      ...(bridgeRid ? {bridgeRid} : {})
+      ...(bridgeRid ? {bridgeRid} : {}), ...(reviewRid ? {reviewRid} : {})
     })}));
   };
   const uuid = rid => typeof rid === 'string' && /^[a-f\d-]{36}$/i.test(rid);
@@ -29,6 +29,14 @@
     const data = event.detail;
     if (!uuid(data?.rid)) return;
     request(data.pick ? 'pick' : 'capture', data.rid);
+  });
+  // Review wire IDs are correlation only. Session authority remains in the separate ISOLATED adapter/SW.
+  window.addEventListener('meshscout:ripper-review', event => {
+    if (!uuid(event.detail?.rid)) return;
+    toPage('review', {show_preview:true, center_model:false, export_camera:false}, null, event.detail.rid);
+  });
+  window.addEventListener('meshscout:ripper-review-cancel', event => {
+    if (uuid(event.detail?.rid)) toPage('review-cancel', base, null, event.detail.rid);
   });
   chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if (sender.id !== chrome.runtime.id || message?.type !== 'MESH_RIPPER_TRIGGER') return false;
