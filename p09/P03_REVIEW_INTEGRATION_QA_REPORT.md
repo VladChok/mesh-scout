@@ -23,14 +23,20 @@ Only the disposable QA copies changed: manifest removes Native Messaging and res
 | Staged cancel / source reload / oversize page chunk | PASS | Stored bytes cleared or session invalidated; zero new receiver jobs |
 | Chrome → actual isolated Maya Clean | PASS | Typed `CLEAN_PASS`, genuine job ID, payload SHA and review provenance match, rollback `NOT_REQUIRED` |
 | Chrome → actual isolated Maya Raw | PASS | Typed `RAW_IMPORTED_WITH_WARNINGS`, genuine job ID, payload SHA and provenance match, explicit acknowledgement |
-| Focused Maya/Cancel keyboard Enter | PASS | Existing viewer's closed shadow activeElement preserves native control activation; separate real Chrome run verified Maya staging and Cancel without download |
+| Source away / Back / Forward / Back | PASS | Final committed-payload Chrome run rejects stale confirmation after both returns; no new jobs or downloads |
+| Focused Maya/Cancel keyboard Enter | PASS | Final committed-payload Chrome run verifies actual focused Maya Enter stages index 1 with SHA and zero downloads; focused Cancel Enter yields zero chunks, bytes, attempts and jobs |
 
 Actual Maya checks use production Receiver bound to an ephemeral port and a headless Maya 2026.3 main-thread pump. They do not claim Maya GUI or MTimerMessage coverage. Backend-worker evidence separately checks resulting topology, UV, materials, PNG SHA, original transforms and sentinel preservation. The primary Bridge ports 17556/17553 were never targeted.
 
 The first historical two-job native QA service stopped its listener immediately after Raw completed. Maya produced a genuine Raw DONE receipt, but Chrome correctly showed unconfirmed delivery because the final poll lost the endpoint. No automatic retry happened. A separately authorized fresh single-job service with 15-second terminal grace produced the final positive Raw UI result. A final fresh one-job Clean run established the exact committed-source cohort. See [historical boundary](evidence/p03-review-integration/historical-native-a-boundary.json).
 
+## Final acceptance edges
+
+A final simulated-endpoint headed Chrome run adds browser history and keyboard checks using exact committed Git payload bytes. All 34 payload SHA-256 values equal the final Clean Git cohort; only documentation/test HEAD moved. All 11 scenarios pass. The `focused-Maya-Enter` result is emitted only after positive IDB staging/SHA/selection assertions and zero-download checks. `focused-Cancel-Enter` verifies zero chunks and bytes after a real focused-control Enter. The history case performs away → Back → Forward → Back and submits the original trusted confirmation after both returns; both are rejected. Download remains an independent action covered in the existing viewer-only cohort; no download is triggered in this full-pipeline run.
+
 ## Evidence
 
+- [Final acceptance-edge report](evidence/p03-review-integration/acceptance-edges/report.json), [exact Git cohort](evidence/p03-review-integration/acceptance-edges/git-byte-cohort.json), [cohort identity with final Clean](evidence/p03-review-integration/acceptance-edges/final-product-cohort-link.json).
 - [Final Clean report](evidence/p03-review-integration/clean-native/report.json), [exact Git byte cohort](evidence/p03-review-integration/clean-native/git-byte-cohort.json).
 - [Final Raw report](evidence/p03-review-integration/raw-native/report.json), [Git/working/tested byte comparison](evidence/p03-review-integration/raw-native/git-byte-cohort.json).
 - [Simulated adverse-path report](evidence/p03-review-integration/simulated/report.json), [exact Git byte cohort](evidence/p03-review-integration/simulated/git-byte-cohort.json).

@@ -44,6 +44,7 @@ def git_byte_cohort(source, report, copied):
   'raw_git_byte_matches':sum(r['copy_equals_git_bytes'] for r in rows),'file_count':len(rows),'declared_QA_modifications':list(report['qa_changes'])}
 
 def main(args):
+ assert not (args.acceptance_edges and args.endpoint), 'Acceptance edges use simulated endpoint only'
  out=args.out;out.mkdir(parents=True,exist_ok=False);scratch=out/'private-disposable';scratch.mkdir()
  report={'scope':'full production source SW/IDB/trusted UI; real GPU; HTTP receipts SIMULATED unless endpoint flag','cases':{},'source_files_sha256':{},'qa_changes':{}}
  with qa.server.server() as site_server, ThreadingHTTPServer(('127.0.0.1',0),Sink) as sink:
@@ -104,10 +105,23 @@ def main(args):
      rows=popup.evaluate('()=>new Promise((resolve,reject)=>{const o=indexedDB.open("mesh-scout-review-v1",1);o.onsuccess=()=>{const r=o.result.transaction("sessions").objectStore("sessions").getAll();r.onsuccess=()=>{resolve(r.result);o.result.close()};r.onerror=reject};o.onerror=reject})');current=next(r for r in rows if r['phase']=='capturing');sid=current['id']
      qa.oracle.wait_for(lambda:any(p.url.endswith('session='+sid) for p in ctx.pages),site)
      review=next(p for p in ctx.pages if p.url.endswith('session='+sid));return sid,review
+    keyboard_proofs=[]
     def stage():
      sid,review=start();button('None');point=site.evaluate('()=>{const b=__p03Root.querySelectorAll(".item")[1];const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}');site.mouse.click(**point)
-     button('Отправить выбранное в Maya');qa.oracle.wait_for(lambda:row(sid)['phase']=='staged',review)
-     qa.oracle.wait_for(lambda:not review.locator('#review-clean').is_disabled(),review);return sid,review
+     previous_downloads=len(download)
+     if args.acceptance_edges:
+      focus=site.evaluate('()=>{const b=__p03Root.querySelector("button[data-action=maya]");b.focus();return __p03Root.activeElement?.dataset.action}')
+      assert focus=='maya'
+      if not keyboard_proofs:site.screenshot(path=str(out/'preview-keyboard-Maya-focus.png'))
+      site.keyboard.press('Enter')
+     else:button('Отправить выбранное в Maya')
+     qa.oracle.wait_for(lambda:row(sid)['phase']=='staged',review)
+     qa.oracle.wait_for(lambda:not review.locator('#review-clean').is_disabled(),review)
+     staged_row=row(sid);assert len(download)==previous_downloads
+     if args.acceptance_edges:
+      assert staged_row['selection']['selected_indices']==[1] and staged_row['next']>=1 and staged_row['size']>20
+      keyboard_proofs.append({'focus':'maya','activation':'real keyboard Enter','phase':staged_row['phase'],'sha256':staged_row['sha256'],'selected_indices':staged_row['selection']['selected_indices'],'staged_chunks':staged_row['next'],'downloads_delta':0})
+     return sid,review
     before=len(sink.qa['events']);sid,review=start();assert len(sink.qa['events'])==before
     worker().evaluate('globalThis.__p03QaClockOffset=121000');button('Отправить выбранное в Maya');qa.oracle.wait_for(lambda:row(sid)['phase']=='staged',review)
     logical=row(sid);assert logical['transferStarted']-logical['created']>=121000
@@ -163,6 +177,27 @@ def main(args):
      site.evaluate('rid=>window.dispatchEvent(new CustomEvent("meshscout:review-data",{detail:{rid,index:0,data:"A".repeat(349529),last:true}}))',wire)
      qa.oracle.wait_for(lambda:row(sid)['phase']=='cancelled',review);assert len(sink.qa['jobs'])==before
      report['cases']['oversize-page-chunk']={'status':'PASS','new_jobs':0};review.close()
+     if args.acceptance_edges:
+      sid,review=stage();old_sha=row(sid)['sha256'];jobs_before=len(sink.qa['jobs'])
+      site.goto(origin+'/no-context.html');qa.oracle.wait_for(lambda:row(sid)['phase']=='cancelled',review)
+      site.go_back();qa.oracle.wait_for(lambda:site.url==origin+'/two-parts.html',site)
+      back=msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=old_sha,mode='clean');assert not back['ok']
+      site.go_forward();qa.oracle.wait_for(lambda:site.url==origin+'/no-context.html',site)
+      site.go_back();qa.oracle.wait_for(lambda:site.url==origin+'/two-parts.html',site)
+      second_back=msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=old_sha,mode='clean');assert not second_back['ok']
+      assert row(sid)['phase']=='cancelled' and len(sink.qa['jobs'])==jobs_before and not download
+      report['cases']['source-away-back-forward-stale-session']={'status':'PASS','navigation':['away','back','forward','back'],'first_back_error':back['error'],'second_back_error':second_back['error'],'old_phase':'cancelled','new_jobs':0,'downloads':0}
+      review.screenshot(path=str(out/'trusted-history-stale-session.png'));review.close()
+      sid,review=start();prior=row(sid);assert prior['next']==0 and prior['size']==0
+      focus=site.evaluate('()=>{const b=__p03Root.querySelector("button[data-action=cancel]");b.focus();return __p03Root.activeElement?.dataset.action}')
+      assert focus=='cancel';site.screenshot(path=str(out/'preview-keyboard-Cancel-focus.png'));site.keyboard.press('Enter')
+      qa.oracle.wait_for(lambda:row(sid)['phase']=='cancelled',review);cancelled=row(sid)
+      assert cancelled['next']==0 and cancelled['size']==0 and not cancelled.get('bytes') and not cancelled['attempts']
+      assert len(sink.qa['jobs'])==jobs_before and not download
+      report['cases']['focused-Cancel-Enter']={'status':'PASS','focus':focus,'activation':'real keyboard Enter','phase':'cancelled','staged_chunks':0,'staged_bytes':0,'attempts':[],'new_jobs':0,'downloads':0};review.close()
+      assert keyboard_proofs and all(p['phase']=='staged' and p['downloads_delta']==0 for p in keyboard_proofs)
+      report['cases']['focused-Maya-Enter']={'status':'PASS','positive_assertions_completed':True,'proofs':keyboard_proofs,'downloads':0}
+
     assert not download;report['downloads']=0
     report['sink_events']=sink.qa['events'];report['source_changed_during_test']={p:qa.sha(source/p) for p,h in report['source_working_sha256'].items() if qa.sha(source/p)!=h}
     cohort=git_byte_cohort(args.source,report,ext);assert cohort['all_copy_inputs_match'] and cohort['unmodified_git_LF_equivalence'];(out/'git-byte-cohort.json').write_text(json.dumps(cohort,indent=2),encoding='utf8')
@@ -173,5 +208,5 @@ def main(args):
   site_server.shutdown();sink.shutdown()
  print(json.dumps({'status':'PASS','report':str(out/'report.json'),'cases':list(report['cases'])}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');main(p.parse_args())
+ p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');p.add_argument('--acceptance-edges',action='store_true');main(p.parse_args())
 
