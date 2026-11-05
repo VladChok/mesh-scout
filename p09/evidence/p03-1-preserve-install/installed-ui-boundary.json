@@ -1,0 +1,16 @@
+{
+  "status": "UI_NOT_VERIFIED",
+  "extension_activation": "ACTUAL_NATIVE_CHROME_AX_ON_EXACT_ID_ROOT_VERIFIED",
+  "installed_popup_primary_alias": "NOT_VERIFIED",
+  "installed_popup_advanced_alias": "NOT_VERIFIED",
+  "installed_viewer_download_and_selected_Maya_buttons": "NOT_VERIFIED_PROTECTED_SESSION_PREVENTS_NEW_REVIEW",
+  "owner_reported_popup_open": true,
+  "popup_not_observed_after_owner_returned_to_chat": true,
+  "persistent_installed_popup_page_requested": true,
+  "last_observation_result": "PHYSICAL_ESCAPE_GUI_STOPPED_NO_OBSERVATION",
+  "GUI_actions_after_Escape": 0,
+  "primary_GUI_screenshots": "NOT_AVAILABLE_NO_PRIMARY_UI_PASS",
+  "new_Send": 0,
+  "Clean_Raw_E2E": "NOT_RUN_HOLD_PROTECTED_UNKNOWN",
+  "live_archive": "NOT_APPLIED"
+}

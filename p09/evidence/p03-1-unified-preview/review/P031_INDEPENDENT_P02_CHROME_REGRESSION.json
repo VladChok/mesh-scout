@@ -1,0 +1,159 @@
+{
+  "status": "P031_INDEPENDENT_P02_CHROME_REGRESSION_PASS",
+  "source_head_at_postcheck": "3354902326bae300afd19b54c22a26a8f9304ef6",
+  "source_files_unchanged_since_capture": 34,
+  "source_matches_HEAD_after_LF_normalization": true,
+  "chrome_version": "156.0.8078.80",
+  "scope": "REAL_HEADED_ISOLATED_CHROME_GPU_AND_POPUP_UI; IN_MEMORY_FAKE_RECEIVER; NO_DCC_OR_PRIMARY_PROFILE_ACTIONS",
+  "cases": {
+    "cube": {
+      "status": "PASS",
+      "actual_UI_entry": "Advanced explicit Quick Send",
+      "state_engine": "ripper",
+      "diagnostic_code": null,
+      "sink_routes": [
+        "health",
+        "uploads",
+        "uploads",
+        "commit",
+        "jobs"
+      ],
+      "vertices": [
+        24
+      ],
+      "images": [
+        "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+      ],
+      "sha256": "a99e97a0bf97403a7fa713127942cadd9c1c3af77302ff41042abc74df9257fa"
+    },
+    "two-parts": {
+      "status": "PASS",
+      "actual_UI_entry": "Advanced explicit Quick Send",
+      "state_engine": "ripper",
+      "diagnostic_code": null,
+      "sink_routes": [
+        "health",
+        "uploads",
+        "uploads",
+        "commit",
+        "jobs"
+      ],
+      "vertices": [
+        24,
+        24
+      ],
+      "images": [
+        "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+        "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+      ],
+      "sha256": "7169369eec1a419b1a653f511f9c0cff6453710eb4ddbd9f08cc8cddfd368bd7"
+    },
+    "missing-uv": {
+      "status": "PASS",
+      "actual_UI_entry": "Advanced explicit Quick Send",
+      "state_engine": "ripper",
+      "diagnostic_code": null,
+      "sink_routes": [
+        "health",
+        "uploads",
+        "uploads",
+        "commit",
+        "jobs"
+      ],
+      "vertices": [
+        24
+      ],
+      "images": [
+        "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79"
+      ],
+      "sha256": "978a316636ac4ad91e6b4aaed452d948b2a363058eeceee498f59e84e62f1836"
+    },
+    "missing-texture": {
+      "status": "PASS",
+      "actual_UI_entry": "Advanced explicit Quick Send",
+      "state_engine": "ripper",
+      "diagnostic_code": null,
+      "sink_routes": [
+        "health",
+        "uploads",
+        "uploads",
+        "commit",
+        "jobs"
+      ],
+      "vertices": [
+        24
+      ],
+      "images": [],
+      "sha256": "a2207730b19b0505575885079bbcd828863d722d12ddd3ba2cd3b74f2c818046"
+    },
+    "no-context": {
+      "status": "PASS",
+      "actual_UI_entry": "Advanced explicit Quick Send",
+      "state_engine": "ripper",
+      "diagnostic_code": "CAPTURE_SOURCE_UNAVAILABLE",
+      "sink_routes": [
+        "health"
+      ]
+    },
+    "explicit-live-direct": {
+      "status": "PASS",
+      "actual_UI_entry": "Primary explicit file Send",
+      "state_engine": "ripper",
+      "diagnostic_code": null,
+      "sink_routes": [
+        "health",
+        "/sample-triangle.glb",
+        "uploads",
+        "uploads",
+        "commit",
+        "jobs"
+      ]
+    },
+    "stopped-direct": {
+      "status": "PASS",
+      "actual_UI_entry": "Primary explicit file Send",
+      "state_engine": "ripper",
+      "diagnostic_code": "SOURCE_URL_UNAVAILABLE",
+      "sink_routes": [
+        "health",
+        "/sample-triangle.glb"
+      ]
+    },
+    "explicit-basic": {
+      "status": "PASS",
+      "actual_UI_entry": "Primary Basic current-scene Send",
+      "state_engine": "basic",
+      "diagnostic_code": null,
+      "sink_routes": [
+        "health",
+        "uploads",
+        "uploads",
+        "commit",
+        "jobs"
+      ],
+      "vertices": [
+        24
+      ],
+      "images": [
+        "ddc39c56bee488332bae6ace3519b5d2417bd39aac1f955ee8d1a3bc8396f01e"
+      ],
+      "sha256": "94d044f35b07649df23bf71dcece2267d081be4c9b18b02ef37a4c34fca36d16"
+    }
+  },
+  "blocked_unexpected_worker_fetches": [],
+  "QA_only_adaptations": "Advanced/current uses actual explicit quick-send button; Basic/files use primary. Hidden Clean preference is fixture-set via DOM change event. Capture-enable uses bounded expect_navigation for existing intentional reload. No product source edited.",
+  "actual_UI_vs_private_QA_surfaces": {
+    "capture_enable_engine_select_quick_basic_direct": "REAL_ISOLATED_POPUP_UI",
+    "SCAN_DOM": "EXPLICIT_QA_RUNTIME_MESSAGE",
+    "hidden_Clean_preference_setup": "QA_DOM_CHANGE_EVENT_NOT_REAL_CHECKBOX_CLICK",
+    "engine_state_transport_artifact_inspection": "TEST_ONLY_SERVICE_WORKER_EVALUATION",
+    "receiver": "IN_MEMORY_FAKEFETCH_SINK_NOT_DCC"
+  },
+  "original_harness_sha256": "34da27bc6f9c444881d6cd928df428623bf3363803085ad423d994ce5f97ea11",
+  "adapted_harness_text_sha256": "a63965342f7c32af9c06872c789451a2a99f8aca9a50f4b41f06f371863117c8",
+  "known_limits": [
+    "Typed terminal QA_ARTIFACT_ONLY_NO_DCC receipt intentionally reports error; this proves capture/transport regression, not native import.",
+    "Hidden Clean setting was fixture-set through DOM change, not claimed as a real checkbox click.",
+    "No production profiles, settings, native messaging, receiver ports, installed scripts or content modified."
+  ]
+}

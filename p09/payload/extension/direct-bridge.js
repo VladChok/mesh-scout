@@ -194,6 +194,8 @@ const DirectBridge = (() => {
       reader=blob.stream().getReader();
     }
     const id=crypto.randomUUID();running.id=id;
+    // Persist the receiver identity before any upload POST; a worker restart is HOLD.
+    if(running.onJobAssigned)await running.onJobAssigned(id);
     await request('/uploads/'+id,{method:'POST',body:JSON.stringify({kind,source_host:host||'page',
       ...(running.target==='maya'&&running.cleanMaya?{clean_maya:true,asset_name:running.assetName}:{}),
       ...(running.mayaMode==='raw_preserve'?{maya_mode:'raw_preserve'}:{}),
@@ -334,7 +336,7 @@ const DirectBridge = (() => {
     const actual=new MeshSHA256().update(bytes).hex();if(actual!==options.sha256)throw failure('SOURCE_DATA_INVALID');
     const job=latestJob=running={controller:new AbortController(),target:'maya',stage:'receiver_health',
       cleanMaya:options.mayaMode==='clean',mayaMode:options.mayaMode,assetName:options.assetName,
-      reviewSessionId:options.sessionId,reviewProvenance:options.reviewProvenance};
+      reviewSessionId:options.sessionId,reviewProvenance:options.reviewProvenance,onJobAssigned:options.onJobAssigned};
     try{
       await status({text:'Подключение после подтверждения выбора'});
       const health=await request('/health');

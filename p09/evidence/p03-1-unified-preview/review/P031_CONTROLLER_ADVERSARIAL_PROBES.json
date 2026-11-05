@@ -1,0 +1,43 @@
+{
+  "kind": "INDEPENDENT_ACTUAL_CONTROLLER_UNIT_PROBES_MOCK_BROWSER_NO_TRUST_OR_NATIVE_CLAIM",
+  "results": [
+    {
+      "name": "protected_or_unknown_importing",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_or_unknown_unconfirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_or_unknown_cancelling",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_or_unknown_future_unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "valid_staged_resume_same_review_no_receiver_IO",
+      "status": "PASS"
+    },
+    {
+      "name": "expired_stage_not_resumed",
+      "status": "PASS"
+    },
+    {
+      "name": "probe_race_importing_stops_focus",
+      "status": "PASS"
+    },
+    {
+      "name": "MAIN_cannot_status_or_resume",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw_claim_must_not_report_previous_Clean_job",
+      "status": "PASS"
+    }
+  ],
+  "pass": 9,
+  "total": 9
+}

@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED_WITH_EVIDENCE",
+  "visible_status": "Результат отправки не подтверждён · Повторная отправка заблокирована",
+  "observation": "actual_primary_popup_native_accessibility_after_owner_open",
+  "owning_Chrome_session": "UNKNOWN",
+  "owning_receiver_job": "UNKNOWN",
+  "active_import": "NOT_PROVEN",
+  "exact_cause": "UNKNOWN",
+  "Send": 0,
+  "cancel": 0,
+  "IDB_or_storage_reset": 0,
+  "extension_disable_enable_Reload": 0,
+  "installed_writes": 0,
+  "screenshots": "NOT_AVAILABLE_NATIVE_CAPTURE_TIMEOUT_NO_GUI_PASS",
+  "receiver_listener_owner_pid": 82988,
+  "prior_owned_Clean_receipt_rechecked_done": true,
+  "old_receipt_resolves_current_warning": false
+}

@@ -1,0 +1,95 @@
+{
+  "status": "INDEPENDENT_COHORT_RECEIPT_CROSSCHECK_PASS",
+  "cohorts": [
+    {
+      "cohort": "chrome-sim-final",
+      "source_head": "305aaf067fa7014f629a3059f7218a3d90b42559",
+      "actual_files_independently_read": 34,
+      "unmodified_raw_git_byte_matches": 31,
+      "declared_instrumentation_only": [
+        "background.js",
+        "direct-bridge.js",
+        "manifest.json"
+      ],
+      "case_count": 14,
+      "all_case_statuses_PASS": true,
+      "downloads_for_Send": 0
+    },
+    {
+      "cohort": "final/chrome-native-a",
+      "source_head": "305aaf067fa7014f629a3059f7218a3d90b42559",
+      "actual_files_independently_read": 34,
+      "unmodified_raw_git_byte_matches": 31,
+      "declared_instrumentation_only": [
+        "background.js",
+        "direct-bridge.js",
+        "manifest.json"
+      ],
+      "case_count": 8,
+      "all_case_statuses_PASS": true,
+      "downloads_for_Send": 0
+    }
+  ],
+  "native": {
+    "Clean": {
+      "job": "5cbd211a-da39-4b7b-8b0e-c5068d91760a",
+      "session": "1798cd90-625b-493c-948f-350b2f72c5ae",
+      "sha256": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588",
+      "vertices": 8,
+      "mesh": {
+        "name": "|CapturedAsset_002_GEO|CapturedAsset_002_GEOShape",
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6,
+        "uv_sets": [
+          "UVMap"
+        ],
+        "hard_normal_vertices": 8,
+        "color_sets": [],
+        "hard_edges": 12,
+        "face_corner_data_sha256": "c5853b23f38922a04d431f6f3690924e2b666864099e31c3d26a81ccb52e84b0"
+      }
+    },
+    "Raw": {
+      "job": "41c4e307-2ebe-4b51-aa08-958e5467114b",
+      "session": "eaf4b9d9-a448-4668-a686-a6a98e9727bb",
+      "sha256": "6b8a04e23e7b517d7b7431f1cd2e8cd143546680801cbc4567a70aa16e4a8ece",
+      "vertices": 24,
+      "proof": {
+        "parts_preserved": true,
+        "world_corner_positions_preserved": true,
+        "normals_preserved": true,
+        "uv_preserved": true,
+        "material_assignments_preserved": true,
+        "no_weld_no_world_normalization": true,
+        "triangle_winding_preserved": true,
+        "source_placement": [
+          {
+            "mesh": 0
+          }
+        ],
+        "numeric_comparison": "positions 0.001cm; normals 0.0001; UV 0.00001 rounded tuples",
+        "source_glb_sha256": "6b8a04e23e7b517d7b7431f1cd2e8cd143546680801cbc4567a70aa16e4a8ece",
+        "original_glb_preserved": true,
+        "old_scene_snapshot_preserved": true,
+        "texture_sha256": [
+          "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+        ],
+        "source_geometry_names_preserved_in_job_namespace": true
+      }
+    },
+    "Maya_api": 20260300,
+    "manual_main_thread_pump": true,
+    "GUI_MTimer_proof": false,
+    "sentinel_preserved": true
+  },
+  "pending": [
+    "Complex ambiguity real Chrome/native cohort",
+    "Final CI completion",
+    "Final export artifact scan"
+  ]
+}

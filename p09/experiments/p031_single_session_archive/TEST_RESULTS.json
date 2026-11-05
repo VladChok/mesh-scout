@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "ISOLATED_TRUE_CHROME_IDB_PROTOTYPE_ONLY",
+  "tests": [
+    "actual-sealed-whole-state-archive-CAS-and-reverse-row-chunks-restore-with-audit",
+    "permanent-old-session-operation-and-ID-reuse-denial",
+    "accepted-production-controller-unknown-archive-remains-blocking",
+    "forward-row-chunk-foreign-drift-aborts-atomic-no-mutation",
+    "forged-receipt-pin-tombstone-mutation-missing-witness-block",
+    "new-work-retains-forensic-records-reverse-CAS-refuses",
+    "reverse-foreign-chunk-drift-refuses-preserving-current-state",
+    "new-work-whole-database-CAS-refuses-orphan-chunk-and-foreign-session",
+    "status-before-and-precommit-drift-refuse-postcommit-drift-holds-without-auto-restore",
+    "stale-idle-and-primary-name-hard-fences",
+    "synthetic-binary-buffer-view-undefined-null-reopen-restore-exact"
+  ],
+  "original_dbSHA": "bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de",
+  "original_rowSHA": "9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645",
+  "backup_bodySHA": "4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b",
+  "original_store_counts": [
+    {
+      "name": "chunks",
+      "count": 0
+    },
+    {
+      "name": "sessions",
+      "count": 1
+    }
+  ],
+  "actual_source_payload_recovered": false,
+  "experimental_archive_nonblocking": true,
+  "accepted_payload_unknown_archive_blocking": true,
+  "restored_original_phase": "unconfirmed",
+  "whole_DB_restore_claim": false,
+  "audit_rows_after_restore": 2,
+  "status_atomicity": "NO_CROSS_API_ATOMIC_CAS; QUIESCENT_LEASE_REQUIRED; POSTCOMMIT_DRIFT_HOLD",
+  "live_archive_authorized": false,
+  "browser_version": "156.0.8078.80",
+  "headless": true,
+  "extension_loaded": false,
+  "primary_profile_accessed": false,
+  "source_files_sha256": {
+    "archive_prototype.js": "75b1b0ebe9a795dab1594c547ec99249bc0a653cfaa7618747ea2a3beb30510f",
+    "browser_tests.js": "68305d735ca7382f240a32437a535133d9395017f61bc0e4f1813d30d36fcb0e",
+    "prepare_private_runtime.ps1": "a970400412b2a6027be80fb763ac00af83ddef22df33cde168f454ea3f40ae5b",
+    "run_browser_tests.py": "306a93cd6ae31c4dd839956a5a9b89f50bfa29bba159ea02f6d633aba5033899",
+    "state_codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f"
+  }
+}

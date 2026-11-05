@@ -7,6 +7,7 @@ on:
       - codex/mesh-scout-popup-simplify-p01
       - codex/mesh-scout-ripper-first-p02
       - codex/mesh-scout-ripper-review-p03
+      - codex/p03-1-unified-preview
 
 permissions:
   contents: read

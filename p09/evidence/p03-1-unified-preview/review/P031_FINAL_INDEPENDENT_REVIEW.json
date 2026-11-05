@@ -1,0 +1,103 @@
+{
+  "status": "P03_1_SOURCE_QA_ACCEPT_WITH_LIMITS",
+  "role": "INDEPENDENT_SECURITY_REUSE_AND_EVIDENCE_REVIEW",
+  "at_utc": "2026-11-05T20:19:30.634283+00:00",
+  "accepted_P03_base": "2a9ad9930f52f8d86c06df0b365f4b3d844d417c",
+  "reviewed_product_commit": "67da3fd87e1903c0b35457a0978b94ca756cecae",
+  "final_QA_CI_commit": "3354902326bae300afd19b54c22a26a8f9304ef6",
+  "product_bytes_unchanged_from_reviewed_product_commit": true,
+  "payload_changed_files_canonical_git_sha256": {
+    "p09/payload/extension/direct-bridge.js": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+    "p09/payload/extension/direct-popup.js": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+    "p09/payload/extension/popup.html": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+    "p09/payload/extension/popup.js": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+    "p09/payload/extension/review-controller.js": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+    "p09/payload/extension/review-store.js": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536"
+  },
+  "vendor_and_Maya_python_delta": 0,
+  "resolved_findings": [
+    "P2 held guidance now neutral after either failed mode.",
+    "P2 previous Clean receiver job is not exposed as current Raw job before new assignment."
+  ],
+  "remaining_blocking_findings": [],
+  "evidence": {
+    "unit_tests": {
+      "reviewer_Node_regression_pass": 27,
+      "reviewer_controller_probes_pass": 9,
+      "reviewer_assignment_barrier_probes_pass": 2,
+      "mock_boundaries_explicit": true
+    },
+    "Chrome_simulated_receiver": {
+      "final_adverse_cases": 17,
+      "status": "PASS",
+      "real_Chrome_IDB": true,
+      "active_import_unknown_states": "EXPLICIT_FAULT_FIXTURES_NOT_REAL_UNCERTAIN_DCC_JOBS",
+      "expiry": "LOGICAL_21_MINUTES_NOT_WALLCLOCK_SOAK"
+    },
+    "Chrome_native_cube": {
+      "Clean_job": "5cbd211a-da39-4b7b-8b0e-c5068d91760a",
+      "Clean_session": "1798cd90-625b-493c-948f-350b2f72c5ae",
+      "Clean_SHA": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588",
+      "Clean_vertices_triangles_UVshells": [
+        8,
+        12,
+        6
+      ],
+      "Raw_job": "41c4e307-2ebe-4b51-aa08-958e5467114b",
+      "Raw_session": "eaf4b9d9-a448-4668-a686-a6a98e9727bb",
+      "Raw_SHA": "6b8a04e23e7b517d7b7431f1cd2e8cd143546680801cbc4567a70aa16e4a8ece",
+      "Raw_vertices": 24,
+      "selected_part_index": 1,
+      "native_proof": "PASS_WITH_FBX_BASECOLOR_LIMITS"
+    },
+    "Chrome_native_complex": {
+      "triangles": 13728,
+      "source_vertices": 27456,
+      "mesh_PNG_count": [
+        2,
+        2
+      ],
+      "session": "83499ea8-8fd3-4d64-a1fc-1eb892a0189a",
+      "SHA": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9",
+      "Clean_job": "e40844b0-3b98-439d-bb8b-75510d6fb704",
+      "Clean": "EXPECTED_TOPOLOGY_WELD_HOLD_EMPTY_ROLLBACK_PASS",
+      "Raw_job": "269f2705-29f7-49ba-b6fc-4cae329bb196",
+      "Raw": "RAW_IMPORTED_WITH_WARNINGS",
+      "same_selected_bytes_session": true,
+      "automatic_fallback": false,
+      "aggregate_native_status": "HOLD_RETAINED_EXPECTED_MIXED_ERROR_DONE"
+    },
+    "native_sentinel_preserved": true,
+    "Maya_API": 20260300,
+    "native_threading": "MANUAL_MAIN_THREAD_PUMP_NO_GUI_OR_MTIMER_PROOF",
+    "reviewer_real_P02_Chrome_regression": {
+      "cases": 8,
+      "status": "PASS",
+      "actual_UI": "Quick/Basic/explicit file actions; detailed QA setup distinction in separate report",
+      "receiver": "IN_MEMORY_FAKE_SINK_NOT_NATIVE"
+    },
+    "source_Send_downloads": 0,
+    "explicit_standalone_Blender_Download": 1,
+    "exact_git_cohorts_independently_read": "34 files each across simulated/native/complex/acceptance;31 exact raw copies plus3 declared QA changes",
+    "Windows_CI": {
+      "run": 42101178100,
+      "head": "3354902326bae300afd19b54c22a26a8f9304ef6",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_label": "windows-latest",
+      "job_url": "https://github.com/VladChok/mesh-scout/actions/runs/42101178100/job/127504065235"
+    },
+    "privacy": "37 currently exported files/index36 verified; no actual two QA credentials/private paths/SIDs/controls/raw logs/profiles; all8 published screenshots inspected"
+  },
+  "deployment": "HOLD_OWNER_APPROVAL_REQUIRED",
+  "primary_P03_1_GUI_Raw": "NOT_RUN",
+  "primary_historical_Clean": "HISTORICAL_ONLY_OLD_PREBINDING_AND_POSTSCENE_LIMITS_NOT_REPAIRED",
+  "limits": [
+    "FBX fidelity and full PBR remain PARTIAL; Clean BaseColor proof does not imply all shading channels.",
+    "Raw preserves supported source geometry/corner UV/normals/material assignment/winding at documented tolerances; no weld or world normalization.",
+    "13,728-triangle ambiguity fixture was owned synthetic source with controlled UV distinction, not a third-party Tripo capture.",
+    "No universal arbitrary-site compatibility; no primary Chrome/Maya adoption or new installed update.",
+    "Source-only installed-preservation guard is a separately collected34-file SHA/ACL observation, not a new live audit by this reviewer.",
+    "Final export index must be regenerated when this review is added; final prose report requires narrow consistency check."
+  ]
+}

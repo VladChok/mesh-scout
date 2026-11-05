@@ -1,0 +1,17 @@
+{
+  "status": "NO_FLAGGED_FIELDS_IN_SIX_REVIEWED_EXPORT_CANDIDATES",
+  "files": [
+    "chrome-sim-final/report.json",
+    "chrome-sim-final/git-byte-cohort.json",
+    "final/chrome-native-a/report.json",
+    "final/chrome-native-a/git-byte-cohort.json",
+    "final/native-a/result.json",
+    "viewer-a/report.json"
+  ],
+  "findings": [],
+  "limits": [
+    "Pattern scan supplements manual source/receipt review; not arbitrary image OCR.",
+    "Do not export private controls, authentication data, browser profiles or raw logs.",
+    "Only final native screenshots show completed result; early screenshots are not acceptance evidence."
+  ]
+}

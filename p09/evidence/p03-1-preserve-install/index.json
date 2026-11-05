@@ -1,0 +1,45 @@
+{
+  "scope": "SANITIZED_INSTALL_PROOFS_ONLY_NO_PRIVATE_BACKUP_OR_STORAGE_EXPORT",
+  "files": [
+    {
+      "file": "archive-prototype-independent-review.json",
+      "SHA256": "7ae302e989d2a297d44b19d07bc9bfbb40808b941d1fb65db087be50eb453683"
+    },
+    {
+      "file": "backup-clone-independent-review.json",
+      "SHA256": "68b0281bdbf520ec02baaf7b569bcb49c31bfdc6ac0df8b5fec1be1ed22f6ed7"
+    },
+    {
+      "file": "clone-restore.json",
+      "SHA256": "8612bfe92668ee87e0e15b9198e373bb06db6e46e47848155f279458c35f637f"
+    },
+    {
+      "file": "complete-state-backup.json",
+      "SHA256": "7589e3bda7491c61bb98578c16c269710679225174cf2f958a0b878ef020bfd4"
+    },
+    {
+      "file": "independent-install-gate.json",
+      "SHA256": "84e565c397f64b52eadd148ee2557f27189459bd72701218588df66d1e9642df"
+    },
+    {
+      "file": "independent-postinstall.json",
+      "SHA256": "bb811d4bea7604d0b1bf1fdfb63cae0214e0d09144ea52f1c8761e13b1c1e644"
+    },
+    {
+      "file": "installed-ui-boundary.json",
+      "SHA256": "11bf456f1eb9be2bc378c28a286905a21e34bc9790d7ab957b4fece7f8ca67cc"
+    },
+    {
+      "file": "installed.json",
+      "SHA256": "9450ddf406a75249c5372e52793c2d90a36395267e2561f3e49904c8138c63de"
+    },
+    {
+      "file": "post-on-independent-review.json",
+      "SHA256": "35bdc31f5a552d1fd4c4b7534059971648cf192efbd0f1e95c290a47addd35f9"
+    },
+    {
+      "file": "post-on-preserve.json",
+      "SHA256": "3a2274efcac7a8b431d9bf1624dbe1ddef92bd7358e8372fcc8432dde1b4b768"
+    }
+  ]
+}

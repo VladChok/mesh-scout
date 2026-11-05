@@ -1,0 +1,44 @@
+{
+  "status": "PASS_PRESERVE_INSTALL_GATE",
+  "at_utc": "2026-11-05T22:13:48.569735+00:00",
+  "authority_comment": 6670227162,
+  "scope": "SOURCE_AND_FROZEN_EVIDENCE_REVIEW_ONLY_RUNTIME_FRESH_FACTS_STILL_REQUIRED",
+  "backup_bodySHA": "4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b",
+  "candidate_pin": "67da3fd87e1903c0b35457a0978b94ca756cecae",
+  "frozen_helper_SHA256": {
+    "preserve_install_apply.py": "96a6b116056f07c20f433304d8d0145a3aa16e7c6f45e2c94b07b3f2d8106167",
+    "primary_atomic_apply.py": "684588b9f4c247e134b9739a304ef7f422f21de785181ece5bac2e1314fa423a",
+    "primary_cutover.py": "1a466ddb7e45ef83d6a970386bf12accd69d819a97366ba302f67ba07fb446e1",
+    "state_codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "preservation_check_body.js": "ad5905a9e20673c5cc2a0c38924f63e36a8283070c6fe6c186d2b5ada375aa9f",
+    "preservation_script_server.py": "cfd96c4648d2eb7de5ba23c3046d26009939ed780f1a9bf8317305aff0579bf4",
+    "preserve_clone_qa.py": "c2379f3074fdbb4d1c4a6481e0bc7c6a9aeeb5633cbfd0fd009e547d76ae774d",
+    "primary-private/manifest.private.json": "66b1abff804927f93066610682dbd28af71677dfdc6f364f168dc1c2c5c46bf0",
+    "primary-public/verified-full-state-backup.json": "a25dfebb713b5a2343bab6d3f8c9cf401588ff752496a05754885c8d47f2cd46",
+    "primary-public/clone-restore.json": "8612bfe92668ee87e0e15b9198e373bb06db6e46e47848155f279458c35f637f",
+    "primary-public/atomic-scratch.json": "397e0d9b29b6ce5e72e080fa42e5d105f897c96bff3bf6460992a611b6802bf6"
+  },
+  "protected_session": "fc90f416-1e6f-4eb9-a528-48b7774ccc6f",
+  "protected_DB_SHA": "bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de",
+  "protected_row_SHA": "9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645",
+  "disposition": "REMAIN_UNCONFIRMED_IMPORT_HOLD_NO_RETRY_OR_ARCHIVE",
+  "approved_operation": "Guarded six existing extension files only; no installer executable, IDB or live archive operation.",
+  "static_reasons": [
+    "New entry point uses explicit Case-C preserve authority, never the old no-protected-jobs predicate.",
+    "Hard-pins complete owner-Console-bound backup and typed state digests, candidate pin and independent helper/evidence hash map.",
+    "Runtime validates fresh browser proof, actual extension Off/writer-quiescence and Receiver terminal-only/empty active work.",
+    "Post-INTENT same-parent stage callback repeats preserve gate and full34 files/14 protected components/source/private backup guards before ReplaceFileW.",
+    "Failed check stops with extension Off; no blind retry, rollback, IDB clear or automatic Send."
+  ],
+  "limits": [
+    "Earlier live browser fingerprint used the detector before armed/unknown capture hardening; it is NOT re-labelled as produced by the new frozen detector.",
+    "Actual extension Off with no inspect views is the current strong extension-writer boundary; fresh Receiver idle and original protected row prevent new native work.",
+    "Runtime reload clone proof remains NOT_VERIFIED; modeled volatile loss is only a restore-method test.",
+    "storage.session absent-check/set is not atomic CAS; perform only under writer quiescence and verify exact post-state.",
+    "Post-On requires a freshly started provider using frozen hardened body and exact original DB/row/status/local-settings fingerprint; any drift HOLD without auto-repair.",
+    "Stored payload is undefined and chunks0: no unavailable historical GLB or job outcome is reconstructed."
+  ],
+  "Gate_B_live_archive": "FORBIDDEN_WITHOUT_SEPARATE_OWNER_APPROVAL",
+  "reviewer_production_actions": 0,
+  "broad_test_reruns": 0
+}

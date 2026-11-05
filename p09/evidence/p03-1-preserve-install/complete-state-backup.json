@@ -1,0 +1,18 @@
+{
+  "status": "PASS_OWNER_CONSOLE_RECEIPT_EQUALS_PRIVATE_FILE_SHA",
+  "bytes": 3339,
+  "bodySHA": "4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b",
+  "dbSHA": "bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de",
+  "statusSHA": "6ccc2298a47ab27d364f2ee2129ebcc188b90a48d05fac0aa7f553da919f59b3",
+  "protectedRowSHA": "9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645",
+  "actual_graph_node_types": {
+    "Object": 8,
+    "Array": 11
+  },
+  "Binary_or_File_nodes_present": false,
+  "complete_actual_shape_preserved": true,
+  "codec_File_hardening_applied_before_clone": true,
+  "original_IDB_mutations": 0,
+  "private_backup_verified": true,
+  "provenance": "OWNER_TRUSTED_WORKER_CONSOLE_COMPUTED_SHA_AND_SUCCESS_RECEIPT_MATCH_SAVED_BYTES"
+}

@@ -1,0 +1,90 @@
+{
+  "id": 42101178100,
+  "sha": "3354902326bae300afd19b54c22a26a8f9304ef6",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42101178100",
+  "event": "push",
+  "jobs": [
+    {
+      "name": "p09-unit",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_labels": [
+        "windows-latest"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python P09 tests (no Maya GUI)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "JavaScript P09 tests and syntax (no Chrome GUI)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Legacy P06/P07 and extractor regression",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Go native host tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build unsigned P09 installer candidate (do not install)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Go installer source tests (no installation)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

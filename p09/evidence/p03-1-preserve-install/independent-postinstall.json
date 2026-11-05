@@ -1,0 +1,27 @@
+{
+  "status": "INDEPENDENT_SIX_FILE_INSTALL_SHA_ACL_PASS_POSTON_STATE_PENDING",
+  "at_utc": "2026-11-05T22:19:38.320291+00:00",
+  "source_pin": "67da3fd87e1903c0b35457a0978b94ca756cecae",
+  "candidate6_canonical_SHA_and_original_security_verified": [
+    "direct-bridge.js",
+    "direct-popup.js",
+    "popup.html",
+    "popup.js",
+    "review-controller.js",
+    "review-store.js"
+  ],
+  "total_installed_files": 34,
+  "unchanged_neighbor_full_snapshots_and_FileIDs": 28,
+  "protected_components_exact": 14,
+  "all34_match_recorded_after_and_FileIDs": true,
+  "original_parent_nested_security_and_closed_directory_set_preserved": true,
+  "no_reparse_or_leftover_stage": true,
+  "journal_verified_entries": 6,
+  "old_private_backup_body_SHA_retained": "4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b",
+  "frozen_review_helpers_and_evidence_unchanged": true,
+  "private_backups_and_candidates_SHA_and_owner_SYSTEM_only_verified": true,
+  "current_IDB_row_or_storage_status_checked_by_reviewer": false,
+  "post_On_preservation": "PENDING_MAIN_OBSERVATION",
+  "Maya_Chrome_GUI_Send_live_archive_actions_by_reviewer": 0,
+  "installed_writes_by_reviewer": 0
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "HISTORICAL_QUALIFICATION_REUSED_NOT_RERUN",
+  "files": [
+    {
+      "file": "maya_convert.py",
+      "git_SHA256": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+      "same_as_accepted_P03": true
+    },
+    {
+      "file": "mesh_scout_clean_blender.py",
+      "git_SHA256": "d5f1199540fe55e976705980da39d1eb9103c2d49ff2ea034096548b9b9e6099",
+      "same_as_accepted_P03": true
+    },
+    {
+      "file": "mesh_scout_clean_maya.py",
+      "git_SHA256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e",
+      "same_as_accepted_P03": true
+    },
+    {
+      "file": "mesh_scout_clean_topology.py",
+      "git_SHA256": "a6ecc5e45cc62be7e58d9c709c992247d29fc6f3678fb9eb3e41f5e02f049e59",
+      "same_as_accepted_P03": true
+    },
+    {
+      "file": "mesh_scout_maya.py",
+      "git_SHA256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+      "same_as_accepted_P03": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "git_SHA256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+      "same_as_accepted_P03": true
+    }
+  ],
+  "reports": [
+    "p09/P03_NATIVE_QA_EVIDENCE/README.md",
+    "p09/P03_REVIEW_INTEGRATION_QA_REPORT.md"
+  ],
+  "new_native_frontend_proofs": [
+    "native-cube-receipts.json",
+    "native-complex-receipts.json"
+  ]
+}

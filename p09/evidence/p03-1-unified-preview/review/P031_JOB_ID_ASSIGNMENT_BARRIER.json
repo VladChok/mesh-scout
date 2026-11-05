@@ -1,0 +1,14 @@
+{
+  "kind": "ACTUAL_DIRECTBRIDGE_VM_UNIT_PROBES_NO_NETWORK_OR_DCC",
+  "source_sha256": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+  "results": [
+    {
+      "name": "actual_bridge_waits_for_assignment_before_upload_POST",
+      "status": "PASS"
+    },
+    {
+      "name": "assignment_persistence_failure_prevents_all_upload_IO",
+      "status": "PASS"
+    }
+  ]
+}

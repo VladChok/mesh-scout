@@ -1,0 +1,22 @@
+{
+  "classification": "PROTECTED_UNKNOWN",
+  "status": "BLOCKED_WITH_EVIDENCE",
+  "authority": "OWNER_GO_ALREADY_RECEIVED; FRIDAY6669622882_CASE_C",
+  "time_utc": "2026-11-05T21:32:21.349413+00:00",
+  "DirectBridge_idle": true,
+  "receiver_idle": true,
+  "protected_Review_session": "fc90f416-1e6f-4eb9-a528-48b7774ccc6f",
+  "protected_Review_SHA": "c482332344389764c55c97f77f8f8c2b6868d2bf6f9ac2d0e458d2a4c86cf911",
+  "receiverJobId": "ABSENT",
+  "exact_session_and_SHA_receiver_matches": 0,
+  "single_blocker": "Protected unconfirmed Review has no receiverJobId; terminal error Receiver job has neither Review provenance nor payload SHA, so exact outcome binding is unavailable.",
+  "SAFE_QUIESCENT_FOR_UPDATE": "NOT_GRANTED_PROTECTED_UNKNOWN",
+  "installed_files_unchanged": 34,
+  "protected_files_unchanged": 14,
+  "backup_six_SHA_verified": true,
+  "installed_writes": 0,
+  "directStatus_cleanup": 0,
+  "IndexedDB_mutations": 0,
+  "cancel_or_retry_or_Send": 0,
+  "Maya_lifecycle_or_scene_commands": 0
+}

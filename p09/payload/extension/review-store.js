@@ -22,7 +22,7 @@ const P03ReviewStore = (() => {
       const tx=db.transaction(['sessions','chunks'],'readwrite'),s=tx.objectStore('sessions'),c=tx.objectStore('chunks');let problem;
       s.getAll().onsuccess=e=>{try{
         for(const old of e.target.result){
-          if(['importing','cancelling','unconfirmed'].includes(old.phase)||old.expires>now&&!['done','cancelled','expired'].includes(old.phase))throw Error('REVIEW_BUSY');
+          if(!['arming','capturing','transferring','assembling','staged','held','importing','cancelling','unconfirmed','done','cancelled','expired'].includes(old.phase)||['importing','cancelling','unconfirmed'].includes(old.phase)||old.expires>now&&!['done','cancelled','expired'].includes(old.phase))throw Error('REVIEW_BUSY');
           s.delete(old.id);clearChunks(c,old.id);
         }s.add(row);
       }catch(e){problem=e;tx.abort();}};

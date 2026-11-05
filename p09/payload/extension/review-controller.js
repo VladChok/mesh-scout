@@ -2,6 +2,11 @@
 'use strict';
 function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),random=()=>crypto.randomUUID()}){
   const LIMIT=32*1024*1024,CHUNK=256*1024,REVIEW_MS=20*60*1000,TRANSFER_MS=120000,STAGED_MS=10*60*1000;
+  const capturePhases=['arming','capturing','transferring','assembling','staged','held'];
+  const protectedPhases=['importing','cancelling','unconfirmed'];
+  const terminalPhases=['done','cancelled','expired'];
+  const knownPhase=p=>[...capturePhases,...protectedPhases,...terminalPhases].includes(p);
+  const blocks=r=>!knownPhase(r.phase)||protectedPhases.includes(r.phase)||!terminalPhases.includes(r.phase)&&r.expires>now();
   const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const error=code=>{throw Error(code);};
   function trusted(sender,page){if(sender.id!==chrome.runtime.id||sender.tab?.incognito||!sender.url)error('REVIEW_UNTRUSTED');let u;try{u=new URL(sender.url);}catch(_){error('REVIEW_UNTRUSTED');}if(u.protocol!=='chrome-extension:'||u.host!==chrome.runtime.id||u.pathname!=='/'+page)error('REVIEW_UNTRUSTED');}
@@ -27,11 +32,40 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
     return {mesh_count:doc.meshes.length,primitives:doc.meshes.reduce((n,m)=>n+m.primitives.length,0),images:(doc.images||[]).length};
   }
   function summary(row){if(!row)return null;return {id:row.id,phase:row.phase,expires:row.expires,sha256:row.sha256,selection:row.selection,glb:row.glb,result:row.result,code:row.code,attempts:row.attempts||[]};}
+  // Popup metadata is deliberately smaller than the trusted confirmation summary.
+  async function currentInfo(){
+    const rows=(await store.all()).filter(blocks);
+    if(rows.length!==1)return {phase:rows.length?'multiple':bridge.busy()?'bridge_busy':'idle',canResume:false};
+    const r=rows[0],phase=!knownPhase(r.phase)?'unknown':r.phase==='importing'&&!bridge.busy()?'unconfirmed':r.phase;
+    return {id:uuid.test(r.id||'')?r.id:undefined,phase,
+      receiverJobId:uuid.test(r.receiverJobId||(['staged','held','done'].includes(r.phase)?r.result?.job_id:'')||'')?(r.receiverJobId||r.result.job_id):undefined,
+      canResume:capturePhases.includes(phase)&&Boolean(r.documentId)&&Boolean(['staged','held'].includes(phase)?r.reviewTabId:r.tabId)};
+  }
+  async function resume(message,sender){
+    trusted(sender,'popup.html');
+    const info=await currentInfo();
+    if(!uuid.test(message.sessionId||'')||info.id!==message.sessionId||!info.canResume)error('REVIEW_RESUME_HOLD');
+    const row=live(await store.get(info.id));
+    const tab=await chrome.tabs.get(row.tabId).catch(()=>null);
+    if(!tab||tab.incognito||!/^https?:\/\//.test(tab.url||''))error('REVIEW_DOCUMENT_HOLD');
+    const probe=await chrome.tabs.sendMessage(row.tabId,{type:'P03_REVIEW_PROBE',sessionId:row.id},{frameId:0,documentId:row.documentId}).catch(()=>null);
+    if(!probe?.ok||probe.sessionId!==row.id)error('REVIEW_DOCUMENT_HOLD');
+    const current=live(await store.get(row.id));
+    if(!capturePhases.includes(current.phase)||current.documentId!==row.documentId)error('REVIEW_RESUME_HOLD');
+    let focusId=current.tabId;
+    if(['staged','held'].includes(current.phase)){
+      const review=await chrome.tabs.get(current.reviewTabId).catch(()=>null);
+      if(!review||review.incognito||review.url!==chrome.runtime.getURL('review.html?session='+current.id))error('REVIEW_DOCUMENT_HOLD');
+      focusId=review.id;
+    }
+    await chrome.tabs.update(focusId,{active:true});
+    return currentInfo();
+  }
   async function releaseDocument(row){await chrome.tabs.sendMessage(row.tabId,{type:'MESH_P03_REVIEW_CANCEL',sessionId:row.id},{frameId:0,...(row.documentId?{documentId:row.documentId}:{})}).catch(()=>{});}
   async function cancelRow(row,code='REVIEW_CANCELLED'){
     if(!row)return;
     const claim=await store.change(row.id,(r,s,c)=>{
-      if(!r||['done','cancelled','cancelling'].includes(r.phase))return null;
+      if(!r||!knownPhase(r.phase)||['done','cancelled','cancelling','expired'].includes(r.phase))return null;
       const uncertain=['importing','unconfirmed'].includes(r.phase);
       s.put({...r,phase:uncertain?'cancelling':'cancelled',code:uncertain?'REVIEW_IMPORT_UNCONFIRMED':code,bytes:undefined,expires:uncertain?Number.MAX_SAFE_INTEGER:now()});store.clearChunks(c,r.id);return {row:r,uncertain};
     });if(!claim)return;
@@ -83,11 +117,11 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
     // A staged page cannot be swapped/reloaded then silently imported.
     const probe=await chrome.tabs.sendMessage(row.tabId,{type:'P03_REVIEW_PROBE',sessionId:row.id},{frameId:0,documentId:row.documentId}).catch(()=>null);if(!probe?.ok||probe.sessionId!==row.id)error('REVIEW_DOCUMENT_HOLD');
     if(bridge.busy())error('REVIEW_BUSY');
-    row=await store.change(row.id,(r,s)=>{live(r);if(!['staged','held'].includes(r.phase)||r.sha256!==message.sha256||r.attempts.includes(message.mode))error('REVIEW_REPLAY_HOLD');const claimed={...r,phase:'importing',attempts:[...r.attempts,message.mode],expires:Number.MAX_SAFE_INTEGER};s.put(claimed);return claimed;});
+    row=await store.change(row.id,(r,s)=>{live(r);if(!['staged','held'].includes(r.phase)||r.sha256!==message.sha256||r.attempts.includes(message.mode))error('REVIEW_REPLAY_HOLD');const claimed={...r,phase:'importing',receiverJobId:undefined,attempts:[...r.attempts,message.mode],expires:Number.MAX_SAFE_INTEGER};s.put(claimed);return claimed;});
     // Persist the claim before I/O. Worker interruption is never an automatic retry.
     const provenance={schema:'mesh-scout-review/v1',session_id:row.id,engine:'webglripper-1.3.2',...row.selection};
     const assetName=String(message.assetName||'CapturedAsset').replace(/[^\p{L}\p{N}_ -]/gu,'').slice(0,80)||'CapturedAsset';
-    void bridge.sendPrepared(row.tabId,row.bytes,{sessionId:row.id,sha256:row.sha256,reviewProvenance:provenance,mayaMode:message.mode,assetName}).then(async receipt=>{
+    void bridge.sendPrepared(row.tabId,row.bytes,{sessionId:row.id,sha256:row.sha256,reviewProvenance:provenance,mayaMode:message.mode,assetName,onJobAssigned:async id=>{if(!uuid.test(id))error('REVIEW_INTERNAL_HOLD');await store.change(row.id,(r,s)=>{if(r?.phase!=='importing')error('REVIEW_IMPORT_UNCONFIRMED');s.put({...r,receiverJobId:id});});}}).then(async receipt=>{
       const clean=message.mode==='clean',ok=clean?receipt?.clean_status==='CLEAN_PASS'&&receipt?.clean_delivered===true&&receipt?.rollback?.status==='NOT_REQUIRED'&&receipt?.status==='done':receipt?.maya_mode==='raw_preserve'&&receipt?.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt?.raw_delivered===true&&receipt?.status==='done'&&receipt?.rollback?.status==='NOT_REQUIRED';
       const safeHold=receipt?.rollback?.status==='PASS'&&(receipt?.clean_delivered===false||receipt?.raw_delivered===false);
       const completed=await store.change(row.id,(r,s)=>{if(!r||r.phase!=='importing')return false;s.put({...r,phase:ok?'done':safeHold?'held':'unconfirmed',result:{mode:message.mode,status:ok?(clean?'CLEAN_PASS':'RAW_IMPORTED_WITH_WARNINGS'):'HOLD',job_id:typeof receipt?.job_id==='string'?receipt.job_id:undefined,text:bridge.formatReceipt(receipt,'maya',clean)},expires:ok||safeHold?now()+STAGED_MS:Number.MAX_SAFE_INTEGER});return ok;});
@@ -99,6 +133,8 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
     if(!message||!String(message.type).startsWith('P03_REVIEW_'))return undefined;
     try{
       if(message.type==='P03_REVIEW_START')return {ok:true,result:await start(message,sender)};
+      if(message.type==='P03_REVIEW_STATUS'){trusted(sender,'popup.html');return {ok:true,result:await currentInfo()};}
+      if(message.type==='P03_REVIEW_RESUME')return {ok:true,result:await resume(message,sender)};
       if(message.type==='P03_REVIEW_BIND')return await bind(message,sender);
       if(message.type==='P03_REVIEW_CHUNK')return await chunk(message,sender);
       if(message.type==='P03_REVIEW_EVENT'){
@@ -111,10 +147,10 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
       if(message.type==='P03_REVIEW_CONFIRM')return {ok:true,result:await confirm(message,sender)};
       if(message.type==='P03_REVIEW_CANCEL'){await cancelRow(await store.get(message.sessionId));return {ok:true};}
       error('REVIEW_COMMAND_HOLD');
-    }catch(e){const code=/^REVIEW_[A-Z_]+$/.test(e.message)?e.message:'REVIEW_INTERNAL_HOLD';return {ok:false,error:code};}
+    }catch(e){const code=/^REVIEW_[A-Z_]+$/.test(e.message)?e.message:'REVIEW_INTERNAL_HOLD';return {ok:false,error:code,...(code==='REVIEW_BUSY'&&message.type==='P03_REVIEW_START'?{review:await currentInfo()}: {})};}
   }
   async function invalidate(tabId,removed=false){for(const row of await store.all())if((row.tabId===tabId||removed&&row.reviewTabId===tabId)&&!['done','cancelled','expired'].includes(row.phase))await cancelRow(row,'REVIEW_DOCUMENT_HOLD');}
-  async function busy(){return (await store.all()).some(r=>['importing','cancelling','unconfirmed'].includes(r.phase)||r.expires>now()&&!['done','cancelled','expired'].includes(r.phase));}
+  async function busy(){return (await store.all()).some(blocks);}
   return {handle,invalidate,busy,selection,glb};
 }
 if(typeof module!=='undefined')module.exports={createP03ReviewController};
