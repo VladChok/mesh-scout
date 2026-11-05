@@ -1,0 +1,3234 @@
+{
+  "observed_utc": "2026-11-05T16:53:18.432084+00:00",
+  "status": "PERSISTENT_ACL_DRIFT",
+  "supported_lifecycle_cause": "NOT_PROVEN",
+  "original_owner_token": true,
+  "token_elevated": false,
+  "new_permission_grants": 0,
+  "production_writes": 0,
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "accepted_original_provenance": {
+    "all40_original_security_commitments_and_SHA_match_accepted_preflight_report": true,
+    "EXTENSION_root_and28_original_full_snapshots_match_accepted_P02_private_after": true
+  },
+  "exact_target_objects": 29,
+  "root_exactly_matches_previous_hold_security": true,
+  "objects": [
+    {
+      "object": "EXTENSION",
+      "security_matches_original": false,
+      "old_security_commitment": "2c2b9a2397200c601ae48b79f0291127a1f35dae03baaae6dbe2865a931c95c6",
+      "current_security_commitment": "8bce0035b37f3b0fa69f276175b88e6fdefbd97e9086e07ca23f2d9ce212db1c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 3,
+          "mask_hex": "0x1301bf",
+          "inherited": false,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 3,
+          "mask_hex": "0x1301bf",
+          "inherited": false,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 2,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 3,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 4,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        },
+        {
+          "order": 5,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 19,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": true,
+          "container_inherit": true
+        }
+      ],
+      "content_SHA_unchanged": null,
+      "file_metadata_unchanged": null
+    },
+    {
+      "object": "EXTENSION/background.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/blender-guide.html",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/blob-bridge.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/blob-hook.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/collector.html",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/collector.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/detector.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/direct-bridge.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/direct-page-bridge.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/direct-popup.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/gpu-bridge.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/gpu-glb.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/gpu-hook.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/LICENSE",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/manifest.json",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/mesh_scout_blender_bridge_addon.zip",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/package-core.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/popup.css",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/popup.html",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/popup.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/ripper-bridge.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/sha256.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/source-policy.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/vendor/webglripper/INTEGRATION.md",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "c470de20e19c6d0c85bc292f35dced3c692535f923ac1d722ca8e0b66666c3c1",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "OTHER_CURRENT_PRINCIPAL_6",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 5,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/vendor/webglripper/LICENSE",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "c470de20e19c6d0c85bc292f35dced3c692535f923ac1d722ca8e0b66666c3c1",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "OTHER_CURRENT_PRINCIPAL_6",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 5,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/vendor/webglripper/viewer.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "c470de20e19c6d0c85bc292f35dced3c692535f923ac1d722ca8e0b66666c3c1",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "OTHER_CURRENT_PRINCIPAL_6",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 5,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/vendor/webglripper/webglripper.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "c470de20e19c6d0c85bc292f35dced3c692535f923ac1d722ca8e0b66666c3c1",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "OTHER_CURRENT_PRINCIPAL_6",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 5,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    },
+    {
+      "object": "EXTENSION/zip-store.js",
+      "security_matches_original": false,
+      "old_security_commitment": "18e117263092cce6a1b156ee95879b36c588b036e6972286940639453b47ce6e",
+      "current_security_commitment": "1a1ad7813d74914a0cdbe350f3242e6aba83b9730739db44661f6579d0486f3c",
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "current_control": 33796,
+      "old_protected": false,
+      "current_protected": false,
+      "ordered_original_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1200a9",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "ordered_current_ACEs": [
+        {
+          "order": 0,
+          "principal_ref": "PRIOR_EXTENSION_PRINCIPAL",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 1,
+          "principal_ref": "PREVIOUS_HOLD_NEW_GROUP",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1301bf",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 2,
+          "principal_ref": "SYSTEM",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 3,
+          "principal_ref": "ADMINISTRATORS",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        },
+        {
+          "order": 4,
+          "principal_ref": "INSTALLED_OWNER",
+          "type": 0,
+          "flags": 16,
+          "mask_hex": "0x1f01ff",
+          "inherited": true,
+          "object_inherit": false,
+          "container_inherit": false
+        }
+      ],
+      "content_SHA_unchanged": true,
+      "file_metadata_unchanged": true
+    }
+  ],
+  "all40": {
+    "EXTENSION": {
+      "files": 28,
+      "all_content_SHA_unchanged": true,
+      "all_metadata_unchanged": true,
+      "security_matches_original_count": 0,
+      "parent_security_matches_original": false
+    },
+    "MAYA_USER_SCRIPTS": {
+      "files": 6,
+      "all_content_SHA_unchanged": true,
+      "all_metadata_unchanged": true,
+      "security_matches_original_count": 6,
+      "parent_security_matches_original": true
+    },
+    "APP_MAYA_MIRROR": {
+      "files": 6,
+      "all_content_SHA_unchanged": true,
+      "all_metadata_unchanged": true,
+      "security_matches_original_count": 6,
+      "parent_security_matches_original": true
+    }
+  },
+  "protected4_unchanged": {
+    "USER_SETUP": true,
+    "PAIR": true,
+    "NATIVE_MANIFEST": true,
+    "NATIVE_HOST": true
+  },
+  "installed_EXTENSION_names_unchanged": true,
+  "previous_hold_raw_files_available": [
+    "acl-drift.private.json"
+  ],
+  "attribution_limit": "No lifecycle action or actor attribution inferred from snapshot match/mismatch"
+}

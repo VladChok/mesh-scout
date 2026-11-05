@@ -1,0 +1,3217 @@
+{
+  "observed_utc": "2026-11-05T16:52:52.800499+00:00",
+  "status": "ACL_DRIFT_PERSISTS",
+  "scope_objects": 29,
+  "baseline_manifest_sha256": "c0fcc4ca7ad1daeb485acb2e6cd334775bdf493ba794e8e099c37e44035222d6",
+  "baseline_backup40_sha_match": true,
+  "inventory28_exact": true,
+  "ordinary_original_owner_token_non_admin": true,
+  "OS": {
+    "maya_count": 1,
+    "listener17556_count": 1
+  },
+  "root_same_as_previous_hold": true,
+  "installed_by_role": {
+    "EXTENSION": {
+      "sha_changes": [],
+      "metadata_changes": [],
+      "security_changes": [
+        "background.js",
+        "blender-guide.html",
+        "blob-bridge.js",
+        "blob-hook.js",
+        "collector.html",
+        "collector.js",
+        "detector.js",
+        "direct-bridge.js",
+        "direct-page-bridge.js",
+        "direct-popup.js",
+        "gpu-bridge.js",
+        "gpu-glb.js",
+        "gpu-hook.js",
+        "LICENSE",
+        "manifest.json",
+        "mesh_scout_blender_bridge_addon.zip",
+        "package-core.js",
+        "popup.css",
+        "popup.html",
+        "popup.js",
+        "ripper-bridge.js",
+        "sha256.js",
+        "source-policy.js",
+        "vendor/webglripper/INTEGRATION.md",
+        "vendor/webglripper/LICENSE",
+        "vendor/webglripper/viewer.js",
+        "vendor/webglripper/webglripper.js",
+        "zip-store.js"
+      ]
+    },
+    "MAYA_USER_SCRIPTS": {
+      "sha_changes": [],
+      "metadata_changes": [],
+      "security_changes": []
+    },
+    "APP_MAYA_MIRROR": {
+      "sha_changes": [],
+      "metadata_changes": [],
+      "security_changes": []
+    }
+  },
+  "protected_unchanged": {
+    "USER_SETUP": true,
+    "PAIR": true,
+    "NATIVE_MANIFEST": true,
+    "NATIVE_HOST": true
+  },
+  "production_acl_writes": 0,
+  "new_permission_grants": 0,
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "objects": [
+    {
+      "object": "EXTENSION_ROOT",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x13",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x13",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x13",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x13",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x3",
+          "inherited": false
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x3",
+          "inherited": false
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x13",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x13",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x13",
+          "inherited": true
+        },
+        {
+          "index": 5,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x13",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x3",
+          "inherited": false
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x3",
+          "inherited": false
+        }
+      ],
+      "old_descriptor_sha256": "1a07ff4eec3362144f1bc784cad6268087d4528ee6ecd8b8d8d3497cb9a36dfb",
+      "current_descriptor_sha256": "ab3cbf2d7e000e97cf5389110f3d3596c03a7707091f71a85c3b2b494e0a7974"
+    },
+    {
+      "object": "LICENSE",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "background.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "blender-guide.html",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "blob-bridge.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "blob-hook.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "collector.html",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "collector.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "detector.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "direct-bridge.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "direct-page-bridge.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "direct-popup.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "gpu-bridge.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "gpu-glb.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "gpu-hook.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "manifest.json",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "mesh_scout_blender_bridge_addon.zip",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "package-core.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "popup.css",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "popup.html",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "popup.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "ripper-bridge.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "sha256.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "source-policy.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    },
+    {
+      "object": "vendor/webglripper/INTEGRATION.md",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 5,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "116a1985b7772bb9b332453aab44edbdd91db3d7f9111eac1499006d9f5339c4"
+    },
+    {
+      "object": "vendor/webglripper/LICENSE",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 5,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "116a1985b7772bb9b332453aab44edbdd91db3d7f9111eac1499006d9f5339c4"
+    },
+    {
+      "object": "vendor/webglripper/viewer.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 5,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "116a1985b7772bb9b332453aab44edbdd91db3d7f9111eac1499006d9f5339c4"
+    },
+    {
+      "object": "vendor/webglripper/webglripper.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 5,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_02",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "116a1985b7772bb9b332453aab44edbdd91db3d7f9111eac1499006d9f5339c4"
+    },
+    {
+      "object": "zip-store.js",
+      "security_matches_original": false,
+      "owner_same": true,
+      "group_same": true,
+      "control_before": 33796,
+      "control_now": 33796,
+      "protected_before": false,
+      "protected_now": false,
+      "ordered_aces_before": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1200a9",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "ordered_aces_now": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 2,
+          "principal": "PRINCIPAL_01",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 3,
+          "principal": "PRINCIPAL_06",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 4,
+          "principal": "PRINCIPAL_04",
+          "type": 0,
+          "mask_hex": "0x1f01ff",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "added_aces": [
+        {
+          "index": 0,
+          "principal": "PRINCIPAL_05",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        },
+        {
+          "index": 1,
+          "principal": "PRINCIPAL_03",
+          "type": 0,
+          "mask_hex": "0x1301bf",
+          "flags_hex": "0x10",
+          "inherited": true
+        }
+      ],
+      "old_descriptor_sha256": "409f9c718b1d9c8b7472521bf0920c0a6c9f88a4d6acce6951e4b664176323f9",
+      "current_descriptor_sha256": "c032af6cd4328ed6292dbf85bf5f9210cda4c985e9b03543135c982a62cf6f81"
+    }
+  ]
+}

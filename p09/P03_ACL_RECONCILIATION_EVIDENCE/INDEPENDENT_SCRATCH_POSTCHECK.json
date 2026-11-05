@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-11-05T16:59:02.701652+00:00",
+  "helper_SHA256": "db766aa1262d2237e4c3245ffd2cd7e9444068867f97182d57ebc1541e3c1973",
+  "independent_execution_exit_code": 0,
+  "independent_tests": 12,
+  "source_QA_or_deployment_scratch_reruns": 0,
+  "original_owner_nonadmin_token": true,
+  "new_permission_grants": 0,
+  "production_writes": 0,
+  "all40_current_security_content_metadata_equal_fresh_before": true,
+  "all5_parent_current_snapshots_equal_fresh_before": true,
+  "protected4_equal_fresh_before": true,
+  "existing_ACL_drift_was_not_repaired": true,
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST"
+}

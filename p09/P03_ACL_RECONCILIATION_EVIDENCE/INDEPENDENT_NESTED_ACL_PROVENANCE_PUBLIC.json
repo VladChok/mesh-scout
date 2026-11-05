@@ -1,0 +1,170 @@
+{
+  "scope": "bounded historical accepted QA deployment/ACL backup manifests only; no scene snapshots or user-profile search",
+  "artifacts_examined": 20,
+  "exact_original_nested_directory_security_records_found": [],
+  "original_vendor_webglripper_descriptor_proven": false,
+  "rows": [
+    {
+      "artifact_id": "HISTORICAL_QA_01",
+      "cohort": "P097_GATE_B",
+      "security_bearing_records": 0,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_02",
+      "cohort": "P097_GATE_B",
+      "security_bearing_records": 0,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_03",
+      "cohort": "P097_GATE_B",
+      "security_bearing_records": 0,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_04",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 0,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_05",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 7,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_06",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 0,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_07",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 30,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_08",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 30,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_09",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_10",
+      "cohort": "P01_UI_OR_ACL_RECOVERY",
+      "security_bearing_records": 12,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_11",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_12",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_13",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_14",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_15",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_16",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_17",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_18",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_19",
+      "cohort": "P02_PREFLIGHT_OR_ACCEPTED_CUTOVER",
+      "security_bearing_records": 29,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    },
+    {
+      "artifact_id": "HISTORICAL_QA_20",
+      "cohort": "P03_ACCEPTED_PREFLIGHT",
+      "security_bearing_records": 47,
+      "exact_nested_path_mentions": 0,
+      "associated_nested_security_records": 0,
+      "nested_directory_named_schema_fields": []
+    }
+  ],
+  "restoration_implication": "No ready-for-exact-restoration claim for nested directory unless trusted original is independently established; reconstruction requires explicit reviewed approval, not silent inference",
+  "private_traceability": "Exact known QA manifest filenames retained only in local reviewer evidence; public rows use stable artifact IDs."
+}
