@@ -1,0 +1,17 @@
+{
+  "browser": "156.0.8078.80",
+  "transport": "worker-boundary fixtures; no Maya E2E claim",
+  "checks": [
+    {
+      "name": "default fits 600px",
+      "pass": false,
+      "detail": 616
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-empty.png"
+  ],
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "default_height": 616
+}

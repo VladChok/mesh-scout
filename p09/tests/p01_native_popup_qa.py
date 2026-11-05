@@ -37,9 +37,11 @@ with sync_playwright() as p:
                 if 'error' in found: raise RuntimeError(found)
                 return found['result']
         raise TimeoutError(method)
-    state=command('Runtime.evaluate',{'expression':"JSON.stringify([...document.querySelectorAll('select')].map(s=>({id:s.id,value:s.value,text:s.selectedOptions[0]?.textContent,color:getComputedStyle(s).color,rect:s.getBoundingClientRect().toJSON()})))",'returnByValue':True})
+    state=command('Runtime.evaluate',{'expression':"JSON.stringify([...document.querySelectorAll('select')].map(s=>({id:s.id,value:s.value,text:s.selectedOptions[0]?.textContent,options:[...s.options].map(o=>o.textContent),color:getComputedStyle(s).color,rect:s.getBoundingClientRect().toJSON()})))",'returnByValue':True})
     values=json.loads(state['result']['value'])
-    assert values[0]['text']=='sample-triangle.glb · GLB',values
+    assert values[0]['id']=='direct-model' and values[0]['value']=='',values
+    assert values[0]['text']=='Текущая WebGL-сцена · WebGL Ripper',values
+    assert 'sample-triangle.glb · GLB' in values[0]['options'],values
     assert values[1]['value']=='maya',values
     (OUT/'dom.json').write_text(json.dumps(state,indent=2),'utf-8')
     for surface in [True,False]:

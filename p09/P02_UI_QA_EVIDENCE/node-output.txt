@@ -1,0 +1,114 @@
+Node v24.19.0
+P09 *.cjs
+✔ Basic reads one explicit BaseColor sampler including baseColor, with exact readback PNG bytes (4.6452ms)
+✔ Basic still refuses unknown sampler semantics, multiple samplers and arrays (1.6718ms)
+✔ Basic refuses readback when the existing per-frame texture budget is exceeded (0.4202ms)
+✔ stable extension id derived from public manifest key (0.942ms)
+✔ Native Messaging bootstrap stores secret only in Chrome extension storage (1.5655ms)
+✔ no native host executable is supplied to webpages (0.4372ms)
+✔ popup locks receiver and Send during job, restores on terminal receipt (4.6395ms)
+✔ popup suppresses duplicate pending clicks and does not mask rejected Send with old receipt (1.7264ms)
+✔ manual pairing feedback follows recipient, HTTPS validation and Clear stay intact (1.7129ms)
+✔ catalog refresh preserves only a still-present explicit choice and never sends (1.4452ms)
+✔ a disconnected send keeps its error across a stale error poll and releases controls (1.0297ms)
+✔ old installed Maya: warning does not imply missing PNG (0.9827ms)
+✔ missing source files counted even with conversion warnings (0.1273ms)
+✔ Blender receipt keeps authoritative backend missing_assets count (0.0666ms)
+✔ full import without missing/warnings avoids noise (0.716ms)
+✔ Basic writer retains separate draw identities and UV/normal split indices (1.4798ms)
+✔ Clean is explicit Maya-only metadata, with no default enable or vendor patch (1.3666ms)
+✔ Clean HOLD is visible and cannot be confused with clean success (0.9433ms)
+✔ clean PASS says delivered with separate FBX fidelity caveat (1.0919ms)
+✔ expected HOLD reports no import and only verified rollback cleanup (0.1558ms)
+✔ unexpected clean error never reports material success (0.1313ms)
+✔ incomplete rollback requires manual review, never clean-scene success (0.0855ms)
+✔ old receiver cannot silently satisfy a requested clean import (0.2187ms)
+✔ legacy non-clean Maya and Blender receipt headings are preserved (0.129ms)
+✔ hostile reasons and contradictory delivery flags cannot leak or turn green (0.1322ms)
+✔ actual upload polling retains terminal error receipt, stops once, and marks failed UI (8.8863ms)
+✔ actual popup renderer never appends raw warnings for clean or old-bridge clean requests (0.8276ms)
+✔ simple artist flow exposes only Find and Send as prominent actions (0.5284ms)
+✔ all technical functions are preserved behind nested details (0.1968ms)
+✔ all literal UI handlers continue to find one unique DOM id (0.5955ms)
+✔ Clean option remains opt-in and is visible only for Maya target (0.133ms)
+✔ P09 compact UI retains exactly two main actions and Maya/Blender selector (0.6662ms)
+✔ P09 UI defaults to advanced Ripper, retains old inspector in settings (0.9306ms)
+✔ P09 target routing uses only two fixed loopback ports and requires explicit extension command (0.5375ms)
+✔ P09 stored DCC target, correct send action and fail-safe invalid target (0.2968ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.8599
+Legacy *.test.cjs
+✔ opt-in network capture, session persistence, DOM scan and downloads (59.2419ms)
+✔ bulk download limited to first 30, and reset on page change (30.6574ms)
+✔ network inspector records only selected tab and user can tag opaque model, open packager (30.4912ms)
+✔ GPU capture requires opt-in and registers WebGL MAIN world scripts (29.4283ms)
+✔ main-world blob hook identifies GLB magic, ignores arbitrary private blobs (74.3893ms)
+✔ GLB and GLTF file extensions detected (1.5162ms)
+✔ model MIME detected without filename extension (0.2329ms)
+✔ Content-Disposition name is preferred (0.2803ms)
+✔ mime type case and content length work with Chrome header arrays (0.2051ms)
+✔ scene dependencies detected, unrelated images ignored (0.3407ms)
+✔ all model-family formats (0.1521ms)
+✔ non-http protocols are rejected (0.1002ms)
+✔ unsafe file names sanitized and limited (0.0971ms)
+✔ source URLs scrub all query strings and fragments (0.0848ms)
+✔ tricky param filenames and percent-encoded spaces (0.2191ms)
+✔ incremental SHA256 matches native hashing across arbitrary chunk boundaries (41.598ms)
+✔ GPU GLB embeds PNG and links only textured primitives with UV (0.9208ms)
+✔ GLB source bytes unchanged: no conversion, no recompression (1.5793ms)
+✔ raw .bin with no header is rejected, not sent as triangles (0.6343ms)
+✔ GLTF external BIN and PNG preserved byte for byte (1.428ms)
+✔ cross origin glTF dependency is blocked (0.3524ms)
+✔ OBJ + MTL + PNG links preserved and texture bytes exact (0.7482ms)
+✔ bridge requires 32+ char key (0.2125ms)
+✔ source fetches never include credentials (0.2519ms)
+✔ bridge upload protocol uses raw octet stream (417.0145ms)
+✔ GLB geometry is structurally valid, aligned, includes color and metadata (1.6891ms)
+✔ vertex colors, 32bit indices and 2 meshes (6.0264ms)
+✔ invalid vertices and unsupported empty input rejected (0.3146ms)
+✔ WebGL drawElements data is exported to GLB without a source model file (564.9455ms)
+✔ empty GPU capture returns status empty without downloads (29.353ms)
+✔ extensionless opaque 3D responses marked candidate without auto-claiming model (1.5084ms)
+✔ website CSS and JS noise not labeled 3d (0.3485ms)
+✔ MIME wins when remote endpoint mislabeled with .bin (0.2511ms)
+✔ glTF graph collects BIN and image, rewrites URLs without tokens (0.8792ms)
+✔ glTF refuses non glTF JSON (0.2562ms)
+✔ OBJ + MTL dependency path maps to valid locations (0.4282ms)
+✔ insecure URI blocked (0.11ms)
+✔ ZIP maker constructs a valid archive with correct header and UTF-8 paths (0.9822ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 701.73
+Focused UI suites
+✔ popup locks receiver and Send during job, restores on terminal receipt (3.4516ms)
+✔ popup suppresses duplicate pending clicks and does not mask rejected Send with old receipt (1.2584ms)
+✔ manual pairing feedback follows recipient, HTTPS validation and Clear stay intact (1.5039ms)
+✔ catalog refresh preserves only a still-present explicit choice and never sends (1.4903ms)
+✔ a disconnected send keeps its error across a stale error poll and releases controls (1.001ms)
+✔ simple artist flow exposes only Find and Send as prominent actions (0.5238ms)
+✔ all technical functions are preserved behind nested details (0.218ms)
+✔ all literal UI handlers continue to find one unique DOM id (0.6264ms)
+✔ Clean option remains opt-in and is visible only for Maya target (0.1345ms)
+✔ P09 compact UI retains exactly two main actions and Maya/Blender selector (0.7981ms)
+✔ P09 UI defaults to advanced Ripper, retains old inspector in settings (0.8408ms)
+✔ P09 target routing uses only two fixed loopback ports and requires explicit extension command (0.4191ms)
+✔ P09 stored DCC target, correct send action and fail-safe invalid target (0.2631ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.0045
