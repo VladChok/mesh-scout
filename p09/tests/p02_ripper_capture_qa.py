@@ -265,7 +265,10 @@ def run(args, control_server, scratch):
             sw.evaluate("(token)=>chrome.storage.local.set({bridgeToken:token})", secrets.token_urlsafe(32))
             report["chrome_version"] = ctx.browser.version
             report["restored_engine_probe"] = sw.evaluate("""() => ({fresh:blankState(1).engine,
-                missing:normalizeState({},1).engine,invalid:normalizeState({engine:'other'},1).engine})""")
+                missing:normalizeState({},1).engine,invalid:normalizeState({engine:'other'},1).engine,
+                explicit:normalizeState({engine:'basic'},1).engine})""")
+            assert report["restored_engine_probe"] == {
+                "fresh":"ripper", "missing":"ripper", "invalid":"ripper", "explicit":"basic"}
             site = ctx.new_page()
             site.add_init_script(MONITOR)
             site.goto(origin + "/cube.html")
