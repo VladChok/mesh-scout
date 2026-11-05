@@ -1104,7 +1104,7 @@ function open(data) {
 				close(null);
 			else if (event.key === 'Enter' && !downloadButton.disabled) {
 				// Keep native activation for the focused Maya/Download/Cancel control.
-				if (event.composedPath().some(node => node instanceof HTMLElement && node.matches('button,input,select,textarea,a,[contenteditable]'))) return;
+				if (root.activeElement?.matches('button,input,select,textarea,a,[contenteditable]')) return;
 				finish();
 			}
 			else if ((event.key === 'v' || event.key === 'V') && !event.ctrlKey && !event.metaKey && !event.altKey)
@@ -1195,3 +1195,4 @@ async function thumbnails(meshes, flipV, size = 64) {
 
 registry.registerViewer({ open, hint, thumbnails, update, cancelReview });
 })();
+
