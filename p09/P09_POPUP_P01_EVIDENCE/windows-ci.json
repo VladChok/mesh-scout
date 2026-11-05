@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "head_sha": "5b08ebec358f8e45c5821de58f9ef6ce150b1dee",
+  "run_id": 41921557346,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/41921557346",
+  "windows": "windows-latest",
+  "P09_Python": 56,
+  "P09_Node": 34,
+  "legacy_Python": 19,
+  "legacy_Node": 38,
+  "JS_syntax_files": 19,
+  "native_Go": "PASS",
+  "installer_Go": "PASS",
+  "unsigned_candidate_build": "PASS (build only; not installed)"
+}

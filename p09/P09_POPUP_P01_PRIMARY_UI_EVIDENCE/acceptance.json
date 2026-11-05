@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED_WITH_EVIDENCE",
+  "files_updated": 4,
+  "four_new_SHA": "PASS",
+  "other_extension_files_unchanged": 24,
+  "private_backup_bytes": "PASS",
+  "backup_ACL": "OWNER_SYSTEM_ONLY",
+  "installed_UI_ACL_preservation": "HOLD",
+  "Chrome_reload": "NOT_RUN",
+  "primary_popup_screenshots": "NOT_RUN",
+  "primary_UI_smoke": "NOT_RUN",
+  "pairing_storage_preservation": "NOT_INDEPENDENTLY_VERIFIED_NO_STORAGE_ACTIONS",
+  "Maya_and_Bridge_actions": 0,
+  "new_source_UI_changes": 0,
+  "merge": false,
+  "release": false
+}

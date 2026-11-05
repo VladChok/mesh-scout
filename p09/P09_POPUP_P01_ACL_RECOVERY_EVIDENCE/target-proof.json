@@ -1,0 +1,44 @@
+{
+  "label": "TARGET_ACL_RECONSTRUCTED_FROM_PARENT_AND_SIBLINGS",
+  "source": "unchanged parent inheritable rules + all 24 unchanged sibling ACLs",
+  "parent_inheritance_matches": true,
+  "sibling_semantic_comparisons": 24,
+  "explicit_sibling_aces": 0,
+  "target": {
+    "owner_role": "OWNER",
+    "group_unchanged_by_repair": true,
+    "DACL_protected": false,
+    "aces": [
+      {
+        "role": "OTHER_PRINCIPAL_REDACTED",
+        "type": "ALLOW",
+        "mask": "0x1200a9",
+        "flags": 16,
+        "inherited": true
+      },
+      {
+        "role": "SYSTEM",
+        "type": "ALLOW",
+        "mask": "0x1f01ff",
+        "flags": 16,
+        "inherited": true
+      },
+      {
+        "role": "BUILTIN_ADMINISTRATORS",
+        "type": "ALLOW",
+        "mask": "0x1f01ff",
+        "flags": 16,
+        "inherited": true
+      },
+      {
+        "role": "OWNER",
+        "type": "ALLOW",
+        "mask": "0x1f01ff",
+        "flags": 16,
+        "inherited": true
+      }
+    ],
+    "SACL_readable": false
+  },
+  "exact_original_SDdl_claim": false
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PRIMARY_POPUP_UI_ACCEPT_WITH_LIMITS",
+  "ACL": "FOUR_UI_FILE_ACL_RECOVERY_PASS",
+  "files_installed": "PINNED_P01_SHA_MATCH",
+  "reload": "OWNER_CONFIRMED",
+  "actual_primary_default_UIA": "PASS",
+  "full_primary_UI_smoke": "PARTIAL_NONBLOCKING_LIMITS",
+  "actual_primary_screenshots": "2_OWNER_IMAGES_VERIFIED",
+  "single_blocker": null,
+  "manual_evidence_requested": false,
+  "owner_requested_simpler_step": true,
+  "manual_step_simplified_to": "COMPLETED: owner supplied two actual primary panels",
+  "source_UI_changed": false,
+  "Maya_Bridge_calls": 0,
+  "model_sends": 0,
+  "SACL_equality": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "public_release": "HOLD",
+  "actual_primary_core_UI": "PASS_WITH_OWNER_SCREENSHOTS_AND_UIA",
+  "limits": [
+    "SACL equality unavailable; no privilege change",
+    "Exact unknown pre-cutover DACL not claimed restored",
+    "Expanded advanced tools and full primary console not independently inspected",
+    "Final owner-selected target/capture state not overwritten or independently rechecked",
+    "No new model Send or primary Maya E2E in UI adoption task"
+  ]
+}

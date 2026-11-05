@@ -1,0 +1,8 @@
+{
+  "Maya_Bridge_actions": 0,
+  "user_tabs_closed": 0,
+  "port": 61314,
+  "cleanup_method": "Interrupt original task exec session after Stop-Process API error and read-only identity/outcome check",
+  "owned_agent_browser_tab": "CLOSED",
+  "owned_fixture_server": "STOPPED_NO_LISTENER"
+}

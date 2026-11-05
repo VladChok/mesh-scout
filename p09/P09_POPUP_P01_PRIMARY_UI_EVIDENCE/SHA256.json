@@ -1,0 +1,9 @@
+{
+  ".gitattributes": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8",
+  "acceptance.json": "95053b3bad36ebee12d6e826f189273ab2fb5d38bb2db20ea022c7b5b87d6428",
+  "acl-hold-summary.json": "ee015d5e64d18f3b764152bbe9b5b843d73f0b3c23491e041d2e055a9f6cbaa7",
+  "four-file-sha256.json": "07abf0ad6fb2cbd2238c8058ae6e47789f978c8c607a221a36ad60820a2ee6d3",
+  "journal-redacted.json": "14b972577b15d3f34da508f8126f281f185c512e47e6b158e7c14ed51dc2826a",
+  "preflight-backup.json": "0c233521ad2f15aed66f55b9b46adb3f5dc86c37dd8cdb44675571a692c7a6c9",
+  "protected-24-sha256.json": "00946eb68bee3893f57b80fe5baea568ce3b1c2f31f2b9383215b304e2851e96"
+}

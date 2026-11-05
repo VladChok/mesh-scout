@@ -8,19 +8,21 @@ function meshScoutStatusText(value){
   return String(value?.text||'')+(!clean&&warnings.length?'\n'+warnings.join('\n'):'');
 }
 (() => {
-  const $=id=>document.getElementById(id);let tabId,signature='';
+  const $=id=>document.getElementById(id);let tabId,signature='',submitting=false,lastStatus,ignoredStatus;
   let target='maya';
   const labels={blender:'Blender',maya:'Maya'};
   chrome.storage.local.get('meshScoutCleanMaya').then(s=>$('clean-maya').checked=s.meshScoutCleanMaya===true);
   $('clean-maya').addEventListener('change',()=>chrome.storage.local.set({meshScoutCleanMaya:$('clean-maya').checked===true}));
   function updateTarget(){
     $('direct-send').textContent='⬢ Отправить в '+labels[target];
-    $('direct-status').textContent='Получатель: '+labels[target]+' · порт '+(target==='maya'?'17556':'17553');
+    $('direct-status').textContent='Получатель: '+labels[target];
+    $('clean-options').hidden=target!=='maya';
   }
   $('send-target').addEventListener('change',async()=>{
     target=$('send-target').value;
     if(!labels[target])target='blender';
-    await chrome.storage.local.set({meshScoutDccTarget:target});updateTarget();
+    ignoredStatus=undefined;
+    updateTarget();await chrome.storage.local.set({meshScoutDccTarget:target});await refresh();
   });
 
   $('extension-id').textContent=chrome.runtime.id;
@@ -31,13 +33,13 @@ function meshScoutStatusText(value){
     const bridgeAllowedOrigins=$('allowed-origins').value.split(',').map(x=>x.trim()).filter(Boolean);
     if(bridgeAllowedOrigins.length>8||bridgeAllowedOrigins.some(x=>{try{return new URL(x).origin!==x||!x.startsWith('https://');}catch{return true;}})){$('direct-status').textContent='Нужны точные HTTPS origins, максимум 8';return;}
     await chrome.storage.local.set({bridgeToken:token,bridgeAllowedOrigins});$('pair-token').value='';
-    $('direct-status').textContent='Код сохранён. Нажми Start Bridge в Blender.';
+    $('direct-status').textContent='Код сохранён. Получатель: '+labels[target]+'.';
   };
   async function refresh(){
     if(!tabId)return;
     const res=await chrome.runtime.sendMessage({type:'GET_STATE',tabId});
     const items=[...(res.result?.models||[]),...(res.result?.resources||[])].filter(x=>['GLB','GLTF','OBJ','BIN','FBX'].includes(x.format));
-    const sig=items.map(x=>x.url).join('|');
+    const sig=JSON.stringify(items.map(x=>[x.url,x.filename,x.format]));
     if(sig!==signature){signature=sig;const sel=$('direct-model'),previous=sel.value;
       sel.replaceChildren(new Option('Текущая WebGL-сцена (весь кадр)',''));
       for(const item of items)sel.add(new Option(`${item.filename} · ${item.format}`,item.url));
@@ -46,15 +48,28 @@ function meshScoutStatusText(value){
       else if(items.length>1){const o=new Option('Выбери одну модель или текущий кадр','choose');sel.add(o,0);sel.value='choose';}
     }
     const {directStatus}=await chrome.storage.session.get('directStatus');
+    lastStatus=directStatus;
+    const active=Boolean(directStatus?.text&&!directStatus.receipt&&!directStatus.error&&directStatus.text!=='Отменено');
+    setBusy(submitting||active);
+    if(JSON.stringify(directStatus)===ignoredStatus)return;
     if(directStatus&&directStatus.target===target)$('direct-status').textContent=meshScoutStatusText(directStatus);
+    else if(active)$('direct-status').textContent='Отправка в '+(labels[directStatus.target]||'DCC')+' · '+meshScoutStatusText(directStatus);
+  }
+  function setBusy(busy){
+    for(const id of ['direct-send','send-target','direct-model','clean-maya','clean-asset-name'])$(id).disabled=busy;
+    $('direct-status').setAttribute('aria-busy',String(busy));
   }
   $('direct-send').onclick=async()=>{
-    if(!tabId)return;
+    if(!tabId||submitting||$('direct-send').disabled)return;
     if($('direct-model').value==='choose'){$('direct-status').textContent='Выбери модель из списка';return;}
-    const r=await chrome.runtime.sendMessage({type:'DIRECT_SEND',tabId,url:$('direct-model').value,target,
-      cleanMaya:$('clean-maya').checked===true,assetName:$('clean-asset-name').value.trim()});
-    if(!r.ok)$('direct-status').textContent=r.error;
-    await refresh();
+    ignoredStatus=undefined;submitting=true;setBusy(true);
+    try{
+      const r=await chrome.runtime.sendMessage({type:'DIRECT_SEND',tabId,url:$('direct-model').value,target,
+        cleanMaya:$('clean-maya').checked===true,assetName:$('clean-asset-name').value.trim()});
+      submitting=false;
+      if(!r.ok){ignoredStatus=JSON.stringify(lastStatus);setBusy(false);$('direct-status').textContent=r.error;return;}
+      await refresh();
+    }catch(_){ignoredStatus=JSON.stringify(lastStatus);submitting=false;setBusy(false);$('direct-status').textContent='Нет ответа расширения. Проверь диагностику.';}
   };
   $('direct-cancel').onclick=()=>chrome.runtime.sendMessage({type:'DIRECT_CANCEL',tabId});
   const requested=new URLSearchParams(location.search).get('tab');

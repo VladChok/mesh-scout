@@ -1,0 +1,19 @@
+{
+  ".gitattributes": "f06202a408fef9b9ea69bb6b1cb8160dbb0378c5bb67a444d510d231813824c8",
+  "acceptance.json": "04fb7d2948e720c43307189804bc6d9f403fe6725d8faed1ff624f6b9fa8e11c",
+  "backup-scratch.json": "bc55268f00e021aa90a96b0209c8aff37f36295e333e12ec127088d7da9637d7",
+  "cleanup.json": "505ee279ada6e02a6ef41685f4a448b7d67219af51ed958e9c5fe5f74f697018",
+  "exact-template-replay.json": "e22d7702eea973dd7d66b6e18ced01a396addfbdab4b2c0b52b52cf80dac5c81",
+  "four-file-content-security.json": "2be0291e2542fbef848e7f429a154615593e57856900f809293fe316fa733cc3",
+  "legacy-node-tests.txt": "38d543b5a4a04acfb9e5b74ecac6e7476c8a7ed5b7bfea1bfa77337a7c533e52",
+  "node-tests.txt": "78914f785fb12e272843a82eafd3dcf0b2dbb4314c2c6a397a986c395fdf8715",
+  "primary-installed-blender.png": "64ed5613527ce70ac93990b793c6dafc992244462fa67642a51f987053149b20",
+  "primary-installed-maya-clean.png": "04c50488d1cfa479db4fb30f2d3cf84efa27b09daa10f046c73d08baee56a898",
+  "primary-screenshot-provenance.json": "8a1111f6de99950a61795bf34d1d520822ea8190465f0ba224d6591f7b3f7151",
+  "primary-ui-observations.json": "b5bc2ccc7ad40c413d2f149482604c1e7d618ea55225d6ee3c45e6cdee4dfd98",
+  "protected-24.json": "78ae6c3432d2ee53bd9f3e498ce0d18ec258aae040e3cbe13647bba284361a31",
+  "python-tests.txt": "e485bc6d11800abe6092838bf3a67cf1c9be039442c0087296edc572b4305f48",
+  "recovery-summary.json": "13c07435a85d3c63e4939d6b2700e76e3ec8d8f1f33b3c5a2ad1bafc042a8a27",
+  "target-proof.json": "f0193ce89e127697c962cd9f582e7c0caf29293a7ac0b8d0fb8a2d356bc4d182",
+  "windows-ci.json": "f1aa5f9ccd0ee9ecdd71ad091e8fb4a7dde5de85be54678adc730a470a859733"
+}

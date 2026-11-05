@@ -1,0 +1,42 @@
+{
+  "secondary heading": {
+    "foreground": "#89a8af",
+    "background": "#1b2d36",
+    "ratio": 5.62
+  },
+  "Clean description": {
+    "foreground": "#a8c8bf",
+    "background": "#19352f",
+    "ratio": 7.34
+  },
+  "status": {
+    "foreground": "#a6bec3",
+    "background": "#1b2d36",
+    "ratio": 7.3
+  },
+  "footer": {
+    "foreground": "#94acb5",
+    "background": "#101821",
+    "ratio": 7.51
+  },
+  "tools summary hint": {
+    "foreground": "#94b0ba",
+    "background": "#131f29",
+    "ratio": 7.31
+  },
+  "Send darkest gradient": {
+    "foreground": "#143529",
+    "background": "#67dbad",
+    "ratio": 7.84
+  },
+  "input boundary": {
+    "foreground": "#648b91",
+    "background": "#142630",
+    "ratio": 4.18
+  },
+  "secondary button boundary": {
+    "foreground": "#648b91",
+    "background": "#223542",
+    "ratio": 3.41
+  }
+}

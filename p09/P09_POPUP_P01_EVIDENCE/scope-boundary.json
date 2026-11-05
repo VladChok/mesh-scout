@@ -1,0 +1,16 @@
+{
+  "baseline": "df796cefd38dee5c47a167bd9cd37f6fa9c55d61",
+  "protected_source_paths": [
+    "p09/payload/maya",
+    "p09/native",
+    "p09/setup",
+    "p09/payload/extension/direct-bridge.js",
+    "p09/payload/extension/background.js",
+    "p09/payload/extension/manifest.json",
+    "p09/payload/extension/source-policy.js"
+  ],
+  "changed_protected_paths": [],
+  "installed_writes": 0,
+  "Maya_commands": 0,
+  "primary_Chrome_actions": 0
+}
