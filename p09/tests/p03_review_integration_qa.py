@@ -131,7 +131,11 @@ def main(args):
       keyboard_proofs.append({'focus':'maya','activation':'real keyboard Enter','phase':staged_row['phase'],'sha256':staged_row['sha256'],'selected_indices':staged_row['selection']['selected_indices'],'staged_chunks':staged_row['next'],'downloads_delta':0})
      return sid,review
     before=len(sink.qa['events']);sid,review=start();assert len(sink.qa['events'])==before
+    popup.locator('#direct-send').click()
+    popup.locator('#advanced-settings').evaluate('(e)=>{e.open=true;e.querySelector("details").open=true}')
+    popup.locator('#ripper-preview').click()
     busy=msg(popup,'P03_REVIEW_START',tabId=tab);assert busy['error']=='REVIEW_BUSY' and busy['review']['id']==sid
+    assert len(site.evaluate('p03Wire.filter(e=>e.name==="meshscout:ripper-review")'))==1
     assert msg(popup,'P03_REVIEW_RESUME',sessionId=sid)['ok'];assert row(sid)['next']==0
     report['cases']['capturing-busy-resume']={'status':'PASS','same_session':sid,'new_capture':False,'new_jobs':0}
 
@@ -161,6 +165,7 @@ def main(args):
     else:review.locator('#review-clean').click()
     qa.oracle.wait_for(lambda:row(sid)['phase'] in ['held','done','unconfirmed'],review)
     held=row(sid)
+    qa.oracle.wait_for(lambda:review.locator('#review-result').inner_text()==held.get('result',{}).get('text') and bool(held.get('result',{}).get('text')),review)
     terminal=review.evaluate('async()=>{const s=await chrome.storage.session.get("directStatus");const r=s.directStatus?.receipt;return {phaseText:document.querySelector("#review-status").textContent,resultText:document.querySelector("#review-result").textContent,code:s.directStatus?.code,receipt:r?{status:r.status,job_id:r.job_id,payload_sha256:r.payload_sha256,review_provenance:r.review_provenance,clean_status:r.clean_status,raw_status:r.raw_status,clean_delivered:r.clean_delivered,raw_delivered:r.raw_delivered,maya_mode:r.maya_mode,rollback:r.rollback?.status}:null}}')
     report['terminal_evidence']=terminal
     review.screenshot(path=str(out/'trusted-terminal.png'))
@@ -174,6 +179,7 @@ def main(args):
       review.close();sid,review=stage();rawrow=row(sid);review.locator('#review-raw-ack').check();review.locator('#review-raw').click()
       qa.oracle.wait_for(lambda:row(sid)['phase'] in ['done','held','unconfirmed'],review,120);rawresult=row(sid)
       assert rawresult['phase']=='done',{k:rawresult.get(k) for k in ['phase','code','result','attempts','sha256']};assert rawresult['attempts']==['raw_preserve']
+      qa.oracle.wait_for(lambda:review.locator('#review-result').inner_text()==rawresult['result']['text'],review)
       report['cases']['native-raw-selected-part']={'status':'PASS','result':rawresult['result'],'sha256':rawrow['sha256'],'selection':rawrow['selection']}
       review.screenshot(path=str(out/'trusted-native-raw.png'))
     else:
@@ -215,6 +221,24 @@ def main(args):
       assert keyboard_proofs and all(p['phase']=='staged' and p['downloads_delta']==0 for p in keyboard_proofs)
       report['cases']['focused-Maya-Enter']={'status':'PASS','positive_assertions_completed':True,'proofs':keyboard_proofs,'downloads':0}
 
+    if not args.endpoint:
+     # Explicit fault fixtures in THIS disposable IDB only. Exercise actual production
+     # STATUS/START/RESUME/store retention; do not infer a real importing job from them.
+     protected=[];before_events=len(sink.qa['events']);before_jobs=len(sink.qa['jobs'])
+     for phase in ['importing','cancelling','unconfirmed','future_unknown_phase']:
+      worker().evaluate('async p=>{const rows=await P03ReviewStore.all();const r=rows[0];await P03ReviewStore.change(r.id,(v,s)=>s.put({...v,phase:p,expires:0,qaWitness:"retained"}));}',phase)
+      snapshot=worker().evaluate('async()=>JSON.stringify(await P03ReviewStore.all())')
+      info=msg(popup,'P03_REVIEW_STATUS')['result'];assert not info['canResume']
+      assert info['phase']==('unconfirmed' if phase=='importing' else 'unknown' if phase=='future_unknown_phase' else phase)
+      assert msg(popup,'P03_REVIEW_START',tabId=tab)['error']=='REVIEW_BUSY'
+      assert msg(popup,'P03_REVIEW_RESUME',sessionId=info['id'])['error']=='REVIEW_RESUME_HOLD'
+      assert worker().evaluate('async()=>JSON.stringify(await P03ReviewStore.all())')==snapshot
+      qa.oracle.wait_for(lambda:'HOLD' in popup.locator('#direct-status').inner_text(),popup)
+      assert popup.locator('#review-resume').is_hidden()
+      if phase=='future_unknown_phase':popup.screenshot(path=str(out/'popup-unknown-job-HOLD.png'))
+      protected.append({'injected_phase':phase,'display_phase':info['phase'],'snapshot_preserved':True,'resume':False})
+     assert len(sink.qa['events'])==before_events and len(sink.qa['jobs'])==before_jobs
+     report['cases']['actual-IDB-protected-unknown-TTL']={'status':'PASS','scope':'EXPLICIT_DISPOSABLE_IDB_FAULT_FIXTURES_NO_REAL_ACTIVE_DCC_JOB','states':protected,'new_HTTP_requests':0,'new_jobs':0}
     assert not download;report['downloads']=0
     report['sink_events']=sink.qa['events'];report['source_changed_during_test']={p:qa.sha(source/p) for p,h in report['source_working_sha256'].items() if qa.sha(source/p)!=h}
     cohort=git_byte_cohort(args.source,report,ext);assert cohort['all_copy_inputs_match'] and cohort['unmodified_git_LF_equivalence'];(out/'git-byte-cohort.json').write_text(json.dumps(cohort,indent=2),encoding='utf8')
