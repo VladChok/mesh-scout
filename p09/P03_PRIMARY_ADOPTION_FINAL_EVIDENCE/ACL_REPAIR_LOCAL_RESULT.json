@@ -1,0 +1,17 @@
+{
+  "authority": 6664422745,
+  "status": "ACL_REPAIR_LOCAL_PASS_AWAITING_INDEPENDENT_REVIEW",
+  "direct_DACL_setters": 2,
+  "affected_objects": 31,
+  "individual_file_DACL_setters": 0,
+  "owner_group_control_protection_preserved": true,
+  "root_exact_original": true,
+  "all28_file_exact_original": true,
+  "all40_full_file_snapshots_original": true,
+  "protected4_unchanged": true,
+  "original_owner_nonadmin": true,
+  "WRITE_DAC_under_original_policy": true,
+  "new_permissions": 0,
+  "SACL": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "nested_policy": "OWNER_APPROVED_NEW_DERIVED_INHERITANCE_ONLY_NOT_HISTORICAL"
+}

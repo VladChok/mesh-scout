@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-11-05T17:38:09.410421+00:00",
+  "HTTP": 200,
+  "authenticated": true,
+  "features": [
+    "maya_raw_preserve_v1",
+    "review_provenance_v1"
+  ],
+  "running": true,
+  "protocol": "mesh-scout/v1",
+  "health_only_no_job_or_upload": true
+}
