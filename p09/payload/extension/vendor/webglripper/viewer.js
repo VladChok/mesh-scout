@@ -1102,8 +1102,11 @@ function open(data) {
 		const onKey = (event) => {
 			if (event.key === 'Escape' && !recording)
 				close(null);
-			else if (event.key === 'Enter' && !downloadButton.disabled)
+			else if (event.key === 'Enter' && !downloadButton.disabled) {
+				// Keep native activation for the focused Maya/Download/Cancel control.
+				if (event.composedPath().some(node => node instanceof HTMLElement && node.matches('button,input,select,textarea,a,[contenteditable]'))) return;
 				finish();
+			}
 			else if ((event.key === 'v' || event.key === 'V') && !event.ctrlKey && !event.metaKey && !event.altKey)
 				record();
 			else

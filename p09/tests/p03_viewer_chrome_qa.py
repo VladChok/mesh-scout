@@ -74,7 +74,9 @@ def main(out,chrome):
       button('None');site.evaluate('()=>{const b=__p03Root.querySelectorAll(".item")[1];const r=b.getBoundingClientRect();window.__rowPt={x:r.x+r.width/2,y:r.y+r.height/2}}')
       point=site.evaluate('__rowPt');site.mouse.click(**point)
      site.screenshot(path=str(out/f'{scene}-preview.png'))
-     assert not button('Отправить выбранное в Maya')['disabled']
+     if select is None:
+      site.evaluate('__p03Root.querySelector("button[data-action=maya]").focus()');site.keyboard.press('Enter')
+     else:assert not button('Отправить выбранное в Maya')['disabled']
      oracle.wait_for(lambda:sw.evaluate('qa.chunks.at(-1)?.last'),site)
      chunks=sw.evaluate('qa.chunks');assert [c['index'] for c in chunks]==list(range(len(chunks)))
      assert all(len(base64.b64decode(c['data']))<=256*1024 for c in chunks)
@@ -90,7 +92,7 @@ def main(out,chrome):
     baseline,tab,sid,rid=start('cube');button('None')
     assert button('Отправить выбранное в Maya')['disabled'];assert button('Скачать GLB')['disabled'];assert not sw.evaluate('qa.chunks.length')
     button('Invert');assert not site.evaluate('__p03Root.querySelector("button[data-action=maya]").disabled')
-    button('Cancel');oracle.wait_for(lambda:sw.evaluate('qa.events.length'),site)
+    site.evaluate('__p03Root.querySelector("button[data-action=cancel]").focus()');site.keyboard.press('Enter');oracle.wait_for(lambda:sw.evaluate('qa.events.length'),site)
     assert sw.evaluate('qa.events[0].code')=='REVIEW_CANCELLED';assert not sw.evaluate('qa.chunks.length')
     report['cases']['empty-and-cancel']={'status':'PASS','empty_disables_both':True,'invert_restores_selection':True,'chunks':0};cancel(tab,sid)
     baseline,tab,sid,rid=start('cube');button('Скачать GLB');oracle.wait_for(lambda:len(downloads),site)
