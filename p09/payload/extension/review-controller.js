@@ -1,6 +1,6 @@
 /* MAIN may stage data, never authorize a DCC job. Only review.html can confirm. */
 'use strict';
-function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),random=()=>crypto.randomUUID()}){
+function createP03ReviewController({store,chrome,bridge,recovery=null,now=()=>Date.now(),random=()=>crypto.randomUUID()}){
   const LIMIT=32*1024*1024,CHUNK=256*1024,REVIEW_MS=20*60*1000,TRANSFER_MS=120000,STAGED_MS=10*60*1000;
   const capturePhases=['arming','capturing','transferring','assembling','staged','held'];
   const protectedPhases=['importing','cancelling','unconfirmed'];
@@ -34,8 +34,9 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
   function summary(row){if(!row)return null;return {id:row.id,phase:row.phase,expires:row.expires,sha256:row.sha256,selection:row.selection,glb:row.glb,result:row.result,code:row.code,attempts:row.attempts||[]};}
   // Popup metadata is deliberately smaller than the trusted confirmation summary.
   async function currentInfo(){
-    const rows=(await store.all()).filter(blocks);
-    if(rows.length!==1)return {phase:rows.length?'multiple':bridge.busy()?'bridge_busy':'idle',canResume:false};
+    const policy=recovery?await recovery.policy():null;if(policy?.hold)return {phase:'recovery_hold',canResume:false};
+    const rows=(policy?policy.rows:await store.all()).filter(r=>!policy?.retained.has(r.id)&&blocks(r));
+    if(rows.length!==1)return {phase:rows.length?'multiple':bridge.busy()?'bridge_busy':'idle',canResume:false,...(recovery?await recovery.publicStatus():{})};
     const r=rows[0],phase=!knownPhase(r.phase)?'unknown':r.phase==='importing'&&!bridge.busy()?'unconfirmed':r.phase;
     return {id:uuid.test(r.id||'')?r.id:undefined,phase,
       receiverJobId:uuid.test(r.receiverJobId||(['staged','held','done'].includes(r.phase)?r.result?.job_id:'')||'')?(r.receiverJobId||r.result.job_id):undefined,
@@ -81,7 +82,7 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
     const row={id:random(),wireRid:random(),tabId:tab.id,phase:'arming',created:now(),expires:now()+REVIEW_MS,next:0,size:0,attempts:[]};await store.create(row,now());
     try{
       // A throttled content timer must not retain a disposed stage and block the next capture.
-      for(const old of oldRows)await releaseDocument(old);
+      for(const old of oldRows)if(Number.isSafeInteger(old.tabId)&&!recovery?.permanent(old.id))await releaseDocument(old);
       // The source content binds the browser-assigned documentId before exposing wireRid.
       const reply=await chrome.tabs.sendMessage(tab.id,{type:'P03_REVIEW_CAPTURE',sessionId:row.id,wireRid:row.wireRid},{frameId:0});if(!reply?.ok)error('REVIEW_CAPTURE_HOLD');
       const reviewTab=await chrome.tabs.create({url:chrome.runtime.getURL('review.html?session='+row.id),active:false});
@@ -132,6 +133,7 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
   async function handle(message,sender){
     if(!message||!String(message.type).startsWith('P03_REVIEW_'))return undefined;
     try{
+      if(message.sessionId==='fc90f416-1e6f-4eb9-a528-48b7774ccc6f'&&message.type!=='P03_REVIEW_GET')error('REVIEW_HISTORICAL_NO_RETRY');
       if(message.type==='P03_REVIEW_START')return {ok:true,result:await start(message,sender)};
       if(message.type==='P03_REVIEW_STATUS'){trusted(sender,'popup.html');return {ok:true,result:await currentInfo()};}
       if(message.type==='P03_REVIEW_RESUME')return {ok:true,result:await resume(message,sender)};
@@ -143,14 +145,16 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
         await cancelRow(row,message.event==='cancel'?'REVIEW_CANCELLED':'REVIEW_CAPTURE_HOLD');return {ok:true};
       }
       trusted(sender,'review.html');if(!uuid.test(message.sessionId||''))error('REVIEW_UNTRUSTED');
+      if(message.type==='P03_REVIEW_GET'&&message.sessionId==='fc90f416-1e6f-4eb9-a528-48b7774ccc6f'){const p=recovery?await recovery.policy():null;const r=await store.get(message.sessionId);if(r?.phase==='archived_unresolved')return {ok:true,result:{id:message.sessionId,phase:p?.hold?'recovery_hold':'archived_unresolved',reason:'UNRESOLVED_HISTORICAL_IMPORT',retryAllowed:false}};}
       if(message.type==='P03_REVIEW_GET'){let r=await store.get(message.sessionId);if(r?.phase==='importing'&&!bridge.busy()){r=await store.change(r.id,(current,s)=>{if(current?.phase!=='importing')return current;const recovered={...current,phase:'unconfirmed',code:'REVIEW_IMPORT_UNCONFIRMED',expires:Number.MAX_SAFE_INTEGER};s.put(recovered);return recovered;});}return {ok:true,result:r&&(r.expires>now()||['done','cancelled'].includes(r.phase))?summary(r):{phase:'expired',code:'REVIEW_EXPIRED'}};}
       if(message.type==='P03_REVIEW_CONFIRM')return {ok:true,result:await confirm(message,sender)};
       if(message.type==='P03_REVIEW_CANCEL'){await cancelRow(await store.get(message.sessionId));return {ok:true};}
       error('REVIEW_COMMAND_HOLD');
     }catch(e){const code=/^REVIEW_[A-Z_]+$/.test(e.message)?e.message:'REVIEW_INTERNAL_HOLD';return {ok:false,error:code,...(code==='REVIEW_BUSY'&&message.type==='P03_REVIEW_START'?{review:await currentInfo()}: {})};}
   }
-  async function invalidate(tabId,removed=false){for(const row of await store.all())if((row.tabId===tabId||removed&&row.reviewTabId===tabId)&&!['done','cancelled','expired'].includes(row.phase))await cancelRow(row,'REVIEW_DOCUMENT_HOLD');}
-  async function busy(){return (await store.all()).some(blocks);}
-  return {handle,invalidate,busy,selection,glb};
+  async function invalidate(tabId,removed=false){for(const row of await store.all())if(!recovery?.permanent(row.id)&&(row.tabId===tabId||removed&&row.reviewTabId===tabId)&&!['done','cancelled','expired'].includes(row.phase))await cancelRow(row,'REVIEW_DOCUMENT_HOLD');}
+  async function busy(){const p=recovery?await recovery.policy():null;return p?.hold|| (p?p.rows:await store.all()).some(r=>!p?.retained.has(r.id)&&blocks(r));}
+  async function standaloneAllowed(){if(bridge.busy()||recovery&&await recovery.maintenance())return false;return !(await store.all()).some(r=>capturePhases.includes(r.phase)||['importing','cancelling'].includes(r.phase)||r.phase==='unconfirmed'&&r.id!=='fc90f416-1e6f-4eb9-a528-48b7774ccc6f');}
+  return {handle,invalidate,busy,standaloneAllowed,selection,glb};
 }
 if(typeof module!=='undefined')module.exports={createP03ReviewController};

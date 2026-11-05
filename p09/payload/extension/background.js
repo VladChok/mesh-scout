@@ -1,9 +1,10 @@
 /* Mesh Scout v0.3: opt-in per-tab request inspector, model catalog and blob bridge. */
 importScripts('detector.js');
 importScripts('source-policy.js','package-core.js','zip-store.js','sha256.js','direct-bridge.js');
-importScripts('review-store.js','review-controller.js');
-const P03Review=createP03ReviewController({store:P03ReviewStore,chrome,bridge:DirectBridge});
-chrome.tabs.onUpdated.addListener((tabId,change)=>{if(change.status==='loading'||change.url)void P03Review.invalidate(tabId).catch(()=>{});});
+importScripts('review-store.js','review-controller.js','recovery-codec.js','recovery-core.js');
+const P031Recovery=createP031Recovery({store:P03ReviewStore,chrome,bridge:DirectBridge,captureIdle:()=>Array.from(stateCache.values()).every(s=>s.recoveryCapturePending!==true&&['idle','ready','done','error','stopped'].includes(s.ripper?.status)&&['idle','ready','saved','empty','error','stopped'].includes(s.gpu?.status))});
+const P03Review=createP03ReviewController({store:P03ReviewStore,chrome,bridge:DirectBridge,recovery:P031Recovery});
+chrome.tabs.onUpdated.addListener((tabId,change)=>{if(change.status==='loading'||change.url)void P03Review.invalidate(tabId).catch(()=>{});if(change.status==='complete')void putInQueue(tabId,async()=>{await restored;const s=stateCache.get(tabId);if(s?.enabled===false&&s.recoveryStopPending===true){s.recoveryCapturePending=false;s.recoveryStopPending=false;await storeState(s);}});});
 const MAX_PER_ROLE = 200;
 const MAX_REQUESTS = 350;
 const TAB_PREFIX = 'mesh_scout_tab_';
@@ -202,7 +203,8 @@ async function downloadAsset(tabId,url,saveAs=true) {
   });
 }
 
-async function handleMessage(message) {
+async function handleMessage(message){const native=['DIRECT_SEND','DIRECT_RIPPER_PICK'],capture=['BRIDGE_AUTO_SETUP','START_CAPTURE','SET_GPU_ENGINE','RIPPER_TRIGGER','GPU_GRAB','GPU_CAPTURE','CAPTURE_GPU','CLEAR'];return native.includes(message.type)||capture.includes(message.type)?P031Recovery.gate(native.includes(message.type)?'native':'capture',()=>dispatchMessage(message)):dispatchMessage(message);}
+async function dispatchMessage(message) {
   await restored;
   const tabId = message?.tabId;
   ensureTabId(tabId);
@@ -249,9 +251,11 @@ async function handleMessage(message) {
       return state;
     });
     case 'RIPPER_TRIGGER': {
+      if(!await P03Review.standaloneAllowed()||Array.from(stateCache.values()).some(s=>['waiting','capturing','exporting','preview','picking'].includes(s.ripper?.status)||['armed','busy'].includes(s.gpu?.status)))throw Error('Preview или отправка уже выполняется');
       const state=stateCache.get(tabId);
       if(!state?.enabled||state.engine!=='ripper')throw Error('Выбери WebGL Ripper и перезагрузи страницу.');
       if(!['preview','pick'].includes(message.action))throw Error('Unknown Ripper action');
+      state.recoveryCapturePending=true;state.ripper={status:'waiting',text:'Ожидание Preview'};await storeState(state);
       const delivered=await chrome.tabs.sendMessage(tabId,{type:'MESH_RIPPER_TRIGGER',action:message.action})
         .catch(()=>{throw Error('Advanced Ripper не загружен. Перезагрузи вкладку.');});
       if(!delivered?.ok)throw Error('Advanced Ripper не ответил');
@@ -270,6 +274,7 @@ async function handleMessage(message) {
       const state = stateCache.get(tabId) || blankState(tabId);
       const wasRipper=state.engine==='ripper';
       state.enabled = false;
+      state.recoveryStopPending=state.recoveryCapturePending===true;
       state.gpu={status:'stopped'};state.ripper={status:'stopped'};
       await storeState(state);
       try {
@@ -277,7 +282,7 @@ async function handleMessage(message) {
           func:()=>window.dispatchEvent(new Event('meshscout:stop'))});
       } catch (_) {}
       await cleanupScripts();
-      if(wasRipper)await chrome.tabs.reload(tabId).catch(()=>{});
+      if(wasRipper||state.recoveryStopPending)await chrome.tabs.reload(tabId).catch(()=>{});
       return state;
     });
     case 'CLEAR': return putInQueue(tabId,async()=>{
@@ -318,6 +323,7 @@ async function handleMessage(message) {
       if(state.engine==='ripper')throw new Error('В Advanced режиме используй Ripper Preview или «В Blender».');
       const tab=await chrome.tabs.get(tabId);
       if(!MeshDetect.legalHttpUrl(tab.url))throw new Error('WebGL доступен только на обычных страницах.');
+      state.recoveryCapturePending=true;state.gpu={status:'armed',message:'Ожидание WebGL'};await storeState(state);
       let delivered;
       try{delivered=await chrome.tabs.sendMessage(tabId,{type:'MESH_GPU_CAPTURE'});}
       catch(_){throw new Error('WebGL-сборщик ещё не загружен. Включи захват и перезагрузи страницу.');}
@@ -358,13 +364,14 @@ async function handleMessage(message) {
 }
 chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
   if (sender.id!==chrome.runtime.id) return false;
+  if(String(message?.type).startsWith('P031_RECOVERY_')){void restored.then(()=>P031Recovery.handle(message,sender)).then(sendResponse).catch(()=>sendResponse({ok:false,error:'RECOVERY_RESTORE_STATE_HOLD'}));return true;}
   if(String(message?.type).startsWith('P03_REVIEW_')){
     void (async()=>{
       if(message.type==='P03_REVIEW_START'){
         await restored;const state=stateCache.get(message.tabId);
         if(!state?.enabled||state.engine!=='ripper')return {ok:false,error:'REVIEW_ENABLE_RIPPER'};
       }
-      return P03Review.handle(message,sender);
+      return ['P03_REVIEW_START','P03_REVIEW_CONFIRM','P03_REVIEW_CANCEL'].includes(message.type)?P031Recovery.gate(message.type==='P03_REVIEW_CONFIRM'?'native':'capture',()=>P03Review.handle(message,sender)):P03Review.handle(message,sender);
     })().then(sendResponse).catch(()=>sendResponse({ok:false,error:'REVIEW_INTERNAL_HOLD'}));return true;
   }
   if(message?.type==='DIRECT_CHUNK'){DirectBridge.chunk(message,sender);sendResponse({ok:true});return false;}

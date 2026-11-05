@@ -115,3 +115,13 @@ test('busy review renders state-specific HOLD and resume without automatic retry
  assert.equal(f.sent.filter(m=>m.type==='P03_REVIEW_START').length,1);assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,0);
  f.api.review={id:'owned-session',phase:'unconfirmed',canResume:false};await f.poll();assert.equal(f.el('review-resume').hidden,true);assert.match(f.el('direct-status').textContent,/HOLD/);
 });
+
+test('only verified historical-archive classification replaces its exact old presentation; new errors remain visible',async()=>{
+ const f=await fixture();f.status.value={target:'maya',text:'Historical unknown',error:true};
+ f.api.review={phase:'idle',historicalArchived:true,historicalNoticeAllowed:true};await f.poll();
+ assert.match(f.el('direct-status').textContent,/заархивирована/);assert.match(f.el('direct-status').textContent,/остаётся неизвестным/);
+ f.status.value={target:'maya',text:'New receiver failure',error:true};
+ f.api.review={phase:'idle',historicalArchived:true,historicalNoticeAllowed:false};await f.poll();
+ assert.equal(f.el('direct-status').textContent,'New receiver failure');
+ assert.equal(f.status.value.text,'New receiver failure');assert.equal(f.sent.filter(m=>m.type==='DIRECT_SEND').length,0);
+});
