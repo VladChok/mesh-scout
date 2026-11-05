@@ -51,6 +51,7 @@ def main(args):
   from urllib.parse import urlparse
   target=urlparse(endpoint);assert target.hostname=='127.0.0.1' and target.port not in (17553,17556) and target.path=='/v1'
   report['receipt_scope']='EXTERNAL_EPHEMERAL_QA_RECEIVER' if args.endpoint else 'SIMULATED_HTTP_ARTIFACT_SINK_NO_DCC'
+  report['preconfirmation_http_monitor']='NOT_OBSERVED_EXTERNALLY; measured in separate simulated endpoint run' if args.endpoint else 'SIMULATED_ENDPOINT_REQUEST_COUNTER'
   for http in (site_server,sink):threading.Thread(target=http.serve_forever,daemon=True).start()
   source=args.source/'p09/payload/extension';ext=scratch/'extension';shutil.copytree(source,ext)
   report['source_head']=subprocess.check_output(['git','-C',str(args.source),'rev-parse','HEAD'],text=True).strip()
@@ -110,15 +111,15 @@ def main(args):
     before=len(sink.qa['events']);sid,review=start();assert len(sink.qa['events'])==before
     worker().evaluate('globalThis.__p03QaClockOffset=121000');button('Отправить выбранное в Maya');qa.oracle.wait_for(lambda:row(sid)['phase']=='staged',review)
     logical=row(sid);assert logical['transferStarted']-logical['created']>=121000
-    report['cases']['long-review-logical-clock']={'status':'PASS','elapsed_logical_ms':logical['transferStarted']-logical['created'],'no_DCC_before_confirm':len(sink.qa['events'])==before}
+    report['cases']['long-review-logical-clock']={'status':'PASS','elapsed_logical_ms':logical['transferStarted']-logical['created'],'no_DCC_before_confirm':None if args.endpoint else len(sink.qa['events'])==before}
     msg(review,'P03_REVIEW_CANCEL',sessionId=sid);worker().evaluate('globalThis.__p03QaClockOffset=0');review.close()
     sid,review=stage();staged=row(sid);assert staged['selection']['selected_indices']==[1];assert not sink.qa['jobs'];assert not download
     review.screenshot(path=str(out/'trusted-staged.png'))
-    report['cases']['trusted-stage']={'status':'PASS','sha256':staged['sha256'],'selection':staged['selection'],'document_bound':bool(staged['documentId']),'bytes':staged['size'],'no_health_or_upload':not sink.qa['events'],'downloads':0}
+    report['cases']['trusted-stage']={'status':'PASS','sha256':staged['sha256'],'selection':staged['selection'],'document_bound':bool(staged['documentId']),'bytes':staged['size'],'no_health_or_upload':None if args.endpoint else not sink.qa['events'],'downloads':0}
     assert msg(popup,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=staged['sha256'],mode='clean')['error']=='REVIEW_UNTRUSTED'
     assert msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256='0'*64,mode='clean')['error']=='REVIEW_REPLAY_HOLD'
     assert msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=staged['sha256'],mode='raw_preserve',rawAcknowledged=False)['error']=='REVIEW_MODE_HOLD'
-    report['cases']['wrong-context-sha-raw-ack']={'status':'PASS','jobs':0}
+    report['cases']['wrong-context-sha-raw-ack']={'status':'PASS','jobs':None if args.endpoint else 0}
     # Genuine SW stop, followed by ordinary trusted UI polling waking a fresh SW. IDB must survive.
     cdp=ctx.new_cdp_session(site);versions=[];cdp.on('ServiceWorker.workerVersionUpdated',lambda event:versions.extend(event['versions']));cdp.send('ServiceWorker.enable');review.wait_for_timeout(100)
     version=next(v for v in reversed(versions) if v.get('scriptURL')==sw.url and v.get('runningStatus')=='running')

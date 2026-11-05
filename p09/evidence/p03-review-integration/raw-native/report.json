@@ -4,7 +4,7 @@
     "long-review-logical-clock": {
       "status": "PASS",
       "elapsed_logical_ms": 121168,
-      "no_DCC_before_confirm": true
+      "no_DCC_before_confirm": null
     },
     "trusted-stage": {
       "status": "PASS",
@@ -22,12 +22,12 @@
       },
       "document_bound": true,
       "bytes": 2380,
-      "no_health_or_upload": true,
+      "no_health_or_upload": null,
       "downloads": 0
     },
     "wrong-context-sha-raw-ack": {
       "status": "PASS",
-      "jobs": 0
+      "jobs": null
     },
     "real-SW-stop-IDB-recovery": {
       "status": "PASS",
@@ -140,5 +140,6 @@
   },
   "downloads": 0,
   "sink_events": [],
-  "source_changed_during_test": {}
+  "source_changed_during_test": {},
+  "preconfirmation_http_monitor": "NOT_OBSERVED_EXTERNALLY; measured in separate simulated endpoint run"
 }
