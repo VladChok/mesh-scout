@@ -113,6 +113,26 @@ def _closed_vertex_links(faces):
     return True
 
 
+def boundary_evidence(groups, cluster_ids):
+    """Bounded converter-local witnesses. These observations grant no weld authority."""
+    counts = dict(unpaired=0, opposite=0, same_direction=0, multiple=0)
+    examples = {}
+    for group in groups:
+        if len(group) == 1:
+            kind = 'unpaired'
+        elif len(group) > 2:
+            kind = 'multiple'
+        else:
+            (f, a, b), (g, c, d) = group
+            opposite = f != g and cluster_ids[a] == cluster_ids[d] and cluster_ids[b] == cluster_ids[c]
+            kind = 'opposite' if opposite else 'same_direction'
+        counts[kind] += 1
+        if kind not in examples:
+            examples[kind] = {'incidence_count':len(group),
+                              'face_and_directed_vertices':[list(row) for row in group[:4]]}
+    return {'domain':'converter_object_indices', 'group_counts':counts, 'examples':examples}
+
+
 def seam_plan(points, faces):
     """Return vertex remap only after validating the whole candidate object.
 
@@ -154,6 +174,7 @@ def seam_plan(points, faces):
             if ids[a]==ids[b]:
                 raise TopologyHold('ZERO_LENGTH_BOUNDARY')
             groups[tuple(sorted((ids[a],ids[b])))].append((f,a,b))
+        report['boundary_evidence'] = boundary_evidence(groups.values(), ids)
         pairs=[]; unmatched=0
         for group in groups.values():
             if len(group)==1:
