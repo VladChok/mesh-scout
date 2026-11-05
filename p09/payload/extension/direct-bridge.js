@@ -139,7 +139,7 @@ const DirectBridge = (() => {
   }
   function formatReceipt(receipt,target='blender',cleanRequested=false){
     if(target==='maya'&&(receipt?.maya_mode==='raw_preserve'||receipt?.raw_status)){
-      return receipt?.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt?.raw_delivered===true&&receipt?.status==='done'
+      return receipt?.maya_mode==='raw_preserve'&&receipt?.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt?.raw_delivered===true&&receipt?.status==='done'&&receipt?.rollback?.status==='NOT_REQUIRED'
         ?'Raw импортирован с предупреждениями · Без сварки и нормализации · Точность FBX проверена в пределах поддерживаемой геометрии'
         :'Raw не подтверждён · HOLD · Проверь результат и журнал задания';
     }
@@ -216,8 +216,10 @@ const DirectBridge = (() => {
     await request('/commit/'+id,{method:'POST',body:JSON.stringify({sha256:digest})});
     for(let i=0;i<180;i++){
       const receipt=await request('/jobs/'+id);
+      if(running.reviewSessionId&&['done','error','cancelled'].includes(receipt.status)&&
+        (receipt.job_id!==id||receipt.payload_sha256!==digest||receipt.review_provenance?.session_id!==running.reviewSessionId))throw failure('TRANSFER_RESULT_UNCONFIRMED');
       if(running.mayaMode==='raw_preserve'&&['done','error'].includes(receipt.status)){
-        const ok=receipt.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt.raw_delivered===true&&receipt.status==='done';
+        const ok=receipt.maya_mode==='raw_preserve'&&receipt.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt.raw_delivered===true&&receipt.status==='done'&&receipt.rollback?.status==='NOT_REQUIRED';
         await status({text:formatReceipt(receipt,'maya'),receipt,error:!ok});return receipt;
       }
       if(running.target==='maya'&&(running.cleanMaya||receipt.clean_maya===true||receipt.clean_status)&&['done','error'].includes(receipt.status)){
