@@ -48,6 +48,10 @@ def inspect_glb(path, pin):
 
 
 def read_embedded_glb(path, pin):
+    return _read_embedded_glb(path, pin, project_sampler=False)
+
+
+def _read_embedded_glb(path, pin, *, project_sampler):
     import numpy as np
     path = Path(path)
     require(0 < path.stat().st_size <= MAX_BYTES, 'SIZE')
@@ -64,7 +68,10 @@ def read_embedded_glb(path, pin):
     require(d['asset']['version'] == '2.0' and len(d['buffers']) == 1, 'VERSION')
     _keys(d['buffers'][0], 'byteLength')
     limit = d['buffers'][0]['byteLength']
-    require(type(limit) is int and 0 <= length-limit <= 3 and not d.get('samplers'), 'BUFFER_OR_SAMPLER')
+    require(type(limit) is int and 0 <= length-limit <= 3 and (project_sampler or not d.get('samplers')),
+            'BUFFER_OR_SAMPLER')
+    if project_sampler and d.get('samplers'):
+        require(length % 4 == 0 and not any(binary[limit:]), 'DIAGNOSTIC_BIN_PADDING')
     def view(index):
         v = _at(d['bufferViews'],index)
         _keys(v,'buffer byteOffset byteLength byteStride target name')

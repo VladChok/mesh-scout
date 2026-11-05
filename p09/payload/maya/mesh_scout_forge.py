@@ -1,8 +1,10 @@
 """Operator-only FORGE adapter. Neither policy nor host paths are supplied by a website."""
 import hashlib
 import json
+import math
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import re
 import tempfile
 from uuid import UUID
 from mesh_scout_local_gltf import _read_local, check_pngs, pack_local_gltf
@@ -50,6 +52,91 @@ def resolve_received_glb(imports_root, job_id, receipt_sha256, source_sha256):
         if str(exc).startswith('HOLD_'):
             raise
         raise ValueError('HOLD_RECEIVER_JOB') from exc
+
+
+def read_project_glb(path, pin):
+    """Read a pinned diagnostic input. Extra properties are inert; this grants no repair or export policy."""
+    from mesh_scout_preserve import _read_embedded_glb
+    try:
+        doc, view, array = _read_embedded_glb(path, pin, project_sampler=True)
+        texture = None
+        if {'images', 'textures', 'samplers'} & doc.keys():
+            texture = _project_texture(doc, view)
+        return doc, view, array, texture
+    except (KeyError, IndexError, TypeError, OSError, OverflowError, ValueError, RecursionError) as exc:
+        if str(exc).startswith('HOLD_'):
+            raise
+        raise ValueError('HOLD_DIAGNOSTIC_TEXTURE') from exc
+
+
+def _project_texture(doc, view):
+    """One explicit Blender-style BaseColor sampler on UV0 of one indexed, static primitive."""
+    _keys(doc, 'asset scene scenes nodes meshes materials textures images buffers bufferViews accessors samplers')
+    require(all(isinstance(doc[k], list) and len(doc[k]) == 1 for k in
+                ('scenes', 'nodes', 'meshes', 'materials', 'textures', 'images', 'samplers')), 'DIAGNOSTIC_SINGLE_TEXTURE')
+    scene, node, mesh = doc['scenes'][0], doc['nodes'][0], doc['meshes'][0]
+    _keys(scene, 'name nodes extras')
+    _keys(node, 'name mesh translation rotation extras')
+    _keys(mesh, 'name primitives extras')
+    require(type(doc.get('scene', 0)) is int and doc.get('scene', 0) == 0 and scene['nodes'] == [0]
+            and type(scene['nodes'][0]) is int and type(node['mesh']) is int and node['mesh'] == 0
+            and len(mesh['primitives']) == 1, 'DIAGNOSTIC_HIERARCHY')
+    prim = mesh['primitives'][0]
+    _keys(prim, 'attributes indices mode material')
+    require(type(prim.get('mode', 4)) is int and prim.get('mode', 4) == 4 and type(prim['material']) is int
+            and prim['material'] == 0 and set(prim['attributes']) == {'POSITION','NORMAL','TEXCOORD_0'},
+            'DIAGNOSTIC_TEXTURE_PRIMITIVE')
+    mat = doc['materials'][0]
+    _keys(mat, 'name doubleSided pbrMetallicRoughness alphaMode')
+    require(mat.get('alphaMode', 'OPAQUE') == 'OPAQUE' and type(mat.get('doubleSided', False)) is bool,
+            'DIAGNOSTIC_OPAQUE_BASECOLOR')
+    pbr = mat['pbrMetallicRoughness']
+    _keys(pbr, 'baseColorTexture baseColorFactor metallicFactor roughnessFactor')
+    factor = pbr.get('baseColorFactor', [1]*4)
+    require(isinstance(factor, list) and len(factor)==4 and all(type(v) in (int, float) and v == 1 for v in factor)
+            and all(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 1 for v in
+                    (pbr.get('roughnessFactor', 1), pbr.get('metallicFactor', 1))), 'DIAGNOSTIC_BASECOLOR_FACTORS')
+    info = pbr['baseColorTexture']
+    _keys(info, 'index texCoord')
+    require(type(info.get('texCoord', 0)) is int and info.get('texCoord', 0) == 0, 'UV_SET')
+    tex = _at(doc['textures'], info['index'])
+    _keys(tex, 'source sampler')
+    sampler = _at(doc['samplers'], tex['sampler'])
+    _keys(sampler, 'magFilter minFilter wrapS wrapT')
+    modes = dict(magFilter=sampler['magFilter'], minFilter=sampler['minFilter'],
+                 wrapS=sampler.get('wrapS', 10497), wrapT=sampler.get('wrapT', 10497))
+    require(all(type(v) is int for v in modes.values()) and modes == dict(
+            magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497), 'UNSUPPORTED_DIAGNOSTIC_SAMPLER')
+    img = _at(doc['images'], tex['source'])
+    _keys(img, 'name mimeType bufferView')
+    if 'name' in img:
+        label = img['name']
+        require(isinstance(label,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_ .-]{0,127}', label)
+                and not label.endswith((' ','.')) and not PureWindowsPath(label).is_reserved(),
+                'DIAGNOSTIC_IMAGE_LABEL')
+    image_id = img['bufferView']
+    raw, descriptor = view(image_id)
+    _keys(descriptor, 'buffer byteOffset byteLength')
+    require(img['mimeType'] == 'image/png' and len(raw) >= 33 and raw[25] in (2,6), 'DIAGNOSTIC_RGB_PNG')
+    # Each declared accessor and view has one known use. An image must never double as geometry.
+    ids = [prim['indices'], *prim['attributes'].values()]
+    require(all(type(i) is int for i in ids) and len(doc['accessors']) == 4 and set(ids)==set(range(4)),
+            'DIAGNOSTIC_ACCESSOR_CLOSURE')
+    owners = [image_id, *(a['bufferView'] for a in doc['accessors'])]
+    require(all(type(i) is int for i in owners) and len(doc['bufferViews']) == 5 and set(owners)==set(range(5)),
+            'DIAGNOSTIC_VIEW_CLOSURE')
+    ranges = []
+    for index in owners:
+        _, desc = view(index)
+        start = desc.get('byteOffset', 0)
+        ranges.append((start, start+desc['byteLength']))
+    ranges.sort()
+    require(all(left[1] <= right[0] for left, right in zip(ranges, ranges[1:])), 'DIAGNOSTIC_SHARED_VIEW_BYTES')
+    digest, = check_pngs([raw])
+    size = [int.from_bytes(raw[i:i+4], 'big') for i in (16,20)]
+    return dict(schema='mesh-scout-project-texture/1', image_sha256=digest, image_view=image_id,
+                image_size=size, texcoord=0, color_space='sRGB', sampler=modes, maya_filter='Mipmap',
+                sampling_equivalence='NOT_VERIFIED')
 
 
 def clean_source(path, pin):
