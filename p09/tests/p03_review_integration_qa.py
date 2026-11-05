@@ -43,11 +43,35 @@ def git_byte_cohort(source, report, copied):
   'unmodified_git_LF_equivalence':all(r['unmodified_equals_git_after_LF_normalization'] for r in rows if not r['declared_QA_modified']),
   'raw_git_byte_matches':sum(r['copy_equals_git_bytes'] for r in rows),'file_count':len(rows),'declared_QA_modifications':list(report['qa_changes'])}
 
+def complex_fixture_server():
+ class Handler(qa.server.Handler):
+  def do_GET(self):
+   if self.path!='/complex.html':return super().do_GET()
+   text=(qa.server.DEMO/'p02-owned-scene.html').read_text('utf8')
+   text=text.replace("scenario==='two-parts'","['two-parts','complex'].includes(scenario)").replace("scenario === 'two-parts'","['two-parts','complex'].includes(scenario)")
+   needle='    const attributes = [];'
+   assert text.count(needle)==1
+   expansion="""    // QA-only: 2 draws x 572 cubes x 12 triangles = 13,728 triangles.
+    // Each draw has 286 coincident independent cube pairs; Clean must HOLD.
+    if(scenario==='complex'){
+      const p=position.slice(),n=normal.slice(),u=uv.slice(),ix=indices.slice();
+      position.length=normal.length=uv.length=indices.length=0;
+      for(let copy=0;copy<572;copy++){
+        const cell=Math.floor(copy/2),dx=(cell%26)*.06+part*1.8,dz=Math.floor(cell/26)*.06;
+        for(let i=0;i<p.length;i+=3)position.push((p[i]-part*3)*.02+dx,p[i+1]*.02,p[i+2]*.02+dz);
+        normal.push(...n);uv.push(...u);indices.push(...ix.map(i=>i+copy*24));
+      }
+    }
+"""
+   data=text.replace(needle,expansion+needle).encode('utf8')
+   self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data)
+ return ThreadingHTTPServer(('127.0.0.1',0),Handler)
+
 def main(args):
  assert not (args.acceptance_edges and args.endpoint), 'Acceptance edges use simulated endpoint only'
  out=args.out;out.mkdir(parents=True,exist_ok=False);scratch=out/'private-disposable';scratch.mkdir()
  report={'scope':'full production source SW/IDB/trusted UI; real GPU; HTTP receipts SIMULATED unless endpoint flag','cases':{},'source_files_sha256':{},'qa_changes':{}}
- with qa.server.server() as site_server, ThreadingHTTPServer(('127.0.0.1',0),Sink) as sink:
+ with (complex_fixture_server() if args.complex_ambiguity else qa.server.server()) as site_server, ThreadingHTTPServer(('127.0.0.1',0),Sink) as sink:
   sink.qa={'events':[],'jobs':{}};origin=f'http://127.0.0.1:{site_server.server_port}';endpoint=args.endpoint or f'http://127.0.0.1:{sink.server_port}/v1'
   from urllib.parse import urlparse
   target=urlparse(endpoint);assert target.hostname=='127.0.0.1' and target.port not in (17553,17556) and target.path=='/v1'
@@ -89,7 +113,7 @@ def main(args):
     sw=worker() if ctx.service_workers else ctx.wait_for_event('serviceworker');assert sw.evaluate("typeof chrome.runtime.sendNativeMessage==='undefined'")
     token=json.loads(args.control.read_text('utf8'))['token'] if args.control else secrets.token_urlsafe(32)
     sw.evaluate('t=>chrome.storage.local.set({bridgeToken:t})',token);report['chrome_version']=ctx.browser.version
-    site=ctx.new_page();site.add_init_script(qa.MONITOR);site.goto(origin+'/two-parts.html');tab=sw.evaluate('async u=>(await chrome.tabs.query({})).find(t=>t.url===u).id',site.url)
+    site=ctx.new_page();site.add_init_script(qa.MONITOR);site.goto(origin+('/complex.html' if args.complex_ambiguity else '/two-parts.html'));tab=sw.evaluate('async u=>(await chrome.tabs.query({})).find(t=>t.url===u).id',site.url)
     popup=ctx.new_page();popup.goto(f'chrome-extension://{ident}/popup.html?tab={tab}');popup.locator('#start').click()
     site.wait_for_function('window.ownedDraw?.().parts[0].draws>=3')
     qa.oracle.wait_for(lambda:popup.locator('#capture-status').inner_text()=='ON',popup)
@@ -115,7 +139,8 @@ def main(args):
      return sid,review
     keyboard_proofs=[]
     def stage():
-     sid,review=start();button('None');point=site.evaluate('()=>{const b=__p03Root.querySelectorAll(".item")[1];const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}');site.mouse.click(**point)
+     sid,review=start();button('All' if args.complex_ambiguity else 'None');point=site.evaluate('()=>{const b=__p03Root.querySelectorAll(".item")[1];const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}');
+     if not args.complex_ambiguity:site.mouse.click(**point)
      previous_downloads=len(download)
      if args.acceptance_edges:
       focus=site.evaluate('()=>{const b=__p03Root.querySelector("button[data-action=maya]");b.focus();return __p03Root.activeElement?.dataset.action}')
@@ -143,7 +168,7 @@ def main(args):
     logical=row(sid);assert logical['transferStarted']-logical['created']>=121000
     report['cases']['long-review-logical-clock']={'status':'PASS','elapsed_logical_ms':logical['transferStarted']-logical['created'],'no_DCC_before_confirm':None if args.endpoint else len(sink.qa['events'])==before}
     msg(review,'P03_REVIEW_CANCEL',sessionId=sid);worker().evaluate('globalThis.__p03QaClockOffset=0');review.close()
-    sid,review=stage();staged=row(sid);assert staged['selection']['selected_indices']==[1];assert not sink.qa['jobs'];assert not download
+    sid,review=stage();staged=row(sid);assert staged['selection']['selected_indices']==([0,1] if args.complex_ambiguity else [1]);assert not sink.qa['jobs'];assert not download
     review.screenshot(path=str(out/'trusted-staged.png'))
     busy=msg(popup,'P03_REVIEW_START',tabId=tab);assert busy['error']=='REVIEW_BUSY' and busy['review']['phase']=='staged'
     resumed=msg(popup,'P03_REVIEW_RESUME',sessionId=sid);assert resumed['ok'] and row(sid)['sha256']==staged['sha256'] and row(sid)['attempts']==[]
@@ -169,7 +194,21 @@ def main(args):
     terminal=review.evaluate('async()=>{const s=await chrome.storage.session.get("directStatus");const r=s.directStatus?.receipt;return {phaseText:document.querySelector("#review-status").textContent,resultText:document.querySelector("#review-result").textContent,code:s.directStatus?.code,receipt:r?{status:r.status,job_id:r.job_id,payload_sha256:r.payload_sha256,review_provenance:r.review_provenance,clean_status:r.clean_status,raw_status:r.raw_status,clean_delivered:r.clean_delivered,raw_delivered:r.raw_delivered,maya_mode:r.maya_mode,rollback:r.rollback?.status}:null}}')
     report['terminal_evidence']=terminal
     review.screenshot(path=str(out/'trusted-terminal.png'))
-    if args.endpoint and args.raw_only:
+    if args.endpoint and args.complex_ambiguity:
+     assert held['phase']=='held' and held['attempts']==['clean']
+     assert staged['selection']['triangles']==13728 and staged['selection']['texture_count']==2
+     assert terminal['receipt']['clean_status']=='CLEAN_HOLD' and terminal['receipt']['rollback']=='PASS' and terminal['receipt']['clean_delivered'] is False
+     review.screenshot(path=str(out/'complex-clean-HOLD.png'))
+     assert msg(popup,'P03_REVIEW_RESUME',sessionId=sid)['ok'] and row(sid)['attempts']==['clean']
+     assert review.locator('#review-raw').is_disabled()
+     review.locator('#review-raw-ack').check();review.locator('#review-raw').click()
+     qa.oracle.wait_for(lambda:row(sid)['phase'] in ['done','unconfirmed'],review,120)
+     final=row(sid);assert final['phase']=='done' and final['attempts']==['clean','raw_preserve'] and final['sha256']==staged['sha256']
+     assert final['result']['status']=='RAW_IMPORTED_WITH_WARNINGS'
+     qa.oracle.wait_for(lambda:review.locator('#review-result').inner_text()==final['result']['text'],review)
+     review.screenshot(path=str(out/'complex-explicit-Raw.png'))
+     report['cases']['native-complex-Clean-HOLD-explicit-Raw']={'status':'PASS','selection':staged['selection'],'sha256':staged['sha256'],'clean_result':held['result'],'raw_result':final['result'],'same_session_same_bytes':True,'automatic_fallback':False,'attempts':final['attempts']}
+    elif args.endpoint and args.raw_only:
      assert held['phase']=='done',{k:held.get(k) for k in ['phase','code','result','attempts','sha256']};assert held['attempts']==['raw_preserve']
      report['cases']['native-raw-selected-part']={'status':'PASS','result':held['result'],'sha256':staged['sha256'],'selection':staged['selection']}
      review.screenshot(path=str(out/'trusted-native-raw.png'))
@@ -249,4 +288,4 @@ def main(args):
   site_server.shutdown();sink.shutdown()
  print(json.dumps({'status':'PASS','report':str(out/'report.json'),'cases':list(report['cases'])}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');p.add_argument('--acceptance-edges',action='store_true');p.add_argument('--advanced-entry',action='store_true');main(p.parse_args())
+ p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');p.add_argument('--acceptance-edges',action='store_true');p.add_argument('--advanced-entry',action='store_true');p.add_argument('--complex-ambiguity',action='store_true');main(p.parse_args())
