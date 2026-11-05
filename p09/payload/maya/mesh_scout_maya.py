@@ -203,6 +203,10 @@ def _import_clean_maya(jid, fbx, meta):
         doc=json.loads(meta.read_text(encoding='utf-8'))
         reason=clean.preflight(doc,meta.parent/'textures')
         if reason:
+            if reason=='TOPOLOGY_WELD_HOLD':
+                warning=next(iter(doc.get('clean_maya',{}).get('warnings',[])),None)
+                if clean.reason_detail(warning) and clean.reason_code(warning)==reason:
+                    reason=warning
             outcome='CLEAN_HOLD'
             return
         if not journal.namespace_owned:
@@ -224,7 +228,7 @@ def _import_clean_maya(jid, fbx, meta):
         journal.phase='build';doc['_texture_root']=str(meta.parent/'textures')
         info=clean.assemble(namespace,objects,imported,doc,job.get('asset_name'),_match_imported_material,journal)
         if info['status']!='SOURCE_QA_PASS':
-            outcome='CLEAN_HOLD';reason=clean.reason_code(info.get('reason'))
+            outcome='CLEAN_HOLD';reason=info.get('reason')
             return
         journal.check_unknown()
         if not journal.preserved():raise RuntimeError('CLEAN_SCENE_PRESERVATION_HOLD')
@@ -240,8 +244,7 @@ def _import_clean_maya(jid, fbx, meta):
         outcome='CLEAN_PASS'
         _set_status('Clean Maya Import завершён · FBX: fidelity PARTIAL')
     except Exception as exc:
-        reason=clean.reason_code(str(exc))
-        # Only a fixed code, never exception text/paths/secrets, reaches receipt.
+        reason=exc  # failure_job publishes only allowlisted tokens.
         outcome='CLEAN_ERROR'
     finally:
         try:
@@ -250,6 +253,7 @@ def _import_clean_maya(jid, fbx, meta):
                 clean.failure_job(job,outcome,reason,rollback)
                 job.update(maya_namespace=namespace,clean_maya_receipt={
                     'status':job['clean_status'],'reason':job['clean_reason'],
+                    'reason_detail':job['clean_reason_detail'],
                     'old_uuid_matrix_preserved':rollback['old_uuid_matrix_preserved'],
                     'source_asset_sha256':doc.get('source_sha256'),
                     'working_glb_sha256':doc.get('working_glb_sha256')})

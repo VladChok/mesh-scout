@@ -25,6 +25,18 @@ def reason_code(value):
     return code if code in allowed else 'CLEAN_BUILD_ERROR'
 
 
+def reason_detail(value):
+    """Only fixed pipeline tokens can cross the receiver boundary."""
+    details = {
+        'CLEAN_VERIFY_HOLD': {'NORMALS', 'NORMAL_PARTITION', 'UV_OR_TOPOLOGY', 'COLORS'},
+        'TOPOLOGY_WELD_HOLD': {'OPEN_BOUNDARY_WITH_SEAM_CANDIDATES', 'AMBIGUOUS_BOUNDARY_EDGE',
+                               'SOURCE_NONMANIFOLD_EDGE', 'SOURCE_NONMANIFOLD_VERTEX',
+                               'NON_OPPOSITE_BOUNDARY_EDGE', 'RESULT_NOT_CLOSED_VERTEX_MANIFOLD'},
+    }
+    family, _, detail = str(value).partition(': ')
+    return detail if detail in details.get(family, ()) else None
+
+
 def failure_job(job, outcome, reason, rollback):
     outcome=outcome if outcome in ('CLEAN_HOLD','CLEAN_ERROR') else 'CLEAN_ERROR'
     if rollback.get('status')!='PASS':outcome='CLEAN_ROLLBACK_HOLD'
@@ -33,6 +45,7 @@ def failure_job(job, outcome, reason, rollback):
         fbx_fidelity='PARTIAL',rollback=rollback,linked_images=0,meshes=0,
         vertices=0,uv_layers=0,uv=0,uv_coordinates=0,materials=0,images=0)
     job['error']='Требуется ручная проверка' if outcome=='CLEAN_ROLLBACK_HOLD' else 'Clean Maya Import не выполнен'
+    job['clean_reason_detail'] = reason_detail(reason)
     return job
 
 
@@ -313,6 +326,36 @@ def mesh_snapshot(name):
             'hard_normal_vertices':sum(len(v)>1 for v in hard.values())}
 
 
+def restore_uniform_normals(fn, om, vertex_ids, expected):
+    """Maya 2026 may blend a normal table write with the generated normal.
+
+    Address only vertices whose every source corner has exactly one
+    direction, then verify Maya retained the whole corner-to-normal partition.
+    """
+    _, ids = fn.getNormalIds()
+    table = fn.getNormals(om.MSpace.kObject)
+    if len(ids) != len(expected) or len(expected) != len(vertex_ids):
+        raise RuntimeError('CLEAN_VERIFY_HOLD: NORMALS')
+    failed = {v for v, i, n in zip(vertex_ids, ids, expected)
+              if not sum(a*b for a,b in zip(table[i], n)) > .9999}
+    if not failed:
+        return
+    values = {}
+    split = set()
+    for vertex, normal in zip(vertex_ids, expected):
+        corner = tuple(normal)
+        if values.setdefault(vertex, corner) != corner:
+            split.add(vertex)
+    for vertex in split:
+        del values[vertex]
+    if not values:
+        raise RuntimeError('CLEAN_VERIFY_HOLD: NORMALS')
+    smooth = [fn.isEdgeSmooth(i) for i in range(fn.numEdges)]
+    fn.setVertexNormals([om.MVector(*n) for n in values.values()], list(values))
+    if list(fn.getNormalIds()[1]) != list(ids) or smooth != [fn.isEdgeSmooth(i) for i in range(fn.numEdges)]:
+        raise RuntimeError('CLEAN_VERIFY_HOLD: NORMAL_PARTITION')
+
+
 def assemble(namespace, objects, owned, doc, asset_label, match_material, journal=None):
     import maya.cmds as cmds
     import maya.api.OpenMaya as om
@@ -468,6 +511,7 @@ def assemble(namespace, objects, owned, doc, asset_label, match_material, journa
         for normal_id,normal in zip(normal_ids,state['normals']):
             normal_values[normal_id]=om.MFloatVector(*normal)
         fn.setNormals(normal_values,om.MSpace.kObject)
+        restore_uniform_normals(fn, om, state['indices'], state['normals'])
         for name,c in state['colors'].items():
             fn.createColorSet(name,False)
             fn.setCurrentColorSetName(name)
@@ -483,7 +527,8 @@ def assemble(namespace, objects, owned, doc, asset_label, match_material, journa
         measured=mesh_snapshot(_node(shape_uid))
         if measured['uvs']!=state['uvs'] or measured['faces']!=state['faces']:
             raise RuntimeError('CLEAN_VERIFY_HOLD: UV_OR_TOPOLOGY')
-        if not all(sum(a*b for a,b in zip(x,y))>.9999 for x,y in zip(state['normals'],measured['normals'])):
+        if len(state['normals']) != len(measured['normals']) or not all(
+                sum(a*b for a,b in zip(x,y))>.9999 for x,y in zip(state['normals'],measured['normals'])):
             raise RuntimeError('CLEAN_VERIFY_HOLD: NORMALS')
         if measured['colors']!=state['colors']:
             raise RuntimeError('CLEAN_VERIFY_HOLD: COLORS')
