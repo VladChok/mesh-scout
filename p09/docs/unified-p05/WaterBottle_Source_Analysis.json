@@ -1,0 +1,1145 @@
+{
+  "source_sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+  "source_materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2
+      },
+      "occlusionTexture": {
+        "index": 1
+      },
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 3
+      },
+      "name": "BottleMat"
+    }
+  ],
+  "roles": {
+    "baseColor": {
+      "sha256": "62d0ad9b4e2c75e9bc7d67644a50d697563000ffa586d2e185ea38f5000e0a63",
+      "width": 2048,
+      "height": 2048,
+      "png_bit_depth": 8,
+      "png_colour_type": 2,
+      "uv_set": 0,
+      "color_space": "sRGB",
+      "channels": "RGB"
+    },
+    "metallicRoughness": {
+      "sha256": "10cc809d9762e8c671f1ae73618dd5fdd07792d2c6ec9c4691cdb991617c9369",
+      "width": 2048,
+      "height": 2048,
+      "png_bit_depth": 8,
+      "png_colour_type": 2,
+      "uv_set": 0,
+      "color_space": "Raw",
+      "channels": "G roughness / B metallic"
+    },
+    "normal": {
+      "sha256": "284883ce27cc22351557616bad247ef88de4ad42c7a74b493205c92dbd23e536",
+      "width": 2048,
+      "height": 2048,
+      "png_bit_depth": 8,
+      "png_colour_type": 2,
+      "uv_set": 0,
+      "color_space": "Raw",
+      "channels": "RGB"
+    },
+    "occlusion": {
+      "sha256": "10cc809d9762e8c671f1ae73618dd5fdd07792d2c6ec9c4691cdb991617c9369",
+      "width": 2048,
+      "height": 2048,
+      "png_bit_depth": 8,
+      "png_colour_type": 2,
+      "uv_set": 0,
+      "color_space": "Raw",
+      "channels": "R"
+    },
+    "emissive": {
+      "sha256": "e9b03ea395b0182917f876befda2d31639ce46058c832dd64e5ad02cde5bddb9",
+      "width": 2048,
+      "height": 2048,
+      "png_bit_depth": 8,
+      "png_colour_type": 2,
+      "uv_set": 0,
+      "color_space": "sRGB",
+      "channels": "RGB"
+    }
+  },
+  "vertices": 2549,
+  "faces": 4510,
+  "node": "WaterBottle",
+  "translation_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "quaternion_xyzw": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "mixed_face_count": 80,
+  "mixed_faces": [
+    {
+      "face": 2990,
+      "vertices": [
+        1740,
+        1743,
+        1742
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 2991,
+      "vertices": [
+        1740,
+        1744,
+        1743
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 2992,
+      "vertices": [
+        1738,
+        1744,
+        1740
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 2993,
+      "vertices": [
+        1738,
+        1745,
+        1744
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 2994,
+      "vertices": [
+        1736,
+        1745,
+        1738
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 2995,
+      "vertices": [
+        1736,
+        1746,
+        1745
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 2996,
+      "vertices": [
+        1734,
+        1746,
+        1736
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 2997,
+      "vertices": [
+        1734,
+        1747,
+        1746
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 2998,
+      "vertices": [
+        1732,
+        1747,
+        1734
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 2999,
+      "vertices": [
+        1732,
+        1748,
+        1747
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3000,
+      "vertices": [
+        1730,
+        1748,
+        1732
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3001,
+      "vertices": [
+        1730,
+        1749,
+        1748
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3002,
+      "vertices": [
+        1728,
+        1749,
+        1730
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3003,
+      "vertices": [
+        1728,
+        1750,
+        1749
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3004,
+      "vertices": [
+        1726,
+        1750,
+        1728
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3005,
+      "vertices": [
+        1726,
+        1751,
+        1750
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3006,
+      "vertices": [
+        1721,
+        1751,
+        1726
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3007,
+      "vertices": [
+        1721,
+        1752,
+        1751
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3008,
+      "vertices": [
+        1722,
+        1752,
+        1721
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3009,
+      "vertices": [
+        1722,
+        1753,
+        1752
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3010,
+      "vertices": [
+        1754,
+        1753,
+        1722
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3071,
+      "vertices": [
+        1800,
+        1814,
+        1798
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3072,
+      "vertices": [
+        1800,
+        1815,
+        1814
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3073,
+      "vertices": [
+        1802,
+        1815,
+        1800
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3074,
+      "vertices": [
+        1802,
+        1816,
+        1815
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3075,
+      "vertices": [
+        1804,
+        1816,
+        1802
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3076,
+      "vertices": [
+        1804,
+        1817,
+        1816
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3077,
+      "vertices": [
+        1806,
+        1817,
+        1804
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3078,
+      "vertices": [
+        1806,
+        1818,
+        1817
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3079,
+      "vertices": [
+        1808,
+        1818,
+        1806
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3080,
+      "vertices": [
+        1808,
+        1819,
+        1818
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3081,
+      "vertices": [
+        1810,
+        1819,
+        1808
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3082,
+      "vertices": [
+        1810,
+        1820,
+        1819
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3083,
+      "vertices": [
+        1812,
+        1820,
+        1810
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3084,
+      "vertices": [
+        1812,
+        1821,
+        1820
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3085,
+      "vertices": [
+        1798,
+        1814,
+        1822
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3086,
+      "vertices": [
+        1798,
+        1822,
+        1796
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3087,
+      "vertices": [
+        1796,
+        1822,
+        1823
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3088,
+      "vertices": [
+        1796,
+        1823,
+        1794
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3089,
+      "vertices": [
+        1794,
+        1823,
+        1824
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3090,
+      "vertices": [
+        1794,
+        1824,
+        1792
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3091,
+      "vertices": [
+        1792,
+        1824,
+        1825
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3092,
+      "vertices": [
+        1792,
+        1825,
+        1790
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3093,
+      "vertices": [
+        1790,
+        1825,
+        1826
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3094,
+      "vertices": [
+        1790,
+        1826,
+        1788
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3095,
+      "vertices": [
+        1788,
+        1826,
+        1827
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3096,
+      "vertices": [
+        1788,
+        1827,
+        1786
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3097,
+      "vertices": [
+        1786,
+        1827,
+        1828
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3098,
+      "vertices": [
+        1786,
+        1828,
+        1784
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3099,
+      "vertices": [
+        1784,
+        1828,
+        1829
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3100,
+      "vertices": [
+        1784,
+        1829,
+        1782
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3101,
+      "vertices": [
+        1782,
+        1829,
+        1830
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3102,
+      "vertices": [
+        1782,
+        1830,
+        1780
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3103,
+      "vertices": [
+        1780,
+        1830,
+        1831
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3104,
+      "vertices": [
+        1780,
+        1831,
+        1778
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3105,
+      "vertices": [
+        1778,
+        1831,
+        1832
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3106,
+      "vertices": [
+        1778,
+        1832,
+        1776
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3107,
+      "vertices": [
+        1776,
+        1832,
+        1833
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3108,
+      "vertices": [
+        1776,
+        1833,
+        1774
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3109,
+      "vertices": [
+        1774,
+        1833,
+        1834
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3110,
+      "vertices": [
+        1774,
+        1834,
+        1772
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3111,
+      "vertices": [
+        1772,
+        1834,
+        1835
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3112,
+      "vertices": [
+        1772,
+        1835,
+        1770
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3113,
+      "vertices": [
+        1770,
+        1835,
+        1836
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3114,
+      "vertices": [
+        1770,
+        1836,
+        1768
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3115,
+      "vertices": [
+        1768,
+        1836,
+        1837
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3116,
+      "vertices": [
+        1768,
+        1837,
+        1766
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3117,
+      "vertices": [
+        1766,
+        1837,
+        1838
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3118,
+      "vertices": [
+        1766,
+        1838,
+        1764
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3119,
+      "vertices": [
+        1764,
+        1838,
+        1839
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3120,
+      "vertices": [
+        1764,
+        1839,
+        1762
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3121,
+      "vertices": [
+        1762,
+        1839,
+        1840
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3122,
+      "vertices": [
+        1762,
+        1840,
+        1760
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3123,
+      "vertices": [
+        1760,
+        1840,
+        1841
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3124,
+      "vertices": [
+        1760,
+        1841,
+        1758
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3125,
+      "vertices": [
+        1758,
+        1841,
+        1842
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3126,
+      "vertices": [
+        1758,
+        1842,
+        1756
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3127,
+      "vertices": [
+        1756,
+        1842,
+        1843
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "face": 3128,
+      "vertices": [
+        1756,
+        1843,
+        1754
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "face": 3129,
+      "vertices": [
+        1754,
+        1843,
+        1753
+      ],
+      "tangent_w": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "profile_holds": [
+    "OCCLUSION_INDIRECT_ONLY",
+    "EMISSIVE_PROFILE",
+    "MIXED_HANDEDNESS_WITHIN_FACE"
+  ],
+  "sha_after": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b"
+}

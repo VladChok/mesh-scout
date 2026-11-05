@@ -1,0 +1,292 @@
+{
+  "source_sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1",
+  "stage": "P04 raw FBX; source node/primitive/triangle and corner offsets are zero based",
+  "index_buffer_proof": {
+    "node": 2,
+    "primitive": 0,
+    "shape": "|Lantern|LanternPole_Lantern|LanternPole_LanternShape",
+    "oriented_faces": 3274,
+    "ordered_corner_ids_equal": 9822,
+    "raw_readback_sha256": "1dcd19e34f7764420dd9adc533aa52d8d83f9cd53fc46783b470a8f01620f240"
+  },
+  "witnesses": [
+    {
+      "maya_shape": "|Lantern|LanternPole_Lantern|LanternPole_LanternShape",
+      "maya_face": 424,
+      "maya_vertices": [
+        285,
+        281,
+        284
+      ],
+      "candidates": [
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            0,
+            1,
+            2
+          ],
+          "position_vertex_ids": [
+            285,
+            281,
+            284
+          ],
+          "max_cm": 0.00032868391749370414,
+          "max_uv": 0.0,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            1,
+            2,
+            0
+          ],
+          "position_vertex_ids": [
+            281,
+            284,
+            285
+          ],
+          "max_cm": 0.0004717367674150346,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            2,
+            0,
+            1
+          ],
+          "position_vertex_ids": [
+            284,
+            285,
+            281
+          ],
+          "max_cm": 0.0005164563735665228,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            0,
+            1,
+            2
+          ],
+          "position_vertex_ids": [
+            304,
+            305,
+            299
+          ],
+          "max_cm": 0.00032868391749370164,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            1,
+            2,
+            0
+          ],
+          "position_vertex_ids": [
+            305,
+            299,
+            304
+          ],
+          "max_cm": 0.00032868391749370224,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            2,
+            0,
+            1
+          ],
+          "position_vertex_ids": [
+            299,
+            304,
+            305
+          ],
+          "max_cm": 0.0003734035236451904,
+          "max_uv": 2.384185791015625e-07,
+          "min_normal_dot": 1.0
+        }
+      ],
+      "exact_index_matches": [
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            0,
+            1,
+            2
+          ],
+          "position_vertex_ids": [
+            285,
+            281,
+            284
+          ],
+          "max_cm": 0.00032868391749370414,
+          "max_uv": 0.0,
+          "min_normal_dot": 1.0
+        }
+      ]
+    },
+    {
+      "maya_shape": "|Lantern|LanternPole_Lantern|LanternPole_LanternShape",
+      "maya_face": 442,
+      "maya_vertices": [
+        304,
+        305,
+        299
+      ],
+      "candidates": [
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            0,
+            1,
+            2
+          ],
+          "position_vertex_ids": [
+            285,
+            281,
+            284
+          ],
+          "max_cm": 0.0005594416777715103,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            1,
+            2,
+            0
+          ],
+          "position_vertex_ids": [
+            281,
+            284,
+            285
+          ],
+          "max_cm": 0.0007024945276928427,
+          "max_uv": 2.384185791015625e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 424,
+          "corners": [
+            2,
+            0,
+            1
+          ],
+          "position_vertex_ids": [
+            284,
+            285,
+            281
+          ],
+          "max_cm": 0.0005164563735665228,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            0,
+            1,
+            2
+          ],
+          "position_vertex_ids": [
+            304,
+            305,
+            299
+          ],
+          "max_cm": 0.00032868391749370224,
+          "max_uv": 0.0,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            1,
+            2,
+            0
+          ],
+          "position_vertex_ids": [
+            305,
+            299,
+            304
+          ],
+          "max_cm": 0.0005594416777715103,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        },
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            2,
+            0,
+            1
+          ],
+          "position_vertex_ids": [
+            299,
+            304,
+            305
+          ],
+          "max_cm": 0.0005147220716200216,
+          "max_uv": 1.1920928955078125e-07,
+          "min_normal_dot": 1.0
+        }
+      ],
+      "exact_index_matches": [
+        {
+          "node": 2,
+          "primitive": 0,
+          "triangle": 442,
+          "corners": [
+            0,
+            1,
+            2
+          ],
+          "position_vertex_ids": [
+            304,
+            305,
+            299
+          ],
+          "max_cm": 0.00032868391749370224,
+          "max_uv": 0.0,
+          "min_normal_dot": 1.0
+        }
+      ]
+    }
+  ]
+}
