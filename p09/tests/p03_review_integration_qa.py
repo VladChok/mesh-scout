@@ -59,7 +59,8 @@ def complex_fixture_server():
       for(let copy=0;copy<572;copy++){
         const cell=Math.floor(copy/2),dx=(cell%26)*.06+part*1.8,dz=Math.floor(cell/26)*.06;
         for(let i=0;i<p.length;i+=3)position.push((p[i]-part*3)*.02+dx,p[i+1]*.02,p[i+2]*.02+dz);
-        normal.push(...n);uv.push(...u);indices.push(...ix.map(i=>i+copy*24));
+        // Distinct source UVs prevent the existing Advanced exact-attribute weld from collapsing coincident shells.
+        normal.push(...n);uv.push(...u.map(v=>v+(copy%2)*.001));indices.push(...ix.map(i=>i+copy*24));
       }
     }
 """
