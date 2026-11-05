@@ -27,6 +27,7 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
     return {mesh_count:doc.meshes.length,primitives:doc.meshes.reduce((n,m)=>n+m.primitives.length,0),images:(doc.images||[]).length};
   }
   function summary(row){if(!row)return null;return {id:row.id,phase:row.phase,expires:row.expires,sha256:row.sha256,selection:row.selection,glb:row.glb,result:row.result,code:row.code,attempts:row.attempts||[]};}
+  async function releaseDocument(row){await chrome.tabs.sendMessage(row.tabId,{type:'MESH_P03_REVIEW_CANCEL',sessionId:row.id},{frameId:0,...(row.documentId?{documentId:row.documentId}:{})}).catch(()=>{});}
   async function cancelRow(row,code='REVIEW_CANCELLED'){
     if(!row)return;
     const claim=await store.change(row.id,(r,s,c)=>{
@@ -35,15 +36,18 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
       s.put({...r,phase:uncertain?'cancelling':'cancelled',code:uncertain?'REVIEW_IMPORT_UNCONFIRMED':code,bytes:undefined,expires:uncertain?Number.MAX_SAFE_INTEGER:now()});store.clearChunks(c,r.id);return {row:r,uncertain};
     });if(!claim)return;
     row=claim.row;
-    await chrome.tabs.sendMessage(row.tabId,{type:'MESH_P03_REVIEW_CANCEL',sessionId:row.id},{frameId:0,...(row.documentId?{documentId:row.documentId}:{})}).catch(()=>{});
+    await releaseDocument(row);
     if(claim.uncertain){const verdict=await bridge.cancelPrepared?.(row.id);await store.change(row.id,(r,s)=>{if(r?.phase==='cancelling')s.put({...r,phase:verdict?.confirmed===true?'cancelled':'unconfirmed',code:verdict?.confirmed===true?'REVIEW_CANCELLED':'REVIEW_IMPORT_UNCONFIRMED',expires:verdict?.confirmed===true?now():Number.MAX_SAFE_INTEGER});});}
   }
   async function start(message,sender){
     trusted(sender,'popup.html');if(bridge.busy())error('REVIEW_BUSY');
     if(!Number.isSafeInteger(message.tabId))error('REVIEW_TAB_HOLD');const tab=await chrome.tabs.get(message.tabId);
     if(tab.incognito||!/^https?:\/\//.test(tab.url||''))error('REVIEW_TAB_HOLD');
+    const oldRows=await store.all();
     const row={id:random(),wireRid:random(),tabId:tab.id,phase:'arming',created:now(),expires:now()+REVIEW_MS,next:0,size:0,attempts:[]};await store.create(row,now());
     try{
+      // A throttled content timer must not retain a disposed stage and block the next capture.
+      for(const old of oldRows)await releaseDocument(old);
       // The source content binds the browser-assigned documentId before exposing wireRid.
       const reply=await chrome.tabs.sendMessage(tab.id,{type:'P03_REVIEW_CAPTURE',sessionId:row.id,wireRid:row.wireRid},{frameId:0});if(!reply?.ok)error('REVIEW_CAPTURE_HOLD');
       const reviewTab=await chrome.tabs.create({url:chrome.runtime.getURL('review.html?session='+row.id),active:false});
@@ -86,7 +90,8 @@ function createP03ReviewController({store,chrome,bridge,now=()=>Date.now(),rando
     void bridge.sendPrepared(row.tabId,row.bytes,{sessionId:row.id,sha256:row.sha256,reviewProvenance:provenance,mayaMode:message.mode,assetName}).then(async receipt=>{
       const clean=message.mode==='clean',ok=clean?receipt?.clean_status==='CLEAN_PASS'&&receipt?.clean_delivered===true&&receipt?.rollback?.status==='NOT_REQUIRED'&&receipt?.status==='done':receipt?.maya_mode==='raw_preserve'&&receipt?.raw_status==='RAW_IMPORTED_WITH_WARNINGS'&&receipt?.raw_delivered===true&&receipt?.status==='done'&&receipt?.rollback?.status==='NOT_REQUIRED';
       const safeHold=receipt?.rollback?.status==='PASS'&&(receipt?.clean_delivered===false||receipt?.raw_delivered===false);
-      await store.change(row.id,(r,s)=>{if(!r||r.phase!=='importing')return;s.put({...r,phase:ok?'done':safeHold?'held':'unconfirmed',result:{mode:message.mode,status:ok?(clean?'CLEAN_PASS':'RAW_IMPORTED_WITH_WARNINGS'):'HOLD',job_id:typeof receipt?.job_id==='string'?receipt.job_id:undefined,text:bridge.formatReceipt(receipt,'maya',clean)},expires:ok||safeHold?now()+STAGED_MS:Number.MAX_SAFE_INTEGER});});
+      const completed=await store.change(row.id,(r,s)=>{if(!r||r.phase!=='importing')return false;s.put({...r,phase:ok?'done':safeHold?'held':'unconfirmed',result:{mode:message.mode,status:ok?(clean?'CLEAN_PASS':'RAW_IMPORTED_WITH_WARNINGS'):'HOLD',job_id:typeof receipt?.job_id==='string'?receipt.job_id:undefined,text:bridge.formatReceipt(receipt,'maya',clean)},expires:ok||safeHold?now()+STAGED_MS:Number.MAX_SAFE_INTEGER});return ok;});
+      if(completed)await releaseDocument(row);
     }).catch(async()=>{await store.change(row.id,(r,s)=>{if(r?.phase==='importing')s.put({...r,phase:'unconfirmed',code:'REVIEW_IMPORT_UNCONFIRMED',expires:Number.MAX_SAFE_INTEGER});});});
     return summary(row);
   }

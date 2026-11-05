@@ -36,6 +36,8 @@ test('staged GLB SHA binds trusted confirmation; selected bytes reach Bridge unc
  const m={type:'P03_REVIEW_CONFIRM',sessionId:id,sha256:r.sha256,mode:'clean'};
  assert.equal((await f.api.handle(m,f.review)).ok,true);await flush();assert.equal(f.imports.length,1);assert.deepEqual(Buffer.from(f.imports[0][1]),f.glb());
  assert.equal(f.imports[0][2].reviewProvenance.selected_indices[0],1);assert.equal((await f.api.handle(m,f.review)).ok,false);
+ assert.equal(f.sent.filter(x=>x.m.type==='MESH_P03_REVIEW_CANCEL'&&x.m.sessionId===id).length,1);
+ const next=await f.start();assert.notEqual(next,id);assert.equal(f.imports.length,1);
 });
 test('explicit Raw acknowledgement, same staged bytes after verified Clean HOLD, never automatic fallback',async()=>{
  const f=fixture(),id=await f.stage(),r=f.rows.get(id);f.bridge.sendPrepared=async(...a)=>{f.imports.push(a);return {status:'error',clean_delivered:false,rollback:{status:'PASS'}};};
