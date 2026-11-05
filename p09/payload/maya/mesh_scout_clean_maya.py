@@ -336,8 +336,13 @@ def restore_uniform_normals(fn, om, vertex_ids, expected):
     table = fn.getNormals(om.MSpace.kObject)
     if len(ids) != len(expected) or len(expected) != len(vertex_ids):
         raise RuntimeError('CLEAN_VERIFY_HOLD: NORMALS')
-    failed = {v for v, i, n in zip(vertex_ids, ids, expected)
-              if not sum(a*b for a,b in zip(table[i], n)) > .9999}
+    # Native handoff compares per-component world normals across Maya Binary
+    # reopen at one float32 epsilon. A locked, blended live normal can easily
+    # pass a direction-only check before reverting on reopen.
+    epsilon = 2.0 ** -23
+    def matches(actual, source):
+        return all(abs(a-b) <= epsilon for a,b in zip(actual,source))
+    failed = {v for v, i, n in zip(vertex_ids, ids, expected) if not matches(table[i], n)}
     if not failed:
         return
     values = {}
@@ -346,14 +351,19 @@ def restore_uniform_normals(fn, om, vertex_ids, expected):
         corner = tuple(normal)
         if values.setdefault(vertex, corner) != corner:
             split.add(vertex)
-    for vertex in split:
-        del values[vertex]
-    if not values:
+    if failed.intersection(split):
+        # A vertex write cannot represent more than one authored direction.
         raise RuntimeError('CLEAN_VERIFY_HOLD: NORMALS')
+    vertices = sorted(failed)
     smooth = [fn.isEdgeSmooth(i) for i in range(fn.numEdges)]
-    fn.setVertexNormals([om.MVector(*n) for n in values.values()], list(values))
-    if list(fn.getNormalIds()[1]) != list(ids) or smooth != [fn.isEdgeSmooth(i) for i in range(fn.numEdges)]:
+    locks = [fn.isNormalLocked(i) for i in range(len(table))]
+    fn.setVertexNormals([om.MVector(*values[v]) for v in vertices], vertices)
+    after = fn.getNormals(om.MSpace.kObject)
+    if (list(fn.getNormalIds()[1]) != list(ids) or smooth != [fn.isEdgeSmooth(i) for i in range(fn.numEdges)]
+            or locks != [fn.isNormalLocked(i) for i in range(len(after))]):
         raise RuntimeError('CLEAN_VERIFY_HOLD: NORMAL_PARTITION')
+    if not all(matches(after[i], n) for i,n in zip(ids,expected)):
+        raise RuntimeError('CLEAN_VERIFY_HOLD: NORMALS')
 
 
 def assemble(namespace, objects, owned, doc, asset_label, match_material, journal=None):

@@ -16,7 +16,7 @@ from mesh_scout_preserve import (CLEAN_STRICT, PRESERVE_VERIFIED, _at, _keys, in
 COHORT = {
     'maya_convert.py': '812a218812a2bb282a13ce161488b60f9664f8c303f14cd2847d43222c2ffcef',
     'mesh_scout_clean_blender.py': '3dc3f0d3039892349ad8af1b4b66be7dc53e1fc7e53c59cb55b342940f9fc185',
-    'mesh_scout_clean_maya.py': 'e9df9b623765335687a45517c9f6705b724e77f40b355e757bb194a77431ac41',
+    'mesh_scout_clean_maya.py': '28f03ee875e8b4b49a1dd1b097a31f3811e21ed1ab630da6ac061201e2f71f5d',
     'mesh_scout_clean_topology.py': '201b31218cee84dba0d494a62ed467c16e011fd5e5dc7deca7815a349ead8fc4',
     'mesh_scout_maya.py': '05b86ec98c86ba6757abfdba2960fce3b03c607865956a84c90dd154ffdc5232',
     'mesh_scout_receiver.py': '0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1',
