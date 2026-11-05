@@ -1,0 +1,30 @@
+{
+  "scope": "SOURCE_ONLY_DISPOSABLE_PROFILES",
+  "primary_GUI_Raw": "NOT_RUN",
+  "primary_P03_1_deploy": "HOLD",
+  "long_review": "121s and21min logical-clock fixtures, not wall-clock soak",
+  "protected_states": "explicit disposable IDB fault fixtures and unit concurrency probes, not real uncertain primary jobs",
+  "native_threading": "isolated mayapy main-thread pump; no GUI Maya or MTimerMessage claim",
+  "historical_primary_clean_job": "66786171-2b16-4820-b98d-6273880b8484",
+  "historical_primary_clean_SHA": "2652c3a93ba6933c5fffb411d1eb2fc34a402d1e9a173278b125e2ee1743a014",
+  "QA_harness_corrections": [
+    "Await actual capture-enable navigation, rather than evaluating a soon-to-be-replaced document.",
+    "Wait for the trusted UI terminal result text before final screenshots.",
+    "Use distinct UVs for coincident owned stress shells; existing Advanced exact-attribute weld legitimately deduplicates identical attribute rows before Clean. First exploratory stress control produced CLEAN_PASS and was not treated as an ambiguity HOLD.",
+    "Short QA profile path avoids Windows Chrome LevelDB/MANIFEST path boundary. Deep paths failed with REVIEW_STORAGE_HOLD before capture and were not marked PASS."
+  ],
+  "intermediate_private_runs": [
+    "chrome-sim-a",
+    "chrome-native-a",
+    "complex",
+    "complex-final",
+    "complex-verified"
+  ],
+  "final_proof_runs": [
+    "chrome-acceptance-final",
+    "final/chrome-native-a",
+    "cx/chrome-native-a",
+    "viewer-a",
+    "p02-regression"
+  ]
+}

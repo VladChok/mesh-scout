@@ -1,0 +1,158 @@
+{
+  "scope": "ISOLATED_HTTP_PRODUCTION_RECEIVER_AND_REAL_MAYAPY",
+  "maya_api": 20260300,
+  "pid": 25220,
+  "port": 59081,
+  "manual_main_thread_pump": true,
+  "gui_or_mtimer_claim": false,
+  "jobs": [
+    {
+      "status": "error",
+      "job_id": "e40844b0-3b98-439d-bb8b-75510d6fb704",
+      "warnings": [],
+      "payload_sha256": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9",
+      "source_host": "review",
+      "files": [
+        {
+          "path": "payload.glb",
+          "size": 963876,
+          "sha256": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9"
+        }
+      ],
+      "clean_maya": true,
+      "asset_name": "CapturedAsset",
+      "review_provenance": {
+        "schema": "mesh-scout-review/v1",
+        "session_id": "83499ea8-8fd3-4d64-a1fc-1eb892a0189a",
+        "engine": "webglripper-1.3.2",
+        "selected_indices": [
+          0,
+          1
+        ],
+        "selected_names": [
+          "mesh_000",
+          "mesh_001"
+        ],
+        "selected_count": 2,
+        "triangles": 13728,
+        "texture_count": 2
+      },
+      "review_provenance_trust": "UNTRUSTED_SELECTION_METADATA_NOT_AUTHORIZATION",
+      "result": "HOLD",
+      "clean_status": "CLEAN_HOLD",
+      "clean_delivered": false,
+      "clean_reason": "TOPOLOGY_WELD_HOLD",
+      "fbx_fidelity": "PARTIAL",
+      "rollback": {
+        "status": "PASS",
+        "reason": "CLEAN_ROLLBACK_OK",
+        "remaining_owned_uuids": [],
+        "unattributed_namespace_count": 0,
+        "uncertain_return_count": 0,
+        "unattributed_command_count": 0,
+        "quarantine_mode": null,
+        "namespace": "MS_e40844b03b98439dbb8b75510d6fb704",
+        "old_uuid_matrix_preserved": true,
+        "scene_modified_before": true,
+        "scene_modified_after": true,
+        "modified_flag_policy": "record_only_never_reset"
+      },
+      "linked_images": 0,
+      "meshes": 0,
+      "vertices": 0,
+      "uv_layers": 0,
+      "uv": 0,
+      "uv_coordinates": 0,
+      "materials": 0,
+      "images": 0,
+      "error": "Clean Maya Import не выполнен",
+      "maya_namespace": "MS_e40844b03b98439dbb8b75510d6fb704",
+      "clean_maya_receipt": {
+        "status": "CLEAN_HOLD",
+        "reason": "TOPOLOGY_WELD_HOLD",
+        "old_uuid_matrix_preserved": true,
+        "source_asset_sha256": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9",
+        "working_glb_sha256": "23daf3e34bebaa3300d2b01b09a17f4c03b867003b6c5c2c31d0aa89f7b6eced"
+      }
+    },
+    {
+      "status": "done",
+      "job_id": "269f2705-29f7-49ba-b6fc-4cae329bb196",
+      "warnings": [
+        "FBX intermediary: topology/shader fidelity not guaranteed"
+      ],
+      "payload_sha256": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9",
+      "source_host": "review",
+      "files": [
+        {
+          "path": "payload.glb",
+          "size": 963876,
+          "sha256": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9"
+        }
+      ],
+      "maya_mode": "raw_preserve",
+      "review_provenance": {
+        "schema": "mesh-scout-review/v1",
+        "session_id": "83499ea8-8fd3-4d64-a1fc-1eb892a0189a",
+        "engine": "webglripper-1.3.2",
+        "selected_indices": [
+          0,
+          1
+        ],
+        "selected_names": [
+          "mesh_000",
+          "mesh_001"
+        ],
+        "selected_count": 2,
+        "triangles": 13728,
+        "texture_count": 2
+      },
+      "review_provenance_trust": "UNTRUSTED_SELECTION_METADATA_NOT_AUTHORIZATION",
+      "result": "PARTIAL",
+      "raw_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "raw_delivered": true,
+      "raw_reason": "RAW_OK_WITH_FBX_PBR_LIMITS",
+      "fbx_fidelity": "PARTIAL",
+      "raw_maya_receipt": {
+        "parts_preserved": true,
+        "world_corner_positions_preserved": true,
+        "normals_preserved": true,
+        "uv_preserved": true,
+        "material_assignments_preserved": true,
+        "no_weld_no_world_normalization": true,
+        "triangle_winding_preserved": true,
+        "source_placement": [
+          {
+            "mesh": 0
+          },
+          {
+            "mesh": 1
+          }
+        ],
+        "numeric_comparison": "positions 0.001cm; normals 0.0001; UV 0.00001 rounded tuples",
+        "source_glb_sha256": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9",
+        "original_glb_preserved": true,
+        "old_scene_snapshot_preserved": true,
+        "texture_sha256": [
+          "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+          "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+        ],
+        "source_geometry_names_preserved_in_job_namespace": true
+      },
+      "maya_namespace": "MS_269f270529f749bab6fc4cae329bb196",
+      "meshes": 2,
+      "vertices": 27456,
+      "uv_coordinates": 27456,
+      "materials": 2,
+      "images": 2,
+      "linked_images": 2,
+      "missing_assets": 0,
+      "rollback": {
+        "status": "NOT_REQUIRED"
+      }
+    }
+  ],
+  "old_sentinel_scene_preserved": true,
+  "status": "HOLD",
+  "scene_saved": false
+}

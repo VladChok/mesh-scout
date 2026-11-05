@@ -1,0 +1,59 @@
+{
+  "product_commit": "67da3fd87e1903c0b35457a0978b94ca756cecae",
+  "QA_head": "3354902326bae300afd19b54c22a26a8f9304ef6",
+  "P03_base": "2a9ad9930f52f8d86c06df0b365f4b3d844d417c",
+  "files": [
+    {
+      "file": "direct-bridge.js",
+      "bytes": 26462,
+      "candidate_git_SHA256": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+      "source_working_SHA256": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+      "P03_base_git_SHA256": "4b85217e644428703888744ba6f5c7fd06b0ad1d9560b32aa824858a197d05d3",
+      "installed_P03_SHA256_readonly": "4b85217e644428703888744ba6f5c7fd06b0ad1d9560b32aa824858a197d05d3"
+    },
+    {
+      "file": "direct-popup.js",
+      "bytes": 9541,
+      "candidate_git_SHA256": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+      "source_working_SHA256": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+      "P03_base_git_SHA256": "c2de43b64b8abfe1625d26c1d666a1fa9254789b9d8290a695fbef0b5f2476ff",
+      "installed_P03_SHA256_readonly": "c2de43b64b8abfe1625d26c1d666a1fa9254789b9d8290a695fbef0b5f2476ff"
+    },
+    {
+      "file": "popup.html",
+      "bytes": 7958,
+      "candidate_git_SHA256": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+      "source_working_SHA256": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+      "P03_base_git_SHA256": "7e02c4b2863e86fd0dc9d4371e7ffc1dd557921ee2a5ccd1dd1c592d5509cbe2",
+      "installed_P03_SHA256_readonly": "7e02c4b2863e86fd0dc9d4371e7ffc1dd557921ee2a5ccd1dd1c592d5509cbe2"
+    },
+    {
+      "file": "popup.js",
+      "bytes": 13856,
+      "candidate_git_SHA256": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+      "source_working_SHA256": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+      "P03_base_git_SHA256": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1",
+      "installed_P03_SHA256_readonly": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1"
+    },
+    {
+      "file": "review-controller.js",
+      "bytes": 16658,
+      "candidate_git_SHA256": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+      "source_working_SHA256": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+      "P03_base_git_SHA256": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+      "installed_P03_SHA256_readonly": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391"
+    },
+    {
+      "file": "review-store.js",
+      "bytes": 2835,
+      "candidate_git_SHA256": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536",
+      "source_working_SHA256": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536",
+      "P03_base_git_SHA256": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+      "installed_P03_SHA256_readonly": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb"
+    }
+  ],
+  "installed_changes": 0,
+  "deployment": "HOLD_OWNER_APPROVAL_REQUIRED",
+  "Maya_python_payload_changes": 0,
+  "vendor_changes": 0
+}

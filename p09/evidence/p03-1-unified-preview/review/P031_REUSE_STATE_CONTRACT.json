@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_REUSE_ADVISORY_NOT_IMPLEMENTATION_APPROVAL",
+  "issue": 25,
+  "at_utc": "2026-11-05T19:53:54.028283+00:00",
+  "read_issue_body_fully": true,
+  "issue_comments_count": 0,
+  "source_sha256": {
+    "review-controller.js": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+    "review-store.js": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+    "review-ui.js": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+    "p03-review-content.js": "ad6001b0485dd4e2e27d11e5e60e0a0271a0b695587542011a057b579b585be0",
+    "direct-bridge.js": "8113e6e023d03e7140e651f0b0f52970d22ea1627a0ee9334d769ffbe606b6fb"
+  },
+  "installed_actions": 0,
+  "GUI_actions": 0,
+  "DCC_actions": 0,
+  "source_edits": 0
+}

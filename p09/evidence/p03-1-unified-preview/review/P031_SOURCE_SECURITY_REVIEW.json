@@ -1,0 +1,70 @@
+{
+  "status": "SOURCE_STATIC_SECURITY_REVIEW_PASS_PENDING_ISOLATED_QA_AND_CI",
+  "at_utc": "2026-11-05T20:03:18.802861+00:00",
+  "base_commit": "2a9ad9930f52f8d86c06df0b365f4b3d844d417c",
+  "reviewed_head": "29889f28bd48755bfaf0322f013ebf962225c86e",
+  "reviewed_executable_commit": "67da3fd87e1903c0b35457a0978b94ca756cecae",
+  "product_changed_files": {
+    "p09/payload/extension/direct-bridge.js": {
+      "canonical_git_sha256": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+      "working_bytes_sha256": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3"
+    },
+    "p09/payload/extension/direct-popup.js": {
+      "canonical_git_sha256": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+      "working_bytes_sha256": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0"
+    },
+    "p09/payload/extension/popup.html": {
+      "canonical_git_sha256": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+      "working_bytes_sha256": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a"
+    },
+    "p09/payload/extension/popup.js": {
+      "canonical_git_sha256": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+      "working_bytes_sha256": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6"
+    },
+    "p09/payload/extension/review-controller.js": {
+      "canonical_git_sha256": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+      "working_bytes_sha256": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470"
+    },
+    "p09/payload/extension/review-store.js": {
+      "canonical_git_sha256": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536",
+      "working_bytes_sha256": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536"
+    }
+  },
+  "vendor_delta_files": [],
+  "full_range_whitespace_exit_code": 0,
+  "findings_resolved": [
+    "P2: held UI falsely promised separate Raw even after failed Raw; neutral guidance implemented.",
+    "P2: new Raw claim exposed prior held Clean job identity; current job now cleared and old result fallback excluded during importing/unconfirmed."
+  ],
+  "remaining_blocking_static_findings": [],
+  "actual_reviewer_checks": {
+    "node_regression_suites": {
+      "command": "node --test p09/tests/test_p03_review_security.cjs p09/tests/test_p03_prepared_bridge.cjs p09/tests/test_p01_popup_behavior.cjs",
+      "pass": 27,
+      "fail": 0
+    },
+    "independent_controller_unit_probes": {
+      "pass": 9,
+      "total": 9,
+      "browser": "MOCK_NO_TRUST_OR_NATIVE_CLAIM"
+    },
+    "independent_actual_bridge_assignment_barrier_probes": {
+      "pass": 2,
+      "total": 2,
+      "HTTP": "FAKEFETCH_NO_NETWORK"
+    },
+    "real_Chrome_or_DCC_QA_by_reviewer": false,
+    "installed_actions_by_reviewer": 0
+  },
+  "pending_acceptance": [
+    "Actual isolated Chrome alias/viewer/staging/resume/navigation/SW proof",
+    "Actual isolated native Clean/Raw receipts and complex strictClean HOLD versus explicitRaw proof",
+    "Windows CI and final report/evidence/privacy review"
+  ],
+  "limits": [
+    "Source-only; no primary deployment approval.",
+    "Historical primary Clean limits remain; primary Raw remains NOT_RUN.",
+    "No arbitrary-site universal support claim.",
+    "No installation, ACL, SACL or primary runtime re-audit in this task."
+  ]
+}

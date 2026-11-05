@@ -1,0 +1,47 @@
+{
+  "status": "INDEPENDENT_COMPLEX_AND_ACCEPTANCE_SCENARIOS_PASS",
+  "cohorts": [
+    {
+      "cohort": "cx/chrome-native-a",
+      "head": "3354902326bae300afd19b54c22a26a8f9304ef6",
+      "files": 34,
+      "unmodified_raw_git_byte_matches": 31
+    },
+    {
+      "cohort": "chrome-acceptance-final",
+      "head": "3354902326bae300afd19b54c22a26a8f9304ef6",
+      "files": 34,
+      "unmodified_raw_git_byte_matches": 31
+    }
+  ],
+  "complex": {
+    "session": "83499ea8-8fd3-4d64-a1fc-1eb892a0189a",
+    "SHA": "3d5549f7060db38166c401e117acbb3f8247cb6431ee96d6ea7c6d12613186d9",
+    "native_Clean_job": "e40844b0-3b98-439d-bb8b-75510d6fb704",
+    "native_Raw_job": "269f2705-29f7-49ba-b6fc-4cae329bb196",
+    "actual_source_vertices": 27456,
+    "actual_source_triangles": 13728,
+    "actual_source_meshes": 2,
+    "actual_embedded_PNG_sha256": [
+      "f43c14242c54032722050959deb05a32c3ce3eba728895aefbe3c07621ebdc79",
+      "77e8be07083adb42970ccae327a11d8a3abc88737da8f79fa6f1897962a4f5a8"
+    ],
+    "Clean": "EXPECTED_TOPOLOGY_WELD_HOLD_WITH_CONFIRMED_EMPTY_ROLLBACK",
+    "Raw": "RAW_IMPORTED_WITH_WARNINGS_SOURCE_CORNER_UV_NORMAL_MATERIAL_WINDING_PROOF",
+    "same_bytes_same_session": true,
+    "automatic_fallback": false,
+    "old_sentinel_preserved": true,
+    "native_aggregate_status": "HOLD_EXPECTED_BECAUSE_ONE_JOB_IS_INTENTIONALLY_NOT_DONE_NOT_A_FALSE_ALL_PASS"
+  },
+  "acceptance": {
+    "all_17_cases_PASS": true,
+    "Send_downloads": 0,
+    "explicit_Blender_standalone_downloads": 1,
+    "expiry": "LOGICAL_21_MINUTES_NOT_WALLCLOCK",
+    "protected_unknown_cases": "REAL_CHROME_IDB_DISPOSABLE_FAULT_FIXTURES_NO_REAL_ACTIVE_DCC_JOB"
+  },
+  "remaining": [
+    "Final source-head Windows CI completion",
+    "Final publication report/artifact privacy scan"
+  ]
+}

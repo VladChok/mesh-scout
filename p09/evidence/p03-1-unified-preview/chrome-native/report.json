@@ -1,0 +1,205 @@
+{
+  "scope": "full production source SW/IDB/trusted UI; real GPU; HTTP receipts SIMULATED unless endpoint flag",
+  "cases": {
+    "capturing-busy-resume": {
+      "status": "PASS",
+      "same_session": "ab4c6aaf-36dd-49fa-bcaf-3429c56eff57",
+      "new_capture": false,
+      "new_jobs": 0
+    },
+    "long-review-logical-clock": {
+      "status": "PASS",
+      "elapsed_logical_ms": 121353,
+      "no_DCC_before_confirm": null
+    },
+    "staged-busy-resume": {
+      "status": "PASS",
+      "same_session": "1798cd90-625b-493c-948f-350b2f72c5ae",
+      "sha256": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588",
+      "new_jobs": 0,
+      "no_bytes_cleared": true
+    },
+    "trusted-stage": {
+      "status": "PASS",
+      "sha256": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588",
+      "selection": {
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "selected_count": 1,
+        "triangles": 12,
+        "texture_count": 1
+      },
+      "document_bound": true,
+      "bytes": 2380,
+      "no_health_or_upload": null,
+      "downloads": 0
+    },
+    "wrong-context-sha-raw-ack": {
+      "status": "PASS",
+      "jobs": null
+    },
+    "real-SW-stop-IDB-recovery": {
+      "status": "PASS",
+      "sha256": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588",
+      "phase": "staged",
+      "recapture": false
+    },
+    "native-clean": {
+      "status": "PASS",
+      "result": {
+        "mode": "clean",
+        "status": "CLEAN_PASS",
+        "job_id": "5cbd211a-da39-4b7b-8b0e-c5068d91760a",
+        "text": "Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: 1 · Привязано карт: 1"
+      },
+      "sha256": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588"
+    },
+    "native-raw-selected-part": {
+      "status": "PASS",
+      "result": {
+        "mode": "raw_preserve",
+        "status": "RAW_IMPORTED_WITH_WARNINGS",
+        "job_id": "41c4e307-2ebe-4b51-aa08-958e5467114b",
+        "text": "Raw импортирован с предупреждениями · Без сварки и нормализации · Точность FBX проверена в пределах поддерживаемой геометрии"
+      },
+      "sha256": "6b8a04e23e7b517d7b7431f1cd2e8cd143546680801cbc4567a70aa16e4a8ece",
+      "selection": {
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "selected_count": 1,
+        "triangles": 12,
+        "texture_count": 1
+      }
+    }
+  },
+  "source_files_sha256": {
+    "background.js": "4c2b5a60822c5c1278b340a7b6efd574467c14070ca9b400b571e7ce1636b9e5",
+    "blender-guide.html": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d",
+    "blob-bridge.js": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02",
+    "blob-hook.js": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85",
+    "collector.html": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb",
+    "collector.js": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f",
+    "detector.js": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35",
+    "direct-bridge.js": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+    "direct-page-bridge.js": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634",
+    "direct-popup.js": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+    "gpu-bridge.js": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2",
+    "gpu-glb.js": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4",
+    "gpu-hook.js": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+    "LICENSE": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c",
+    "manifest.json": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+    "package-core.js": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029",
+    "popup.css": "5cc514339e06ecbf5c0ab6dd0c42a9cc5b7c78a1ef59de2a9c31bdb9d7f1b303",
+    "popup.html": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+    "popup.js": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+    "review-controller.js": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+    "review-store.js": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536",
+    "review-ui.js": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+    "review.css": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "review.html": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+    "ripper-bridge.js": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "sha256.js": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17",
+    "source-policy.js": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5",
+    "zip-store.js": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2",
+    "vendor/webglripper/INTEGRATION.md": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c",
+    "vendor/webglripper/LICENSE": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c",
+    "vendor/webglripper/viewer.js": "78d415c66a3ac4b7412b3b209d2537b143be2fdf0214f1e9322a8eb839b25611",
+    "vendor/webglripper/webglripper.js": "3c40e0a7d5c6d8cd3019469afa931cda53ff05c97344b2105728cae2520ec938"
+  },
+  "qa_changes": {
+    "background.js": "ef8a1283a2eadd6f811e8db4cadad2005ec8d5dab16fe59dcaac5a13a0d161e4",
+    "direct-bridge.js": "cd80cbb7a2133fb8af1d597f2297df40f1a0fa03658697c65d422d2bd144cd3a",
+    "manifest.json": "1ccea18bd6015cacd35bb9c0c09aada9e6be1cd0689defdeb0edaa576e98aa4a"
+  },
+  "receipt_scope": "EXTERNAL_EPHEMERAL_QA_RECEIVER",
+  "preconfirmation_http_monitor": "NOT_OBSERVED_EXTERNALLY; measured in separate simulated endpoint run",
+  "source_head": "305aaf067fa7014f629a3059f7218a3d90b42559",
+  "source_working_sha256": {
+    "background.js": "803b75c6ec824effc19043870e94a122ddc2bc019f169a83464bb03cd298761b",
+    "blender-guide.html": "e1eb22ed2d5c6d7b8cd2151404b042401621c4328e95d69aa479274355b5e445",
+    "blob-bridge.js": "bc57a1cc13df9f34958cb0df8fd2ecc6d0fc1d530bb23811236183a7aab40609",
+    "blob-hook.js": "bc7ef4bd58f2e741c65585f4e486d20f8b106d08bdaeee6101e73822dd9cad98",
+    "collector.html": "697c150679c64a1266a1e147aed93d105e0246d9991835e9695038adfc978853",
+    "collector.js": "fd81c3652532f5762a0c1b9fa8e83884637ce9bb346e284805f655ef2b334e35",
+    "detector.js": "e6a816a68a0df01440df9bb8f4f95977d84baa61954224e9306abeef9480613c",
+    "direct-bridge.js": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+    "direct-page-bridge.js": "803c155b02c0e5ed1f19b94260ea68a4cfdcdaa4a05709df251017d53f2cb616",
+    "direct-popup.js": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+    "gpu-bridge.js": "afd08cbc8a0ea3c762c0246852360bcc12d78eed9656e351c55f63d31a6e7804",
+    "gpu-glb.js": "364c4ce75fff59aa7bf8761215ce6a31e945863c7f8521495f37afd84608294b",
+    "gpu-hook.js": "6fa8b2ad82c06a8fc0741a1ff3637f100f66c89c42901e64fda6fd25059275f9",
+    "LICENSE": "996dc9bdf91190394340f93f30eb1078b58814c6904c59ee24a098d54d279722",
+    "manifest.json": "91aa305d47d901a9832d3f47779b890116a13cbe913618601eb011d3f78cfcea",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "ad6001b0485dd4e2e27d11e5e60e0a0271a0b695587542011a057b579b585be0",
+    "package-core.js": "d8c5ce6f295542a97d39466ff13c4f40dad99f86cc80519879ac05eb10b75688",
+    "popup.css": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "popup.html": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+    "popup.js": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+    "review-controller.js": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+    "review-store.js": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536",
+    "review-ui.js": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+    "review.css": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "review.html": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+    "ripper-bridge.js": "9fe9b9b211e4812ce86a9514cb440d975ad19e43f51c516794625d114af21bfe",
+    "sha256.js": "cc1d418e133eb4215cf7b112d0085beaa125309444e3bd273f587cfa03a4e74d",
+    "source-policy.js": "4d3a59ebab14d8822e1fe2ce781de26ea8a9e6b008232addb56f8a2f27d45493",
+    "zip-store.js": "ee5357fea020b8a294c68b79d1e1a0bcb4efa4e03f0e84bc62bfb254fa1e3637",
+    "vendor/webglripper/INTEGRATION.md": "ed7198b1919d6957959e9f3f7741958bdc3f2662f1041361acb18e4f3edd7a76",
+    "vendor/webglripper/LICENSE": "893fc82cc0891c56f4a60bda9a083557dcffe78a28670aae8a65f0e790343f83",
+    "vendor/webglripper/viewer.js": "6e7ae5a8062aa2569e35d71d21d0e68fb866a735159d9ec9813c4b91c97f570d",
+    "vendor/webglripper/webglripper.js": "bdbdcfb4dde4e3c6509453268784b00691152a27dd0861598f006e2c3f4c01dc"
+  },
+  "source_copy_mode": "COMMITTED_GIT_BLOB_BYTES",
+  "instrumentation": [
+    "manifest removes nativeMessaging and permits loopback only",
+    "DirectBridge endpoints replaced by single ephemeral QA URL",
+    "SW fetch fenced to owned fixture/sink origins",
+    "SW controller test-only logical clock offset; no source TTL shortened",
+    "test-only closed shadow reference for real mouse targeting"
+  ],
+  "chrome_version": "156.0.8078.80",
+  "terminal_evidence": {
+    "phaseText": "Получен результат Maya",
+    "resultText": "Clean Maya Import завершён · FBX: fidelity PARTIAL · Материал: только BaseColor · Мешей: 1 · Привязано карт: 1",
+    "code": null,
+    "receipt": {
+      "status": "done",
+      "job_id": "5cbd211a-da39-4b7b-8b0e-c5068d91760a",
+      "payload_sha256": "6c3816ef65bd15c57dc2080aed13dc1815628d64a6f973bfa121be9082fdb588",
+      "review_provenance": {
+        "engine": "webglripper-1.3.2",
+        "schema": "mesh-scout-review/v1",
+        "selected_count": 1,
+        "selected_indices": [
+          1
+        ],
+        "selected_names": [
+          "mesh_001"
+        ],
+        "session_id": "1798cd90-625b-493c-948f-350b2f72c5ae",
+        "texture_count": 1,
+        "triangles": 12
+      },
+      "clean_status": "CLEAN_PASS",
+      "raw_status": null,
+      "clean_delivered": true,
+      "raw_delivered": null,
+      "maya_mode": null,
+      "rollback": "NOT_REQUIRED"
+    }
+  },
+  "downloads": 0,
+  "sink_events": [],
+  "source_changed_during_test": {}
+}

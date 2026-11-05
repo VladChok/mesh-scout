@@ -1,0 +1,11 @@
+{
+  "status": "INDEPENDENT_EXPORTED_ARTIFACT_SCAN_PASS",
+  "export_file_count": 37,
+  "index_entries_verified": 36,
+  "private_drive_path_SID_token_pattern_flags": [],
+  "actual_both_native_QA_credentials_present_in_exports": false,
+  "private_controls_raw_logs_profiles_exported": false,
+  "false_positive_handling": "Drive pattern requires non-alphanumeric left boundary; owned localhost http:// is not a Windows drive path.",
+  "screenshot_manual_review": "All eight allowlisted images inspected; localhost/owned fixtures and trusted UI only, no user tabs/private paths/tokens seen.",
+  "scope": "Export snapshot before FINAL reviewer artifacts are added; index must regenerate after final export."
+}
