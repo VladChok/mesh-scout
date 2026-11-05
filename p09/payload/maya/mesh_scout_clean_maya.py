@@ -275,6 +275,126 @@ def matrix_guard():
             for n in cmds.ls(type='transform',long=True) or []}
 
 
+def snapshot_scene(journal=None):
+    """Raw transaction guard: old geometry, assignments, shader/file/camera
+    values, transforms and connections. Registration hubs legitimately gain
+    new owned shaders; their append-only bookkeeping is journal-validated.
+    Returns private observations; receipts contain only the equality result.
+    """
+    import maya.cmds as cmds
+    import maya.api.OpenMaya as om
+    result = {}
+    hubs = {'defaultShaderList1','defaultTextureList1','defaultRenderUtilityList1',
+            'renderPartition','lightLinker1','defaultColorMgtGlobals','defaultLightSet'}
+    def new_light_slot(plug):
+        match = re.fullmatch(r'lightLinker1\.(link|shadowLink)\[(\d+)\]\.(?:light|shadowLight)',plug)
+        if not journal or not match:return False
+        attribute='object' if match[1]=='link' else 'shadowObject'
+        linked=cmds.listConnections('lightLinker1.'+match[1]+'['+match[2]+'].'+attribute,
+                                    source=True,destination=False) or []
+        return len(linked)==1 and _uuid(linked[0]) in journal.owned and cmds.nodeType(linked[0])=='shadingEngine'
+    for node in cmds.ls(long=True) or []:
+        kind = cmds.nodeType(node)
+        item = {'name':node,'type':kind}
+        if kind == 'transform':
+            item.update(local=cmds.xform(node,q=True,objectSpace=True,matrix=True),
+                        world=cmds.xform(node,q=True,worldSpace=True,matrix=True),
+                        parent=cmds.listRelatives(node,parent=True,fullPath=True) or [])
+        if kind == 'mesh':
+            item['mesh'] = mesh_snapshot(node)
+            sets, ids = _fn(node).getConnectedShaders(0)
+            item['assignments'] = [om.MFnDependencyNode(sets[i]).uuid().asString() if i >= 0 else None for i in ids]
+        if kind == 'shadingEngine':
+            item['members'] = sorted(cmds.sets(node,q=True) or [])
+        pairs=cmds.listConnections(node,connections=True,plugs=True) or []
+        connections=[]
+        for plug,other_plug in zip(pairs[::2],pairs[1::2]):
+            other=other_plug.split('.',1)[0]
+            if journal and node.lstrip(':') in hubs:
+                if _uuid(other) in journal.owned and journal._registration(other,other_plug,node,plug):continue
+                if node.lstrip(':')=='defaultLightSet' and plug=='defaultLightSet.message' and new_light_slot(other_plug):continue
+                if node.lstrip(':')=='lightLinker1' and other_plug=='defaultLightSet.message' and new_light_slot(plug):continue
+            connections.append((plug,other_plug))
+        item['connections']=sorted(connections)
+        if kind in ('standardSurface','phong','lambert','file','place2dTexture','camera'):
+            values = {}
+            for attr in cmds.listAttr(node,scalar=True,read=True,write=True) or []:
+                try:
+                    value = cmds.getAttr(node+'.'+attr)
+                    json.dumps(value,allow_nan=False)
+                    values[attr] = value
+                except (RuntimeError,TypeError,ValueError):
+                    continue
+            item['values'] = values
+        result[_uuid(node)] = item
+    return result
+
+
+def verify_unchanged(before,journal=None):
+    after = snapshot_scene(journal)
+    return all(after.get(uid) == item for uid,item in before.items())
+
+
+def raw_geometry_proof(meshes, report, material_aliases):
+    """Compare per-part world triangle/corner tuples after the real Maya FBX
+    import. A conservative numeric mismatch is HOLD, never a guessed repair.
+    UV/normal absence is explicit and never asserted as source fidelity.
+    """
+    from collections import Counter
+    import maya.api.OpenMaya as om
+    use_normals = report.get('source_has_normals') is True
+    def signature(corners, material):
+        values=tuple(tuple(round(float(x),3) for x in c['p']) +
+            (tuple(round(float(x),4) for x in c['n']) if use_normals else ()) +
+            (tuple(round(float(x),5) for x in c['uv']) if c['uv'] is not None else ())
+            for c in corners)
+        # Allow only cyclic starting-corner changes, never reversed winding.
+        return (material,min(values[i:]+values[:i] for i in range(len(values))))
+    expected = []
+    for mesh in report['meshes']:
+        faces = Counter(signature(t['corners'],t['material']) for t in mesh['triangles'])
+        expected.append((mesh['vertices'],faces))
+    remaining = list(expected)
+    for node in meshes:
+        fn = _fn(node)
+        counts, indices = fn.getVertices()
+        if any(n != 3 for n in counts):
+            raise RuntimeError('RAW_GEOMETRY_HOLD')
+        points = fn.getPoints(om.MSpace.kWorld)
+        sets, assigned = fn.getConnectedShaders(0)
+        materials = []
+        import maya.cmds as cmds
+        for sg in sets:
+            shader = cmds.listConnections(om.MFnDependencyNode(sg).name()+'.surfaceShader',source=True,destination=False) or []
+            materials.append(material_aliases.get(shader[0]) if len(shader)==1 else None)
+        uvs = fn.getUVSetNames()
+        use_uv = report.get('source_has_uv0') is True
+        if use_uv and not uvs:
+            raise RuntimeError('RAW_UV_HOLD')
+        actual = Counter()
+        for face in range(fn.numPolygons):
+            corners = []
+            for local, vertex in enumerate(fn.getPolygonVertices(face)):
+                corners.append({'p':list(points[vertex])[:3],
+                    'n':list(fn.getFaceVertexNormal(face,vertex,om.MSpace.kWorld)),
+                    'uv':list(fn.getPolygonUV(face,local,uvs[0])) if use_uv else None})
+            material = materials[assigned[face]] if assigned[face] >= 0 else None
+            actual[signature(corners,material)] += 1
+        match = next((i for i,(vertices,faces) in enumerate(remaining) if vertices == fn.numVertices and faces == actual),None)
+        if match is None:
+            raise RuntimeError('RAW_GEOMETRY_UV_NORMAL_MATERIAL_HOLD')
+        remaining.pop(match)
+    if remaining:
+        raise RuntimeError('RAW_PARTS_HOLD')
+    return {'parts_preserved':True,'world_corner_positions_preserved':True,
+        'normals_preserved':True if use_normals else 'SOURCE_NORMALS_ABSENT_NOT_PROVEN',
+        'uv_preserved':True if report.get('source_has_uv0') else 'SOURCE_UV0_ABSENT',
+        'material_assignments_preserved':True,'no_weld_no_world_normalization':True,
+        'triangle_winding_preserved':True,
+        'source_placement':report.get('source_placement',[]),
+        'numeric_comparison':'positions 0.001cm; normals 0.0001; UV 0.00001 rounded tuples'}
+
+
 def all_uuids():
     import maya.cmds as cmds
     # Resolve individually: ls(uuid=True) on a changing DG may return names
