@@ -115,7 +115,8 @@ def main(args):
     token=json.loads(args.control.read_text('utf8'))['token'] if args.control else secrets.token_urlsafe(32)
     sw.evaluate('t=>chrome.storage.local.set({bridgeToken:t})',token);report['chrome_version']=ctx.browser.version
     site=ctx.new_page();site.add_init_script(qa.MONITOR);site.goto(origin+('/complex.html' if args.complex_ambiguity else '/two-parts.html'));tab=sw.evaluate('async u=>(await chrome.tabs.query({})).find(t=>t.url===u).id',site.url)
-    popup=ctx.new_page();popup.goto(f'chrome-extension://{ident}/popup.html?tab={tab}');popup.locator('#start').click()
+    popup=ctx.new_page();popup.goto(f'chrome-extension://{ident}/popup.html?tab={tab}')
+    with site.expect_navigation(wait_until='load'):popup.locator('#start').click()
     site.wait_for_function('window.ownedDraw?.().parts[0].draws>=3')
     qa.oracle.wait_for(lambda:popup.locator('#capture-status').inner_text()=='ON',popup)
     download=[];site.on('download',lambda d:download.append(d))
@@ -156,6 +157,20 @@ def main(args):
       assert staged_row['selection']['selected_indices']==[1] and staged_row['next']>=1 and staged_row['size']>20
       keyboard_proofs.append({'focus':'maya','activation':'real keyboard Enter','phase':staged_row['phase'],'sha256':staged_row['sha256'],'selected_indices':staged_row['selection']['selected_indices'],'staged_chunks':staged_row['next'],'downloads_delta':0})
      return sid,review
+    if not args.endpoint:
+     popup.locator('#advanced-settings').evaluate('(e)=>{e.open=true;e.querySelector("details").open=true}')
+     popup.locator('#send-target').select_option('blender')
+     qa.oracle.wait_for(lambda:popup.locator('#ripper-preview').inner_text()=='Предпросмотр GLB',popup)
+     popup.locator('#ripper-preview').click();site.bring_to_front()
+     qa.oracle.wait_for(lambda:site.evaluate('!!window.__p03Root?.querySelector("button[data-action=download]")?.isConnected'),site)
+     assert not site.evaluate('!!__p03Root.querySelector("button[data-action=maya]")')
+     pt=site.evaluate('()=>{const r=__p03Root.querySelector("button[data-action=download]").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}}');site.mouse.click(**pt)
+     qa.oracle.wait_for(lambda:len(download)==1,site);download[0].save_as(out/'standalone-preview-download.glb')
+     report['cases']['non-Maya-legacy-Preview-Download']={'status':'PASS','Maya_button':False,'downloads':1,'sha256':qa.sha(out/'standalone-preview-download.glb'),'new_jobs':0}
+     # Track the separate Send phase from here; the deliberate Download is reported above.
+     report['deliberate_standalone_downloads']=1;download=[]
+     popup.locator('#send-target').select_option('maya')
+     qa.oracle.wait_for(lambda:popup.locator('#ripper-preview').inner_text()=='3D Preview → Maya',popup)
     before=len(sink.qa['events']);sid,review=start();assert len(sink.qa['events'])==before
     popup.locator('#direct-send').click()
     popup.locator('#advanced-settings').evaluate('(e)=>{e.open=true;e.querySelector("details").open=true}')
@@ -223,7 +238,7 @@ def main(args):
       report['cases']['native-raw-selected-part']={'status':'PASS','result':rawresult['result'],'sha256':rawrow['sha256'],'selection':rawrow['selection']}
       review.screenshot(path=str(out/'trusted-native-raw.png'))
     else:
-     assert held['phase']=='held';assert len(sink.qa['jobs'])==1;review.screenshot(path=str(out/'trusted-clean-HOLD-simulated.png'))
+     assert held['phase']=='held';assert len(sink.qa['jobs'])==1;assert msg(popup,'P03_REVIEW_RESUME',sessionId=sid)['ok'];assert row(sid)['attempts']==['clean'];review.screenshot(path=str(out/'trusted-clean-HOLD-simulated.png'))
      assert msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=staged['sha256'],mode='clean')['error']=='REVIEW_REPLAY_HOLD'
      assert review.locator('#review-raw').is_disabled();assert len(sink.qa['jobs'])==1
      review.locator('#review-raw-ack').check();review.locator('#review-raw').click();qa.oracle.wait_for(lambda:row(sid)['phase']=='done',review)
@@ -262,6 +277,22 @@ def main(args):
       report['cases']['focused-Maya-Enter']={'status':'PASS','positive_assertions_completed':True,'proofs':keyboard_proofs,'downloads':0}
 
     if not args.endpoint:
+     sid,review=stage();retained=row(sid)['sha256'];events=len(sink.qa['events'])
+     review.goto(origin+'/no-context.html')
+     stale=msg(popup,'P03_REVIEW_RESUME',sessionId=sid);assert stale['error']=='REVIEW_DOCUMENT_HOLD'
+     assert row(sid)['sha256']==retained and row(sid)['phase']=='staged' and len(sink.qa['events'])==events
+     review.goto(f'chrome-extension://{ident}/review.html?session={sid}')
+     msg(review,'P03_REVIEW_CANCEL',sessionId=sid);review.close()
+     report['cases']['stale-review-tab-no-reset']={'status':'PASS','same_SHA_retained':True,'error':stale['error'],'new_HTTP_requests':0}
+     sid,review=stage();events=len(sink.qa['events']);oldsha=row(sid)['sha256']
+     worker().evaluate('globalThis.__p03QaClockOffset=21*60*1000')
+     assert msg(review,'P03_REVIEW_GET',sessionId=sid)['result']['phase']=='expired'
+     assert msg(popup,'P03_REVIEW_RESUME',sessionId=sid)['error']=='REVIEW_RESUME_HOLD'
+     assert not msg(review,'P03_REVIEW_CONFIRM',sessionId=sid,sha256=oldsha,mode='clean')['ok']
+     assert len(sink.qa['events'])==events
+     msg(review,'P03_REVIEW_CANCEL',sessionId=sid);review.close();worker().evaluate('globalThis.__p03QaClockOffset=0')
+     report['cases']['expired-review-no-resume-no-send']={'status':'PASS','clock_scope':'LOGICAL_21_MINUTES','new_HTTP_requests':0}
+    if not args.endpoint:
      # Explicit fault fixtures in THIS disposable IDB only. Exercise actual production
      # STATUS/START/RESUME/store retention; do not infer a real importing job from them.
      protected=[];before_events=len(sink.qa['events']);before_jobs=len(sink.qa['jobs'])
@@ -284,6 +315,11 @@ def main(args):
     cohort=git_byte_cohort(args.source,report,ext);assert cohort['all_copy_inputs_match'] and cohort['unmodified_git_LF_equivalence'];(out/'git-byte-cohort.json').write_text(json.dumps(cohort,indent=2),encoding='utf8')
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
    finally:
+    if not (out/'report.json').exists():
+     try:
+      report['failure_ui']={'popup_status':popup.locator('#direct-status').inner_text(),'wire':site.evaluate('window.p03Wire'),'states':site.evaluate('window.p03States'),'owned':site.evaluate('window.ownedDraw?.().parts.map(p=>({draws:p.draws,vertices:p.attributes.position.length/3,triangles:p.indices.length/3}))')}
+      site.screenshot(path=str(out/'failure-owned-site.png'));popup.screenshot(path=str(out/'failure-popup.png'))
+     except Exception as diag:report['failure_diagnostic_error']=str(diag)
     if not (out/'report.json').exists():(out/'partial-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     ctx.close()
   site_server.shutdown();sink.shutdown()
