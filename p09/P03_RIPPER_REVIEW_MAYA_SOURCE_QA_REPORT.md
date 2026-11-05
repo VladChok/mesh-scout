@@ -2,7 +2,7 @@
 
 **P03_SOURCE_QA_ACCEPT_WITH_LIMITS. PRODUCT DEPLOYMENT / PUBLIC RELEASE HOLD.**
 
-Issue [#21](https://github.com/VladChok/mesh-scout/issues/21), new Draft [PR #22](https://github.com/VladChok/mesh-scout/pull/22). Accepted P02 base `3a1eb4b7e4303893a112c68ad8771041072507a5`; independently reviewed product commit `29685b7af73a33ddbeaa4c34f9c2a807d1259c99`. Subsequent commits add QA harnesses, evidence and reports; all40 product payload files remain those of the reviewed candidate. [Git/Windows SHA cohort and checks](evidence/p03-orchestration/cohort-and-checks.json).
+Issue [#21](https://github.com/VladChok/mesh-scout/issues/21), new Draft [PR #22](https://github.com/VladChok/mesh-scout/pull/22). Accepted P02 base `3a1eb4b7e4303893a112c68ad8771041072507a5`; independently reviewed and native-tested product commit `29685b7af73a33ddbeaa4c34f9c2a807d1259c99`. Subsequent commits add QA harnesses/evidence/reports and remove one trailing blank line from viewer.js and two harness files. Executable content of all40 product files is unchanged; that final raw-byte delta is explicitly reviewed below. [Tested Git/Windows SHA cohort](evidence/p03-orchestration/cohort-and-checks.json).
 
 ## Delivered behavior
 
@@ -42,7 +42,7 @@ Final native receiver identities, cross-checked with trusted Chrome results and 
 
 Detailed real receipts: [final Clean](P03_NATIVE_QA_EVIDENCE/native-http-final-clean.json), [final Raw](P03_NATIVE_QA_EVIDENCE/native-http-fresh-raw.json), [native source QA](P03_NATIVE_QA_EVIDENCE/README.md). Both receivers used ephemeral QA ports with manually pumped mayapy main-thread handlers, isolated profiles/roots/tokens and old sentinel objects. They exited normally and saved no scene. This proves the native source path; it does **not** prove GUI Maya or MTimerMessage firing.
 
-Browser QA changed exactly three files in disposable copies: manifest restriction/removal of Native Messaging, ephemeral endpoint redirect and background-owned-origin network fence/test clock. Final Clean uses committed Git blob bytes, with31 unmodified extension files byte-identical to Git. Raw's Windows checkout SHA and explicit CRLF/LF comparison are retained; all current product source matches the tested cohorts. These are isolated-source tests, never primary E2E claims. Simulated HTTP-sink receipts used for adverse cases are labelled separately; their measured pre-confirm zero-HTTP counts are not invented native-server measurements.
+Browser QA changed exactly three files in disposable copies: manifest restriction/removal of Native Messaging, ephemeral endpoint redirect and background-owned-origin network fence/test clock. Final Clean uses committed Git blob bytes, with31 unmodified extension files byte-identical to the tested Git commit. Raw's Windows checkout SHA and explicit CRLF/LF comparison are retained. After QA, one EOF blank line was removed from viewer.js; its final raw SHA therefore differs while its executable content remains identical. [Independent final-format addendum](evidence/p03-orchestration/P03_INDEPENDENT_REVIEW_FORMAT_ADDENDUM.md) records that delta; all other product Git blobs remain unchanged. These are isolated-source tests, never primary E2E claims. Simulated HTTP-sink receipts used for adverse cases are labelled separately; their measured pre-confirm zero-HTTP counts are not invented native-server measurements.
 
 ## Fixes and limits
 

@@ -1,0 +1,38 @@
+{
+  "reviewed_HEAD": "29685b7af73a33ddbeaa4c34f9c2a807d1259c99",
+  "current_HEAD_before_format_commit": "96595c640abefcb80d18e21d8519e8dca8abd355",
+  "product_files_compared": 40,
+  "product_changes_since_review_after_CRLF_normalization": [
+    "p09/payload/extension/vendor/webglripper/viewer.js"
+  ],
+  "functional_source_delta": false,
+  "rows": [
+    {
+      "file": "p09/payload/extension/vendor/webglripper/viewer.js",
+      "before_HEAD_git_blob_SHA256": "3c666cd28a7b6aea43f11d4e6fe83db0db0424b1728b1a4f1c301e4d010bc577",
+      "after_working_bytes_SHA256": "6e7ae5a8062aa2569e35d71d21d0e68fb866a735159d9ec9813c4b91c97f570d",
+      "after_LF_normalized_SHA256": "78d415c66a3ac4b7412b3b209d2537b143be2fdf0214f1e9322a8eb839b25611",
+      "exactly_one_trailing_blank_line_removed_after_CRLF_normalization": true
+    },
+    {
+      "file": "p09/tests/p03_review_integration_qa.py",
+      "before_HEAD_git_blob_SHA256": "23489a3945dd96cda22c33ab40e29fbf39f561d2020e9552cbbfd89bbe940b92",
+      "after_working_bytes_SHA256": "78e2a17b1da5642c4053e4898b6ab9314408a7526baf3db0df82fffd9a4ee05f",
+      "after_LF_normalized_SHA256": "0fd5f96b62a19946b2da9189cf107797c7667d4ab92e29b6a2078948994f02de",
+      "exactly_one_trailing_blank_line_removed_after_CRLF_normalization": true
+    },
+    {
+      "file": "p09/tests/p03_viewer_chrome_qa.py",
+      "before_HEAD_git_blob_SHA256": "bf48427428110dc0cb923e6d1876036cba9c34d0ae6d126069c8f418e5ae73d7",
+      "after_working_bytes_SHA256": "3757b63d769e419500bdbad74b07b8c78a2a155d6839ddeb225ec09bd158f66a",
+      "after_LF_normalized_SHA256": "9f837a65a97a69db81bf48075f5abfa072fa60e05c2a78558926541ba3183274",
+      "exactly_one_trailing_blank_line_removed_after_CRLF_normalization": true
+    }
+  ],
+  "full_base_to_working_tree_whitespace_check": {
+    "command": "git diff --check 3a1eb4b7e4303893a112c68ad8771041072507a5",
+    "exit_code": 0,
+    "stdout": ""
+  },
+  "native_cohort_note": "Recorded browser/native input hashes are pre-format bytes. Viewer current raw SHA differs only by one EOF blank line; format equivalence is proven, not raw byte identity."
+}

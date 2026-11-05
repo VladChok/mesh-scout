@@ -209,4 +209,3 @@ def main(args):
  print(json.dumps({'status':'PASS','report':str(out/'report.json'),'cases':list(report['cases'])}),flush=True)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--endpoint');p.add_argument('--control',type=Path);p.add_argument('--raw-only',action='store_true');p.add_argument('--clean-only',action='store_true');p.add_argument('--acceptance-edges',action='store_true');main(p.parse_args())
-

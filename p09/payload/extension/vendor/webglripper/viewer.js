@@ -1195,4 +1195,3 @@ async function thumbnails(meshes, flipV, size = 64) {
 
 registry.registerViewer({ open, hint, thumbnails, update, cancelReview });
 })();
-
