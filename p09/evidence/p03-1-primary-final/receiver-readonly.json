@@ -1,0 +1,38 @@
+{
+  "pid": 82988,
+  "time": 1793914156.9673955,
+  "receiver_port": 17556,
+  "http_thread_alive": true,
+  "busy": false,
+  "pending_receiver": false,
+  "ready": 0,
+  "queue": 0,
+  "jobs": [
+    {
+      "job_id": "66786171-2b16-4820-b98d-6273880b8484",
+      "status": "done",
+      "payload_SHA": "2652c3a93ba6933c5fffb411d1eb2fc34a402d1e9a173278b125e2ee1743a014",
+      "review_session": "724c794f-b5d6-455c-a38a-471b119ccf25",
+      "clean_status": "CLEAN_PASS",
+      "raw_status": null,
+      "clean_delivered": true,
+      "raw_delivered": null,
+      "rollback": "NOT_REQUIRED"
+    },
+    {
+      "job_id": "7a752723-8d58-4215-84b5-497748342e05",
+      "status": "error",
+      "payload_SHA": null,
+      "review_session": null,
+      "clean_status": null,
+      "raw_status": null,
+      "clean_delivered": null,
+      "raw_delivered": null,
+      "rollback": null
+    }
+  ],
+  "uploads": [],
+  "scene_access": false,
+  "lifecycle_calls": 0,
+  "writes_to_Maya_or_Bridge": 0
+}

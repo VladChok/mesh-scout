@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "method": "SAME_PARENT_STAGE_REPLACEFILEW_ORIGINAL_ACL",
+  "six_file_forward_and_exact_rollback": true,
+  "after_OS_success_recovery": true,
+  "untouched_neighbor": true,
+  "installed_writes": 0
+}

@@ -1,0 +1,22 @@
+{
+  "bridge_busy": false,
+  "directStatus": {
+    "code": "TRANSFER_RESULT_UNCONFIRMED",
+    "stage": "upload_and_import",
+    "target": "maya",
+    "error": true,
+    "receipt_present": false
+  },
+  "reviews": [
+    {
+      "id": "fc90f416-1e6f-4eb9-a528-48b7774ccc6f",
+      "phase": "unconfirmed",
+      "attempts": [
+        "clean"
+      ],
+      "SHA": "c482332344389764c55c97f77f8f8c2b6868d2bf6f9ac2d0e458d2a4c86cf911",
+      "expires": 9007199254740991,
+      "code": "REVIEW_IMPORT_UNCONFIRMED"
+    }
+  ]
+}
