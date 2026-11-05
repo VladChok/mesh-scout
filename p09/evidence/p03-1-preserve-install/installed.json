@@ -1,0 +1,23 @@
+{
+  "status": "SIX_FILES_SHA_ACL_VERIFIED_EXTENSION_OFF",
+  "time": "2026-11-05T22:18:39.546899+00:00",
+  "authority_comment": 6670227162,
+  "method": "SAME_PARENT_REPLACEFILEW_ORIGINAL_ACL",
+  "files_updated": 6,
+  "untouched_files": 28,
+  "ACL_unchanged": true,
+  "protected_files_unchanged": 14,
+  "protected_session_not_modified": true,
+  "old_import_gate": "HOLD_PROTECTED_UNKNOWN",
+  "IDB_operations_from_installer": 0,
+  "Maya_actions": 0,
+  "Send": 0,
+  "files": {
+    "direct-bridge.js": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+    "direct-popup.js": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+    "popup.html": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+    "popup.js": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+    "review-controller.js": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+    "review-store.js": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536"
+  }
+}

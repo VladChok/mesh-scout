@@ -1,0 +1,55 @@
+{
+  "status": "PASS_ISOLATED_ARCHIVE_PROTOTYPE_PREPARATION_LIVE_GATE_B_HOLD",
+  "at_utc": "2026-11-05T22:32:37.873411+00:00",
+  "authority_comment": 6670227162,
+  "core_sha256": "75b1b0ebe9a795dab1594c547ec99249bc0a653cfaa7618747ea2a3beb30510f",
+  "test_results_sha256": "43b2ab46eed133439f892af1abe7eed88bb222335acddcf54b17467467daa644",
+  "frozen_files_verified": {
+    "archive_prototype.js": "75b1b0ebe9a795dab1594c547ec99249bc0a653cfaa7618747ea2a3beb30510f",
+    "state_codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "browser_tests.js": "68305d735ca7382f240a32437a535133d9395017f61bc0e4f1813d30d36fcb0e",
+    "run_browser_tests.py": "306a93cd6ae31c4dd839956a5a9b89f50bfa29bba159ea02f6d633aba5033899",
+    "prepare_private_runtime.ps1": "a970400412b2a6027be80fb763ac00af83ddef22df33cde168f454ea3f40ae5b",
+    "README.md": "c79126830c727dfabfd041e8f234474d273e1a78ab0f7b7e93b68eacbb20364f",
+    "TEST_RESULTS.json": "43b2ab46eed133439f892af1abe7eed88bb222335acddcf54b17467467daa644",
+    ".gitignore": "540034d93d82ae62fecb7f6481695f7d47e58637157edd57f90f0a62f34a91eb"
+  },
+  "actual_worker_Chrome_IDB_groups": 11,
+  "worker_runtime_scope": "HEADLESS_DISPOSABLE_LOOPBACK_PROFILE_NO_EXTENSION_PRIMARY_OR_DCC",
+  "reviewer_scope": "INDEPENDENT_STATIC_SOURCE_AND_FROZEN_EVIDENCE_REVIEW_NO_BROWSER_RERUN",
+  "resolved_review_findings": [
+    "Old-operation denial no longer rejects a new session merely due NEW_WORK witness.",
+    "Postcommit status/idle drift cannot produce boundary-verified grant; policy stays blocking.",
+    "New-work admission now CASes exact whole after-archive DB, rejecting orphan chunks and foreign terminal sessions.",
+    "IDB operations resumed after asynchronous hashing are queued inside IDB request success tasks; actual Chromium archive/restore succeeds."
+  ],
+  "verified_invariants": [
+    "Only generated p031-archive-prototype UUID database names accepted; live production name rejected.",
+    "Actual sealed backup4f2/body,bed0/DB,9554/row authenticated before exact forward CAS.",
+    "Archive changes one target row and appends an audit row in existing sessions store; chunks/schema1 unchanged.",
+    "No cancelled/done/expired outcome or rollback/delivery assertion fabricated.",
+    "Old target confirm/chunk/cancel/replay/create denied, including after restore.",
+    "Reverse whole-state CAS refuses new work, foreign rows, chunks or status drift without deleting current work.",
+    "Restore recreates exact original row/chunks and unconfirmed phase; two append-only audit rows remain.",
+    "Archive/evidence retained non-GC by experimental policy; accepted installed production controller still treats unknown classes as blocking."
+  ],
+  "limitations": [
+    "No installed/live archive applicator or production classifier exists; current six-file P03.1 payload unchanged.",
+    "Receipt pin is a trusted external input; production caller authentication, owner approval and protected pin acquisition are not implemented by this clone core.",
+    "Synthetic backup bypass exists only for richer isolated data-shape tests; a future live implementation must not expose it.",
+    "Cross-API status is a typed fixture, not Chrome storage.session atomic CAS; enforce a real writer-quiescence boundary before any future live action.",
+    "Postcommit drift deliberately remains HOLD without automatic rollback; manual recovery would require a separately reviewed exact-state operation.",
+    "Prototype permits only one simulated new-work rehearsal and then conservatively blocks; not a complete import scheduler or GC integration.",
+    "Original bytes are undefined/chunks0; missing historical GLB and receiver outcome are not recovered.",
+    "Whole DB after restore intentionally differs by audit rows; not byte-identical whole-DB rollback.",
+    "Future live Gate B needs separately approved concrete source integration, live scope/identity/idle checks and exact clone rehearsal of those bytes."
+  ],
+  "privacy": {
+    "allowlisted_text_files_flagged": [],
+    "private_runtime_must_not_be_exported": true,
+    "raw_backup_payload_status_or_wire_identifiers_published": false
+  },
+  "live_archive_authorized": false,
+  "new_Send_authorized": false,
+  "reviewer_production_or_GUI_actions": 0
+}

@@ -1,0 +1,10 @@
+{
+  "archive_prototype.js": "75b1b0ebe9a795dab1594c547ec99249bc0a653cfaa7618747ea2a3beb30510f",
+  "state_codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+  "browser_tests.js": "68305d735ca7382f240a32437a535133d9395017f61bc0e4f1813d30d36fcb0e",
+  "run_browser_tests.py": "306a93cd6ae31c4dd839956a5a9b89f50bfa29bba159ea02f6d633aba5033899",
+  "prepare_private_runtime.ps1": "a970400412b2a6027be80fb763ac00af83ddef22df33cde168f454ea3f40ae5b",
+  "README.md": "c79126830c727dfabfd041e8f234474d273e1a78ab0f7b7e93b68eacbb20364f",
+  "TEST_RESULTS.json": "43b2ab46eed133439f892af1abe7eed88bb222335acddcf54b17467467daa644",
+  ".gitignore": "540034d93d82ae62fecb7f6481695f7d47e58637157edd57f90f0a62f34a91eb"
+}

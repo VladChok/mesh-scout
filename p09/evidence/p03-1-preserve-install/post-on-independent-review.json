@@ -1,0 +1,24 @@
+{
+  "status": "POST_ON_PROTECTED_STATE_RECONCILED_OWNER_CONSOLE_PROVENANCE",
+  "at_utc": "2026-11-05T22:26:26.088480+00:00",
+  "evidence_sha256": "5290ea123950f6b8d3f9588b5ed5e7ad370271b7a6deae131c9943878a0771b0",
+  "provenance": "OWNER_EXECUTED_HARDENED_EXTENSION_WORKER_CONSOLE_SCRIPT_AND_REPORTED_RESULT",
+  "checks": {
+    "DB_full_typed_digest_matches_original": true,
+    "protected_row_digest_matches_original": true,
+    "original_directStatus_exact_after_absent_only_restore": true,
+    "local_settings_digest_matches_original": true,
+    "sessions": 1,
+    "chunks": 0,
+    "bridge_busy": false,
+    "active_capture_preview": 0,
+    "reported_IDB_mutations": 0
+  },
+  "limitations": [
+    "The reviewer read and reconciled owner-executed Console evidence; did not run primary Chrome commands.",
+    "Volatile directStatus was absent after Off and explicitly restored; not falsely claimed unchanged through disable.",
+    "Unknown original import is unresolved and remains blocked; no archive/retry/Send authorized.",
+    "Actual primary popup/viewer UI acceptance is separate and not asserted here."
+  ],
+  "reviewer_GUI_IDB_installed_actions": 0
+}
