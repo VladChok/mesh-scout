@@ -1,0 +1,167 @@
+{
+  "status": "PROPOSED_ONLY_NOT_EXECUTED",
+  "source_pin": "028e110080eef83ca7e88087b5dd52cf533de56f",
+  "domain_order": [
+    "EXTENSION",
+    "MAYA_USER_SCRIPTS"
+  ],
+  "activation_barrier": "MeshScout extension OFF and exact primary Maya process fully exited BEFORE any installed stage/write; no activation until all17 plus protected-neighbor checks PASS",
+  "generation_activation": "start same primary Maya profile, verify USER4+dependencies2/receiver/thread/timer ticks/listener PID; then enable complete P03 extension",
+  "operations": [
+    {
+      "role": "EXTENSION",
+      "file": "background.js",
+      "old_sha256": "dfcb757d5d0a387770e907462dbb406efb02efd9a3a810ec23b88a25ae3b7b05",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "4c2b5a60822c5c1278b340a7b6efd574467c14070ca9b400b571e7ce1636b9e5",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "direct-bridge.js",
+      "old_sha256": "b473d94755a6d253c48e7e930edd23dd7c8cce68f2920614cd45e2666ef84b2c",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "4b85217e644428703888744ba6f5c7fd06b0ad1d9560b32aa824858a197d05d3",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "direct-popup.js",
+      "old_sha256": "bc5276a94129931744f9e720d0a72e565ca9a004dd125eed64751dce627edf37",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "c2de43b64b8abfe1625d26c1d666a1fa9254789b9d8290a695fbef0b5f2476ff",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "p03-review-content.js",
+      "old_sha256": null,
+      "expected_old": "ABSENT",
+      "new_sha256": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+      "phase": "NOT_EXECUTED",
+      "rollback": "remove only matching created FileID+SHA+fullsecurity/metadata"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "popup.html",
+      "old_sha256": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "7e02c4b2863e86fd0dc9d4371e7ffc1dd557921ee2a5ccd1dd1c592d5509cbe2",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "review-controller.js",
+      "old_sha256": null,
+      "expected_old": "ABSENT",
+      "new_sha256": "dcd88cf9e9ab013e94475c983b3bc6aab3156bc4894740b9d8e57cda4e6e2391",
+      "phase": "NOT_EXECUTED",
+      "rollback": "remove only matching created FileID+SHA+fullsecurity/metadata"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "review-store.js",
+      "old_sha256": null,
+      "expected_old": "ABSENT",
+      "new_sha256": "ca615d5bcf341bb8c5fcef83babd2b3759fc0268b7bfac6d082ee42efc0626cb",
+      "phase": "NOT_EXECUTED",
+      "rollback": "remove only matching created FileID+SHA+fullsecurity/metadata"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "review-ui.js",
+      "old_sha256": null,
+      "expected_old": "ABSENT",
+      "new_sha256": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+      "phase": "NOT_EXECUTED",
+      "rollback": "remove only matching created FileID+SHA+fullsecurity/metadata"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "review.css",
+      "old_sha256": null,
+      "expected_old": "ABSENT",
+      "new_sha256": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+      "phase": "NOT_EXECUTED",
+      "rollback": "remove only matching created FileID+SHA+fullsecurity/metadata"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "review.html",
+      "old_sha256": null,
+      "expected_old": "ABSENT",
+      "new_sha256": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+      "phase": "NOT_EXECUTED",
+      "rollback": "remove only matching created FileID+SHA+fullsecurity/metadata"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "ripper-bridge.js",
+      "old_sha256": "e94b5398f4e1c6bbbe4c206b0fcc3440b3ae23003ed3ba006bd13cff5e376ea3",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "vendor/webglripper/viewer.js",
+      "old_sha256": "32133d98118c851b9296f6870df284e577844a138242f83257f023d28ec37568",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "78d415c66a3ac4b7412b3b209d2537b143be2fdf0214f1e9322a8eb839b25611",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "EXTENSION",
+      "file": "vendor/webglripper/webglripper.js",
+      "old_sha256": "42f79a569d55175119c296813be159c7f672e54eeafca09d1e41c359df381cab",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "3c40e0a7d5c6d8cd3019469afa931cda53ff05c97344b2105728cae2520ec938",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS",
+      "file": "maya_convert.py",
+      "old_sha256": "abedf94d80b4513028b5bdb90108460ac336a8305f298e5bde39d61b3f9676cd",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_clean_maya.py",
+      "old_sha256": "a84f87629539e4df55b7c36d2cc7290bf60e600609353e6e849dba5cbd63b2ef",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_maya.py",
+      "old_sha256": "581f1fb1230cade4a8844dca37ae40b7cc50b15902c32998e258872e640fe949",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_receiver.py",
+      "old_sha256": "0975c9b47c34cc5ff88a6ba80c1535cf1a5493e43116f0fc295d294d804107b1",
+      "expected_old": "P02_CAPTURED_FULL_SNAPSHOT",
+      "new_sha256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+      "phase": "NOT_EXECUTED",
+      "rollback": "restore original guarded snapshot"
+    }
+  ],
+  "APP_MAYA_MIRROR": "PROTECTED_P02_LATENT_FALLBACK_NOT_ON_CURRENT_SYS_PATH",
+  "production_installed_operations": 0
+}

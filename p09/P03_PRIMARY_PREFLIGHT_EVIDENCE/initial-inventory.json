@@ -1,0 +1,26 @@
+{
+  "P02_28_full_snapshots_match": true,
+  "old_P02_backup_reverified": true,
+  "old_P02_current_three_bytes_preserved": true,
+  "new_private_backup_files": 40,
+  "candidate_files": 17,
+  "new_backup_owner_SYSTEM_only": true,
+  "installed_writes": 0,
+  "Maya_process": {
+    "ProcessId": 50436,
+    "created_unix": 1793886946.79,
+    "creation_utc": "2026-11-05T13:55:46.7902900Z"
+  },
+  "Maya_root_module_count": {
+    "MAYA_USER_SCRIPTS": 6,
+    "APP_MAYA_MIRROR": 6
+  },
+  "private_absolute_paths_published": false,
+  "userSetup": {
+    "sha256": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500",
+    "mesh_scout_imports": [],
+    "has_existing_mesh_scout_hook": true,
+    "MeshScout_app_mirror_literal": false,
+    "contents_published": false
+  }
+}

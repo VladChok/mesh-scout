@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "cases": {
+    "full_17_forward_reverse_roundtrip_original40_six_absences": "PASS",
+    "actual_process_crash_durable_INTENT_fresh_reconcile_no_replay_then_rollback": "PASS",
+    "first-domain_stop_observe_then_explicit_guarded_rollback": "PASS",
+    "second-domain_stop_observe_then_explicit_guarded_rollback": "PASS",
+    "partial-second_stop_observe_then_explicit_guarded_rollback": "PASS",
+    "uncertain-OS-success_stop_observe_then_explicit_guarded_rollback": "PASS",
+    "foreign_target_bytes": "PASS",
+    "foreign_target_ACL": "PASS",
+    "foreign_parent_ACL": "PASS",
+    "new_file_collision": "PASS",
+    "new-foreign-bytes_no_cleanup": "PASS",
+    "new-foreign-ACL_no_cleanup": "PASS",
+    "different_expected_owner_no_owner_setter": "PASS",
+    "actual_different_owner_hardlink_no_owner_setter": "PASS",
+    "P01_private_stage_ACL_regression_rejected": "PASS",
+    "out_of_scope_and_lexical_traversal_before_mutation": "PASS",
+    "bad_workspace_and_output_rejected_before_mkdir": "PASS",
+    "manifest_path_allowlist_and_installed_overlap_before_mkdir": "PASS",
+    "tampered_missing_backup_and_candidate_before_mkdir": "PASS"
+  },
+  "case_count": 19,
+  "cohort": {
+    "logical": 17,
+    "extension": 13,
+    "Maya_authoritative": 4,
+    "new_extension_files": 6,
+    "baseline_files": 40,
+    "post_update_files": 46
+  },
+  "installed_writes": 0,
+  "production_apply_entry": "ABSENT",
+  "automatic_retries": 0,
+  "owner_group_setters": 0,
+  "metadata_roundtrip": "raw SHA,SDDL,owner/group/control,Win32 creation/mtime,attributes; original absences restored",
+  "actual_parent_inheritance_witness": {
+    "EXTENSION": {
+      "actual_parent_ACE_count": 4,
+      "natural_new_file_ACE_count": 4,
+      "old_file_ACE_count": 4,
+      "effective_parent_inheritance_reproduced": true
+    },
+    "MAYA_USER_SCRIPTS": {
+      "actual_parent_ACE_count": 6,
+      "natural_new_file_ACE_count": 5,
+      "old_file_ACE_count": 5,
+      "effective_parent_inheritance_reproduced": true
+    },
+    "APP_MAYA_MIRROR": {
+      "actual_parent_ACE_count": 4,
+      "natural_new_file_ACE_count": 4,
+      "old_file_ACE_count": 4,
+      "effective_parent_inheritance_reproduced": true
+    }
+  },
+  "full_roundtrip_exact_owned_stage_DACL_copies": 0,
+  "stage_DACL_API_mask": null,
+  "installed_DACL_setter_calls": 0,
+  "inheritance_or_protection_toggle_on_stage": false,
+  "scope": "scratch only; quiescence and two-domain activation barriers are future owner-approved actions"
+}

@@ -1,0 +1,35 @@
+{
+  "at_utc": "2026-11-05T16:03:43.808542+00:00",
+  "status": "PASS",
+  "installed_files_full_snapshots": 40,
+  "extension_full28": true,
+  "Maya_user6": true,
+  "Maya_app_mirror6": true,
+  "all_parent_security_unchanged": true,
+  "protected_USER_SETUP_PAIR_NATIVE_MANIFEST_NATIVE_HOST": true,
+  "unchanged_neighbors": 23,
+  "original_six_absences_unchanged": true,
+  "fresh_backup40_and_candidates17_reverified": true,
+  "private_backup_checks": [
+    {
+      "backup": "fresh_P03",
+      "owner_SYSTEM_only": true,
+      "checked_objects": 70
+    },
+    {
+      "backup": "previous_P02",
+      "owner_SYSTEM_only": true,
+      "checked_objects": 10
+    }
+  ],
+  "installed_writes": 0,
+  "installed_ACL_setter_calls": 0,
+  "Chrome_actions": 0,
+  "Bridge_HTTP_requests": 0,
+  "Bridge_lifecycle_calls": 0,
+  "model_Send": 0,
+  "registry_actions": 0,
+  "sacl": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "historical_QA_reexecuted": false,
+  "FORGE": "NOT_TOUCHED"
+}

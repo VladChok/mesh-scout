@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "owned loopback HTTP availability only; reuses accepted P02/P03 fixture, no GPU recapture",
+  "files": {
+    "cube": {
+      "HTTP": 200,
+      "bytes": 6970,
+      "sha256": "1fc144d2aef7a90da4ef8951cffb3e35bb37c09c4236d95598293181b988f9a7"
+    },
+    "two-parts": {
+      "HTTP": 200,
+      "bytes": 6970,
+      "sha256": "1fc144d2aef7a90da4ef8951cffb3e35bb37c09c4236d95598293181b988f9a7"
+    }
+  },
+  "server_stopped": true,
+  "port_closed": true,
+  "current_endpoint": "STOPPED; allocate a new ephemeral port only after cutover approval",
+  "Chrome_actions": 0,
+  "Maya_Send": 0,
+  "Bridge_actions": 0
+}
