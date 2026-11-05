@@ -1,0 +1,21 @@
+{
+  "reload": "OWNER_CONFIRMED",
+  "installed_root_and_ID": "OWNER_RECONFIRMED",
+  "tool_observation": "Sky accessibility of actual primary Chrome popup",
+  "popup_URL_ID": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "default_visible_actions": [
+    "Найти на странице",
+    "Отправить в Maya"
+  ],
+  "model": "sample-triangle.glb · GLB",
+  "target": "Maya 2026",
+  "Clean_control": "PRESENT",
+  "pairing_status_visible": "Автосопряжение готово",
+  "automatic_screenshot_error": "FrameArrived timed out: timed out waiting on channel",
+  "automatic_input_error": "coordinate input geometry is unavailable",
+  "GUI_input_retries": 0,
+  "model_Send_clicks": 0,
+  "manual_UI_smoke": "PENDING_OWNER_RESULT",
+  "actual_primary_screenshots": "PENDING_OWNER_ATTACHMENTS",
+  "unrelated_UIA_data_exported": false
+}

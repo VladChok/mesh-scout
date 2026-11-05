@@ -1,0 +1,12 @@
+{
+  "status": "FOUR_UI_FILE_ACL_RECOVERY_PASS",
+  "DACL_only_corrections": 4,
+  "four_content_SHA_unchanged": true,
+  "other_24_SHA_and_security_unchanged": true,
+  "parent_security_unchanged": true,
+  "owner_group_and_file_metadata_unchanged": true,
+  "target": "TARGET_ACL_RECONSTRUCTED_FROM_PARENT_AND_SIBLINGS",
+  "exact_original_DACL_restore_claim": false,
+  "SACL_equality": "UNVERIFIED_NO_PRIVILEGE_REQUEST",
+  "reload": "PENDING"
+}

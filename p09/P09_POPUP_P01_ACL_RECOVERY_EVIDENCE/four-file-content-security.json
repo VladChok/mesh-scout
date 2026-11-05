@@ -1,0 +1,262 @@
+[
+  {
+    "file": "popup.html",
+    "sha_before": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "sha_after": "469d8ac2d7a8c55b13b216c85d131d408a81f0ec57fb92f44b7986c29f29cd5c",
+    "before": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "after": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "OTHER_PRINCIPAL_REDACTED",
+          "type": "ALLOW",
+          "mask": "0x1200a9",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "BUILTIN_ADMINISTRATORS",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "owner_group_unchanged": true,
+    "file_metadata_unchanged": true
+  },
+  {
+    "file": "popup.css",
+    "sha_before": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "sha_after": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+    "before": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "after": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "OTHER_PRINCIPAL_REDACTED",
+          "type": "ALLOW",
+          "mask": "0x1200a9",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "BUILTIN_ADMINISTRATORS",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "owner_group_unchanged": true,
+    "file_metadata_unchanged": true
+  },
+  {
+    "file": "popup.js",
+    "sha_before": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1",
+    "sha_after": "83633ad0ec76005fcb9e502c2b2da2f05d45160b9661c706b76b5415395475f1",
+    "before": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "after": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "OTHER_PRINCIPAL_REDACTED",
+          "type": "ALLOW",
+          "mask": "0x1200a9",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "BUILTIN_ADMINISTRATORS",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "owner_group_unchanged": true,
+    "file_metadata_unchanged": true
+  },
+  {
+    "file": "direct-popup.js",
+    "sha_before": "3b0be6ce7a85d8f32b17f191c4393513038106474d999b675e103aa432664920",
+    "sha_after": "3b0be6ce7a85d8f32b17f191c4393513038106474d999b675e103aa432664920",
+    "before": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "after": {
+      "owner_role": "OWNER",
+      "group_unchanged_by_repair": true,
+      "DACL_protected": false,
+      "aces": [
+        {
+          "role": "OTHER_PRINCIPAL_REDACTED",
+          "type": "ALLOW",
+          "mask": "0x1200a9",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "SYSTEM",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "BUILTIN_ADMINISTRATORS",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        },
+        {
+          "role": "OWNER",
+          "type": "ALLOW",
+          "mask": "0x1f01ff",
+          "flags": 16,
+          "inherited": true
+        }
+      ],
+      "SACL_readable": false
+    },
+    "owner_group_unchanged": true,
+    "file_metadata_unchanged": true
+  }
+]
