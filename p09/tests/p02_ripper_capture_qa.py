@@ -238,13 +238,16 @@ def run(args, control_server, scratch):
         connection.close()
     copied = scratch / "unpacked"
     prepare_copy(copied, origin, direct)
+    typed_diagnostics = "FAILURE_TEXT" in (EXT / "direct-bridge.js").read_text("utf-8")
     report = {"transport": "in-memory QA artifact sink, no DCC receipt", "headless": False,
-              "fixture_sha256": sha(served), "cases": {},
+              "fixture_sha256": sha(served), "cases": {}, "source_files_sha256": {},
+              "typed_diagnostics": typed_diagnostics,
               "unmodified_capture_scripts": {}, "qa_copy_modified_files": {}}
     for file in EXT.rglob("*"):
         if file.is_file():
             rel = file.relative_to(EXT)
             a, b = sha(file.read_bytes()), sha((copied / rel).read_bytes())
+            report["source_files_sha256"][rel.as_posix()] = a
             if a != b:
                 report["qa_copy_modified_files"][str(rel)] = {"source":a, "qa":b}
             elif file.name in {"webglripper.js","ripper-bridge.js","direct-page-bridge.js","gpu-hook.js","direct-popup.js"}:
@@ -290,8 +293,16 @@ def run(args, control_server, scratch):
             def terminal():
                 wait_for(lambda: not sw.evaluate("DirectBridge.busy()"), site, 130)
                 return sw.evaluate("async()=>(await chrome.storage.session.get('directStatus')).directStatus")
-            def evidence():
-                return {"routes": sw.evaluate("qa.events"), "page_events":site.evaluate("p02Events"),
+            def evidence(status):
+                code = status.get("code")
+                stage = status.get("stage")
+                # Only copy known, public protocol values into the shared evidence.
+                assert code in {None, "CAPTURE_SOURCE_UNAVAILABLE", "SOURCE_URL_UNAVAILABLE",
+                                "CAPTURE_TIMEOUT", "CAPTURE_TRANSFER_INVALID", "SOURCE_DATA_INVALID",
+                                "OPERATION_CANCELLED", "RECEIVER_UNAVAILABLE", "TRANSFER_RESULT_UNCONFIRMED"}
+                assert stage in {None, "receiver_health", "source_acquisition", "upload_and_import"}
+                return {"code":code, "stage":stage, "routes": sw.evaluate("qa.events"),
+                        "page_events":site.evaluate("p02Events"),
                         "state_engine":state()["engine"], "popup_text":popup.locator("#direct-status").inner_text()}
             def gpu_case(name, advanced=True):
                 site.bring_to_front()
@@ -315,7 +326,7 @@ def run(args, control_server, scratch):
                 write_bytes(out / (name + ".glb"), raw)
                 examined = check_capture(out, name, raw, site, before, advanced)
                 popup.wait_for_timeout(850)
-                result = {**evidence(), "gpu": before, "capture": examined, "upload_metadata": result["metadata"],
+                result = {**evidence(status), "gpu": before, "capture": examined, "upload_metadata": result["metadata"],
                           "after_draw_counts":site.evaluate("ownedDraw().parts.map(p=>p.draws)"),
                           "generator_run":"real browser draw / early hook / extension capture, no offline writer"}
                 assert scene_time == site.evaluate("performance.timeOrigin")
@@ -352,8 +363,10 @@ def run(args, control_server, scratch):
             mark_send()
             status = terminal()
             popup.wait_for_timeout(900)
-            empty = evidence()
+            empty = evidence(status)
             assert [e.get("route") for e in empty["routes"]] == ["health"] and sw.evaluate("qa.blobs.size") == n
+            if typed_diagnostics:
+                assert (empty["code"], empty["stage"]) == ("CAPTURE_SOURCE_UNAVAILABLE", "source_acquisition")
             assert empty["state_engine"] == "ripper" and status["error"]
             assert any("No WebGL" in e.get("error","") for e in empty["page_events"]), empty
             assert all(e["name"] not in ("meshscout:gpu-request","meshscout:direct-blob") for e in empty["page_events"])
@@ -370,7 +383,7 @@ def run(args, control_server, scratch):
             assert sw.evaluate("Array.from(qa.blobs.values()).at(-1).sha") == expected
             assert status["error"] and status["receipt"]["error"] == "QA_ARTIFACT_ONLY_NO_DCC"
             popup.wait_for_timeout(900)
-            report["cases"]["explicit-live-direct"] = {**evidence(), "sha256":expected, "selected":direct}
+            report["cases"]["explicit-live-direct"] = {**evidence(status), "sha256":expected, "selected":direct}
             control_server.shutdown()
             control_server.server_close()
             popup.wait_for_timeout(900)
@@ -378,10 +391,12 @@ def run(args, control_server, scratch):
             mark_send()
             status = terminal()
             popup.wait_for_timeout(900)
-            stale = evidence()
+            stale = evidence(status)
             assert sw.evaluate("qa.blobs.size") == n + 1 and status["error"] and not stale["page_events"]
             assert stale["routes"] == [{"route":"health","method":"POST"},
                                       {"source":"/sample-triangle.glb","method":"GET","error":"TypeError"}], stale
+            if typed_diagnostics:
+                assert (stale["code"], stale["stage"]) == ("SOURCE_URL_UNAVAILABLE", "source_acquisition")
             assert stale["state_engine"] == "ripper" and popup.locator("#direct-model").input_value() == direct
             report["cases"]["stopped-direct"] = {**stale, "diagnosis":"SOURCE_URL_UNAVAILABLE", "selected":direct}
             popup.screenshot(path=str(out / "stopped-direct-popup.png"))
