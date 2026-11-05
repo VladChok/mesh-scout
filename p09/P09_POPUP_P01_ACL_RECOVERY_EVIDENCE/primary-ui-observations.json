@@ -15,7 +15,28 @@
   "automatic_input_error": "coordinate input geometry is unavailable",
   "GUI_input_retries": 0,
   "model_Send_clicks": 0,
-  "manual_UI_smoke": "PENDING_OWNER_RESULT",
-  "actual_primary_screenshots": "PENDING_OWNER_ATTACHMENTS",
-  "unrelated_UIA_data_exported": false
+  "manual_UI_smoke": "CORE_MAYA_BLENDER_STATES_VISUALLY_VERIFIED",
+  "actual_primary_screenshots": "OWNER_SUPPLIED_2_VERIFIED",
+  "unrelated_UIA_data_exported": false,
+  "Maya_target": {
+    "model": "sample-triangle.glb · GLB",
+    "Clean_visible": true,
+    "Clean_checked": true,
+    "Send_label": "Отправить в Maya",
+    "status": "Автосопряжение готово. Запусти Maya."
+  },
+  "Blender_target": {
+    "model": "sample-triangle.glb · GLB",
+    "Clean_visible": false,
+    "Send_label": "Отправить в Blender",
+    "status": "Получатель: Blender",
+    "visible_focus_ring": true
+  },
+  "capture_state_in_both_images": "ON",
+  "layout": "Find/Send/selectors/status visible; Maya vertical scrolling; no visible horizontal clipping",
+  "advanced_tools_primary_expansion": "NOT_SEPARATELY_OBSERVED; isolated unchanged-source QA PASS",
+  "primary_console_errors": "NOT_INDEPENDENTLY_INSPECTED",
+  "final_target_restored_to_Maya": "NOT_INDEPENDENTLY_VERIFIED; owner controls recipient",
+  "final_capture_OFF": "NOT_INDEPENDENTLY_VERIFIED; no agent settings write",
+  "primary_images_do_not_prove": "Maya import, current Bridge health, token byte equality, receipt delivery"
 }

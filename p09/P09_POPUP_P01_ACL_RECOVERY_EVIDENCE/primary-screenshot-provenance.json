@@ -1,0 +1,22 @@
+[
+  {
+    "file": "primary-installed-maya-clean.png",
+    "state": "MAYA_CLEAN_CHECKED",
+    "width": 375,
+    "height": 603,
+    "sha256": "04c50488d1cfa479db4fb30f2d3cf84efa27b09daa10f046c73d08baee56a898",
+    "provenance": "OWNER_ATTACHMENT_AFTER_PRIMARY_RELOAD",
+    "pixel_edits": false,
+    "privacy": "panel only; owned loopback domain; no private tabs, paths or tokens visible"
+  },
+  {
+    "file": "primary-installed-blender.png",
+    "state": "BLENDER_CLEAN_HIDDEN",
+    "width": 370,
+    "height": 518,
+    "sha256": "64ed5613527ce70ac93990b793c6dafc992244462fa67642a51f987053149b20",
+    "provenance": "OWNER_ATTACHMENT_AFTER_PRIMARY_RELOAD",
+    "pixel_edits": false,
+    "privacy": "panel only; owned loopback domain; no private tabs, paths or tokens visible"
+  }
+]
