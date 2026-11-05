@@ -15,13 +15,17 @@ from real_p096_clean_qa import scene_snapshot
 
 
 class TwoJobs(dict):
+    def __init__(self,limit):
+        super().__init__();self.limit=limit
     def __setitem__(self,key,value):
-        if key not in self and len(self)>=2:raise ValueError('Isolated QA two-job limit')
+        if key not in self and len(self)>=self.limit:raise ValueError('Isolated QA job limit')
         super().__setitem__(key,value)
 
 
 def main():
     work=Path(sys.argv[1]).resolve();origin=sys.argv[2]
+    max_jobs=int(sys.argv[3]) if len(sys.argv)>3 else 2
+    assert max_jobs in (1,2)
     assert Path(os.environ['MESHSCOUT_P02_QA_ROOT']).resolve()==work
     import maya.standalone
     maya.standalone.initialize(name='python')
@@ -30,11 +34,11 @@ def main():
     from mesh_scout_receiver import Receiver
     assert cmds.about(batch=True) and cmds.about(apiVersion=True)==20260300
     make_sentinel(work);before=scene_snapshot();token=secrets.token_urlsafe(36)
-    rec=Receiver(origin,token,port=0,import_root=work/'receipts');rec.jobs=TwoJobs()
+    rec=Receiver(origin,token,port=0,import_root=work/'receipts');rec.jobs=TwoJobs(max_jobs)
     bridge._STATE.update(receiver=rec,ready=queue.Queue(),busy=None)
     control={'schema':'mesh-scout-isolated-native-qa/v1','pid':os.getpid(),
         'port':rec.server.server_port,'origin':origin,'token':token,
-        'endpoint':'http://127.0.0.1:'+str(rec.server.server_port),'max_jobs':2,
+        'endpoint':'http://127.0.0.1:'+str(rec.server.server_port),'max_jobs':max_jobs,
         'timer_mode':'MANUAL_MAIN_THREAD_PUMP_NO_GUI_MTIMER_CLAIM'}
     assert control['port']!=17556
     write_json(work/'control.private.json',control)
@@ -42,11 +46,11 @@ def main():
     try:
         while time.monotonic()<deadline and not (work/'stop').exists():
             bridge._tick(0.05,0.05)
-            if len(rec.jobs)==2 and all(job.get('status') in terminal for job in rec.jobs.values()):
+            if len(rec.jobs)==max_jobs and all(job.get('status') in terminal for job in rec.jobs.values()):
                 if terminal_since is None:terminal_since=time.monotonic()
                 # Keep the real job endpoint alive for the browser's terminal
                 # receipt poll. This changes only this disposable QA harness.
-                if time.monotonic()-terminal_since>=5:break
+                if time.monotonic()-terminal_since>=15:break
             time.sleep(.05)
         after=scene_snapshot()
         preserved=all(after.get(uid)==record for uid,record in before.items())
@@ -58,7 +62,7 @@ def main():
             'maya_api':cmds.about(apiVersion=True),'pid':os.getpid(),'port':control['port'],
             'manual_main_thread_pump':True,'gui_or_mtimer_claim':False,
             'jobs':receipts,'old_sentinel_scene_preserved':preserved,
-            'status':'PASS' if preserved and len(receipts)==2 and all(j.get('status')=='done' for j in receipts) else 'HOLD',
+            'status':'PASS' if preserved and len(receipts)==max_jobs and all(j.get('status')=='done' for j in receipts) else 'HOLD',
             'scene_saved':bool(cmds.file(q=True,sceneName=True))}
         write_json(work/'result.json',result)
     finally:

@@ -1,0 +1,3 @@
+failed to get FOLDERID_LocalAppData, -2147024893
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.28 seconds.

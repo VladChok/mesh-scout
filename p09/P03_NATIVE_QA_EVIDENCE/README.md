@@ -77,7 +77,7 @@ Established native regressions: **PASS**. `regression-run.json` and sanitized
 logs show P09.4 material mapping, P09.6 Clean (**16 cases**) and P09.6C rollback
 (**28 fault cases**). These established tests use their own ephemeral port-0
 receivers in disposable mayapy, never the installed receiver or port 17556.
-Python regression suite: **54 PASS**; new provenance suite: **3 PASS**.
+Python regression suite: **54 PASS**; new provenance/mixed-attribute suite: **4 PASS**.
 
 ## Real isolated Chrome → production receiver → mayapy
 
@@ -99,8 +99,20 @@ was registered, and the disposable receiver shut down normally (exit0).
 initial service harness stopped as soon as both jobs were terminal, before the
 browser's final poll. The browser therefore recorded Raw `unconfirmed`. This
 is not a successful final Raw UI status claim. No job was resent to that service.
-The QA-only service now has a five-second terminal polling grace for future runs.
-Its random token/control JSON is private and untracked.
+The QA-only service now supports one/two owned jobs and a fifteen-second terminal
+polling grace. Its random token/control JSON is private and untracked.
+
+**Fresh one-job verification:** `native-http-fresh-raw.json` is **PASS** for a new
+isolated Chrome capture/session, new service/root/token and one Raw job only.
+The viewer worker independently observed trusted Chrome UI terminal `done` /
+`RAW_IMPORTED_WITH_WARNINGS`, including a real MV3 service-worker stop/IDB restore
+before Send. This was a new owned test, not a resend of an unknown job. Genuine
+native job `73765080-c1b1-4e24-aa0b-4ad170cc882e`, source SHA
+`d4b860d72b5f6c15ce517d7385cd5b22bd2b8401b54b6fa58478c268887442bc`,
+one mesh/24 vertices, old sentinel scene preserved, no scene saved, normal
+service exit0. The earlier two-job UI-poll limitation remains recorded above;
+the fresh test confirms it is resolved in this QA harness. Actual browser
+evidence belongs to the parent viewer cohort `native04-fresh-raw/report.json`.
 
 Reproduction commands are the two dedicated drivers in `p09/tests`:
 `p03_dcc_driver.py` (optional `--gpu-handoff` directory containing cube.glb,

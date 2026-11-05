@@ -1,10 +1,14 @@
 import copy
 from pathlib import Path
 import sys
+import json
+import struct
+import tempfile
 import unittest
 import uuid
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'payload/maya'))
 from mesh_scout_receiver import import_options,review_provenance
+import maya_convert
 
 
 class ReviewMetadataTest(unittest.TestCase):
@@ -30,6 +34,18 @@ class ReviewMetadataTest(unittest.TestCase):
         for meta in ({'kind':'glb','maya_mode':'raw_preserve','clean_maya':True},
                      {'kind':'zip','maya_mode':'raw_preserve'}, {'maya_mode':'legacy'}):
             with self.assertRaises(ValueError):import_options(meta)
+
+    def test_mixed_authored_normals_or_uv_never_disables_other_part_verification(self):
+        for absent in ('NORMAL','TEXCOORD_0'):
+            first={'POSITION':0,'NORMAL':1,'TEXCOORD_0':2}
+            second=dict(first);second.pop(absent)
+            document={'meshes':[{'primitives':[{'attributes':first},{'attributes':second}]}]}
+            text=json.dumps(document).encode()
+            raw=struct.pack('<III',0x46546c67,2,20+len(text))+struct.pack('<II',len(text),0x4e4f534a)+text
+            with tempfile.TemporaryDirectory() as directory:
+                source=Path(directory)/'owned.glb';source.write_bytes(raw)
+                with self.assertRaisesRegex(RuntimeError,'RAW_MIXED_SOURCE_ATTRIBUTES_HOLD'):
+                    maya_convert.raw_source_preflight(source)
 
 
 if __name__=='__main__':unittest.main()
