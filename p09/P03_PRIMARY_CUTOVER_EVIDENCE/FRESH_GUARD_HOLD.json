@@ -1,0 +1,74 @@
+{
+  "status": "BLOCKED_WITH_EVIDENCE",
+  "phase": "FRESH_GUARD_BEFORE_BACKUP_AND_INSTALLED_WRITES",
+  "roots": [
+    {
+      "role": "EXTENSION",
+      "changed_security_fields": [
+        "sddl",
+        "aces"
+      ],
+      "old_ACE_count": 4,
+      "new_ACE_count": 6,
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "new_control": 33796
+    },
+    {
+      "role": "MAYA_USER_SCRIPTS",
+      "changed_security_fields": [],
+      "old_ACE_count": 6,
+      "new_ACE_count": 6,
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "new_control": 33796
+    },
+    {
+      "role": "APP_MAYA_MIRROR",
+      "changed_security_fields": [],
+      "old_ACE_count": 4,
+      "new_ACE_count": 4,
+      "owner_same": true,
+      "group_same": true,
+      "old_control": 33796,
+      "new_control": 33796
+    }
+  ],
+  "changed_installed_full_snapshots": [
+    "EXTENSION/background.js",
+    "EXTENSION/blender-guide.html",
+    "EXTENSION/blob-bridge.js",
+    "EXTENSION/blob-hook.js",
+    "EXTENSION/collector.html",
+    "EXTENSION/collector.js",
+    "EXTENSION/detector.js",
+    "EXTENSION/direct-bridge.js",
+    "EXTENSION/direct-page-bridge.js",
+    "EXTENSION/direct-popup.js",
+    "EXTENSION/gpu-bridge.js",
+    "EXTENSION/gpu-glb.js",
+    "EXTENSION/gpu-hook.js",
+    "EXTENSION/LICENSE",
+    "EXTENSION/manifest.json",
+    "EXTENSION/mesh_scout_blender_bridge_addon.zip",
+    "EXTENSION/package-core.js",
+    "EXTENSION/popup.css",
+    "EXTENSION/popup.html",
+    "EXTENSION/popup.js",
+    "EXTENSION/ripper-bridge.js",
+    "EXTENSION/sha256.js",
+    "EXTENSION/source-policy.js",
+    "EXTENSION/vendor/webglripper/INTEGRATION.md",
+    "EXTENSION/vendor/webglripper/LICENSE",
+    "EXTENSION/vendor/webglripper/viewer.js",
+    "EXTENSION/vendor/webglripper/webglripper.js",
+    "EXTENSION/zip-store.js"
+  ],
+  "changed_installed_content_SHA": [],
+  "protected_state_changes": [],
+  "installed_payload_writes": 0,
+  "automatic_ACL_repair": false,
+  "cause": "NOT_ATTRIBUTED_BY_READONLY_EVIDENCE"
+}
