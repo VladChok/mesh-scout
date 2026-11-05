@@ -1,0 +1,6 @@
+failed to get FOLDERID_LocalAppData, -2147024893
+Logfile: "<QA>\maya\FBX\Logs\2020.3.9\maya2026imp.log"
+File read in  0.28 seconds.
+P02_MAYA_CASE two-textures CLEAN_PASS CLEAN_OK
+P02_MAYA_CASE missing-uv CLEAN_HOLD CLEAN_SOURCE_ATTRIBUTES_HOLD
+P02_MAYA_CASE missing-image CLEAN_HOLD MATERIAL_HOLD

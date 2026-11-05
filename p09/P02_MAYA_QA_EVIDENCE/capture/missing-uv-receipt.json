@@ -1,0 +1,51 @@
+{
+  "status": "error",
+  "warnings": [],
+  "clean_maya": true,
+  "asset_name": "CapturedAsset",
+  "originals_dir": "$QA/receipts/445e5b40-ab8b-492b-85a5-01a4de1c9569",
+  "model_path": "$QA/receipts/445e5b40-ab8b-492b-85a5-01a4de1c9569/source.glb",
+  "result": "HOLD",
+  "clean_status": "CLEAN_HOLD",
+  "clean_delivered": false,
+  "clean_reason": "CLEAN_SOURCE_ATTRIBUTES_HOLD",
+  "fbx_fidelity": "PARTIAL",
+  "rollback": {
+    "status": "PASS",
+    "reason": "CLEAN_ROLLBACK_OK",
+    "remaining_owned_uuids": [],
+    "unattributed_namespace_count": 0,
+    "uncertain_return_count": 0,
+    "unattributed_command_count": 0,
+    "quarantine_mode": null,
+    "namespace": "MS_445e5b40ab8b492b85a501a4de1c9569",
+    "old_uuid_matrix_preserved": true,
+    "scene_modified_before": true,
+    "scene_modified_after": true,
+    "modified_flag_policy": "record_only_never_reset"
+  },
+  "linked_images": 0,
+  "meshes": 0,
+  "vertices": 0,
+  "uv_layers": 0,
+  "uv": 0,
+  "uv_coordinates": 0,
+  "materials": 0,
+  "images": 0,
+  "error": "Clean Maya Import не выполнен",
+  "maya_namespace": "MS_445e5b40ab8b492b85a501a4de1c9569",
+  "clean_maya_receipt": {
+    "status": "CLEAN_HOLD",
+    "reason": "CLEAN_SOURCE_ATTRIBUTES_HOLD",
+    "old_uuid_matrix_preserved": true,
+    "source_asset_sha256": "40edf6fdd493a4c03f5b7c211cac768b14cfdd8ad68fd85c1f2e34fe4596659d",
+    "working_glb_sha256": "24d4b600a5dba5bc51d1806e75696133f9340d399acb5d1b29c2e067fd7c3920"
+  },
+  "transaction_journal": {
+    "job_id": "445e5b40-ab8b-492b-85a5-01a4de1c9569",
+    "namespace": "MS_445e5b40ab8b492b85a501a4de1c9569",
+    "owned": {},
+    "deleted_uuids": [],
+    "outside_dependencies": []
+  }
+}

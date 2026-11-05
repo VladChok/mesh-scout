@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "meshes": [
+    {
+      "algorithm": "unique_opposite_closed_boundary_cover_v1",
+      "before": {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0
+      },
+      "local_position_tolerance": 3.4641016151377545e-07,
+      "status": "PASS",
+      "merges": 16,
+      "paired_edges": 12,
+      "after": {
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      },
+      "source_object": "PartA",
+      "corner_uv_materials_preserved": true,
+      "corner_normals_preserved": true,
+      "color_sets": [
+        "Color"
+      ],
+      "source_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "working_mesh_sha256": "d9a62879727db65040b6a5ba70e3537ecffef6f1cc6a69815a03a431eab74571"
+    },
+    {
+      "algorithm": "unique_opposite_closed_boundary_cover_v1",
+      "before": {
+        "vertices": 24,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 6,
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0
+      },
+      "local_position_tolerance": 3.4641016151377545e-07,
+      "status": "PASS",
+      "merges": 16,
+      "paired_edges": 12,
+      "after": {
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6
+      },
+      "source_object": "PartB",
+      "corner_uv_materials_preserved": true,
+      "corner_normals_preserved": true,
+      "color_sets": [
+        "Color"
+      ],
+      "source_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "working_mesh_sha256": "f6d7e83e72b48d8108f8f234826c46697ff54e41f3f659648620b887b0a13d2a"
+    }
+  ],
+  "warnings": [],
+  "source_asset_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+  "source_glb_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+  "working_glb_sha256": "201207d178209af05ac39e0ddd08bfe3959d84b47c8a4f505d0e12beae599032",
+  "working_glb_stage": "geometry_only_blender_derivative_uv_tuple_indexed"
+}
