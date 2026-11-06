@@ -1,3 +1,38 @@
+> **GUI follow-on — FRIDAY [#6686797016](https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6686797016), 2026-11-06: GUI_ENTRY_UNAVAILABLE / owner visibility confirmed; supported capture still fails.** Maya is readable through the supported accessibility API, but the single supported input failed. The approved Timer pair has not executed.
+
+## Latest actual result
+
+| Gate | Result |
+|---|---|
+| GUI capability review | Complete; normal activation documented, no separate restore or user-idle API |
+| Current OS identity | Same PID116564, native creation134384430084648976; owned127.0.0.1:17556 |
+| Supported state reading | Initial accessibility read PASS; post-owner combined capture HOLD |
+| Supported input | **HOLD**: Tabs click failed geometry; after owner visibility confirmation, fresh window capture timed out |
+| Editor preservation | Existing nonempty Python text unchanged; no new text or Execute |
+| PRIMARY_TIMER_PAIR | **NOT_RUN / ATTEMPT_UNCONSUMED** |
+| MAYA_RUNTIME_READY | **HOLD**; external identity is not an in-process Timer/scene result |
+| CHROME | Not activated; last accepted state OFF, no new Chrome observation |
+| HISTORICAL_ARCHIVE / NEW_SEND | **NOT_RUN** |
+| Owner action | Visibility/noninteraction confirmed; no further owner technical action requested |
+
+Three existing agents actually participated: WORKER reviewed only official supported-driver documentation; DIAGNOSTIC rechecked the frozen probe/config and absent attempt markers; independent REVIEWER assessed the evidence and stop boundary. The reviewed probe and eight prior fake tests were **reused**, without edits or reruns. No new product investigation, installation or real-Maya QA occurred.
+
+Fresh read-only Windows observation at **2026-11-06T14:14:23Z** confirmed the same process/native creation/listener. The supported driver then returned the real known window and its accessibility tree without an explicit activation call. The Script Editor contained an existing command; focus was in its search field. It was not safe to type there or overwrite that buffer.
+
+One supported click on the observed **Tabs** menu was intended to expose a separate empty tab while preserving existing text. It failed with the exact geometry error above. The mandatory read-only refresh showed the original editor value and search focus, with no opened Tabs menu or new tab evidenced. No repeated click, alternative injection, set_value, text typing or Execute followed. This turn did not emit a new `user input detected` refusal; at that initial observation owner noninteraction had not yet been confirmed. Accessibility readability is not a supported-input PASS.
+
+The official API exposes ordinary `activate_window`, but no distinct restore/minimized setter, idle query, input-guard override or documented cooldown. Prior minimized and user-input errors do not establish a locked desktop, Escape or Timer failure. No helper reverse engineering, forced focus, permission change, AHK, commandPort, DevTools, restart or installed diagnostics workaround was attempted.
+
+Following FRIDAY's explicit fallback, the owner was asked **once** to make Maya with Script Editor visible and leave it untouched, and confirmed doing so. One fresh supported window enumeration again returned the same identity; get_window rehydrated it. The single combined screenshot/accessibility observation then failed: **window capture timed out: timed out waiting on channel**. No further GUI input or activation followed. The independent reviewer accepted **OWNER_VISIBLE_CONFIRMED_CAPTURE_HOLD**. No further owner technical copy/paste or visibility retry is requested. The remaining blocker is the supported GUI tool's capture/input capability; restoring that capability is necessary before the same authorized pair can run. No alternate driver, helper reset, new service, process injection or new scope was attempted.
+
+Evidence: [capability review](evidence/p032-gui-resume/gui-capability-review.json), [frozen probe readiness](evidence/p032-gui-resume/probe-readiness.json), [OS identity](evidence/p032-gui-resume/os-identity.json), [actual entry observations](evidence/p032-gui-resume/entry-observations.json), [independent review](evidence/p032-gui-resume/independent-review.json). Probe SHA remains `436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31`; private config SHA remains `f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5`; only config exists and no attempt/raw/outcome marker was found.
+
+**ROOT_CAUSE_UNKNOWN remains unchanged.** Working scene, installed11+2 files, Bridge lifecycle, Receiver HTTP, IndexedDB/status, pairing/Native Messaging, ACL and FORGE remain untouched. No archive, Send, merge or release. The necessary next step concerns repair of supported GUI capture/input capability, not an installation or a new Timer design. Changing tools or scope needs a separate bounded decision; do not substitute another owner code-entry relay.
+
+---
+
+### Prior report retained below
+
 > **Standing finish-loop update — 2026-11-06, FRIDAY [#6686170955](https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6686170955): BLOCKED_WITH_EVIDENCE — supported primary GUI entry unavailable.** The earlier sections below are the retained retrospective diagnosis, not a new runtime claim.
 
 ## Current bounded result
@@ -130,4 +165,5 @@ Acceptance remains actual tick advancement, freshness under the unchanged <2 s r
 - Preserve known/unknown boundaries and the original threshold. Startup overlap is a correlation until timing evidence establishes causality.
 
 Supporting evidence is under `p09/evidence/p032-timer-diag/`. **MAYA_RUNTIME_READY=HOLD; CHROME remains under the existing OFF gate; ARCHIVE/SEND=NOT_RUN.** No live status refresh was performed during this read-only diagnosis. No product-source change, merge or public release.
+
 
