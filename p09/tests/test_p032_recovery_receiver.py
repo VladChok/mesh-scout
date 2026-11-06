@@ -103,4 +103,12 @@ class RecoveryTests(unittest.TestCase):
     recovery._verify_loaded_code(state,self.rec)
   finally:
    fn.__code__=original
+ def test_runtime_cohort_pins_exact_maya_bytes(self):
+  manifest=json.loads((ROOT.parent/'extension'/'recovery-machine-cohort.json').read_text())
+  self.assertEqual(manifest['format'],'mesh-scout-machine-recovery-cohort/v1')
+  self.assertEqual(set(manifest['receiverFiles']),set(recovery.PINS))
+  for name,expected in manifest['receiverFiles'].items():
+   with self.subTest(file=name):
+    self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),expected)
+
 if __name__=='__main__':unittest.main()
