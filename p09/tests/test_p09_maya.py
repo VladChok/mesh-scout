@@ -24,6 +24,7 @@ class P09MayaBridgeTest(unittest.TestCase):
                 self.queue=queue.Queue()
                 self.queue.put(('job',Path('gone.glb'),'fixture'))
                 self.released=[]
+            def service_recovery_witness(self,collector):return False
             def expire(self):pass
             def release(self,jid):self.released.append(jid)
         old=maya._STATE.copy()
@@ -40,6 +41,7 @@ class P09MayaBridgeTest(unittest.TestCase):
     def test_old_conversion_does_not_clear_new_busy_job(self):
         class CurrentReceiver:
             jobs={'new':{'status':'converting'}}
+            def service_recovery_witness(self,collector):return False
             def expire(self):pass
         old=maya._STATE.copy()
         try:

@@ -17,3 +17,16 @@ function normal(rows=[]){const snapshot={version:1,stores:[{name:'chunks',keyPat
 test('ordinary clean profiles retain readonly Download; active ordinary Review still blocks capture',async()=>{for(const rows of [[],[{id:uuid,phase:'done'}]]){const f=normal(rows);assert.equal(await f.m.canDownload(f.snapshot),true);assert.equal(await f.recovery.gate('download',async()=>true),true);}const f=normal([{id:uuid,phase:'capturing'}]),controller=createP03ReviewController({store:f.store,chrome:f.chrome,bridge:{busy:()=>false},recovery:f.recovery});assert.equal(await controller.standaloneAllowed(),false);});
 test('permanent historical ID remains denied by source store independent of fresh nonce',async()=>{const fs=require('node:fs'),vm=require('node:vm'),context={};vm.runInNewContext(fs.readFileSync(require.resolve('../payload/extension/review-store.js'),'utf8')+';globalThis.store=P03ReviewStore',context);await assert.rejects(context.store.create({id:pins.id},now),/HISTORICAL_NO_RETRY/);await assert.rejects(context.store.change(pins.id,()=>{}),/HISTORICAL_NO_RETRY/);});
 test('one in-flight request rejects duplicate without queuing a second operation',async()=>{let release;const m=machine({recovery:{exclusive:()=>new Promise(r=>release=r)}});const first=m.handle({},{});assert.equal((await m.handle({},{})).error,'MACHINE_SINGLE_USE_HOLD');release({state:'stub-no-native'});await first;});
+
+test('pure drift classification never writes; operational maintenance durably latches before HOLD',async()=>{
+ const base=normal(),subject=createP031Recovery({store:base.store,chrome:base.chrome,bridge:{busy:()=>false}});let latched=false,writes=0,drift=true;
+ const fake={has:()=>true,classify:async()=>({hold:latched||drift,retained:new Set(),rows:[],...(drift&&!latched?{observedActiveDrift:{machineSHA:'test-bound-m',wholeDBSHA:'test-bound-db'}}:{})}),latchObservedDrift:async()=>{writes++;latched=true;},inFlight:()=>false,flushObservedDrift:async()=>{}};subject.attachMachine(fake);
+ assert.equal((await subject.classify(base.snapshot)).hold,true);assert.equal(writes,0);
+ assert.equal(await subject.maintenance(),true);assert.equal(writes,1);drift=false;
+ assert.equal(await subject.maintenance(),true);await assert.rejects(subject.gate('native',async()=>assert.fail('native must not run')),/REVIEW_RECOVERY_HOLD/);assert.equal(writes,1);
+});
+test('operational gate flushes remembered create drift only after the aborted async action ends',async()=>{
+ const base=normal(),subject=createP031Recovery({store:base.store,chrome:base.chrome,bridge:{busy:()=>false}});let inside=false,pending=false,latched=false;
+ const fake={has:()=>true,classify:async()=>({hold:false,retained:new Set(),rows:[]}),inFlight:()=>false,flushObservedDrift:async()=>{assert.equal(inside,false);if(pending)latched=true;}};subject.attachMachine(fake);
+ await assert.rejects(subject.gate('capture',async()=>{inside=true;await Promise.resolve();pending=true;inside=false;throw Error('TEST_TRANSACTION_ABORTED');}),/TEST_TRANSACTION_ABORTED/);assert.equal(latched,true);
+});
