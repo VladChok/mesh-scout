@@ -1,0 +1,15 @@
+{
+  "status": "PASS_FRESH40_PRIVATE_BACKUP_SOURCE4",
+  "time": "2026-11-06T09:28:39.107794+00:00",
+  "source": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "before_files": 40,
+  "replace": 3,
+  "create_absent": 1,
+  "protected_files": 14,
+  "native_files": 2,
+  "native_registry_default_checked": true,
+  "original_owner_nonadmin": true,
+  "working_ACL_changes": 0,
+  "installed_writes": 0,
+  "IDB_Receiver_Maya_calls": 0
+}

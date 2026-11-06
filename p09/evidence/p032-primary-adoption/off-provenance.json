@@ -1,0 +1,12 @@
+{
+  "authority_comment": 6681486164,
+  "observedUnix": 1793958533.207,
+  "surface": "actual primary Chrome Extensions page / native accessibility",
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "expected_root_verified": true,
+  "enabled": false,
+  "no_active_views": true,
+  "owner_conditional_idle_off_confirmed": true,
+  "installed_apply_count": 1,
+  "GUI_input_for_Off": 0
+}

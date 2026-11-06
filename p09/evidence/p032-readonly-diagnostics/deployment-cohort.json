@@ -1,0 +1,37 @@
+{
+  "format": "mesh-scout-p032-g0a-deployment/v1",
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "source_base": "e02ac6385cab7dd9dd2f4971c856590c9b6db06b",
+  "scope": "FUTURE_EXTENSION_ONLY_READONLY_DIAGNOSTIC_UPDATE_NOT_INSTALLED",
+  "accepted_historical_recovery_cohort_SHA256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "cached_accepted_before_file_count": 40,
+  "expected_after_file_count": 41,
+  "fresh_primary_SHA_ACL_verified": "NOT_RUN_NOT_AUTHORIZED",
+  "files": [
+    {
+      "file": "background.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "7c7619416099428880400d41328fbd5a045bfb489f000c2967141418dd580430",
+      "before_SHA256": "43f352bd7157d49080f3448e0ae1a302ca0c9ce10117143ba9764d3a0a690fb6"
+    },
+    {
+      "file": "recovery-diagnostics.js",
+      "action": "ADD_ABSENT",
+      "candidate_SHA256": "59b82a098b234055e07fa506be5e2df7859c47b5f6c0f08890ff63c36fb28724",
+      "before": "ABSENT"
+    },
+    {
+      "file": "recovery-ui.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "a4d2ebd504ccd0defbbd030ef89afb54022a80ea2b692b5898eaf3cbbd30d6b9",
+      "before_SHA256": "1fb1af7aeef0facaed3fc5be8113c254f768e955748ebdda9c450ceda06e7ce9"
+    },
+    {
+      "file": "recovery.html",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "3cda04ef51bd870e0376af624f95ce3dcf209874a1447bcbf349f43928d81342",
+      "before_SHA256": "64d0fb7f9be5ca7e754e0a9f4a99bd0eff9a7ace06d5da48d029723095257599"
+    }
+  ],
+  "working_Maya_Receiver_native_registry_ACL_changes": 0
+}

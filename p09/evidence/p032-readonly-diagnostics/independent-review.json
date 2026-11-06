@@ -1,0 +1,99 @@
+{
+  "status": "PASS_SOURCE_REVIEW_WITH_LIMITS",
+  "scope": "G0A_EXPORTER_SOURCE_ACCEPT_WITH_LIMITS_ONLY",
+  "reviewed_at_utc": "2026-11-06T09:05:14.419773+00:00",
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "source_base": "e02ac6385cab7dd9dd2f4971c856590c9b6db06b",
+  "runtime_four_file_cohort_SHA256": "6f364480588fef85fae4fc7e3e7625b14439b1f80e0d53d1b07740bc4a215ec5",
+  "runtime_four_file_SHA256": {
+    "background.js": "7c7619416099428880400d41328fbd5a045bfb489f000c2967141418dd580430",
+    "recovery-diagnostics.js": "59b82a098b234055e07fa506be5e2df7859c47b5f6c0f08890ff63c36fb28724",
+    "recovery-ui.js": "a4d2ebd504ccd0defbbd030ef89afb54022a80ea2b692b5898eaf3cbbd30d6b9",
+    "recovery.html": "3cda04ef51bd870e0376af624f95ce3dcf209874a1447bcbf349f43928d81342"
+  },
+  "all41_canonical_Git_payload_hashes_match_final_evidence": true,
+  "four_changed_runtime_working_bytes_equal_Git": true,
+  "Windows_checkout_filters_reproduce_four_LF_pins": {
+    "background.js": true,
+    "recovery-diagnostics.js": true,
+    "recovery-ui.js": true,
+    "recovery.html": true
+  },
+  "historical_858_cohort_and_legacy_core_unchanged": true,
+  "deployment_plan": {
+    "manifestSHA256": "70328a9abf1a5432404427e47d455c9089bd3922fbadfaebd8109816bf5383df",
+    "plan_only": true,
+    "cached_accepted40_artifactSHA256": "e25526c68d9065e441d7fd8019c49c531bc48bbe3be849d816cbe2641d260aab",
+    "cached_before3_SHA_and_new1_absence_match": true,
+    "replace": 3,
+    "add": 1,
+    "future_count": 41,
+    "fresh_primary_audit": "NOT_RUN",
+    "adoption_authority": "WAIT_SEPARATE_OWNER_GATE"
+  },
+  "qualification": {
+    "headless_real_Chrome_fixture_groups": 23,
+    "focused_Node_component_authority_tests": 12,
+    "own_test_reruns": 0,
+    "source_CI": {
+      "run": 42191554338,
+      "head_sha": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/VladChok/mesh-scout/actions/runs/42191554338",
+      "focused_job": {
+        "id": 127804560163,
+        "conclusion": "success"
+      },
+      "broad_p09_job": "skipped_by_branch_scope"
+    },
+    "payload_note": "All41 copied source payloads match canonical Git. QA then reduces manifest permissions/host access; product four runtime files are unchanged. Other Windows working-checkout files can be CRLF; whole checkout raw-byte identity is not claimed.",
+    "fixture_note": "Prepared state was made using frozen P03.1 source and retained original evidence in disposable profiles. It is NOT actual current primary prepared state.",
+    "evidence_fileSHA256": {
+      "exact-git-cohort.json": "360c4af194d415339ba034b1163b84af7d7d1fd1064fd734d6bbc58363edafbc",
+      "headless-readonly.json": "29c979966f6c6c27bf9ad5ae6bcc314fb6d22103151bf621eb67993e9a72166d",
+      "trusted-isolated-diagnostics.png": "82c0484fa45dbb0b4b811e10dd0c4226371f6c4991fbd2d34aec97ddd891b0d2"
+    },
+    "public_text_privacy_findings": [],
+    "screenshot": "Local image inspected: sanitized verdict/digests/counters only; no token/MAC/nonce/raw graph/private path or primary user surface.",
+    "evidence_fileSHA256_scope": "Canonical published Git blob bytes at publication evidence commit 4cee461bf727bb79b126990b9a58505e11499bcb",
+    "publication_hash_amendment": {
+      "at_utc": "2026-11-06T09:09:58.950800+00:00",
+      "file": "exact-git-cohort.json",
+      "published_evidence_commit": "4cee461bf727bb79b126990b9a58505e11499bcb",
+      "published_canonical_Git_SHA256": "360c4af194d415339ba034b1163b84af7d7d1fd1064fd734d6bbc58363edafbc",
+      "previous_local_raw_CRLF_SHA256": "5975033ac42374193701e7829081d0e01218114f33b9ec31826da95c1918d390",
+      "reason": "Git autocrlf normalized CRLF to LF during publication; content, source candidate, tests and CI are unchanged. Other previously recorded evidence hashes match published Git blobs.",
+      "scope": "Publication metadata only; no product, tests, runtime attributes, primary actions or reruns."
+    }
+  },
+  "closed_findings": [
+    "Stable status drift since Prepare gives explicit binding HOLD, without changing forensic history.",
+    "All legacy P031 recovery requests including ABORT hard-HOLD; old controls disabled.",
+    "Scoped diagnostic-tab lifecycle and authenticated request rebind avoid sticky exemptions and close side effects.",
+    "Bounded readonly capture aborts missing/late-upgrade DB opens; no persisted creation/migration.",
+    "Foreign/orphan and META-owned chunks are held.",
+    "Audit semantic reason/operation/row/backup pins supplement HMAC/projection checks.",
+    "Pre-string BigInt magnitude, RegExp/MIME sizes and aggregate sparse expansion budget prevent resource-cap bypass.",
+    "One coherent readonly transaction is explicitly a point-in-time snapshot, not response-time current state or lease.",
+    "Explicit trusted SaveAs optional full export; redacted default summary."
+  ],
+  "unresolved_blocking_source_findings": [],
+  "limits": [
+    "G0_LIVE=NOT_RUN; actual primary prepared full DB/HMAC/current status remain unreconciled.",
+    "Actual service-worker-only restart is NOT_PROVEN. One bounded stop attempt did not yield restart evidence. Ephemeral cache loss/rebind is simulated; separate full-browser process restart is real and PASS.",
+    "summary.capturedAt is request-start time; coherent IDB capture occurs later within the bounded request interval.",
+    "storage.session is sampled before/after; no joint cross-API atomicity or state/Receiver lease. Current status mismatch remains HOLD.",
+    "Optional SaveAs destination ACLs and external sync are NOT_VERIFIED by the extension; choose a private local location.",
+    "Raw backup, full typed clone, key, MAC/nonce, profiles and downloaded data are excluded from public evidence.",
+    "No fresh installed SHA/ACL audit was performed; cached40\u219241 manifest is a deployment plan only.",
+    "No installation, live reconciliation, recovery, actual Maya/Receiver/native/HTTP test, new Send, G1/G2 handshake or permission change is accepted by this source review."
+  ],
+  "reviewer_actions": {
+    "product_edits": 0,
+    "test_reruns": 0,
+    "GUI_runtime_liveDB_Maya_HTTP_probe_or_primary_audit_actions": 0,
+    "permission_grants": 0,
+    "writes": "Reviewer-owned sanitized artifacts only"
+  }
+}

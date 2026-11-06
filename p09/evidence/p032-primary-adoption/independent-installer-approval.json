@@ -1,0 +1,42 @@
+{
+  "status": "PASS_FROZEN_G0B_INSTALLER",
+  "scope": "FROZEN_EXACT4_SOURCE_PRIVATE_MANIFEST_AND_COPY_PROOF_ONLY",
+  "authority_comment": 6681486164,
+  "time_utc": "2026-11-06T09:33:27.505156+00:00",
+  "helperSHA256": "9beeed053204bdadc66d514116a0a159f24bd2f627bf6f3a17d75d8f5bd00ab3",
+  "manifestSHA256": "d48e882f15827b13dcc2d2f12e9b7640c2bc5c93aad2ed29a7f43d9ae0e64f70",
+  "dependencies": {
+    "primary_cutover.py": "1a466ddb7e45ef83d6a970386bf12accd69d819a97366ba302f67ba07fb446e1",
+    "p02_primary_preflight.py": "fd192c48146d9ed199dd5376af13dd9277291dab715c96431fa7e941311e13ce",
+    "p01_windows_acl.py": "90eb88d7f6b6588c57ffb33d757fa2412b90ef0a8dc8fdebb75e935331144db5"
+  },
+  "scratchSHA256": "14c9c852453c2797f6cfc0e9638be2065332d24663f988936c18d699780dbb7c",
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "runtime_four_cohortSHA256": "6f364480588fef85fae4fc7e3e7625b14439b1f80e0d53d1b07740bc4a215ec5",
+  "deployment_manifestSHA256": "70328a9abf1a5432404427e47d455c9089bd3922fbadfaebd8109816bf5383df",
+  "cached40_accepted_afterSHA256": "e25526c68d9065e441d7fd8019c49c531bc48bbe3be849d816cbe2641d260aab",
+  "private_full40_backup_candidate4_and_original3339_hashes_security": "VERIFIED_OWNER_SYSTEM_ONLY",
+  "native_guard_scope": "Fresh HKCU default value plus manifest/host file snapshots bound in private manifest; no NativeHost execution. Both guarded files outside four target paths.",
+  "resolved_findings": [
+    "Loaded parsed manifest must equal frozen reviewed disk manifest before each action."
+  ],
+  "runtime_prerequisites": [
+    "Fresh actual Mesh Scout Off exactID/root/noactiveviews plus owner conditional idle, within180seconds before each OS write.",
+    "Full closed expected generation/FileIDs, root/nested security, protected14, native2+registry and private/source hashes rechecked after durable INTENT/staging before OS step.",
+    "One journal/one apply only; new-file no-overwrite; ambiguity leaves Off+HOLD without blind replay or rollback."
+  ],
+  "limits": [
+    "No current IDB/status/Receiver/Maya/HTTP/process inspection is required or accepted by this installer review.",
+    "This source/facts binding does not claim the pending Off proof is collected or fresh.",
+    "No old12 updater, recovery mutation, raw SaveAs, new Send, source-QA rerun, ACL reset or extra permission is approved.",
+    "After actual41 independent verification, On and one trusted G0C readonly UI request remain separate bounded steps.",
+    "Copy rollback covers bytes/metadata/security, not original FileID restoration or power-loss atomic multi-file update."
+  ],
+  "reviewer_actions": {
+    "primary_runtime_GUI_IDB_Receiver_Maya_calls": 0,
+    "installed_writes": 0,
+    "fresh_primary_file_scan_by_reviewer": 0,
+    "new_permission_grants": 0,
+    "test_reruns": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "FOCUSED_G0A_SOURCE_BOUNDARY_ONLY",
+  "source_git_head": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "run_id": 42191554338,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42191554338",
+  "event": "push",
+  "run_conclusion": "success",
+  "runner_os": "Microsoft Windows Server 2025",
+  "node_version": "22.23.4",
+  "job": {"id": 127804560163, "name": "p032-readonly-boundary", "conclusion": "success"},
+  "syntax_files": ["recovery-diagnostics.js", "background.js", "recovery-ui.js"],
+  "node_test_files": ["test_p032_readonly_diagnostics.cjs", "test_p031_recovery.cjs"],
+  "node_tests": {"passed": 12, "failed": 0, "skipped": 0},
+  "old_broad_job": {"id": 127804561762, "name": "p09-unit", "conclusion": "skipped"},
+  "private_fixture_uploaded": false,
+  "primary_or_Maya_or_Receiver_actions": 0
+}

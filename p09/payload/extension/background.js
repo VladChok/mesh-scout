@@ -1,10 +1,13 @@
 /* Mesh Scout v0.3: opt-in per-tab request inspector, model catalog and blob bridge. */
 importScripts('detector.js');
 importScripts('source-policy.js','package-core.js','zip-store.js','sha256.js','direct-bridge.js');
-importScripts('review-store.js','review-controller.js','recovery-codec.js','recovery-core.js');
+importScripts('review-store.js','review-controller.js','recovery-codec.js','recovery-core.js','recovery-diagnostics.js');
+const diagnosticTabs=new Set();
+const P032Diagnostics=createP032ReadonlyDiagnostics({chrome,onAuthorized:tabId=>diagnosticTabs.add(tabId)});
+async function invalidateExistingReview(tabId,removed=false){if(diagnosticTabs.has(tabId)){if(removed)diagnosticTabs.delete(tabId);return;}if(!(await indexedDB.databases()).some(x=>x.name==='mesh-scout-review-v1'))return;await P03Review.invalidate(tabId,removed);}
 const P031Recovery=createP031Recovery({store:P03ReviewStore,chrome,bridge:DirectBridge,captureIdle:()=>Array.from(stateCache.values()).every(s=>s.recoveryCapturePending!==true&&['idle','ready','done','error','stopped'].includes(s.ripper?.status)&&['idle','ready','saved','empty','error','stopped'].includes(s.gpu?.status))});
 const P03Review=createP03ReviewController({store:P03ReviewStore,chrome,bridge:DirectBridge,recovery:P031Recovery});
-chrome.tabs.onUpdated.addListener((tabId,change)=>{if(change.status==='loading'||change.url)void P03Review.invalidate(tabId).catch(()=>{});if(change.status==='complete')void putInQueue(tabId,async()=>{await restored;const s=stateCache.get(tabId);if(s?.enabled===false&&s.recoveryStopPending===true){s.recoveryCapturePending=false;s.recoveryStopPending=false;await storeState(s);}});});
+chrome.tabs.onUpdated.addListener((tabId,change,tab)=>{if((change.url||tab?.url)===chrome.runtime.getURL('recovery.html')){diagnosticTabs.add(tabId);return;}diagnosticTabs.delete(tabId);if(change.status==='loading'||change.url)void invalidateExistingReview(tabId).catch(()=>{});if(change.status==='complete')void putInQueue(tabId,async()=>{await restored;const s=stateCache.get(tabId);if(s?.enabled===false&&s.recoveryStopPending===true){s.recoveryCapturePending=false;s.recoveryStopPending=false;await storeState(s);}});});
 const MAX_PER_ROLE = 200;
 const MAX_REQUESTS = 350;
 const TAB_PREFIX = 'mesh_scout_tab_';
@@ -88,7 +91,8 @@ chrome.webRequest.onHeadersReceived.addListener(details => {
 },{urls:['http://*/*','https://*/*']},['responseHeaders']);
 
 chrome.tabs.onRemoved.addListener(tabId => {
-  void P03Review.invalidate(tabId,true).catch(()=>{});
+  if(diagnosticTabs.delete(tabId))return;
+  void invalidateExistingReview(tabId,true).catch(()=>{});
   void putInQueue(tabId,async () => {
     await restored;
     stateCache.delete(tabId);
@@ -364,7 +368,8 @@ async function dispatchMessage(message) {
 }
 chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
   if (sender.id!==chrome.runtime.id) return false;
-  if(String(message?.type).startsWith('P031_RECOVERY_')){void restored.then(()=>P031Recovery.handle(message,sender)).then(sendResponse).catch(()=>sendResponse({ok:false,error:'RECOVERY_RESTORE_STATE_HOLD'}));return true;}
+  if(message?.type==='P032_READONLY_DIAGNOSTICS'){void P032Diagnostics.handle(message,sender).then(sendResponse);return true;}
+  if(String(message?.type).startsWith('P031_RECOVERY_')){sendResponse({ok:false,error:'RECOVERY_DIAGNOSTIC_ONLY_HOLD'});return false;}
   if(String(message?.type).startsWith('P03_REVIEW_')){
     void (async()=>{
       if(message.type==='P03_REVIEW_START'){

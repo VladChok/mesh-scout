@@ -1,0 +1,61 @@
+{
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "authority_comment": 6681486164,
+  "observedUnix": 1793958658.955,
+  "provenance": {
+    "surface": "actual primary Chrome / trusted installed recovery.html / native accessibility",
+    "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+    "owner_reported_enabled_and_one_diagnostic_click": true,
+    "diagnostic_action_count": 1,
+    "assistant_diagnostic_click_count": 0,
+    "repeat_diagnostic_count": 0,
+    "legacy_controls_observed_disabled": [
+      "prepare",
+      "prepare-restore",
+      "abort",
+      "challenge",
+      "apply",
+      "backup",
+      "attestation",
+      "phrase",
+      "quiescence"
+    ],
+    "loaded_trusted_page_and_worker_reply": true,
+    "installed_root_was_verified_before_Off": true,
+    "raw_private_export_requested": false
+  },
+  "ui_result": {
+    "capability": "READONLY_DIAGNOSTICS",
+    "state": "prepared",
+    "integrity": "VERIFIED",
+    "historicalCandidateSHA": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "hasNewWork": false,
+    "projectionSHA": "7814d0af8b06ce05e1957158b22687b53d68f4a6aa696a960ac7c870462307ae",
+    "code": "DIAGNOSTIC_VERIFIED_UNRESOLVED",
+    "reconciliation": "PREPARED_SNAPSHOT_VERIFIED",
+    "dbSHA": "0d44d140a8481cf57fd8ea9a468b2ca178eb02f29c40f30b2c293df14a378d99",
+    "schemaSHA": "eee23715f17fe5f86461af7773b0ca715f088530472ef509dff93c2e9f9bfb35",
+    "statusSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "statusOwnProperty": false,
+    "sessionRows": 3,
+    "chunkRows": 0,
+    "snapshotBytes": 7968,
+    "transactionMode": "readonly",
+    "historicalGeneration": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "diagnosticGeneration": "P03.2_G0A_SOURCE",
+    "capturedAt": 1793958645594,
+    "pointInTime": true,
+    "noStateLease": true,
+    "crossApiAtomic": false,
+    "liveAcceptance": false
+  },
+  "operational_gate": {
+    "G0C": "HOLD_MISSING_VOLATILE_STATUS",
+    "reason": "statusOwnProperty=false; FRIDAY authority explicitly reserves absent status after restart as HOLD despite verified historical binding and coherent prepared snapshot.",
+    "archive": "NOT_RUN",
+    "Maya_Send": "HOLD",
+    "Maya_Receiver_calls": 0,
+    "reset_restore_reprepare_calls": 0,
+    "IDB_mutation_instrumentation": "NOT_INSTRUMENTED_ON_PRIMARY; reviewed implementation is read-only and result reports transactionMode=readonly. No end-to-end no-later-writes claim."
+  }
+}
