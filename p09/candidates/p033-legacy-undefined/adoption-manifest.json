@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_ONLY_NOT_INSTALLED",
+  "base_source_commit": "3983bc19d15cde7ea1834d1c99bb20430f4d6bc5",
+  "base_installed_report_commit": "f54b5277e11afce51e8c05ff8b69c3077486f773",
+  "purpose": "Owner-confirmed preservation of exact legacy own-undefined row without replay; typed representation binding, no claim of payload verification",
+  "target_count": 3,
+  "cohort_sha256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+  "targets": [
+    {
+      "domain": "extension",
+      "file": "review-retirement.js",
+      "operation": "replace",
+      "before_sha256": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a",
+      "candidate_sha256": "d7b5aabc467281dd3e624d59b621b13bee66e819ee2fa4f7bf4721ce0c4776e1"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-ui.js",
+      "operation": "replace",
+      "before_sha256": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+      "candidate_sha256": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine-cohort.json",
+      "operation": "replace",
+      "before_sha256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+      "candidate_sha256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f"
+    }
+  ],
+  "Maya_restart_required": false,
+  "receiver_pins_unchanged": true,
+  "installed_changes": 0,
+  "database_changes": 0
+}
