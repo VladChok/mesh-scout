@@ -1,0 +1,52 @@
+{
+  "status": "PASS_EXACT3_IMAGE16_INDEPENDENT_READBACK",
+  "checkedAtUTC": "2026-11-06T21:37:14.121172+00:00",
+  "helperSHA256": "215e339f9d06e8e8baa9a9eb296f31c22ddb8ad4ec0981e4fa507dd3396bc006",
+  "manifestSHA256": "86c6bba64788dcfcce243378b9b8e91a596223c95e9b87d66f662f62c7c14a23",
+  "afterSHA256": "d2999435419332e2c1150d46ad1913722b23551c1aaca58354b2ec21bdfeb068",
+  "journalSHA256": "01285903f23395f79c242da84c2ec070cce8c58b6e222a267bc7e00984e64ad2",
+  "installedSHA256": "a7a579fc91874342121322f6ee8a994f81e4578648a50b6d8f21115216f0f332",
+  "approvalSHA256": "301255c0f35c15184b8be512e428ea14879fbb7d2c588dcd8cebc7e85d1593fe",
+  "targets": [
+    "extension/recovery-machine-cohort.json",
+    "extension/review-retirement.js",
+    "maya/mesh_scout_receiver.py"
+  ],
+  "extensionFiles": 44,
+  "MayaFiles": 511,
+  "extensionReplacements": 2,
+  "MayaReplacements": 1,
+  "unchangedExtensionNeighbors": 42,
+  "unchangedMayaNeighbors": 510,
+  "fullUnchangedNeighborSnapshotsAndFileIDs": 552,
+  "exactCandidateSHAAndSecurityAttributesCreation": true,
+  "targetFileIDsMatchRecordedStages": true,
+  "stagesAbsent": true,
+  "allRootsAndNestedDirectorySecurityAndFileIDs": true,
+  "privateBackup3AndCandidate3Verified": true,
+  "protected14AndExpectedReceiver": true,
+  "nativeAndRetainedForensicsUnchanged": true,
+  "dependenciesUnchanged": true,
+  "journalSingleComplete3": true,
+  "coldGate": {
+    "Off_evidence": "OWNER_REPORTED",
+    "idle_evidence": "OWNER_REPORTED",
+    "browser_off_verified": false,
+    "Maya_and_17556": "OS_VERIFIED_CLOSED"
+  },
+  "reviewerActions": {
+    "installedWrites": 0,
+    "installedACLSetters": 0,
+    "MayaLifecycle": 0,
+    "ReceiverHTTP": 0,
+    "IDB": 0,
+    "GUI": 0,
+    "activation": 0
+  },
+  "limits": [
+    "Off and owner idle remain OWNER_REPORTED, not independent browser proof.",
+    "This is cold file installation acceptance, not primary runtime/retirement/new-model import success.",
+    "Known original downloaded model strictClean zero-area HOLD and separateRaw converter HOLD are not overridden by this byte-cap change.",
+    "No live grant/row/HMAC state was read or migrated; preserved history compatibility is source-backed."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "RUNTIME_PAIR_HOLD_SECOND_SAMPLE_PASS",
+  "primaryPID": 190544,
+  "processCreated": "134384746842869190",
+  "run": "ONE_NORMAL_PRIMARY_STARTUP_OBSERVER",
+  "underlyingObserverStatus": "HOLD_PRIMARY_AUTOSTART_RUNTIME",
+  "sampleSummary": [
+    {
+      "sample": 0,
+      "ticks": 5,
+      "last_tick_age": 7.48399999999674,
+      "verdict": "HOLD_SAMPLE"
+    },
+    {
+      "sample": 1,
+      "ticks": 8,
+      "last_tick_age": 1.0150000000139698,
+      "verdict": "PASS_SAMPLE"
+    }
+  ],
+  "sampleIntervalSeconds": 2.4390788078308105,
+  "sameReceiverGenerationCallback": true,
+  "loadedMainReceiverRecoveryPinsAndUSERroots": true,
+  "sample1CompiledPhysicalSourceAndListenerGuard": "PASS",
+  "cleanProof": "DISK_PIN_ONLY_LAZY_NOT_IMPORTED",
+  "noObservedErrorsOrNewEvents": true,
+  "idleCountsZero": true,
+  "sceneAggregateUnchanged": true,
+  "ownObserverDetached": true,
+  "freshOSIdentityAnd17556Ownership": "PASS_READONLY_OS_ONLY",
+  "evidenceSHA256": {
+    "sample-0.private.json": "d60946570b45f829cac5b066eadca6dc911f8c7f12af2aebf606aac9c47cccf3",
+    "sample-1.private.json": "94992f8b2fe7e122bf93e45adaa89a1061354c25aae67ddc337599202043c09e",
+    "observer-result.private.json": "ded533eecac2af9b98190f6b2790cc68e4b11b18d7b270633be53e89c5d20752",
+    "observer-detached.private.json": "f8dc97be43566af43a86c7fd81ee4f67d15a6e3160e80a3aa9faf081ad0d3a40",
+    "verification-error-0.private.json": "f01586b1e7f6d8c29821243cd2fa430aaf9c97d16deffd10ca55158ffd5ed597"
+  },
+  "observerSHA256": "cdec03744fa5f13e59ebbc95cb47d9d4da408e23747a3d11d41c789f592b857c",
+  "rootCause": "UNKNOWN",
+  "decision": "Keep strict pair HOLD; do not label two-sample PASS, lower thresholds, repeat startup or claim timer broken. A separate owner-triggered single read-only after-startup pair can be prepared under existing scope. Chrome remains Off until its own accepted gate.",
+  "limits": [
+    "First age7.484s fails strict2s; second age1.015s and advancing5->8 show later activity, not a continuous readiness lease.",
+    "Fresh OS read proves process/listener identity only, not current in-Maya timer freshness.",
+    "Scene comparison is coarse unnamed/unmodified/0mesh/0ref aggregate, not a full graph audit.",
+    "No new Maya API, Receiver HTTP, witness, scene action, activation or install performed by reviewer."
+  ]
+}

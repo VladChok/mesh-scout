@@ -1,0 +1,19 @@
+{
+  "status": "PASS_BOUNDED_PRIMARY_STARTUP_OBSERVER",
+  "observerSHA256": "cdec03744fa5f13e59ebbc95cb47d9d4da408e23747a3d11d41c789f592b857c",
+  "launcherSHA256": "4ce6be5895bab9278a59f05ba79907ae563da3107b6be9a185b1cc7824b92cf7",
+  "scope": "Source approval only for exact pin/status delta reused observer and launcher; no actual postinstall gate or launch presently asserted.",
+  "comparison": "Observer differs from accepted e52d only Receiver pin fa16->752711. Launcher differs from accepted937d only same pin, exact3 gate/status identifiers and docstring.",
+  "prerequisites": [
+    "Root repeats full exact3 cold verification immediately before launcher after independent actual-postcheck PASS. Launcher alone checks pinned installed Maya files and gate evidence, not complete extension/protected inventory.",
+    "Runtime source files copied byte-exact to own owner+SYSTEM runtime directory and private child; no owner/ACL edits to installed files.",
+    "Fresh launch-gate binds installed/after/independentpostcheck/source hashes, expected actual status PASS_EXACT3_IMAGE16_INDEPENDENT_READBACK and explicit afterSHA crossbinding.",
+    "One normal same-primary-profile start only, without old-scene arg, recovery request, Send or probe retry."
+  ],
+  "unchanged_observer": "Two raw captures before own validation; strict2s age, advancing ticks, loaded compiled/physical source pins, owned Receiver/listener/callback identity, no error/events and coarse scene preservation, own finite Qt cleanup. Strict pair HOLD must not be called PASS merely because one sample passes.",
+  "limits": [
+    "No new full observer tests or primary observation ran in this review. Existing fake/actual probe evidence reused for unchanged functions.",
+    "A launch can load ordinary owner profile/plugins; this review does not claim no OS/user-profile writes from normal application startup.",
+    "Clean module pin remains disk-only if lazy and unloaded. Scene preservation is the existing coarse aggregate check, not full graph equality."
+  ]
+}

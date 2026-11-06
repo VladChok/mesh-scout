@@ -1,0 +1,68 @@
+{
+  "status": "PASS_OWNER_TRIGGERED_AFTER_STARTUP_RUNTIME_WITH_LIMITS",
+  "checkedAtUTC": "2026-11-06T21:47:51.492652+00:00",
+  "runKind": "OWNER_TRIGGERED_AFTER_STARTUP",
+  "literalReusedObserverStatus": "PASS_PRIMARY_AUTOSTART_RUNTIME",
+  "PID": 190544,
+  "processCreated": "134384746842869190",
+  "MayaAPI": 20260300,
+  "samples": [
+    {
+      "sample": 0,
+      "ticks": 621,
+      "lastTickAt": 138720.406,
+      "lastTickAge": 0.39000000001396984,
+      "status": "PASS_SAMPLE",
+      "rawSHA256": "1bbb126f191c4c903f3f35054f6250be22147f90d144c38146a5c4e4a9202ba1"
+    },
+    {
+      "sample": 1,
+      "ticks": 625,
+      "lastTickAt": 138722.031,
+      "lastTickAge": 0.3120000000053551,
+      "status": "PASS_SAMPLE",
+      "rawSHA256": "f2200110afe1165398225497f528e4f2da215b169453f9d9a7fcc2b190bb088a"
+    }
+  ],
+  "actualIntervalSeconds": 1.5444743633270264,
+  "sourceAndEntrySHA256": {
+    "primary_startup_observer.py": "cdec03744fa5f13e59ebbc95cb47d9d4da408e23747a3d11d41c789f592b857c",
+    "launch.private.json": "f9e466fd39dedb841f9f1f0cb6854c1cc14ac0bafb88bac607184e9dcc696b87",
+    "run_once.py": "d2e5099ef7443ae6f2533beaa6b243c274ba86861d919704eccf9170c0c496b0"
+  },
+  "MELSHA256": "02ba25577e7b2560c91a587f6cdbfecbd91b76f6e89102e63501f24a332c4047",
+  "resultSHA256": "14382bbcd6120a1d68bf5b79a1c77e46a19ee786b7dc7a4d1be419e2c61fd195",
+  "singleUseSHA256": "9127e1c57e86b2671754095e0185f3ab851fae0afe5d0f1b129b886fc86d15e2",
+  "detachedSHA256": "f8dc97be43566af43a86c7fd81ee4f67d15a6e3160e80a3aa9faf081ad0d3a40",
+  "originalStartupResultSHA256": "ded533eecac2af9b98190f6b2790cc68e4b11b18d7b270633be53e89c5d20752",
+  "originalStartupStrictHOLDPreserved": true,
+  "sameReceiverGenerationAndCallback": true,
+  "actualLoadedUSERpinsAndCompiledPhysicalCodeGuards": "PASS_BOTH_SAMPLES",
+  "cleanRuntimeProof": "DISK_PIN_ONLY_LAZY_NOT_IMPORTED",
+  "idleCounts": {
+    "uploads": 0,
+    "queue": 0,
+    "ready": 0,
+    "activeJobs": 0,
+    "busy": false,
+    "pending": false
+  },
+  "noObservedErrorsOrNewEvents": true,
+  "coarseScene": {
+    "named": false,
+    "modified": false,
+    "meshes": 0,
+    "references": 0
+  },
+  "sceneAggregateUnchanged": true,
+  "ownQtObserverDestroyed": true,
+  "freshOSIdentityAndListener": "PASS_READONLY_OS_NO_MAYA_API",
+  "scope": "Installed image16 native runtime readiness gate accepted from retained owner-triggered pair. No new primary Maya commands/API, HTTP/witness, GUI, Send, IDB, install or restart by reviewer.",
+  "limits": [
+    "Point-in-time pair, not continuous lease or arbitrary-model import success.",
+    "Literal reused result name is not a successful AUTOSTART claim; earlier startup sample0 age7.484 HOLD remains unchanged.",
+    "Clean disk SHA is verified while module is lazy/unloaded; no live Clean implementation proof/import took place.",
+    "Scene preservation is only the captured coarse unnamed/unmodified/0mesh/0reference aggregate.",
+    "Extension activation, history/grant status and fresh model import were not observed in this review."
+  ]
+}
