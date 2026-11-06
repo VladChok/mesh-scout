@@ -23,9 +23,9 @@ with sync_playwright() as pw:
   dialogs=[]
   def confirm(d):dialogs.append(d.message);d.accept() if accept else d.dismiss()
   page.once('dialog',confirm);page.locator('#recover-machine').click()
-  if accept:page.wait_for_function("()=>/^(Р“РѕС‚РѕРІРѕ|HOLD)/.test(document.querySelector('#machine-result').textContent)",timeout=14000)
+  if accept:page.wait_for_function("()=>/^(Готово|HOLD)/.test(document.querySelector('#machine-result').textContent)",timeout=14000)
   else:page.wait_for_timeout(50)
-  assert len(dialogs)==1 and 'РґСЂСѓРіРёС… РєР»РёРµРЅС‚РѕРІ' in dialogs[0]
+  assert len(dialogs)==1 and 'других клиентов' in dialogs[0]
   return page.locator('#machine-result').inner_text()
  try:
   fresh();before=state();assert before['machine'] is None and not before['own'] and before['maintenance']
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   # Synthetic events cannot get past the trusted DOM gesture handler.
   page.evaluate("document.querySelector('#recover-machine').click()");page.wait_for_timeout(30);assert state()==before
   report['tests'].append('synthetic_click_no_confirmation_no_attempt')
-  result=click();after=state();assert result.startswith('Р“РѕС‚РѕРІРѕ') and after['machine']=='active' and after['target']=='archived_unresolved' and not after['maintenance']
+  result=click();after=state();assert result.startswith('Готово') and after['machine']=='active' and after['target']=='archived_unresolved' and not after['maintenance']
   assert before['controlSHA']==after['controlSHA'] and before['evidenceSHA']==after['evidenceSHA'] and after['requests']==['initial','final'] and not after['own'] and after['native']==after['unexpectedIO']==0 and downloads==[]
   page.screenshot(path=str(A.out/'isolated-one-confirm-success.png'))
   report['tests'].append('one_real_UI_button_one_confirmation_machine_two_witnesses_archive_exact_old_attempt_preserve_original_control_evidence_absence_no_new_Send')

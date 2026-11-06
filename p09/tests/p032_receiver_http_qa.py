@@ -1,14 +1,14 @@
-"""Machine-owned HTTPв†’real mayapyв†’MTimer witness QA. No primary listener access."""
+"""Machine-owned HTTP to real mayapy/MTimer QA; no primary listener."""
 import argparse,hashlib,hmac,json,os,pathlib,subprocess,time,urllib.request,urllib.error,uuid
 from p032_qa_fixture_support import TOKEN,ID,TARGET,private_guard
-P=argparse.ArgumentParser();P.add_argument('--root',type=pathlib.Path,required=True);P.add_argument('--mayapy',required=True);P.add_argument('--scripts',type=pathlib.Path,required=True);P.add_argument('--out',type=pathlib.Path,required=True);A=P.parse_args()
+P=argparse.ArgumentParser();P.add_argument('--root',type=pathlib.Path,required=True);P.add_argument('--mayapy',required=True);P.add_argument('--scripts',type=pathlib.Path,required=True);P.add_argument('--out',type=pathlib.Path,required=True);P.add_argument('--mode',choices=['epoch','wrong-pin','stall'],default='epoch');A=P.parse_args()
 root=A.root.resolve();private_guard(root.parent);assert not root.exists();root.mkdir();(root/'temp').mkdir()
 scripts=root/'scripts';scripts.mkdir()
 for f in A.scripts.glob('*.py'):(scripts/f.name).write_bytes(f.read_bytes())
 env={**os.environ,'P032_QA_ROOT':str(root),'P032_QA_SCRIPTS':str(scripts),'MAYA_APP_DIR':str(root/'maya-profile'),'LOCALAPPDATA':str(root/'localappdata'),'MESHSCOUT_MAYA_IMPORT_ROOT':str(root/'imports'),'TEMP':str(root/'temp'),'TMP':str(root/'temp'),'MAYA_SKIP_USERSETUP_PY':'1','MAYA_DISABLE_CIP':'1','PYTHONDONTWRITEBYTECODE':'1'}
 log=(root/'mayapy.private.log').open('w',encoding='utf8')
 child=subprocess.Popen([A.mayapy,str(pathlib.Path(__file__).with_name('p032_isolated_maya_signer.py'))],env=env,stdout=log,stderr=subprocess.STDOUT)
-report={'scope':'REAL_ISOLATED_MAYAPY_MAIN_THREAD_SIGNER_HTTP','primary_calls':0,'model_Sends':0,'source_pins':{},'tests':[]}
+report={'scope':'REAL_ISOLATED_MAYAPY_MAIN_THREAD_SIGNER_HTTP','mode':A.mode,'primary_calls':0,'model_Sends':0,'source_pins':{},'tests':[]}
 try:
     end=time.monotonic()+30
     while not (root/'ready.private.json').exists() and child.poll() is None and time.monotonic()<end:time.sleep(.1)
@@ -35,29 +35,35 @@ try:
         for k,v in c.items():
             if k!='format':assert p[k]==v,k
         return p
-    first=challenge();one=verified(first);two=verified(challenge('final'))
-    assert all(one[k]==two[k] for k in ('pid','processCreated','listenerOwnerPid','port','instance','generation','activityEpoch','receiverPins'))
-    report['tests'].append('two_actual_HTTP_to_mainthread_MTimer_signed_idle_witnesses_same_instance_generation_epoch')
-    assert request(first)[0]==409;report['tests'].append('actual_receiver_duplicate_request_nonce_refused_no_reissue')
     assert request(challenge(),origin='https://example.invalid')[0]==403
     assert request(challenge(),token='wrong')[0]==403
     assert request(challenge(),method='GET')[0]==405
     extra=challenge();extra['script']='forbidden';assert request(extra)[0]==409
     report['tests'].append('actual_auth_origin_method_closed_schema_fail_closed')
     expired=challenge();expired['created']-=16000;expired['expires']-=16000;assert request(expired)[0]==409
-    bad=challenge();bad['receiverPins']={**bad['receiverPins'],'mesh_scout_recovery.py':'0'*64};assert request(bad)[0]==409
-    report['tests'].append('actual_expired_challenge_and_wrong_loaded_source_pin_refused')
-    assert request(route='/v1/health')[0]==200
-    changed=verified(challenge('final'));assert changed['activityEpoch']!=two['activityEpoch']
-    report['tests'].append('authenticated_other_client_command_advances_signed_activity_epoch')
-    (root/'pause-main-thread').write_text('pause')
-    end=time.monotonic()+2
-    while not (root/'pause-ack').exists() and time.monotonic()<end:time.sleep(.02)
-    assert (root/'pause-ack').exists()
-    stalled=challenge();assert request(stalled)[0]==409
-    (root/'pause-main-thread').unlink();time.sleep(.6)
-    assert request(stalled)[0]==409
-    report['tests'].append('actual_mainthread_stall_bounded_timeout_and_no_retry')
+    report['tests'].append('actual_expired_challenge_refused_before_mailbox')
+    if A.mode=='epoch':
+        first=challenge();one=verified(first)
+        assert request(route='/v1/health')[0]==200
+        two=verified(challenge('final'));assert one['activityEpoch']!=two['activityEpoch']
+        assert all(one[k]==two[k] for k in ('pid','processCreated','listenerOwnerPid','port','instance','generation','receiverPins'))
+        assert request(first)[0]==409 and request(challenge('final'))[0]==409
+        report['tests'].append('actual_authenticated_other_client_command_changes_signed_epoch_across_two_mainthread_witnesses')
+        report['tests'].append('actual_single_use_request_nonce_and_phase_no_reissue')
+    elif A.mode=='wrong-pin':
+        bad=challenge();bad['receiverPins']={**bad['receiverPins'],'mesh_scout_recovery.py':'0'*64};assert request(bad)[0]==409
+        assert request(bad)[0]==409
+        report['tests'].append('actual_loaded_source_pin_mismatch_mainthread_HOLD_then_no_retry')
+    else:
+        (root/'pause-main-thread').write_text('pause')
+        end=time.monotonic()+2
+        while not (root/'pause-ack').exists() and time.monotonic()<end:time.sleep(.02)
+        assert (root/'pause-ack').exists()
+        stalled=challenge();started=time.monotonic();assert request(stalled)[0]==409
+        report['bounded_timeout_seconds']=round(time.monotonic()-started,3)
+        (root/'pause-main-thread').unlink();time.sleep(.6)
+        assert request(stalled)[0]==409
+        report['tests'].append('actual_mainthread_stall_bounded_timeout_and_no_late_retry')
 finally:
     (root/'stop').write_text('stop')
     try:child.wait(timeout=15)
