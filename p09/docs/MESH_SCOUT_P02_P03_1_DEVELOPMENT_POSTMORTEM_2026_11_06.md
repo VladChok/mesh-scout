@@ -143,3 +143,11 @@ Capture/Preview/Download не должны наследовать блокиро
 4. Планы внедрения должны включать **операционный UX-smoke**: число ручных действий, timed dependencies, необходимость копировать файлы/коды. Если это повседневный инструмент, любой ручной timed handoff — дизайн-дефект до owner acceptance.
 
 **Предстоящая задача:** Issue #29, source-only автоматизация. На дату этой записи она поставлена, не реализована; до её испытаний/нового owner approval никакого live архива или Send. Не путать с завершённой 12-файловой установкой.
+
+## 9. P03.2 runtime · Windows same-file path identity (2026-11-06)
+
+**Факт:** после подтверждённого 11-target cold cutover и нормального запуска Maya2026.3 (слушатель17556 жив) G1 runtime guard `mesh_scout_recovery.py::_verify_loaded_code` отказал с `MACHINE_RUNTIME_SOURCE_HOLD`. Тест на реальном Python3.11.9 показал: 14 проверенных кодовых и line-table anchors совпадали, но сырые `co_filename` использовали смешанные `/\`, отличаясь текстом от `Path.resolve()` при совпадении **физического файла** (`samefile()` true). Конкретный первый сработавший live anchor отдельно не снят; первичный traceback и независимый offline pyc анализ подтверждают тип проблемы, но не полный E2E. Установка PASS, runtime verification HOLD, Chrome Off, архив/Send NOT_RUN.
+
+**Новая профилактика:** Windows path identity не равна буквенной строке `co_filename`. Для проверки загруженного кода сравнивать подлинный физический файл по безопасной same-file идентичности и отдельно сохранённые source SHA + Python code object + line table + происхождение загруженного модуля. **Нельзя** просто убрать `co_filename` check или считать `replace('\\','/')` достаточной защитой. До production cutover проверять один настоящий Windows/Maya-style импорт с mixed separators и отрицательные different-file/changed-code cases, особенно когда isolated QA использует другую временную директорию/порт.
+
+**Решение:** [FRIDAY targeted source fix](https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6684232313), без дополнительной установки и ручных действий владельца до отдельного review/GO. Этот блокер — отдельный случай **source test passed / installed bytes pass / loaded runtime fails**, не основание для повторных UI/Blender/GPU тестов.
