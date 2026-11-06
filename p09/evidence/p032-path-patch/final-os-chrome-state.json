@@ -1,0 +1,34 @@
+{
+  "capturedUnix": 1793969540.1315632,
+  "pid": 116564,
+  "OS": {
+    "maya": [
+      {
+        "ProcessId": 116564,
+        "CreationDate": "2026-11-06T19:50:08.464897+07:00"
+      }
+    ],
+    "listener": [
+      {
+        "LocalAddress": "127.0.0.1",
+        "OwningProcess": 116564
+      }
+    ]
+  },
+  "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+  "target_SHA256": {
+    "ACTIVE_MAYA_USER_SCRIPTS/mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809",
+    "EXTENSION/recovery-machine-cohort.json": "330c0d9968f0bd24f6522d65f14f064598c3c9a1736b4a2c64c6bfd3386090ad"
+  },
+  "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+  "extension_root_matches": true,
+  "MeshScout_disabled_registration": [
+    1
+  ],
+  "owner_reported_Off": true,
+  "protected14_native_unchanged_after_start": true,
+  "archive_calls": 0,
+  "Send_calls": 0,
+  "HTTP_calls": 0,
+  "IDB_calls": 0
+}

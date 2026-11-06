@@ -1,0 +1,44 @@
+{
+  "backup": {
+    "status": "FRESH_PRIVATE_BACKUP2_PASS",
+    "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+    "backup_files": 2,
+    "installed_writes": 0,
+    "ACL_changes": 0,
+    "full_current_IDB_backup_claim": false
+  },
+  "copy_roundtrip": {
+    "status": "PASS_EXACT2_COPY_FORWARD_REVERSE",
+    "helperSHA256": "63071bcf46b37968a15e22a9d816af366f6d7016a7288483f0ce9b0276136455",
+    "manifestSHA256": "f7bf360c71f47a8b694edac8032f3a9aca23ad1d245ab036f93c641321d2988f",
+    "dependencies": {
+      "primary_cutover.py": "1a466ddb7e45ef83d6a970386bf12accd69d819a97366ba302f67ba07fb446e1",
+      "p02_primary_preflight.py": "fd192c48146d9ed199dd5376af13dd9277291dab715c96431fa7e941311e13ce",
+      "p01_windows_acl.py": "90eb88d7f6b6588c57ffb33d757fa2412b90ef0a8dc8fdebb75e935331144db5",
+      "cutover4.py": "9beeed053204bdadc66d514116a0a159f24bd2f627bf6f3a17d75d8f5bd00ab3",
+      "install11.py": "d7ddea1dc33464664f3f75678f41bdd916cd8a2dc512095bd0e458109b749ec1"
+    },
+    "targets": 2,
+    "forward_replacements": 2,
+    "reverse_replacements": 2,
+    "SHA_ACL_owner_metadata_restored": true,
+    "neighbors_unchanged": true,
+    "installed_writes": 0,
+    "rollback_original_FileID_claim": false
+  },
+  "installation": {
+    "status": "PASS_EXACT2_COLD_NOT_ACTIVATED",
+    "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+    "replaced": 2,
+    "created": 0,
+    "extension_after": 43,
+    "extension_untouched": 42,
+    "all_other_USER_files_unchanged": true,
+    "protected14_and_native_unchanged": true,
+    "installed_ACL_setters": 0,
+    "Maya_actions": 0,
+    "Chrome_activation": false,
+    "archive": "NOT_RUN",
+    "Send": "NOT_RUN"
+  }
+}

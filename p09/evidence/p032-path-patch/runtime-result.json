@@ -1,0 +1,85 @@
+{
+  "status": "WINDOWS_PATH_FIX_REAL_PRIMARY_PASS_RUNTIME_READINESS_HOLD",
+  "reviewedUTC": "2026-11-06T12:53:11.299225+00:00",
+  "scope": "Interpret retained startup evidence only; no new primary queries/actions.",
+  "TWO_FILE_PATCH": "PASS_PREVIOUS_INDEPENDENT_ACTUAL2",
+  "WINDOWS_PATH_GUARD_REAL_PRIMARY": "PASS",
+  "MAYA_RUNTIME_READY": "HOLD",
+  "ARCHIVE": "NOT_RUN",
+  "NEW_SEND": "NOT_RUN",
+  "primary_identity": {
+    "pid": 116564,
+    "native_creation_FILETIME": "134384430084648976",
+    "maya_api": 20260300,
+    "profile": "PRIMARY_EXISTING_USER"
+  },
+  "first_completed_sample": {
+    "status": "PASS_PRIMARY_PATCH_RUNTIME",
+    "capturedUnix": 1793969424.3152938,
+    "modules": {
+      "mesh_scout_maya.py": {
+        "loaded": true,
+        "root": "ACTIVE_MAYA_USER_SCRIPTS",
+        "SHA256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c"
+      },
+      "mesh_scout_receiver.py": {
+        "loaded": true,
+        "root": "ACTIVE_MAYA_USER_SCRIPTS",
+        "SHA256": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda"
+      },
+      "mesh_scout_recovery.py": {
+        "loaded": true,
+        "root": "ACTIVE_MAYA_USER_SCRIPTS",
+        "SHA256": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+      }
+    },
+    "real_loaded_code_linetable_physical_file_identity": true,
+    "owned_loopback_listener17556": true,
+    "HTTP_thread_alive": true,
+    "timer_handle_owned_enabled": true,
+    "ticks": 6,
+    "last_tick_age_seconds": 0.5940000000118744,
+    "idle_upload_queue_ready_activeJobs_jobs_zero": true,
+    "scene": {
+      "named": false,
+      "modified": false,
+      "meshes": 0,
+      "references": 0
+    },
+    "no_signing_HTTP_Bridge_lifecycle_scene_import_or_save": true
+  },
+  "second_observation": {
+    "identity_and_loaded_module3_pins": "PASS_DIRECT_RETAINED_IDENTITY",
+    "code_guard_listener_thread_enabled_timer_handle_idle_checks": "Passed before failing line41, established by reviewed observer source execution order, not a completed sample1 record.",
+    "failure": "AssertionError: TIMER_NOT_RECENT",
+    "failed_predicate": "last_tick_at is not None and monotonic()-last_tick_at <2",
+    "last_tick_value_and_age": "NOT_RECORDED",
+    "second_tick_count": "NOT_RECORDED",
+    "complete_sample1": "MISSING",
+    "timer_advancement_across_samples": "NOT_PROVEN",
+    "scene_equality_across_samples": "NOT_PROVEN"
+  },
+  "interpretation": [
+    "The Windows filename guard correction passed against actual primary loaded code and source; no MACHINE_RUNTIME_SOURCE_HOLD recurred in either observed verifier execution.",
+    "Overall readiness remains HOLD because second freshness predicate failed and detached success marker is absent. One recent first sample does not prove sustained timer advancement.",
+    "Failure does not prove the timer stopped permanently, specify how long it was stale, or establish that the path fix caused it. Reason is UNKNOWN from retained evidence.",
+    "No second launch, retry, signing/HTTP, archive or app/scene mutation was performed by this reviewer."
+  ],
+  "observer_state": {
+    "stopped_on_error": true,
+    "sample": 1,
+    "new_diagnostic_timers_remaining": 0,
+    "automatic_retry": false,
+    "successful_detached_marker": false
+  },
+  "evidence_SHA256": {
+    "sample0": "73df051744379377a9ad9643e76eaaa8e8d843e721a51d724432c85ba4dcb478",
+    "identity1": "9124b699666d904c69caf8715eab9f48b8b760af3ba8a888858966a22549fa69",
+    "error1_PRIVATE_DO_NOT_EXPORT_RAW": "dbc9889a6050c781d9a8b2d2efa9da58af99ffbf3cbf61ab7f994da68090e876",
+    "stopped": "028f08791fce63a31c9c0e3f7b00296afb52b9e43e86682c73b196200e2f2107",
+    "observer_source": "3b9e97670fb70470d1b2f1f07de7dce76f0a1b5c9cba10e835e2ab45e0f20910"
+  },
+  "safe_gate": "Keep Mesh Scout Off and archive/Send HOLD. Preserve evidence; no blind reload/restart/cache deletion or callback repair. A separately scoped bounded read-only timer-freshness diagnosis may establish the reason; no owner technical countdown/JSON action is needed now.",
+  "reviewer_new_Maya_GUI_IDB_Receiver_process_calls": 0,
+  "reviewer_primary_mutations": 0
+}
