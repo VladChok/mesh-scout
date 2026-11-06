@@ -1,0 +1,25 @@
+{
+  "status": "WINDOWS_CI_PASS",
+  "source_commit": "3983bc19d15cde7ea1834d1c99bb20430f4d6bc5",
+  "run_id": 42284861231,
+  "job_id": 128122930716,
+  "tests": {
+    "focused_node": 12,
+    "operative_regression_node": 11,
+    "cohort_scope": "PASS"
+  },
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42284861231",
+  "other_automatically_triggered_workflows": [
+    {
+      "id": 42284861387,
+      "name": "P03.3 composed fixes (source only)",
+      "conclusion": "success"
+    },
+    {
+      "id": 42284861233,
+      "name": "P03.3 image rejection candidate (source only)",
+      "conclusion": "success"
+    }
+  ],
+  "manual_reruns": 0
+}

@@ -1,0 +1,174 @@
+{
+  "status": "PASS_28_PUBLISHED_BLOBS_EXACT",
+  "commit": "3983bc19d15cde7ea1834d1c99bb20430f4d6bc5",
+  "files": [
+    {
+      "path": "p09/candidates/p033-status-diagnostics/.gitattributes",
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/adoption-manifest.json",
+      "git_blob": "4a87b05723a7241557e3894675337415668e105f",
+      "sha256": "4ad891abe4b8ab430c67473bc2c121ea0bba922c4d75da1670600adbcf4b68fe",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/freeze.py",
+      "git_blob": "c2350d7608903cf768b0e0f3d6015caac81a6f33",
+      "sha256": "24dd8c6147cf64aef40b78386863eaae21d91923a181e0d99571e83549e68551",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/verify_cohort.py",
+      "git_blob": "5d095b6dbe7e2fe27aa4fb239b049cf39bef5357",
+      "sha256": "bc41545d3eab78d79c780ad4536b62458952cdcf0b69a9c3a2b5c453d9a52517",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/source-ready.json",
+      "git_blob": "3c2597e7915c61e20f3f76ac385bf75a7194ca3e",
+      "sha256": "8928acb068b5960e0c581ff5fdf5bba8759634ecae9ebe23483eb13c2857ce28",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test-dependencies.json",
+      "git_blob": "48b170a637435a1602c88fb2a3dd5fd184096063",
+      "sha256": "41dc26b0ebee0e7443d8f28c1e841d288e2e67c0222c4a7fd429144fceb41ac7",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test_status_diagnostics.cjs",
+      "git_blob": "0e0913ce7b4e35532776e9f9f9a4d54c0f740226",
+      "sha256": "7798f29637fb99009462cbf782ec4f3c2b7a4d5eb0276c07aca9443f78889f99",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/tests/legacy_preload.cjs",
+      "git_blob": "079d29a3844e881c1dacdf2a21cfee810c131ceb",
+      "sha256": "a1f32ff89feb3cfbaf2e4ff602cc89a6e34410fdd0f443e84cbde8efbd157901",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/background.js",
+      "git_blob": "1331863de0e98eedf7f975bc9bc31c5d0fd8c7b9",
+      "sha256": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/direct-bridge.js",
+      "git_blob": "3f012541f857cf3a27ba2a7f17cbf3a410592b83",
+      "sha256": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/direct-popup.js",
+      "git_blob": "5b7dfc82ace181ae649b2c76f635ae9219c0628a",
+      "sha256": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery-codec.js",
+      "git_blob": "ff882d0f070e3d4b3dd304ab7c09dfce4a74f3e2",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery-core.js",
+      "git_blob": "a46502d52cfca91e7cb475974228628f515aafc8",
+      "sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery-diagnostics.js",
+      "git_blob": "f5b92e7aa27424c30adca038c775d06e7a22f6c4",
+      "sha256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery-machine-cohort.json",
+      "git_blob": "41098a8f148efec4589a48b0aa7d99c8964e57f3",
+      "sha256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery-machine.js",
+      "git_blob": "a4420e2c86f8ac9955fd19ca37f3ec764420891f",
+      "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery-ui.js",
+      "git_blob": "0a498d3c62bda9fbd3fd2f249ea00c2f2223a73f",
+      "sha256": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/recovery.html",
+      "git_blob": "ee3783660502e3f629ed35d5cb52c341f8f2cbe5",
+      "sha256": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/review-controller.js",
+      "git_blob": "1d58bf23d9b4aba3cd3a6bb2adc6e1727bdf9279",
+      "sha256": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/review-retirement.js",
+      "git_blob": "5b4e3eb030c38e0d1fcbf6a4826c94de1fac82a9",
+      "sha256": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/review-store.js",
+      "git_blob": "4bc0429966e6437ffba932875d780a6d32a8222a",
+      "sha256": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/extension/review-ui.js",
+      "git_blob": "b43961845ea9071a1b49f93063f6b68dcad7e31c",
+      "sha256": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test-deps/accepted-recovery-ui.js",
+      "git_blob": "c4e94929393d4a78c59363672ac311727f5af131",
+      "sha256": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test-deps/accepted-review-retirement.js",
+      "git_blob": "08cfa0478f9dfa29a114c6d175e1aa1c5ac48b93",
+      "sha256": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test-deps/legacy-review-controller.js",
+      "git_blob": "1a9665950670bc3e80e0f2ea4804c7642811fdf1",
+      "sha256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test-deps/recovery-codec.js",
+      "git_blob": "ff882d0f070e3d4b3dd304ab7c09dfce4a74f3e2",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-status-diagnostics/test-deps/recovery-core.js",
+      "git_blob": "a46502d52cfca91e7cb475974228628f515aafc8",
+      "sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+      "exact": true
+    },
+    {
+      "path": ".github/workflows/p033-status-diagnostics.yml",
+      "git_blob": "cc941f027a26ce526417d4ac330bf01812b058f8",
+      "sha256": "afd8c4399083ce6c20133a74ba65d587b9c93404d87cef856554f6b5b460653f",
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS_READONLY_STATUS_DIAGNOSTICS_SOURCE_WITH_LIMITS",
+  "scope": "Source and isolated tests only; three extension files, no live installation or current-owner-row diagnosis",
+  "cohortSHA256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+  "adoptionManifestSHA256": "4ad891abe4b8ab430c67473bc2c121ea0bba922c4d75da1670600adbcf4b68fe",
+  "targetCount": 3,
+  "targets": {
+    "review-retirement.js": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a",
+    "recovery-ui.js": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+    "recovery-machine-cohort.json": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e"
+  },
+  "operativeBytePreservation": {
+    "retirementPrefixThroughExecuteSHA256": "bd650a13b92791a6991f5ae4c12e354ba4abd1ab2f4b71ca455d852fd3afd392",
+    "retirementOperationalSuffixSHA256": "6590cbff699e4795a26b9a0766a83f8624605cf3352662c644f4dd95e6deb05a",
+    "UIOwnerActionsSuffixSHA256": "35fd281da725fdf7dcba424dde043d04c84b94585b49d6d24d1b3709154e9bb4",
+    "execute_inspect_rowIdentity_and_eligibility_unchanged": true
+  },
+  "reviewed": [
+    "OwnerAuthority precedes any target/storage/cohort observation",
+    "Closed capability/version and state-stage-reason tuples; UI enables only exact ready/READY/READY +oktrue",
+    "Only whitelisted static reasons; no raw row/key/URL/exception disclosure",
+    "Legacy missing/undefined/invalid bytes and digest mismatch stay HOLD; no metadata-only retirement allowance",
+    "Existing pending/invalid grants stay HOLD; no resume, intent, witness, latch or operational policy call",
+    "Background dispatcher unchanged and propagates typed result; unsupported/transport failures truthfully disabled",
+    "Native receiverFiles unchanged; existing validator accepts new lowercase64 candidateSHA, so no Maya/native source change or restart required by this patch"
+  ],
+  "tests": {
+    "independentNode": {
+      "passed": 12,
+      "failed": 0,
+      "sourceBytes": "Exact final d2ef/638d JS; pre-portability fixture path layout"
+    },
+    "portableNode": {
+      "reportedPassed": 12,
+      "reportedFailed": 0,
+      "sourceSHA256": "7798f29637fb99009462cbf782ec4f3c2b7a4d5eb0276c07aca9443f78889f99",
+      "dependencyPinsVerified": {
+        "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+        "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+        "accepted-review-retirement.js": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+        "accepted-recovery-ui.js": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399",
+        "legacy-review-controller.js": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343"
+      },
+      "method": "Worker final portable run retained in source-ready; independent code/dependency hash binding, no redundant second suite run"
+    },
+    "Chrome": {
+      "cases": 5,
+      "version": "156.0.8078.80",
+      "cohortExact": true,
+      "scope": "Actual recovery page/runtime messages/getContexts/STATUS/UI, no button click",
+      "seams": [
+        "Exact synthetic prepared-history verifier",
+        "Synthetic rows and capture-busy state",
+        "Transparent post-seed IDB record-mutation counters"
+      ],
+      "unchangedDatabaseRowSettingsAndFunctions": true,
+      "recordMutations": 0,
+      "externalFetches": 0,
+      "witnessAttempts": 0,
+      "screenshotsVisuallyReviewed": [
+        "ready",
+        "missing_bytes",
+        "unsupported_grant"
+      ],
+      "firstAttempt": "Harness false-negative waiting for READY nonempty label; retained HOLD. Fresh reviewed follow-up changed wait predicate only."
+    }
+  },
+  "readBoundary": "Existing store.snapshot uses readwrite transaction with no record mutations. This is state observation, not the strict G0 readonly-IDB exporter.",
+  "nativePins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+  },
+  "evidenceSHA256": {
+    "chrome/matrix-v2/status-chrome-results.json": "b8215cbadf9ddfbf73379259cc76852fe9d8982272880ce57ee0b63edcfaa273",
+    "chrome/CHROME_STATUS_QA_REPORT.md": "110c4dfa89b527ff45885f0b3e9257fb43634204e871e5de4c6fb3280a2094f2",
+    "chrome/evidence-manifest.json": "1aa51dd71f6eaa1c498ab31e9cdce5e2465f55cec0c59bd295b0331a6c5fa490",
+    "source-ready.json": "8928acb068b5960e0c581ff5fdf5bba8759634ecae9ebe23483eb13c2857ce28",
+    "test-dependencies.json": "41dc26b0ebee0e7443d8f28c1e841d288e2e67c0222c4a7fd429144fceb41ac7"
+  },
+  "findingsRemaining": [],
+  "limits": [
+    "Actual current owner row and generic HOLD cause remain UNKNOWN; synthetic legacy cancellation proves reachability only",
+    "No primary Chrome/IDB/Receiver/Maya query, mutation, model Send or retirement by this review",
+    "No point-in-time diagnostic is a lease or future permission to import",
+    "Final publication/CI commit binding is pending; parent must append actual CI outcome",
+    "Future adoption requires current3beforeSHA/private backup/Off+idle/fileACL/untouched-neighbor checks; no status/IDB restore or reset",
+    "Earlier15-file install and after-startup runtime proof are separate retained evidence; no new Maya restart needed or requested"
+  ]
+}

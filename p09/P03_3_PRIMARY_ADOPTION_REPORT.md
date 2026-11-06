@@ -1,15 +1,15 @@
 # P03.3 Primary adoption — controlled installation report
 
-**INSTALL_PASS / RUNTIME_PAIR_HOLD_SECOND_SAMPLE_PASS / CHROME_OFF / RETIREMENT_AND_SEND_NOT_RUN.**
+**INSTALL_PASS / OWNER_TRIGGERED_AFTER_STARTUP_RUNTIME_PASS_WITH_LIMITS / PRIMARY_RECOVERY_UI_HOLD / RETIREMENT_AND_SEND_NOT_RUN.**
 
-The exact fifteen-file cold installation and independent readback passed. Maya was launched normally once with its existing profile. The bounded runtime check retained an initial Timer freshness HOLD and a later PASS; it is not a two-sample runtime PASS. Chrome activation, retirement of the newer protected Review and a new model import remain unperformed.
+The exact fifteen-file cold installation and independent readback passed. Maya was launched normally once with its existing profile. Its initial startup pair remains HOLD; a separate owner-triggered after-startup pair now passes both samples with independent review. The installed recovery page opens, but its top button is disabled before any click. One owner-performed Mesh Scout-only Reload did not change that. No retirement confirmation or new model import has been performed. A separate source-only status diagnostic candidate is prepared; it does not relax eligibility or clear historical state.
 
 Frozen source: `bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5`.
 Current cohort SHA-256: `79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac`.
 Source adoption-manifest SHA-256: `1780ea446093d0933afbc0842fabd161f994d65f78aae1e058b32f6cf466b31b`.
 Fresh private backup-manifest identifier: `ea03cecad3a5923cdc773fba8c379bc8be788f623be4c66a57bd297d07b0b6ed`. These two manifests serve different purposes; their hashes are not interchangeable.
 
-The previously accepted [Windows CI run 42272125237](https://github.com/VladChok/mesh-scout/actions/runs/42272125237), job `128079059071`, passed on this exact source: 48 Node and 26 Python tests plus cohort/adoption checks. This reporting task did not rerun CI, source tests, Autodesk QA or browser QA.
+The previously accepted [Windows CI run 42272125237](https://github.com/VladChok/mesh-scout/actions/runs/42272125237), job `128079059071`, passed on this exact source: 48 Node and 26 Python tests plus cohort/adoption checks. These accepted installation-source and Autodesk tests are reused. Focused new status-only tests are reported separately and do not replace that evidence.
 
 ## Current acceptance
 
@@ -23,8 +23,9 @@ The previously accepted [Windows CI run 42272125237](https://github.com/VladChok
 | Independent installed readback | PASS | All candidate SHA/security verified; stage FileIDs matched recorded targets; 32 extension and 508 other user-script neighbors unchanged |
 | Protected installation state | PASS in recorded scope | Protected 12 files including unchanged app copies, pairing and userSetup; two Native Messaging files and recorded HKCU state unchanged; directory security/IDs unchanged |
 | Maya startup / loaded-code / Receiver | PASS in recorded scope | Sole normal primary PID 211528; exact creation identity and port owner independently checked; required three loaded modules verified by source anchors; Clean module has only disk proof because it remains lazy |
-| Timer pair | HOLD; second sample PASS | Ticks 5→7; ages 7.734→0.266 seconds; unchanged freshness threshold <2 seconds. Initial stale sample retained, no claim that Timer is broken |
-| Chrome activation / primary UI | OFF / NOT_RUN | Owner-reported Off retained; no automated activation or primary browser-data access |
+| Initial startup Timer pair | Historical HOLD retained | Ticks 5→7; ages 7.734→0.266 seconds; unchanged freshness threshold <2 seconds. Initial stale sample retained |
+| Owner-triggered after-startup Timer pair | PASS WITH LIMITS | Ticks 2346→2350; ages 0.312/0.234 seconds, both compiled-code/listener checks PASS, same Receiver/generation/callback and empty queues |
+| Chrome activation / primary UI | PAGE_VISIBLE / RECOVERY_BUTTON_HOLD | Owner screenshot shows new installed page; button initially disabled, no click. One owner-performed extension-only Reload left it disabled. No runtime source or row-shape inference from the screenshot |
 | Review / IndexedDB / retirement | NOT_RUN | No database calls or archive operation during installation or independent readback; no claim of a fresh database comparison |
 | Model Send / scene changes | NOT_RUN | No model sent and no Maya actions by the installation or independent readback |
 
@@ -40,9 +41,15 @@ After another full cold verify, the first and only actual Maya launch created PI
 
 The strict pair verdict is **HOLD**, even though the later sample passed. **ROOT_CAUSE_UNKNOWN** for the initial freshness delay: startup activity or idle scheduling is compatible with the observations but was not independently instrumented. No freshness threshold was increased and no installed Timer fix was attempted. Independent retained-evidence review SHA: `32d83eb9cf8ef11cfa9bb3af477169b984a790fc6fb5012d2f6f27c44bbfae14`.
 
-The next gate is one owner-triggered, read-only two-sample check after startup has settled, using the same frozen observer and new private output files bound to this process identity. This is not a restart, import or recovery witness. The primary GUI provider is unavailable, so that one execution needs the owner's supported Script Editor action. It is not a request to approve installation again. Chrome remains Off and retirement/Send remain HOLD until this gate is resolved; the irreversible single-use retirement intent is never used as a diagnostic probe.
+The owner then performed the separately prepared read-only entry in the already opened Maya, using the same frozen observer and fresh private outputs. This was not a restart, import or recovery witness. It resolved the pending runtime readiness gate without consuming the irreversible retirement intent as a diagnostic probe.
 
-The one-use entry is prepared and independently reviewed: `PASS_ONE_OWNER_TRIGGERED_READONLY_PAIR_ENTRY` is the exact verdict in `manual-entry-review.json`, SHA `3b3413c8a89ee2aa6343a446d2f5f384eaa2b9e4a36c972bf6eb98fc544aa366`. It reuses unchanged observer SHA `e52d91efe6d8743f03786af39b0440e3b196e01d129cf9ffcc8dc96193c1d3df`, guards the same process identity before Qt, consumes a new local single-use marker and writes to an empty private output namespace. The owner was asked to execute this read-only entry once. No owner execution or after-startup PASS is asserted at this report cutoff.
+The one-use entry had independent review `PASS_ONE_OWNER_TRIGGERED_READONLY_PAIR_ENTRY`, SHA `3b3413c8a89ee2aa6343a446d2f5f384eaa2b9e4a36c972bf6eb98fc544aa366`. It reused unchanged observer SHA `e52d91efe6d8743f03786af39b0440e3b196e01d129cf9ffcc8dc96193c1d3df`, checked the same process identity before Qt and consumed a new local single-use marker. Actual later samples recorded ticks `2346` and `2350`, with ages `0.312` and `0.234` seconds. Both source/listener validations passed; Receiver, generation and callback remained stable, queues were empty, no Bridge errors were recorded, and coarse scene state was unchanged. The new diagnostic timer was destroyed.
+
+Independent `after-startup-runtime-review.json`, SHA `3e341dacf8181d122f7b76aba6a22731edc7c82ab2555d6d4d490943e2a19483`, confirms **PASS_OWNER_TRIGGERED_AFTER_STARTUP_RUNTIME_WITH_LIMITS**, including a fresh OS check of the sole PID/creation and sole listener17556 ownership. The reused observer's literal `AUTOSTART` result is normalized to **OWNER_TRIGGERED_AFTER_STARTUP**; it does not replace or relabel the original startup HOLD. Freshness is point-in-time proof, not a continuous lease. The initial delay's cause remains UNKNOWN.
+
+The owner opened the installed recovery page after correcting an invalid URL. Its top button was disabled immediately with the generic message that a prior attempt requires checking. The owner explicitly confirmed no click or native confirmation. One extension-only Reload was then completed; the button remained disabled. No more Reloads or operation retries are proposed. No browser-profile/IDB/CDP bypass, automated retirement or Send is used.
+
+The current UI collapses failed or unsupported STATUS responses into the same generic message; that message does not prove an earlier retirement intent exists. Source inspection also reproduced a legitimate legacy cancellation path that preserves an unconfirmed row while setting its payload bytes to undefined. The installed strict retirement validator rejects such a row. This is a source-proven possibility, **not a diagnosis of the owner's actual row**, whose shape remains UNKNOWN. The new source-only diagnostic candidate reports bounded owner-only reason codes without returning rows, raw exceptions, keys or payloads and without changing operation guards. Its exact three extension targets are recorded in `p09/candidates/p033-status-diagnostics/adoption-manifest.json`; no Maya update or restart is required for that candidate.
 
 ## Exact installed target SHA-256
 
@@ -82,7 +89,7 @@ A rollback before any owner retirement must be cold: normal Maya closure, idle e
 
 File rollback cannot undo later IndexedDB history. After an authenticated owner retirement, the old code cannot interpret the new preservation record and must stay HOLD; do not erase the record, restore database history, or replay the old UUID. Such a rollback requires a separately reviewed preservation plan.
 
-Next operation: one owner-triggered read-only Timer pair in the already opened Maya, with exact process/creation binding and a fresh output namespace. No second launch is planned. Activate only Mesh Scout after resolving the runtime gate. The owner-confirmed Review closure remains a separate genuine UI action. No automatic closure, old Send replay or new model Send is part of this installation report.
+Next operation: finish independent and isolated review of the status-only candidate, then perform only its exact three-file extension update under a fresh Off/idle technical gate and verified backup. Read the resulting owner-visible reason before proposing any state operation. The existing fifteen-file installation is not repeated. No second Maya launch, repeated Timer probe, automatic retirement, old Send replay or new model Send is planned.
 
 ## Public evidence custody
 
