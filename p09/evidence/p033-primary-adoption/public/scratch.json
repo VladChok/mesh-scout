@@ -1,0 +1,21 @@
+{
+  "status": "PASS_EXACT15_COPY_FORWARD_REVERSE",
+  "helperSHA256": "9ab82c5c69714272f87e071099adb0864940b61945027b32dc6efb928808ab27",
+  "manifestSHA256": "ea03cecad3a5923cdc773fba8c379bc8be788f623be4c66a57bd297d07b0b6ed",
+  "dependencies": {
+    "primary_cutover.py": "1a466ddb7e45ef83d6a970386bf12accd69d819a97366ba302f67ba07fb446e1",
+    "p02_primary_preflight.py": "fd192c48146d9ed199dd5376af13dd9277291dab715c96431fa7e941311e13ce",
+    "p01_windows_acl.py": "90eb88d7f6b6588c57ffb33d757fa2412b90ef0a8dc8fdebb75e935331144db5",
+    "cutover4.py": "9beeed053204bdadc66d514116a0a159f24bd2f627bf6f3a17d75d8f5bd00ab3",
+    "install11.py": "d7ddea1dc33464664f3f75678f41bdd916cd8a2dc512095bd0e458109b749ec1"
+  },
+  "targets": 15,
+  "forward_replacements": 14,
+  "forward_new": 1,
+  "reverse_replacements": 14,
+  "reverse_remove_owned_new": 1,
+  "SHA_ACL_owner_metadata_restored": true,
+  "neighbors_unchanged": true,
+  "installed_writes": 0,
+  "rollback_original_FileID_claim": false
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_EXACT15_COLD_NOT_ACTIVATED",
+  "source": "bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5",
+  "replaced": 14,
+  "created": 1,
+  "extension_before": 43,
+  "extension_after": 44,
+  "extension_untouched": 32,
+  "other_Maya_files_unchanged": true,
+  "protected12_and_native_unchanged": true,
+  "installed_ACL_setters": 0,
+  "Maya_actions": 0,
+  "Chrome_activation": false,
+  "archive": "NOT_RUN",
+  "Send": "NOT_RUN"
+}

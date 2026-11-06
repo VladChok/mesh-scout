@@ -1,0 +1,43 @@
+{
+  "status": "PASS_BOUNDED_PRIMARY_STARTUP_OBSERVER",
+  "observerSHA256": "e52d91efe6d8743f03786af39b0440e3b196e01d129cf9ffcc8dc96193c1d3df",
+  "launcherSHA256": "937d24684c8c9f3dbff237bc24de146ea9c1228c54a8f52f6254de189572bc64",
+  "testSourceSHA256": "f889ab824854008b1620a51ee597af63a83a5b9287342531d27ce5e65139c24d",
+  "fakeControlFlowTests": {
+    "passed": 6,
+    "failed": 0,
+    "independentlyRun": true,
+    "scope": "Fake Qt/control-flow, snapshot and validate seams; no real Maya/Timer proof"
+  },
+  "reviewed": [
+    "Exact4diskpins and actual primaryPID/nativecreation/profile",
+    "Required main/Receiver/recovery autoload and compiled physical-source anchors; clean disk-only if lazy",
+    "Finite advancing ticks and last_tick_at; stable Receiver/generation/callback across pair; unchanged scene aggregates",
+    "Nonblocking Receiver lock and no active queues/jobs; bounded last_error/events capture and error HOLD",
+    "Each raw sample saved before its own readiness assertions; first validation failure still permits second sample",
+    "Own diagnostic timer stops/disconnects/deleteLater in finally; detached marker required for actual acceptance",
+    "Launcher fixed known Maya executableSHA and ordinary existing profile, no old scene argument or Bridge/witness calls",
+    "After/result/reviewer/sourcehash binding and one-use durable launch intent; no restart/retry/force stop"
+  ],
+  "conditions": [
+    "Root runs frozen adopt15.verify immediately before the one launch; launcher alone does not re-audit all44 neighbors",
+    "Root creates and checks ownerSYSTEM runtime/gate/context before launching",
+    "Actual runtime PASS requires two raw samples, both source/listener/readiness verdicts, stable identities, no errors, advanced timers and observer destruction marker",
+    "Keep Chrome Off and archive/Send NOT_RUN until actual runtime review",
+    "Retain actual owner-only workspace repair proof and private_guard success before first actual launch; no blind retries after any consumed launch intent"
+  ],
+  "limits": [
+    "Raw1 is scheduled1.5seconds after sample0 validation; not both samples before all disk/source checks",
+    "Scene preservation is coarse named/modified/mesh/reference aggregate equality, not full scene identity/fidelity audit",
+    "Fake tests prove bounded control flow only",
+    "No current runtime proof or action by reviewer"
+  ],
+  "amendment": {
+    "priorApprovalSHA256": "85b82259e6020aa20e0706a2564cfadf6b46c9320ddd67853aeb033c51f8b058",
+    "priorLauncherSHA256": "1e8b1b4ee32b0dc04647c23c7a72f5e7c157b2bfe1960a0bdcc34e388880de4d",
+    "method": "Exact raw two-line delta verified by reconstructing prior byte hash; compile only. No observer change or QA repetition.",
+    "change": "Use existing pwsh from PATH, falling back to powershell.exe, consistently with accepted cold-query helper.",
+    "preflightFailure": "Previous read-only ACL preflight failed before launch intent/Popen; no primary launch is asserted.",
+    "workspaceOwnerCorrection": "Only exact new runtime directory owner may be corrected to authenticated owner with owner-only operation. Preserve DACL/group/control/FileID/data; verify and require existing private_guard. No installed ACL or permission grant."
+  }
+}
