@@ -64,4 +64,43 @@ class RecoveryTests(unittest.TestCase):
    try:recovery.collect_machine_witness(challenge(),{},self.rec)
    except ValueError as e:errors.append(str(e))
   t=threading.Thread(target=work);t.start();t.join();self.assertEqual(errors,['MACHINE_MAIN_THREAD_HOLD'])
+    def test_runtime_same_file_spelling_and_foreign_path_rejection(self):
+  # Real Windows imports may use / and \\ interchangeably in co_filename.
+  # Keep the complete code and line-table comparison for every anchor.
+  import os,tempfile
+  import mesh_scout_maya as maya
+  compiled=compile((ROOT/'mesh_scout_maya.py').read_bytes(),str(ROOT/'mesh_scout_maya.py'),'exec',dont_inherit=True,optimize=0)
+  code=recovery._code_at(compiled,('start','dispatch'))
+  def cell(value):return (lambda:value).__closure__[0]
+  values={'generation':1,'rec':self.rec}
+  dispatch=types.FunctionType(code,maya.__dict__,closure=tuple(cell(values[n]) for n in code.co_freevars))
+  state={'timer_callback':dispatch}
+  fn=recovery.validate_challenge
+  original=fn.__code__
+  source=Path(recovery.__file__).resolve()
+  if os.name=='nt':
+   alias=str(source).replace('\\','/')
+   if alias==str(source):alias=str(source).replace('/','\\')
+  else:
+   alias=str(source.parent/'..'/source.parent.name/source.name)
+  self.assertNotEqual(alias,str(source))
+  self.assertTrue(os.path.samefile(alias,source))
+  try:
+   fn.__code__=original.replace(co_filename=alias)
+   recovery._verify_loaded_code(state,self.rec)
+   with tempfile.TemporaryDirectory() as tmp:
+    foreign=Path(tmp)/source.name
+    foreign.write_bytes(source.read_bytes())
+    self.assertFalse(os.path.samefile(foreign,source))
+    fn.__code__=original.replace(co_filename=str(foreign))
+    with self.assertRaisesRegex(ValueError,'MACHINE_RUNTIME_SOURCE_HOLD'):
+     recovery._verify_loaded_code(state,self.rec)
+    fn.__code__=original.replace(co_filename=str(Path(tmp)/'missing.py'))
+    with self.assertRaisesRegex(ValueError,'MACHINE_RUNTIME_SOURCE_HOLD'):
+     recovery._verify_loaded_code(state,self.rec)
+   fn.__code__=original.replace(co_consts=original.co_consts+('SOURCE_TAMPER',))
+   with self.assertRaisesRegex(ValueError,'MACHINE_RUNTIME_SOURCE_HOLD'):
+    recovery._verify_loaded_code(state,self.rec)
+  finally:
+   fn.__code__=original
 if __name__=='__main__':unittest.main()
