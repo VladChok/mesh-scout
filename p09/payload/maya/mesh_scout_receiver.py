@@ -313,6 +313,12 @@ class Receiver:
         self.queue = queue.Queue(maxsize=5)
         self.lock = threading.RLock()
         self.attempts = []
+        self.recovery_instance = str(uuid.uuid4())
+        self.recovery_activity_epoch = 0
+        self.recovery_mailbox = queue.Queue(maxsize=1)
+        self.recovery_seen = set()
+        self.recovery_attempt = None
+        self.recovery_phases = set()
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -345,6 +351,28 @@ class Receiver:
                 self.end_headers()
 
             def dispatch(self):
+                # This exact capability never falls through to expire(), job routes or scripts.
+                if self.path.startswith('/v1/recovery'):
+                    if self.path != '/v1/recovery/idle-witness':return self.reply(404, {'error':'MACHINE_ENDPOINT_HOLD'})
+                    if any(len(self.headers.get_all(n,[]))!=1 for n in ('Host','Origin','Authorization')) or self.headers.get('Host') != f'127.0.0.1:{owner.server.server_port}' or self.headers.get('Origin') != owner.origin or not hmac.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + owner.token):
+                        return self.reply(403, {'error':'MACHINE_AUTH_HOLD'})
+                    if self.command != 'POST':return self.reply(405, {'error':'MACHINE_METHOD_HOLD'})
+                    try:
+                        def unique(pairs):
+                            out={}
+                            for key,value in pairs:
+                                if key in out:raise ValueError('MACHINE_CHALLENGE_HOLD')
+                                out[key]=value
+                            return out
+                        if len(self.headers.get_all('Content-Length',[]))!=1 or self.headers.get('Content-Type','').split(';')[0]!='application/json':raise ValueError('MACHINE_BODY_HOLD')
+                        c=json.loads(self.body(12288),object_pairs_hook=unique)
+                        result=owner.request_recovery_witness(c)
+                        return self.reply(200,result)
+                    except (ValueError,TypeError,KeyError):
+                        with owner.lock:owner.recovery_activity_epoch += 1
+                        return self.reply(409,{'error':'MACHINE_WITNESS_HOLD'})
+                    except Exception:
+                        return self.reply(503,{'error':'MACHINE_WITNESS_UNAVAILABLE_HOLD'})
                 now = time.monotonic()
                 owner.attempts = [t for t in owner.attempts if now-t < 60]
                 if self.headers.get('Host') != f'127.0.0.1:{owner.server.server_port}' or self.headers.get('Origin') != owner.origin or not hmac.compare_digest(self.headers.get('Authorization', ''), 'Bearer ' + owner.token):
@@ -353,6 +381,7 @@ class Receiver:
                 if len(owner.attempts) > 30:
                     return self.reply(429, {'error': 'Retry after 60 seconds'})
                 with owner.lock:
+                    owner.recovery_activity_epoch += 1
                     owner.expire()
                     try:
                         self.route()
@@ -491,6 +520,38 @@ class Receiver:
             self.server.server_close()
             shutil.rmtree(self.root, ignore_errors=True)
             raise
+
+    def request_recovery_witness(self, challenge):
+        from mesh_scout_recovery import validate_challenge
+        validate_challenge(challenge)
+        with self.lock:
+            identity=(challenge['requestId'],challenge['nonce'])
+            attempt=(challenge['attemptId'],challenge['operation'],challenge['preparedDBSHA'],challenge['candidateSHA'])
+            if self.recovery_attempt is not None and self.recovery_attempt!=attempt:raise ValueError('MACHINE_DIFFERENT_ATTEMPT_HOLD')
+            if challenge['phase'] in self.recovery_phases or challenge['phase']=='final' and 'initial' not in self.recovery_phases:raise ValueError('MACHINE_STAGE_REPLAY_HOLD')
+            if len(self.recovery_seen)>=8 or any(x[0]==identity[0] or x[1]==identity[1] for x in self.recovery_seen) or not self.recovery_mailbox.empty():raise ValueError('MACHINE_REPLAY_OR_BUSY_HOLD')
+            self.recovery_seen.add(identity)
+            self.recovery_attempt=attempt
+            self.recovery_phases.add(challenge['phase'])
+            item={'challenge':challenge,'event':threading.Event(),'result':None,'cancelled':False}
+            self.recovery_mailbox.put_nowait(item)
+        if not item['event'].wait(3.0):
+            with self.lock:item['cancelled']=True
+            raise ValueError('MACHINE_MAIN_THREAD_TIMEOUT_HOLD')
+        if item['result'] is None:raise ValueError('MACHINE_WITNESS_HOLD')
+        return item['result']
+
+    def service_recovery_witness(self, collector):
+        # Called FIRST by Maya _tick. A witness tick performs no expiry or import.
+        try:item=self.recovery_mailbox.get_nowait()
+        except queue.Empty:return False
+        try:
+            if not item['cancelled']:
+                item['result']=collector(item['challenge'])
+        except Exception:
+            item['result']=None
+        finally:item['event'].set()
+        return True
 
     def preserve(self, jid, model, digest, host):
         if self.import_root is None:

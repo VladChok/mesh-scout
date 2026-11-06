@@ -10,6 +10,7 @@ on:
       - codex/p03-1-unified-preview
       - codex/p03-1-historical-recovery
       - codex/p03-2-g0-readonly-exporter
+      - codex/p03-2-automated-handshake-g1
 
 permissions:
   contents: read
@@ -30,8 +31,38 @@ jobs:
           node --check p09/payload/extension/background.js
           node --check p09/payload/extension/recovery-ui.js
           node --test p09/tests/test_p032_readonly_diagnostics.cjs p09/tests/test_p031_recovery.cjs
+  p032-machine-boundary:
+    if: github.ref == 'refs/heads/codex/p03-2-automated-handshake-g1'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Changed recovery and receiver boundary only (no private fixture or Maya)
+        shell: pwsh
+        run: |
+          node --check p09/payload/extension/recovery-machine.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check p09/payload/extension/recovery-core.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check p09/payload/extension/background.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check p09/payload/extension/recovery-ui.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test p09/tests/test_p032_machine_recovery.cjs p09/tests/test_p032_readonly_diagnostics.cjs p09/tests/test_p031_recovery.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s p09/tests -p 'test_p032_recovery_receiver.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s p09/tests -p 'test_p091_lifecycle.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s p09/tests -p 'test_p031_recovery_probe.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   p09-unit:
-    if: github.ref != 'refs/heads/codex/p03-2-g0-readonly-exporter'
+    if: github.ref != 'refs/heads/codex/p03-2-g0-readonly-exporter' && github.ref != 'refs/heads/codex/p03-2-automated-handshake-g1'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
