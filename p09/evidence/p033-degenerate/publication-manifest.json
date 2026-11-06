@@ -1,0 +1,70 @@
+{
+  "source_commit": "789e0b21095fddb14cc230ac1fb5ceb370b588c6",
+  "private_geometry_textures_scenes_and_paths_published": false,
+  "files": [
+    {
+      "path": "p09/evidence/p033-degenerate/windows-ci.json",
+      "sha256": "405d7ad11e1f5a7983e09ab478414a85341ed1e8d88b60c3613f58efb3be12d7"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/regression-result.json",
+      "sha256": "24b95bc665863bc3d1dc364825ec9824b2678aa065913c64ce84f295d605e92d"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/review/source-review.json",
+      "sha256": "c5d2653bf1205a1c96f1a65b82fa018d5d63d679833ed2799fa561d85171c971"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/review/normal-source-review.json",
+      "sha256": "2a61c09907b5e60183a4d5bf43e959aff4448ff15ae635fe94444b7279f867f6"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/review/editable-retained-review.json",
+      "sha256": "6b11566faef7361d448fe7153ba4a10882a556fefaa0135b3c7c640716c529a6"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/review/final-editable-artifact-review.json",
+      "sha256": "9b1123a1a6cb3f4550e339bd37ca347415c6a8ee1855d1b2128d030d3e3b8b76"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/result.json",
+      "sha256": "90dab3cf86fd9a2e155aff055d300d5b0f2cd9616d6a7343f4d9eb07548ec3a2"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/report.md",
+      "sha256": "9138f24761dcbce37d779a47c14d31055307fb09907dd198a9bbc0d8d7308b5a"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/evidence-sha256.json",
+      "sha256": "5438b8996def444ed0215b430049f71dba6b2a1ab80277c890b6e2cee22fd0f9"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/diagnostic-cause.json",
+      "sha256": "01b8b0c225a886b621f307df09b5cbc1c2fb733e5fc1e60c79563d994e173d8b"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/normal-mismatch-summary.json",
+      "sha256": "0165a252d15174f98dd77d5fbc1e49e8a38ebe79b376c2c7e24d5a6659b2648a"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/Blender-to-FBX-readback.json",
+      "sha256": "07e035d1acee3909530ab77ae3c8db252c6c0dc8dca297afcdc9cecac3bde77c"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/editable-corner-proof.json",
+      "sha256": "94aea388e78457d4503d7484c60c867ae2a97561aaa9f64a844e530e43900cbe"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/dcc/public/uv-count-reconciliation.json",
+      "sha256": "e0d6ae06c09643d2d9794ae122fbfaede54c59bfba092972fe7536ce69e35e85"
+    },
+    {
+      "path": "p09/P03_3_EDITABLE_IMPORT_REPORT.md",
+      "sha256": "2204ba4dd400d8c1fba2647fabaea333f55ebbe4ef4797039e0fd25abb58673f"
+    },
+    {
+      "path": "p09/evidence/p033-degenerate/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  ]
+}

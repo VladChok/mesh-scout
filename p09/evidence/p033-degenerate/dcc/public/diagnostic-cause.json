@@ -1,0 +1,37 @@
+{
+  "exception": "CLEAN_VERIFY_HOLD: NORMALS",
+  "function_frames": [
+    {
+      "function": "assemble",
+      "line": 660,
+      "keys": [
+        "state",
+        "measured",
+        "target_uvs",
+        "offset"
+      ],
+      "source_vertices": 28308,
+      "measured_vertices": 28308,
+      "source_faces": 18240,
+      "measured_faces": 18240,
+      "faces_equal": true,
+      "uvs_equal": true,
+      "source_normals": 54720,
+      "measured_normals": 54720,
+      "colors_equal": true,
+      "face_index_mismatch_count": 0,
+      "normal_dot_min": 0.8718459277202437,
+      "UV_sets": [
+        {
+          "name": "UVMap",
+          "target_coords": 31312,
+          "measured_coords": 31312,
+          "ids_equal": true,
+          "counts_equal": true,
+          "u_equal": true,
+          "v_equal": true
+        }
+      ]
+    }
+  ]
+}

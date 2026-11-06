@@ -1,0 +1,28 @@
+{
+  "status": "PASS_BOUNDED_PARTIAL_FACE_VERTEX_NORMAL_RESTORE_SOURCE_WITH_LIMITS",
+  "sourceSHA256": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d",
+  "priorReceiptOnlySHA256": "a109fcc2288f8d69fe53ba0f6404786f8cf5578ff585c867a6ce1c8336d1a1ea",
+  "priorSourceReviewSHA256": "c5d2653bf1205a1c96f1a65b82fa018d5d63d679833ed2799fa561d85171c971",
+  "reviewerTests": {
+    "file": "review/test_normal_restore.py",
+    "SHA256": "cc3287588443d7594213bfae1495320fc51d5059463b2efee17b9e693c04828f",
+    "passed": 5,
+    "failed": 0,
+    "method": "Recording fake MFnMesh setter; no Maya/DCC/primary calls."
+  },
+  "verified": [
+    "Existing shared-normal assignment remains first. Correct old readback is no-op.",
+    "Restoration only after failed readback and exact all-part PARTIAL/preserved_without_weld/weldHOLD/merges0 reports with capture-count agreement. Mixed/welded/unknown state does not qualify.",
+    "Requires source finite unit normals, complete triangle face/count/index/corner alignment and valid distinct vertex IDs.",
+    "Sets exact original per-corner vectors using matching original face IDs and vertex IDs on the new owned identity-transform mesh; object-space equals normalized object source frame in this existing construction.",
+    "Caller re-reads actual mesh and repeats exact UV-table/faces/colors plus the unchanged dot>.9999 predicate. Normal length/finite checks strengthen prior zip-only guard. No readback threshold relaxation.",
+    "Receipt reports explicit-face-vertex assignment and normal_sharing_preserved false plus hard-edge/sharing partial warning. Standard welded/good-normal path unchanged.",
+    "Mutation is confined to already tracked new owned mesh; existing scene protection/rollback, source bytes and product provenance guards unchanged."
+  ],
+  "limits": [
+    "This is source/helper qualification, not actual native setFaceVertexNormals fidelity proof; one separately authorized fresh isolated mayapy on retained FBX provides that next result.",
+    "Source normal values may be preserved while shared normal IDs and edge smoothing change. This can harden face boundaries and remains explicit quality PARTIAL.",
+    "Unrepaired winding/nonmanifold topology remains PARTIAL; no connected/manifold repair proof.",
+    "No installation, working Maya API/HTTP/GUI, IDB, Send or source original mutation by reviewer."
+  ]
+}

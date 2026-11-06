@@ -1,0 +1,43 @@
+{
+  "mismatched_corner_count": 44399,
+  "affected_vertex_count": 24603,
+  "normal_dot_min": 0.8718459277202437,
+  "maximum_angle_degrees": 29.326138065353355,
+  "mismatched_measured_matching_another_source_corner_on_same_vertex": 0,
+  "source_snapshot_keys": [
+    "points",
+    "faces",
+    "counts",
+    "indices",
+    "uvs",
+    "normals",
+    "colors",
+    "metrics",
+    "hard_edges",
+    "hard_normal_vertices"
+  ],
+  "hypothesis": "Shared-normal-ID overwrite NOT_SUPPORTED: no mismatched output matches another source corner on the same vertex. Direction and length analysis retained; exact API normal write side effect needs source fix/proof.",
+  "length_direction_measurement": {
+    "source_norm_length_range": [
+      0.9999998859200969,
+      1.000000146480668
+    ],
+    "measured_norm_length_range": [
+      0.999999920740509,
+      1.0000001535054863
+    ],
+    "normalized_cos_min": 0.8718458198167685,
+    "normalized_angle_max_degrees": 29.3261506881831,
+    "max_abs_component_difference": 0.4908456355333328,
+    "source_zero_normals": 0,
+    "measured_zero_normals": 0
+  },
+  "geometric_face_normal_match": {
+    "corners": 54720,
+    "source_supplied_matches": 1551,
+    "measured_matches": 1561,
+    "threshold_dot": 0.999999,
+    "source_hard_edges": 42615,
+    "measured_hard_edges": 30575
+  }
+}

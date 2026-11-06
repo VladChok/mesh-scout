@@ -1,0 +1,10 @@
+{
+  "status": "OFFLINE_NATIVE_UV_COUNT_RECONCILED",
+  "native_API_shells": 6943,
+  "receipt_oriented_edge_components": 6985,
+  "same_winding_UV_shared_edges": 47,
+  "face_components_requiring_opposite_winding": 6985,
+  "face_components_preserving_UV_index_sharing_any_winding": 6943,
+  "UV_tables_and_corner_ids_equal_to_verified_target": true,
+  "cause": "Receipt metric excludes same-winding paired edges, while existing UV-index/native shell adjacency preserves them. Known malformed winding, not measured UV corner coordinate loss."
+}

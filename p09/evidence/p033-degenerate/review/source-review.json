@@ -1,0 +1,47 @@
+{
+  "status": "PASS_DEGENERATE_FILTER_AND_EXPLICIT_PARTIAL_SOURCE_WITH_LIMITS",
+  "sourceSHA256": {
+    "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+    "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+    "mesh_scout_clean_maya.py": "a109fcc2288f8d69fe53ba0f6404786f8cf5578ff585c867a6ce1c8336d1a1ea"
+  },
+  "method": "Independent full three-file source/diff review, AST comparison preserving all prior topology functions, six reviewer-authored exact-arithmetic/adversarial tests and eight worker-focused tests independently executed. No DCC or primary action by reviewer.",
+  "tests": {
+    "reviewerAdversarial": {
+      "passed": 6,
+      "failed": 0,
+      "SHA256": "ae84fb9cf75a0f57bcbab40767c4825b04d32824aecb109dcb6d9ee28125ab43"
+    },
+    "workerCasesIndependentlyRun": {
+      "passed": 8,
+      "failed": 0,
+      "SHA256": "c3ca0375a57da1c8b5751a3208f4109b958b459a640ee51902988bda221f10a3"
+    }
+  },
+  "semantics": [
+    "Filter removes only triangles with exactly zero cross-product in Fraction arithmetic over represented finite float coordinates; no tolerance removal of tiny valid faces.",
+    "Finite position/size/index validation precedes every deletion; all-zero result HOLD. Kept face/corner maps retain original oriented order. Original/source snapshots and GLB bytes are not edited.",
+    "UV layers, normals, material-face assignment and CORNER color arrays follow exact kept indices. POINT colors expand from retained original face vertex IDs. Complete attribute cardinality/finite guards precede all-object mutation.",
+    "Strict seam_plan and all prior topology functions remain AST-identical, including tiny-area/winding/nonmanifold/ambiguity checks.",
+    "Explicit adapter fallback accepts identity mapping only for a closed list of semantic seam refusals on validated retained triangles. No guessed/partial XYZ weld. Invalid arrays/finite/size/all-zero/non-triangle fallback remains HOLD.",
+    "Fallback conversion status PASS means verified working-copy conversion only. Mesh/top-level topology_status PARTIAL, weld_status HOLD, preserved_without_weld true, merges0 and original refusal/count/warning remain explicit.",
+    "Maya receipt only adds topology_status, full topology_report and warning carrythrough. SOURCE_QA_PASS remains existing assembly contract; outer job PARTIAL is not full topology/manifold/connected success. Assembly, old-scene/fidelity/UV/normal/material/pivot guards remain unchanged."
+  ],
+  "actualModelKnownLimits": [
+    "Retained Blender prefilter evidence reports2 exact-zero faces removed; remaining original inconsistent winding and9nonmanifold edges are preserved under identity fallback, not repaired.",
+    "Original GLB triangle count18243 versus existing Blender working count18242 includes pre-existing duplicate-indexed-triangle representation collapse. New filter itself accounts only18242->18240; do not claim all source-to-final difference is exactly2 faces.",
+    "This source-only verdict is not real dense-model import/delivery acceptance; actual isolated DCC run still requires retained final results."
+  ],
+  "DCCBoundary": {
+    "harnessSHA256": "f19dd71786ec04c6da95ac6db4f74782fc75549cdf7041273558f2de2a5eca11",
+    "launcherSHA256": "490556557fc3a1ce83c0e62e1a220c6e99738d1062e22678515517be9c1f7fe5",
+    "captureBeforePredicates": true,
+    "caution": "Exports are saved before final MImage/UV-shell checks. File existence alone does not mean final QA PASS; require final exit/report and independent retained readback before delivery."
+  },
+  "limitations": [
+    "No installed files, working Maya/Receiver, Chrome, live IDB or Send were touched in this review.",
+    "No arbitrary artistic topology repair, weld, automatic normal invention or fallback from invalid input is approved.",
+    "User-facing delivery must explicitly retain manual topology repair warning; do not equate outer CLEAN_PASS with closed/connected topology PASS.",
+    "Normal matching allows existing tight roundoff dot tolerance; tiny preserved faces may still fail downstream DCC representation checks."
+  ]
+}
