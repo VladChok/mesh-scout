@@ -1,0 +1,147 @@
+{
+  "status": "PASS_28_SOURCE_BLOBS_EXACT",
+  "source_commit": "9ecdb5c71a3c08e103f9c9c1010d6c4f867bf8a5",
+  "files": [
+    {
+      "path": "p09/candidates/p033-image16/adoption-manifest.json",
+      "sha256": "50748a59b33e1e7a1be5f77ecdb8e8db2c9b80c34054ff7769be59085b85be40",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/compose.py",
+      "sha256": "4bc757d91a8dd635e297b9e192a8116dd3bca389529e0da10e450ca6e28e1378",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/verify_cohort.py",
+      "sha256": "641b962455bf52f73836c34ca619577fb359ca077cce1110be3e1be6a6cc6534",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/test_image16.py",
+      "sha256": "1a49689cec28c80ff093bad50583cf244238b6ec9d2cc0a9c7cf8273522f732a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/mesh_scout_receiver.py",
+      "sha256": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/accepted_receiver.py",
+      "sha256": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/review/review-retirement.js",
+      "sha256": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/review/test_active_cohort.cjs",
+      "sha256": "8ae14db6f28ad6bb8d8ee06c0266f8efae4822f90b3da06103d01fc9414487b5",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/tests/current_preload.cjs",
+      "sha256": "53c548015ec8519babdf26853946172417fe30a802d946ff5ae468f8bc7e03f4",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/background.js",
+      "sha256": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/direct-bridge.js",
+      "sha256": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/direct-popup.js",
+      "sha256": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery-codec.js",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery-core.js",
+      "sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery-diagnostics.js",
+      "sha256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery-machine-cohort.json",
+      "sha256": "6da74d7940d496b82ed70494c120c435332a75a223f339323978778a83510d3c",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery-machine.js",
+      "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery-ui.js",
+      "sha256": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/recovery.html",
+      "sha256": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/review-controller.js",
+      "sha256": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/review-retirement.js",
+      "sha256": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/review-store.js",
+      "sha256": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/extension/review-ui.js",
+      "sha256": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/maya/mesh_scout_maya.py",
+      "sha256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/maya/mesh_scout_receiver.py",
+      "sha256": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/integration/maya/mesh_scout_recovery.py",
+      "sha256": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+      "exact": true
+    },
+    {
+      "path": ".github/workflows/p033-image16.yml",
+      "sha256": "1d25202785c7795a40ac8442e989a1258a5adb222b5c44c87c72fa06b1066f32",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-image16/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "exact": true
+    }
+  ]
+}
+

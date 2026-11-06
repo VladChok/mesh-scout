@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "cases": 6,
+  "failures": 0,
+  "errors": 0,
+  "sourceSHA256": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+  "encodedImageMiB": 16,
+  "payloadMiB": 32,
+  "axisPixels": 4096,
+  "decodedPerImageAndAggregateMiB": 64,
+  "typedRejectionPreserved": true,
+  "ReceiverInstances": 0,
+  "HTTP": 0,
+  "MayaCalls": 0,
+  "installedWrites": 0
+}

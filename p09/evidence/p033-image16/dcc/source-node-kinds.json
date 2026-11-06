@@ -1,0 +1,26 @@
+{
+  "source_SHA256": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+  "camera_definitions": 1,
+  "nodes": [
+    {
+      "mesh": true,
+      "camera": false,
+      "skin": false,
+      "weights": false,
+      "matrix": false,
+      "children": 0
+    },
+    {
+      "mesh": false,
+      "camera": true,
+      "skin": false,
+      "weights": false,
+      "matrix": true,
+      "children": 0
+    }
+  ],
+  "skins": 0,
+  "animations": 0,
+  "original_modified": false,
+  "limit": "No retained Blender object inventory was captured before the production guard; original GLB camera is direct source evidence, modifiers unmeasured."
+}

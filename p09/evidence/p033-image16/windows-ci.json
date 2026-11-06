@@ -1,0 +1,15 @@
+{
+  "status": "WINDOWS_CI_PASS",
+  "source_commit": "9ecdb5c71a3c08e103f9c9c1010d6c4f867bf8a5",
+  "run_id": 42295771415,
+  "job_id": 128160478378,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42295771415",
+  "tests": {
+    "image_boundaries": 6,
+    "active_history": 7,
+    "operative_regressions": 11,
+    "exact_cohort": "PASS"
+  },
+  "actual_owner_model_in_CI": false
+}
+

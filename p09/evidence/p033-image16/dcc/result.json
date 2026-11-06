@@ -1,0 +1,123 @@
+{
+  "status": "ISOLATED_ACTUAL_FILE_HOLD_WITH_EVIDENCE",
+  "scope": "Downloaded whole GLB only; not proven identical to a selected Review payload.",
+  "source_SHA256": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+  "source_bytes": 17066252,
+  "original_unchanged_after_both_attempts": true,
+  "source_copy_SHA256": {
+    "owner_original": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+    "isolated_clean_copy": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+    "isolated_raw_copy": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d"
+  },
+  "texture": {
+    "SHA256": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+    "encoded_bytes": 16049024,
+    "dimensions": [
+      4096,
+      4096
+    ],
+    "Blender_decoded_channels": 4,
+    "byte_identity_preserved": true,
+    "PNG_SHA256": {
+      "extracted_source": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+      "converted_retained": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd"
+    }
+  },
+  "versions": {
+    "Blender": "5.2.3 LTS",
+    "Maya": "2026.3",
+    "Maya_API": 20260300
+  },
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+    "maya_convert.py": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "mesh_scout_clean_topology.py": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358",
+    "mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c",
+    "mesh_scout_clean_maya.py": "5cd5da01cc62114eb852ebfdd4bba869dd5a185a7d7e26b3301c650931f581a9",
+    "mesh_scout_receiver.py": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7"
+  },
+  "clean": {
+    "status": "CLEAN_HOLD",
+    "reason": "TOPOLOGY_WELD_HOLD",
+    "detail": "ZERO_AREA_FACE",
+    "delivered": false,
+    "receipt_SHA256": "21aabe08f0ac116cff268d97855bf6fc801b6b68ae91585ab93593eca75fe346",
+    "rollback": {
+      "status": "PASS",
+      "reason": "CLEAN_ROLLBACK_OK",
+      "old_uuid_matrix_preserved": true,
+      "scene_modified_before": true,
+      "scene_modified_after": true,
+      "modified_flag_policy": "record_only_never_reset",
+      "unattributed_namespace_count": 0,
+      "uncertain_return_count": 0,
+      "unattributed_command_count": 0,
+      "remaining_owned_node_count": 0
+    },
+    "imported_meshes": 0,
+    "linked_images": 0,
+    "source_zero_area_faces": {
+      "triangles": 18243,
+      "exact_zero_cross_squared": 2,
+      "cross_squared_at_or_below_1e_28": 2,
+      "repeated_vertex_index": 0
+    },
+    "source_topology_note": "Two exact zero-area triangles already exist in original indexed positions; no geometry repair or face removal.",
+    "launches": [
+      {
+        "stage": "blender",
+        "pid": 144004,
+        "isolated": true,
+        "primary_calls": 0,
+        "exit_code": 0,
+        "elapsed_seconds": 3.996506800001953
+      },
+      {
+        "stage": "mayapy",
+        "pid": 203432,
+        "isolated": true,
+        "primary_calls": 0,
+        "exit_code": 1,
+        "elapsed_seconds": 6.301179300004151
+      }
+    ],
+    "final_geometry_UV_normals_material_fidelity": "NOT_REACHED_NO_IMPORT_PASS"
+  },
+  "raw": {
+    "status": "RAW_WHOLE_FILE_PREFLIGHT_HOLD",
+    "reason": "RAW_STATIC_TRIANGLES_HOLD",
+    "launches": [
+      {
+        "stage": "blender",
+        "pid": 218316,
+        "isolated": true,
+        "primary_calls": 0,
+        "listener_started": false,
+        "exit_code": 1,
+        "elapsed_seconds": 1.2649087999889161
+      }
+    ],
+    "Maya_started": false,
+    "delivered": false,
+    "source_mesh_nodes": 1,
+    "source_camera_nodes": 1,
+    "source_camera_definitions": 1,
+    "converter_starts_factory_empty": true,
+    "cause_evidence": "Actual source contains a camera; the whole-file Raw converter accepts only MESH/EMPTY without modifiers and stops at that guard. Factory default cameras/lights are removed before import.",
+    "limit": "No runtime Blender object inventory was retained before the guard; modifiers unmeasured. This does not establish failure of selected-mesh Preview Raw, whose payload may exclude the camera."
+  },
+  "cap_change_conclusion": "16 MiB encoded-image capacity removes the separately proven 8 MiB size rejection. It does not bypass geometry or static-scene guards and does not prove this whole asset imports successfully.",
+  "safety": {
+    "working_Maya_Receiver_Chrome_calls": 0,
+    "production_Send": 0,
+    "original_mutations": 0,
+    "geometry_repairs": 0,
+    "FORGE_runs": 0,
+    "installed_writes": 0,
+    "editable_asset_export": "NOT_REACHED",
+    "native_startup_limit": "Native mayapy attempted a hardcoded Autodesk CER log write outside the isolated profile; permission denied. No claim that all native OS write attempts were sandbox-contained."
+  },
+  "evidence_privacy": "Original GLB, PNG, geometry/UV/normal arrays, native logs, FBX and scene artifacts remain local and private; only hashes and aggregate findings are included.",
+  "next": "No further DCC attempts or asset repair in this task; parent may separately adopt reviewed capacity change with explicit remaining Clean/whole-file Raw limitations."
+}

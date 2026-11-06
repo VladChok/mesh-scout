@@ -1,0 +1,19 @@
+{
+  "status": "PASS_SOURCE_COMPATIBILITY_WITH_LIMITS",
+  "reviewer": "ORCHESTRATOR; independent of compatibility author",
+  "candidateSHA256": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+  "review": "Read complete semantic diff and tests, independently executed seven focused history tests and eleven existing operative tests using new module; mandatory thirteen-file current cohort and three native pins verified against frozen integration.",
+  "checks": [
+    "Only exact previous 8f37 manifest admitted, only for already active authenticated grant",
+    "Current runtime cohort validation still mandatory before historical interpretation",
+    "Historical raw manifest SHA and all original receiver pins retained",
+    "No rewriting, re-signing or migration by inspection",
+    "Original typed row, payload representation, HMAC, two witness bindings, same Receiver and historical 15-second window remain required",
+    "Pending, unknown, altered signatures or bindings remain HOLD",
+    "New retirement uses current cohort; old job remains permanently non-replayable",
+    "hasWork=false volatile status protection and later new-work accounting remain unchanged"
+  ],
+  "tests": {"focusedHistory": 7, "operative": 11, "exactCohort": "PASS"},
+  "limits": ["Synthetic history and witness data, no primary database inspection", "No current model import or installation PASS claimed", "Off may clear volatile status; hasWork=false mismatch remains HOLD and is not bypassed"],
+  "primaryActions": 0
+}
