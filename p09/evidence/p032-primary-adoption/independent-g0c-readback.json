@@ -1,0 +1,103 @@
+{
+  "status": "PASS_INDEPENDENT_G0C_SAVED_READBACK_REVIEW_OPERATIONAL_HOLD",
+  "reviewed_at_utc": "2026-11-06T09:55:38.351990+00:00",
+  "authority_comment": 6681486164,
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "installed_four_file_cohortSHA256": "6f364480588fef85fae4fc7e3e7625b14439b1f80e0d53d1b07740bc4a215ec5",
+  "G0B_file_verification": "PASS_INDEPENDENT_G0B_FILES41",
+  "G0C_snapshot_technical_verdict": "PREPARED_SNAPSHOT_VERIFIED",
+  "G0C_operational_verdict": "HOLD_MISSING_VOLATILE_STATUS",
+  "saved_UI_verifier_result": {
+    "capability": "READONLY_DIAGNOSTICS",
+    "state": "prepared",
+    "integrity": "VERIFIED",
+    "historicalCandidateSHA": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "hasNewWork": false,
+    "projectionSHA": "7814d0af8b06ce05e1957158b22687b53d68f4a6aa696a960ac7c870462307ae",
+    "code": "DIAGNOSTIC_VERIFIED_UNRESOLVED",
+    "reconciliation": "PREPARED_SNAPSHOT_VERIFIED",
+    "dbSHA": "0d44d140a8481cf57fd8ea9a468b2ca178eb02f29c40f30b2c293df14a378d99",
+    "schemaSHA": "eee23715f17fe5f86461af7773b0ca715f088530472ef509dff93c2e9f9bfb35",
+    "statusSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "statusOwnProperty": false,
+    "sessionRows": 3,
+    "chunkRows": 0,
+    "snapshotBytes": 7968,
+    "transactionMode": "readonly",
+    "historicalGeneration": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "diagnosticGeneration": "P03.2_G0A_SOURCE",
+    "capturedAt": 1793958645594,
+    "pointInTime": true,
+    "noStateLease": true,
+    "crossApiAtomic": false,
+    "liveAcceptance": false
+  },
+  "recorded_provenance": {
+    "surface": "actual primary Chrome / trusted installed recovery.html / native accessibility",
+    "extension_id": "phnlbpccdjaoiekeaideeabkmfjpmlmi",
+    "owner_reported_enabled_and_one_diagnostic_click": true,
+    "diagnostic_action_count": 1,
+    "assistant_diagnostic_click_count": 0,
+    "repeat_diagnostic_count": 0,
+    "legacy_controls_observed_disabled": [
+      "prepare",
+      "prepare-restore",
+      "abort",
+      "challenge",
+      "apply",
+      "backup",
+      "attestation",
+      "phrase",
+      "quiescence"
+    ],
+    "loaded_trusted_page_and_worker_reply": true,
+    "installed_root_was_verified_before_Off": true,
+    "raw_private_export_requested": false
+  },
+  "provenance_basis": "Orchestrator-recorded owner click and native accessibility readback of actual primary trusted page; reviewer performed no second GUI/runtime/DB observation.",
+  "readback_binding": {
+    "retained_local_raw_SHA256": "475ba66912d8f1877f463eca5ef1cea01d6f5806f144a040fc9450a3ee146bb1",
+    "canonical_LF_publication_SHA256": "f0358207f14ae700004c99917bca2e4d858f9ca2f62bed05495e2baf403d949f",
+    "retained_local_CRLF_count": 61,
+    "publication_scope": "Canonical LF copies may differ bytewise from retained local evidence; values are unchanged.",
+    "independent_installed41_review_SHA256": "4fdcdc4a524808c8ac66f250a8bc14d1b58de7cc13c41f43c78caa900af203ba"
+  },
+  "offline_constant_digest_checks": {
+    "empty_own_property_absent_directStatus_envelope_SHA256": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "expected_schema1_metadata_SHA256": "eee23715f17fe5f86461af7773b0ca715f088530472ef509dff93c2e9f9bfb35",
+    "match_actual_UI_values": true,
+    "method": "Pure in-memory digest recomputation using accepted unchanged codec; no diagnostic/test harness or primary API call."
+  },
+  "temporal_scope": {
+    "request_start_ms": 1793958645594,
+    "UI_observed_unix": 1793958658.955,
+    "request_start_to_UI_readback_ms": 13361.0,
+    "claim": "Readback lag is not measured transaction/request duration or a lease; capturedAt is source request-start, snapshot occurs within request interval."
+  },
+  "interpretation": [
+    "Installed reviewed worker reports coherent prepared snapshot with valid historical HMAC/evidence/projection checks and no new work;3sessions/0chunks is consistent with original row plus prepared control/evidence.",
+    "The worker result is the source of current cryptographic verification. Reviewer did not obtain raw current DB records or independently recompute their HMAC from another primary read.",
+    "Current status is a verified own-property absence envelope. Do not invent PREPARED_STATUS_BINDING_HOLD: returned code is DIAGNOSTIC_VERIFIED_UNRESOLVED and snapshot reconciliation is positive.",
+    "FRIDAY6681486164 separately requires operational HOLD for absent volatile status after restart. Positive snapshot consistency does not remove that hold or authorize any recovery mutation.",
+    "This readback is point-in-time; no assertion about future/external writes, Receiver idle, original import outcome or model import is made.",
+    "Primary IDB mutation counters were NOT instrumented. Readonly behavior is supported by the pinned source boundary and actual reported transaction mode, not a measured global zero-writes counter."
+  ],
+  "draft_report_review": {
+    "status": "PASS_FACTUAL_AND_PRIVACY_WITH_STATED_LIMITS",
+    "draft_file": "publish_report.py report string, read only; publisher not executed by reviewer",
+    "installation_times_and_source_pins_consistent": true,
+    "crypto_vs_operational_hold_separated": true,
+    "publication_LF_normalization_required_and_acknowledged": true,
+    "no_unsupported_source_error_code_or_runtime_counter_invented": true
+  },
+  "next_gate": "FRIDAY must reconcile historically bound absence with operational policy and separately scope any future G1 source/endpoint/deployment. No reset/restore/reprepare/probe/Send is authorized.",
+  "reviewer_actions": {
+    "GUI_runtime_liveDB_ChromeStorage_Receiver_Maya_HTTP_probe_or_target_process_calls": 0,
+    "diagnostic_clicks_or_repeats": 0,
+    "raw_export_requests": 0,
+    "installed_source_changes": 0,
+    "permission_grants": 0,
+    "test_suite_reruns": 0,
+    "artifact_writes": "This sanitized reviewer JSON only"
+  }
+}

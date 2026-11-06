@@ -1,0 +1,14 @@
+{
+  "status": "PASS_FILES41_OFF_PENDING_INDEPENDENT_CHECK",
+  "time": "2026-11-06T09:49:10.320453+00:00",
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "files_after": 41,
+  "replaced": 3,
+  "created": 1,
+  "unchanged_neighbors": 37,
+  "protected_files_unchanged": 14,
+  "native_files_registry_unchanged": true,
+  "working_ACL_changes": 0,
+  "IDB_Maya_Receiver_calls": 0,
+  "Send": 0
+}

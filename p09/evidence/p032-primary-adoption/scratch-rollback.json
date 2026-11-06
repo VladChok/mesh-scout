@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "exact4_forward_rollback": true,
+  "replace3_metadata_security_restored_on_copies": true,
+  "created1_removed_on_copies": true,
+  "newfile_collision_refused": true,
+  "neighbor_FileID_preserved": true,
+  "original_FileID_rollback_claim": false,
+  "installed_writes": 0
+}

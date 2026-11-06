@@ -1,0 +1,39 @@
+{
+  "status": "PASS_INDEPENDENT_G0B_FILES41",
+  "time_utc": "2026-11-06T09:49:31.656144+00:00",
+  "source_candidate": "0a6f54113c3d76bf4bbe99fbc7219464b0e87f0b",
+  "runtime_four_cohortSHA256": "6f364480588fef85fae4fc7e3e7625b14439b1f80e0d53d1b07740bc4a215ec5",
+  "helperSHA256": "9beeed053204bdadc66d514116a0a159f24bd2f627bf6f3a17d75d8f5bd00ab3",
+  "manifestSHA256": "d48e882f15827b13dcc2d2f12e9b7640c2bc5c93aad2ed29a7f43d9ae0e64f70",
+  "checks": {
+    "closed41_names_no_stages": true,
+    "source4_SHA_exact": true,
+    "replace3_original_security": true,
+    "new1_natural_security": true,
+    "neighbor37_full_snapshots_FileIDs": true,
+    "actual41_match_recorded_after_snapshots_FileIDs": true,
+    "replace3_new_FileIDs": true,
+    "root_security": true,
+    "closed_nested_dirs_security": true,
+    "protected14_full_snapshots": true,
+    "native_registry_default_and_manifest_host_snapshots": true,
+    "one_exact4_VERIFIED_journal": true,
+    "original3339_backup": true
+  },
+  "counts": {
+    "files": 41,
+    "replace": 3,
+    "create": 1,
+    "unchanged_neighbors": 37,
+    "protected_files": 14,
+    "native_files": 2
+  },
+  "native_registry_scope": "HKCU exact default value and type plus guarded manifest/host file snapshots; no host execution or registry writes",
+  "reviewer_actions": {
+    "installed_writes": 0,
+    "GUI_liveIDB_ChromeStorage_Receiver_Maya_HTTP_probe_or_target_process_actions": 0,
+    "permission_grants": 0,
+    "test_reruns": 0
+  },
+  "G0C_current_state": "NOT_CHECKED_BY_THIS_FILE_VERIFICATION"
+}
