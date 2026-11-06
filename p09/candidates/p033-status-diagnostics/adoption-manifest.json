@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_ONLY_NOT_INSTALLED",
+  "purpose": "Read-only retirement status reasons; no eligibility, payload, HMAC, receiver or operation changes",
+  "base_source_commit": "bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5",
+  "target_count": 3,
+  "cohort_sha256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+  "targets": [
+    {
+      "domain": "extension",
+      "file": "review-retirement.js",
+      "operation": "replace",
+      "before_sha256": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+      "candidate_sha256": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-ui.js",
+      "operation": "replace",
+      "before_sha256": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399",
+      "candidate_sha256": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine-cohort.json",
+      "operation": "replace",
+      "before_sha256": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac",
+      "candidate_sha256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e"
+    }
+  ],
+  "receiver_pins_unchanged": true,
+  "Maya_restart_required": false,
+  "installed_changes": 0,
+  "database_changes": 0,
+  "rollback": "Extension Off and idle; fresh private backup of exactly three matching before hashes; restore only matching owned candidate files; no IDB changes or status restoration. Existing unknown operations stay HOLD."
+}
