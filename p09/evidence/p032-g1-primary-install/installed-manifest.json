@@ -1,0 +1,83 @@
+{
+  "source_candidate": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+  "targets": [
+    {
+      "root_alias": "EXTENSION",
+      "file": "background.js",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "1f135e2189235c42249bef8a1b95ae553ee30af5bf6421cf9502d886b217ba5d",
+      "actual_installed_SHA256": "1f135e2189235c42249bef8a1b95ae553ee30af5bf6421cf9502d886b217ba5d"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-core.js",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "b95cbaa3009b297cdd06e78d2f8e9af0a6c3f560db96a004b0d29ba786429579",
+      "actual_installed_SHA256": "b95cbaa3009b297cdd06e78d2f8e9af0a6c3f560db96a004b0d29ba786429579"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-diagnostics.js",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+      "actual_installed_SHA256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-machine.js",
+      "action": "ADD_ONLY_IF_ABSENT",
+      "source_SHA256": "6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980",
+      "actual_installed_SHA256": "6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-machine-cohort.json",
+      "action": "ADD_ONLY_IF_ABSENT",
+      "source_SHA256": "8f4146da6ce211201fef9d712bd0e36190045d7bcd356065a4e78ae88c6d6a3d",
+      "actual_installed_SHA256": "8f4146da6ce211201fef9d712bd0e36190045d7bcd356065a4e78ae88c6d6a3d"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-ui.js",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "fb4e33e109791c1ef8b4ae301b43578b26220b80e74124a37c23c8602fc1688e",
+      "actual_installed_SHA256": "fb4e33e109791c1ef8b4ae301b43578b26220b80e74124a37c23c8602fc1688e"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery.html",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "c060e0a886dac06fb600572a33cef46c681ecb978532853e8d09eadd24f2d645",
+      "actual_installed_SHA256": "c060e0a886dac06fb600572a33cef46c681ecb978532853e8d09eadd24f2d645"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "review-controller.js",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343",
+      "actual_installed_SHA256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343"
+    },
+    {
+      "root_alias": "ACTIVE_MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_maya.py",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "actual_installed_SHA256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c"
+    },
+    {
+      "root_alias": "ACTIVE_MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_receiver.py",
+      "action": "REPLACE_EXISTING",
+      "source_SHA256": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "actual_installed_SHA256": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda"
+    },
+    {
+      "root_alias": "ACTIVE_MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_recovery.py",
+      "action": "ADD_ONLY_IF_ABSENT",
+      "source_SHA256": "ddf0a470f743d15405990b3f6f9f41b80f834dbd63126f2e50fb012506f3defe",
+      "actual_installed_SHA256": "ddf0a470f743d15405990b3f6f9f41b80f834dbd63126f2e50fb012506f3defe"
+    }
+  ],
+  "count": 11
+}

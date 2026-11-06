@@ -1,0 +1,14 @@
+{
+  "status": "PASS_FROZEN_G1_INSTALL11_HELPER",
+  "helperSHA256": "d7ddea1dc33464664f3f75678f41bdd916cd8a2dc512095bd0e458109b749ec1",
+  "manifestSHA256": "5f31f2b338e5cd25eab78360e1f5c207c5d0fe156d637a14e2f6b3e6d8319f70",
+  "approvalSHA256": "b47393bad95b8d9186a9c89401af50d543aa54f6cf535cfaf8183ab4fe319107",
+  "before_extension_files": 41,
+  "approved_replace": 8,
+  "approved_create": 3,
+  "retained_forensics_no_fullDB_claim": true,
+  "owner_reported_off_with_persisted_corroboration": true,
+  "OS_Maya0_listener0_readonly_verified": true,
+  "no_journal_or_installed_writes": true,
+  "reviewer_primary_mutations": 0
+}

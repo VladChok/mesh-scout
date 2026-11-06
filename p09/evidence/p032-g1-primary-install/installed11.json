@@ -1,0 +1,16 @@
+{
+  "status": "PASS_EXACT11_COLD_NOT_ACTIVATED",
+  "source": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+  "extension_after": 43,
+  "extension_untouched": 35,
+  "replaced": 8,
+  "created": 3,
+  "native_and_APP_mirror_unchanged": true,
+  "installed_ACL_setters": 0,
+  "Maya_actions": 0,
+  "Chrome_activation": false,
+  "historical_archive": "NOT_RUN",
+  "new_Send": "NOT_RUN",
+  "complete_current_DB_backup": false,
+  "current_DB_restore_claim": false
+}
