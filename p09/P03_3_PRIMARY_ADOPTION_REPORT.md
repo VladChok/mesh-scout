@@ -1,11 +1,12 @@
 # P03.3 Primary adoption — controlled installation report
 
-**INSTALL_PASS / OWNER_TRIGGERED_AFTER_STARTUP_RUNTIME_PASS_WITH_LIMITS / PRIMARY_RECOVERY_UI_HOLD / RETIREMENT_AND_SEND_NOT_RUN.**
+**EXACT15_INSTALL_PASS / EXACT3_STATUS_PATCH_INSTALL_PASS / OWNER_TRIGGERED_AFTER_STARTUP_RUNTIME_PASS_WITH_LIMITS / PRIMARY_REASON_PENDING / RETIREMENT_AND_SEND_NOT_RUN.**
 
-The exact fifteen-file cold installation and independent readback passed. Maya was launched normally once with its existing profile. Its initial startup pair remains HOLD; a separate owner-triggered after-startup pair now passes both samples with independent review. The installed recovery page opens, but its top button is disabled before any click. One owner-performed Mesh Scout-only Reload did not change that. No retirement confirmation or new model import has been performed. A separate source-only status diagnostic candidate is prepared; it does not relax eligibility or clear historical state.
+The exact fifteen-file cold installation and independent readback passed. Maya was launched normally once with its existing profile. Its initial startup pair remains HOLD; a separate owner-triggered after-startup pair now passes both samples with independent review. The owner subsequently saw the new recovery page with its top button disabled before any click; one extension-only Reload did not change that. A separately reviewed three-file status diagnostic update is now installed and independently checked. It does not relax eligibility or clear historical state. Owner activation and one visible reason-code observation are pending. No retirement confirmation or new model import has been performed.
 
 Frozen source: `bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5`.
-Current cohort SHA-256: `79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac`.
+Exact15 baseline cohort SHA-256: `79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac`.
+Current diagnostic-patch cohort SHA-256: `7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e`.
 Source adoption-manifest SHA-256: `1780ea446093d0933afbc0842fabd161f994d65f78aae1e058b32f6cf466b31b`.
 Fresh private backup-manifest identifier: `ea03cecad3a5923cdc773fba8c379bc8be788f623be4c66a57bd297d07b0b6ed`. These two manifests serve different purposes; their hashes are not interchangeable.
 
@@ -25,7 +26,8 @@ The previously accepted [Windows CI run 42272125237](https://github.com/VladChok
 | Maya startup / loaded-code / Receiver | PASS in recorded scope | Sole normal primary PID 211528; exact creation identity and port owner independently checked; required three loaded modules verified by source anchors; Clean module has only disk proof because it remains lazy |
 | Initial startup Timer pair | Historical HOLD retained | Ticks 5→7; ages 7.734→0.266 seconds; unchanged freshness threshold <2 seconds. Initial stale sample retained |
 | Owner-triggered after-startup Timer pair | PASS WITH LIMITS | Ticks 2346→2350; ages 0.312/0.234 seconds, both compiled-code/listener checks PASS, same Receiver/generation/callback and empty queues |
-| Chrome activation / primary UI | PAGE_VISIBLE / RECOVERY_BUTTON_HOLD | Owner screenshot shows new installed page; button initially disabled, no click. One owner-performed extension-only Reload left it disabled. No runtime source or row-shape inference from the screenshot |
+| Chrome activation / primary UI | DIAGNOSTIC_PATCH_INSTALLED / REACTIVATION_PENDING | Earlier owner screenshot showed new page with disabled button and no click; one Reload did not resolve it. After exact3 update owner On and one typed STATUS reason are pending |
+| Exact3 status diagnostic patch | PASS, separately reviewed | Fresh private backup3, copy forward/reverse3, exact SHA/ACL and independent actual44/41-neighbor readback; no Maya lifecycle, HTTP or database action |
 | Review / IndexedDB / retirement | NOT_RUN | No database calls or archive operation during installation or independent readback; no claim of a fresh database comparison |
 | Model Send / scene changes | NOT_RUN | No model sent and no Maya actions by the installation or independent readback |
 
@@ -49,7 +51,9 @@ Independent `after-startup-runtime-review.json`, SHA `3e341dacf8181d122f7b76aba6
 
 The owner opened the installed recovery page after correcting an invalid URL. Its top button was disabled immediately with the generic message that a prior attempt requires checking. The owner explicitly confirmed no click or native confirmation. One extension-only Reload was then completed; the button remained disabled. No more Reloads or operation retries are proposed. No browser-profile/IDB/CDP bypass, automated retirement or Send is used.
 
-The current UI collapses failed or unsupported STATUS responses into the same generic message; that message does not prove an earlier retirement intent exists. Source inspection also reproduced a legitimate legacy cancellation path that preserves an unconfirmed row while setting its payload bytes to undefined. The installed strict retirement validator rejects such a row. This is a source-proven possibility, **not a diagnosis of the owner's actual row**, whose shape remains UNKNOWN. The new source-only diagnostic candidate reports bounded owner-only reason codes without returning rows, raw exceptions, keys or payloads and without changing operation guards. Its exact three extension targets are recorded in `p09/candidates/p033-status-diagnostics/adoption-manifest.json`; no Maya update or restart is required for that candidate.
+The prior UI collapsed failed or unsupported STATUS responses into the same generic message; that message did not prove an earlier retirement intent exists. Source inspection reproduced a legitimate legacy cancellation path that preserves an unconfirmed row while setting its payload bytes to undefined. The strict retirement validator rejects such a row. This is a source-proven possibility, **not a diagnosis of the owner's actual row**, whose shape remains UNKNOWN. The new diagnostic patch reports bounded owner-only reason codes without returning rows, raw exceptions, keys or payloads and without changing operation guards. Its exact three extension targets are recorded in `p09/candidates/p033-status-diagnostics/adoption-manifest.json`.
+
+The exact3 patch passed 12 focused and 11 operative tests, five actual isolated Chrome cases, independent review and Windows CI `42284861231` at source `3983bc19d15cde7ea1834d1c99bb20430f4d6bc5`. After the owner's fresh Off reply, the extension-only installation created a new private backup3, passed three copy-only forward/reverse replacements and independent frozen review, then replaced only `review-retirement.js`, `recovery-ui.js` and `recovery-machine-cohort.json`. Independent actual readback `81c47aa0a0512de694f7a00dd21a7d869d9497526916a7d6d30ea8787991b75a` confirms all 44 files and 41 unchanged neighbors, exact target SHA/security/identities, directory security and 15 protected files/native state. The backup manifest SHA is `3738c0600b595c0b09ee6b0fdfc8ba2a6d2bdb62b5e0aaef434c667ceef6f3d2`. No installed ACL setter, Maya query/restart, Receiver request, browser database access, retirement or Send was performed. Off/idle remains explicitly owner-reported. See `P03_3_RETIREMENT_STATUS_DIAGNOSTICS_REPORT.md` for current exact3 scope and evidence.
 
 ## Exact installed target SHA-256
 
@@ -89,7 +93,7 @@ A rollback before any owner retirement must be cold: normal Maya closure, idle e
 
 File rollback cannot undo later IndexedDB history. After an authenticated owner retirement, the old code cannot interpret the new preservation record and must stay HOLD; do not erase the record, restore database history, or replay the old UUID. Such a rollback requires a separately reviewed preservation plan.
 
-Next operation: finish independent and isolated review of the status-only candidate, then perform only its exact three-file extension update under a fresh Off/idle technical gate and verified backup. Read the resulting owner-visible reason before proposing any state operation. The existing fifteen-file installation is not repeated. No second Maya launch, repeated Timer probe, automatic retirement, old Send replay or new model Send is planned.
+Next operation: owner enables only Mesh Scout and opens the installed recovery page; read its bounded reason without pressing retirement or Send. Installation is complete and must not be repeated. No second Maya launch, repeated Timer probe, automatic retirement, old Send replay or new model Send is planned.
 
 ## Public evidence custody
 

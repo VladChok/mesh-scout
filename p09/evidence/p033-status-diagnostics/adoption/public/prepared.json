@@ -1,0 +1,14 @@
+{
+  "status": "FRESH_PRIVATE_BACKUP3_PASS",
+  "backup_files": 3,
+  "candidate_files": 3,
+  "extension_files": 44,
+  "installed_writes": 0,
+  "installed_ACL_setters": 0,
+  "Off_evidence": "OWNER_REPORTED",
+  "idle_evidence": "OWNER_REPORTED",
+  "browser_or_OS_off_verified": false,
+  "Maya_actions": 0,
+  "manifestSHA256": "3738c0600b595c0b09ee6b0fdfc8ba2a6d2bdb62b5e0aaef434c667ceef6f3d2",
+  "helperSHA256": "338672c978c91be657f5af0dc60ddf72a1add7a534644b9239b90b4c9c0669a6"
+}

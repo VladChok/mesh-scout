@@ -1,8 +1,8 @@
 # P03.3 — retirement STATUS diagnostics
 
-**SOURCE_QA_PASS_WITH_LIMITS / READY_FOR_CONTROLLED_EXTENSION_UPDATE / PRIMARY_DIAGNOSIS_NOT_RUN.**
+**EXACT3_INSTALL_PASS / INDEPENDENT_POSTCHECK_PASS / PRIMARY_DIAGNOSIS_NOT_RUN.**
 
-Candidate commit: `3983bc19d15cde7ea1834d1c99bb20430f4d6bc5`. This source-only patch explains why the retirement button is unavailable. It does not relax eligibility, change recovery execution, archive a row or retry an old model.
+Source commit: `3983bc19d15cde7ea1834d1c99bb20430f4d6bc5`. The three-file diagnostic patch is now installed; activation and the current owner-state observation remain pending. It reports why the retirement button is unavailable without relaxing eligibility, changing recovery execution, archiving a row or retrying an old model.
 
 The owner reported that the installed button was gray before any click and remained gray after one authorized extension Reload. No retirement operation or model Send followed. The retained **owner-triggered after-startup pair** recorded ticks **2346 → 2350**, ages **0.312 / 0.234 seconds**, and passed its runtime/Timer checks. This was separate from the original startup observation: its sample 0 recorded **5 ticks, age 7.734 seconds, HOLD**, and remains preserved. These are existing observations, not new measurements performed for this report. Neither identifies the current button's cause or authorizes clearing protected history.
 
@@ -27,7 +27,9 @@ Only these three extension files change. Unchanged members of the thirteen-file 
 | Actual isolated Chrome | PASS WITH LIMITS — 5 | Chrome 156.0.8078.80, fresh disposable profiles, exact candidate cohort |
 | Independent final review | PASS | Final review record SHA-256 `07f486304738d513b359adc9f4cc5878b4303ad6ce2d3b69c5d44930f9b6850a` |
 | Windows CI | PASS | [Run 42284861231](https://github.com/VladChok/mesh-scout/actions/runs/42284861231), job `128122930716`, exact source `3983bc19d15cde7ea1834d1c99bb20430f4d6bc5`; 12 focused +11 operative tests and all steps successful |
-| Primary installation / current row diagnosis | NOT_RUN | No installed files or owner state changed by source QA |
+| Exact3 primary installation | PASS | One application, 3 replacements /0 new files; 44 total extension files, 41 neighbors preserved |
+| Independent installed readback | PASS | Exact candidate SHA/security, directory and neighbor metadata/IDs, protected files, backup and journal independently verified |
+| Chrome activation / current row diagnosis | PENDING / NOT_RUN | No current owner-row cause inferred from isolated QA or installed file hashes |
 | Retirement / archive / model Send | NOT_RUN | No button, confirmation or live operation executed |
 
 Two existing PR workflows also completed PASS: [42284861387](https://github.com/VladChok/mesh-scout/actions/runs/42284861387) and [42284861233](https://github.com/VladChok/mesh-scout/actions/runs/42284861233). They were automatically triggered by the PR history, not manually repeated QA runs.
@@ -42,10 +44,31 @@ The first Chrome attempt hit a harness-only wait error because READY intentional
 
 Chrome evidence: `CHROME_STATUS_QA_REPORT.md`, SHA-256 `110c4dfa89b527ff45885f0b3e9257fb43634204e871e5de4c6fb3280a2094f2`; final result SHA-256 `b8215cbadf9ddfbf73379259cc76852fe9d8982272880ce57ee0b63edcfaa273`; evidence manifest SHA-256 `1aa51dd71f6eaa1c498ab31e9cdce5e2465f55cec0c59bd295b0331a6c5fa490`. Five actual isolated screenshots are retained: READY, missing bytes, bad payload SHA, local busy and unsupported grant.
 
+## Installation evidence
+
+The owner reported extension Off and no active operations. These were **OWNER_REPORTED**, not browser- or OS-verified facts. A fresh private backup retained all three previous files. The exact helper and dependencies passed independent review before one bounded installation application.
+
+| Installation evidence | Result / SHA-256 |
+|---|---|
+| Fresh private backup manifest identifier | `3738c0600b595c0b09ee6b0fdfc8ba2a6d2bdb62b5e0aaef434c667ceef6f3d2` |
+| Exact3 helper | `338672c978c91be657f5af0dc60ddf72a1add7a534644b9239b90b4c9c0669a6` |
+| Scratch forward/reverse | PASS; `29b705889f636a30379dd3a952a56ccbeeab6029985bab3c33829970d224bd3f` |
+| Applied result | `PASS_EXACT3_EXTENSION_NOT_ACTIVATED`; 3 replaced, 0 created |
+| Independent actual postcheck | `PASS_EXACT3_INDEPENDENT_READBACK`; evidence SHA-256 `81c47aa0a0512de694f7a00dd21a7d869d9497526916a7d6d30ea8787991b75a` |
+| Installed after-snapshot identifier | `0e4cf37d6f3f7b7d702759b343870921bf312ef1df5dfda1426b4ee5e0fc7d07` |
+| Measured installation scope | 44 extension files total; 41 unchanged neighbors; protected 15 files and Native Messaging state unchanged |
+| Prohibited actions | Installed ACL setters 0; Maya actions 0; Chrome profile/database reads 0; archive and Send NOT_RUN |
+
+The scratch reversal restored file bytes, ACL and owner metadata and preserved its neighbor. It does **not** claim restoration of the original FileID. For a known rollback, use the verified backups and reviewed bounded method with the extension Off, and restore only matching owned changes. Foreign drift is HOLD. No database restoration, mass ACL reset, old uninstaller, blanket directory replacement or automatic retry is permitted by this file rollback.
+
+The independent actual postcheck at `2026-11-06T20:10:04.333275+00:00` confirmed all three candidate hashes, preserved security/creation attributes, recorded stage-to-target FileIDs, unchanged root/nested directory ACLs and IDs, and absence of all recorded stage files. All 41 other extension files retained their SHA, ACL, metadata and FileID. The protected 15 files, two Native Messaging files, recorded HKCU state and retained forensic evidence were unchanged. Three backups, three candidates, dependencies and the complete three-entry journal were independently verified. Journal SHA-256: `49891db347847b00df2989870c7776f1c37afcbcdfaf6034651f9fe7fa83b5f8`.
+
+The reviewer made no installed writes, GUI actions, Maya calls, HTTP witness requests or Chrome profile/IndexedDB reads. The public prepared/scratch/installed/postcheck summaries, rather than private backup contents or raw owner data, support this report.
+
 ## Next operation
 
-Final review and exact-commit CI are accepted. The next operation is an **extension-only cold update of these three files**: fresh idle/Off check, current before-SHA and ACL verification, a private backup, bounded replacement preserving approved security, then exact after-SHA/ACL and unchanged-neighbor checks. The owner's technical Off step has been requested; installation remains NOT_RUN in this report. Reuse the reviewed copy/rollback mechanism. Foreign drift is HOLD; rollback restores only matching owned changes from verified backups, without touching IndexedDB. No Maya restart, Receiver change, full reinstallation, old uninstaller or mass ACL reset is needed.
+Final source review, exact-commit CI and independent installed readback are accepted. The owner has been asked to enable only Mesh Scout and open its recovery page to read the new diagnostic reason. Activation and that result are still pending in this report. No Maya restart, Receiver change or full reinstallation is needed.
 
-Then activate only Mesh Scout and read the new diagnostic reason from the recovery page, without pressing the retirement button or Send. That observation determines the next safe action. Until it exists, the primary cause remains **UNKNOWN** and the historical HOLD is preserved. No database mutation, automatic retry, merge or public release is part of this patch.
+Do not press the retirement button or Send during this observation. The displayed reason determines the next safe action. Until it exists, the primary cause remains **UNKNOWN** and the historical HOLD is preserved. Installation does not declare that HOLD cleared. No database mutation, automatic retry, merge or public release is part of this patch.
 
 Publication should include this sanitized report, exact three-file manifest, source tests, final CI/review records and the isolated Chrome evidence. Exclude raw database rows, private owner paths, pairing/authentication material, scene contents and private backup records.

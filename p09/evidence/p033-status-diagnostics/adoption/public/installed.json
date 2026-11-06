@@ -1,0 +1,17 @@
+{
+  "status": "PASS_EXACT3_EXTENSION_NOT_ACTIVATED",
+  "replaced": 3,
+  "created": 0,
+  "extension_files": 44,
+  "extension_untouched": 41,
+  "protected15_and_native_unchanged": true,
+  "installed_ACL_setters": 0,
+  "Maya_actions": 0,
+  "Chrome_profile_or_DB_reads": 0,
+  "Chrome_activation": false,
+  "archive": "NOT_RUN",
+  "Send": "NOT_RUN",
+  "Off_evidence": "OWNER_REPORTED",
+  "idle_evidence": "OWNER_REPORTED",
+  "browser_or_OS_off_verified": false
+}
