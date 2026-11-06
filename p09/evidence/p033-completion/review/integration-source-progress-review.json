@@ -1,0 +1,31 @@
+{
+  "status": "PASS_STATIC_AND_ISOLATED_MODULE_REVIEW_FINAL_RUNTIME_QA_PENDING",
+  "cohortSHA256": "80b492aea4770d3940342819735a32203b4497d8583375c4c6a5595272cd3fd0",
+  "manifestSHA256": "88f80e14f3796903d6b0ca7a322d2de8a4aeba4db3895d88aa69db4a2e2210d0",
+  "targetsVerified": 15,
+  "method": "Read concrete composed source; verified exact candidate hashes; executed 11 reviewer-owned isolated Node tests with synthetic signed fixtures and a copy-on-write in-memory store. No Chrome, actual HTTP, owner IDB or DCC calls by reviewer.",
+  "tests": {
+    "passed": 11,
+    "failed": 0,
+    "sourceFiles": {
+      "retirement-adversarial.cjs": "441ffa74e6521ba0823751d95303f450ca51c2fdf906efe27d38c173ddd0625d",
+      "retirement-composed.cjs": "1194206c27064bdc8c01f7558a266bda3538ec6fd713c38383da683bfc946e9e"
+    },
+    "cohortBinding": "Unfrozen edit-window run; this is actual behavioral evidence, not exact final-cohort certification. Candidate static hashes verified separately after the run."
+  },
+  "fixedFindings": [
+    "Late accounting status drift now remembered before throw and latched after transaction abort",
+    "Last active eligibility write has no fallible postcommit guard",
+    "Quiescence acknowledgement is enforced and retained explicitly",
+    "Pure classification does not write; operational observed drift remains durable across cold status absence",
+    "Original target and retirement audit reject normal create/change mutation paths"
+  ],
+  "limits": [
+    "Prepared historical verification in synthetic composed tests is an explicit seam, not owner graph proof",
+    "Native current candidate 12 tests use synthetic timer; real Maya retirement-format test pending",
+    "Real isolated Chrome trusted UI composition pending",
+    "No live adoption/old row resolution/production install approved",
+    "Before hashes are cached proposal data, not a fresh installed preflight",
+    "Existing G0 diagnostics are not retirement-aware and may HOLD on the unprojected new audit"
+  ]
+}

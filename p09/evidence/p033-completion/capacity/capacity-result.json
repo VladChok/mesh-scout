@@ -1,0 +1,154 @@
+{
+  "status": "REAL_4K_CAPACITY_AND_UV_FIX_PASS_WITH_LIMITS",
+  "source_only": true,
+  "Blender": "5.2.3 LTS",
+  "Maya_API": 20260300,
+  "FBX": "2020.3.9",
+  "one_4K_PNG": "VALIDATED_CONVERTED_IMPORTED_DECODED_SHA_PRESERVED",
+  "two_4K_PNG": "REJECTED_PRECONVERSION_AGGREGATE_64_MIB",
+  "PNG_dimensions": [
+    4096,
+    4096
+  ],
+  "PNG_SHA256": "8119e6a55eadf5843fda651ed17f693936559fdab5a4048dee652076e73cab3c",
+  "GLB_SHA256": "6c2b8323fec1d91a03b09f520cfddcec76f59da5805ab8c044029ee15ea4f356",
+  "limits": {
+    "per_image_decoded_RGBA_bytes": 67108864,
+    "aggregate_decoded_image_bytes": 67108864,
+    "max_image_axis": 4096,
+    "max_encoded_image_bytes": 8388608,
+    "payload_bytes": 33554432
+  },
+  "UV_fix": {
+    "before_native_shells": 3,
+    "before_receipt_edge_shells": 6,
+    "after_native_shells": 6,
+    "after_receipt_shells": 6,
+    "before_UV_count": 20,
+    "after_UV_count": 24,
+    "coordinate_values_changed": false,
+    "independent_faces_checked": 12,
+    "independent_corners_checked": 36,
+    "offline_unit_cases": 6
+  },
+  "geometry": [
+    {
+      "name": "|CapturedAsset_002_GEO|CapturedAsset_002_GEOShape",
+      "vertices": 8,
+      "triangles": 12,
+      "faces": 12,
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_shells": 6,
+      "uv_sets": [
+        "UVMap"
+      ],
+      "hard_normal_vertices": 8,
+      "color_sets": [],
+      "hard_edges": 12,
+      "face_corner_data_sha256": "bbcb7ebc82159c5d2b54161dd5b96f9980134ee7ffff2fbe322cb29c2fd7727f",
+      "api_uv_shells": 6
+    }
+  ],
+  "old_nodes_preserved": true,
+  "old_nodes_checked": 58,
+  "materials": [
+    {
+      "shader": ":CapturedAsset_002_MAT",
+      "sg": ":CapturedAsset_002_SG",
+      "file": ":CapturedAsset_002_BaseColor_FILE",
+      "sha256": "8119e6a55eadf5843fda651ed17f693936559fdab5a4048dee652076e73cab3c",
+      "exists": true,
+      "colorSpace": "sRGB"
+    }
+  ],
+  "new_node_inventory": {
+    "transform": 1,
+    "standardSurface": 1,
+    "place2dTexture": 1,
+    "file": 1,
+    "materialInfo": 1,
+    "mesh": 1,
+    "shadingEngine": 1
+  },
+  "TRS": {
+    "translate": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "rotatePivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scalePivot": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bbox": [
+    -50.0,
+    0.0,
+    -50.00000762939453,
+    50.0,
+    100.00001525878906,
+    50.00000762939453
+  ],
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809",
+    "maya_convert.py": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "mesh_scout_clean_topology.py": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358",
+    "mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c",
+    "mesh_scout_clean_maya.py": "5cd5da01cc62114eb852ebfdd4bba869dd5a185a7d7e26b3301c650931f581a9",
+    "mesh_scout_receiver.py": "5a8baef21cee5823d21775cfbec9eb5bb0e9a20d4890cf0e14d7d2a7abdcb9c7"
+  },
+  "real_processes": [
+    {
+      "stage": "Blender conversion",
+      "pid": 213428,
+      "exit": 0
+    },
+    {
+      "stage": "initial Maya QA",
+      "pid": 212056,
+      "exit": 1,
+      "expected_status": "UV_SHELL_ASSERT_HOLD"
+    },
+    {
+      "stage": "capture-first diagnostic Maya",
+      "pid": 70072,
+      "exit": 1,
+      "expected_status": "UV_SHELL_HOLD_RETAINED"
+    },
+    {
+      "stage": "fixed Maya acceptance",
+      "pid": 80552,
+      "exit": 0
+    }
+  ],
+  "primary_calls": 0,
+  "installed_changes": 0,
+  "Chrome_Send": 0,
+  "original_Tripo_image_dimensions": "UNKNOWN",
+  "acceptance_limits": [
+    "One owned static UV cube with one valid RGBA4K PNG; not arbitrary Tripo asset compatibility.",
+    "Independent UV tests use actual saved Blender face-corner data and native Maya API; no primary viewport or Chrome test.",
+    "Incomplete auxiliary UV sets are left unchanged by the conservative UV-index helper.",
+    "Peak working-set/RAM ceilings and full PBR were not qualified.",
+    "Installation still requires the separate accepted recovery-cohort and protected-session preservation plan."
+  ]
+}

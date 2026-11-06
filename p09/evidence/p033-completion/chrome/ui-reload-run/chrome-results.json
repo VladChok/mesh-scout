@@ -1,0 +1,100 @@
+{
+  "status": "ISOLATED_CHROME_UI_PASS_WITH_LIMITS",
+  "cohortSHA": "0f10bb35138d9892009410b80ef40d5f4333b4d34d501e45712930b6a83178d6",
+  "primary_calls": 0,
+  "nativeMessaging_permission": false,
+  "host_permissions": [],
+  "signed_receiver": "SYNTHETIC_JS_HMAC_SEAM_NOT_MAYA",
+  "prepared_verifier": "EXACT_SYNTHETIC_GRAPH_SHA_SEAM_NOT_OWNER_HISTORY",
+  "network_guard": "isolated explicit HTTP proxy127.0.0.1:9 with loopback bypass removed; runtime fakefetch denies nonextension HTTP",
+  "tests": [
+    "untrusted_DOM_click_does_not_start_handshake",
+    "trusted_button_confirmation_cancel_is_noop",
+    "trusted_one_confirmation_active_with_two_synthetic_witnesses_original_row_and_M_exact",
+    "new_capture_gate_admitted_old_replay_denied_no_Send",
+    "active_state_survives_owned_Chrome_restart_without_new_witness",
+    "receiver_rejection_HOLD_disabled_retry_and_preserved_originals",
+    "failed_attempt_remains_HOLD_and_button_disabled_after_owned_restart",
+    "max32MiB_single_attempt_measured_originals_preserved_TTL_unchanged"
+  ],
+  "screenshots": [
+    "01-confirmation-cancel.png",
+    "02-retirement-success.png",
+    "03-after-owned-restart.png",
+    "04-receiver-rejection.png",
+    "05-32mib-boundary.png"
+  ],
+  "limits": [
+    "Not a primary installation test",
+    "No real Receiver/Maya roundtrip or GPU capture",
+    "No real Send; new Preview admission is exercised at controller/capture gate"
+  ],
+  "chromeVersion": "156.0.8078.80",
+  "success": {
+    "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+    "machineSHA": "4efe00eaaa4afc6350a76ab4d5a30b72be60bd2d4ba3781bc8b87d319328a352",
+    "rowPhase": "unconfirmed",
+    "auditState": "active",
+    "hold": false,
+    "busy": false,
+    "downloadAllowed": true,
+    "witnessRequests": 2,
+    "otherHTTPBlocked": 0
+  },
+  "successText": "Готово. Исходная попытка сохранена без повтора. Можно открыть новый Preview.",
+  "restart": {
+    "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+    "machineSHA": "4efe00eaaa4afc6350a76ab4d5a30b72be60bd2d4ba3781bc8b87d319328a352",
+    "rowPhase": "unconfirmed",
+    "auditState": "active",
+    "hold": false,
+    "busy": false,
+    "downloadAllowed": true,
+    "witnessRequests": 0,
+    "otherHTTPBlocked": 0
+  },
+  "restartButtonEnabled": false,
+  "reject": {
+    "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+    "machineSHA": "4efe00eaaa4afc6350a76ab4d5a30b72be60bd2d4ba3781bc8b87d319328a352",
+    "rowPhase": "unconfirmed",
+    "auditState": "requesting",
+    "hold": true,
+    "busy": true,
+    "downloadAllowed": false,
+    "witnessRequests": 1,
+    "otherHTTPBlocked": 0
+  },
+  "boundary32MiB": {
+    "bytes": 33554432,
+    "elapsedSeconds": 5.2834565000084694,
+    "resultText": "Готово. Исходная попытка сохранена без повтора. Можно открыть новый Preview.",
+    "state": {
+      "rowSHA": "3624a34bf18ea084ce829c71a1d3a710a1d85c80dc074c1be60c2a01554b221c",
+      "machineSHA": "4efe00eaaa4afc6350a76ab4d5a30b72be60bd2d4ba3781bc8b87d319328a352",
+      "rowPhase": "unconfirmed",
+      "auditState": "active",
+      "hold": false,
+      "busy": false,
+      "downloadAllowed": true,
+      "witnessRequests": 2,
+      "otherHTTPBlocked": 0
+    },
+    "requestTimes": [
+      {
+        "phase": "initial",
+        "created": 1793989875792,
+        "expires": 1793989890792,
+        "observed": 1793989876611
+      },
+      {
+        "phase": "final",
+        "created": 1793989875792,
+        "expires": 1793989890792,
+        "observed": 1793989878148
+      }
+    ],
+    "rowPreserved": true,
+    "machinePreserved": true
+  }
+}

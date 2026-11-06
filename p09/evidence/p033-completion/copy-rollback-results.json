@@ -1,0 +1,31 @@
+{
+  "status": "COPY_ONLY_ROLLBACK_PASS",
+  "cases": [
+    {
+      "rollback": "PASS",
+      "case": "partial-1",
+      "IDBWrites": 0,
+      "primaryWrites": 0,
+      "writes": 1,
+      "existingFileACL": "PRESERVED"
+    },
+    {
+      "rollback": "PASS",
+      "case": "partial-7",
+      "IDBWrites": 0,
+      "primaryWrites": 0,
+      "writes": 7,
+      "existingFileACL": "PRESERVED"
+    },
+    {
+      "rollback": "PASS",
+      "case": "partial-15",
+      "IDBWrites": 0,
+      "primaryWrites": 0,
+      "writes": 15,
+      "existingFileACL": "PRESERVED"
+    }
+  ],
+  "targetCount": 15,
+  "scope": "Owned test files only; installed files read for before-SHA. Scratch ACL preservation is not a fresh primary ACL authorization."
+}

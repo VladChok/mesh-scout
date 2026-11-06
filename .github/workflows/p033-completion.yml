@@ -1,0 +1,45 @@
+name: P03.3 composed fixes (source only)
+on:
+  push:
+    branches: [codex/p03-2-automated-handshake-g1]
+    paths: ['p09/candidates/p033-completion/**', '.github/workflows/p033-completion.yml']
+  pull_request:
+    paths: ['p09/candidates/p033-completion/**', '.github/workflows/p033-completion.yml']
+permissions:
+  contents: read
+jobs:
+  focused-composition:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: p09/candidates/p033-completion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Client proof and Review regressions
+        shell: pwsh
+        run: |
+          python -B verify_cohort.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test integration/extension/test_prequeue_client.cjs integration/extension/test_p03_review_regression.cjs integration/extension/test_status_render.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cohort compatibility and independent retirement composition
+        shell: pwsh
+        run: |
+          node --test compat/test_generation_compat.cjs review/tests/retirement-adversarial.cjs review/tests/retirement-composed.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Real ephemeral Receiver protocol, image budgets and UV index fixture
+        shell: pwsh
+        run: |
+          python -B native-retirement/test_native_retirement.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B integration/maya/test_prequeue_rejection.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B integration/maya/test_uv_point_split.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

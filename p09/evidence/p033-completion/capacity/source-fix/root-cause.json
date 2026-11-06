@@ -1,0 +1,34 @@
+{
+  "status": "CONFIRMED_UV_INDEX_POINT_JOINS",
+  "actual_isolated_Maya_PID": 70072,
+  "native_MFnMesh_UV_shells": 3,
+  "receipt_edge_connected_UV_shells": 6,
+  "original_UV_table_entries": 20,
+  "shared_UV_ids_across_edge_components": {
+    "18": [
+      5,
+      11
+    ],
+    "9": [
+      5,
+      9
+    ],
+    "14": [
+      7,
+      11
+    ],
+    "3": [
+      7,
+      9
+    ]
+  },
+  "extra_entries_needed_without_moving_UV_coordinates": 4,
+  "explanation": "Four existing UV indices are reused on multiple face islands that are disconnected across UV edges. The face-edge metric reports six islands, while native Maya joins islands sharing those point indices and reports three shells. This is independent of image dimensions.",
+  "pipeline_boundary": "The pre-fix Clean assembler copies the imported FBX UV table exactly. Original and working GLB use 24 vertex/UV accessor entries, while imported/final Maya uses 20 assigned UV indices. Whether the FBX exporter or importer first deduplicates those indices was not separately measured.",
+  "coordinate_fidelity": "All 12 faces / 36 corners passed the independent saved-Blender-to-Maya coordinate, UV, normal and material checks. The issue is editable UV-island connectivity, not texture-coordinate values.",
+  "minimal_fix": "Within the new imported mesh only, duplicate a reused UV index for each disconnected edge component. Never merge existing distinct UV indices, never change a UV coordinate, and never change geometric faces/points, normals or material assignments.",
+  "offline_tests": "Six targeted tests PASS, including actual captured state yielding 24 indices and six components, idempotence, preserved seams and independent parts.",
+  "real_fixed_Maya_test": "PASS_PID80552_NATIVE_SHELLS6_COORDINATES24_FULL_CORNER_FIDELITY",
+  "primary_calls": 0,
+  "installed_file_changes": 0
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS_ACTIVE_HISTORY_COMPAT_SOURCE_REVIEW_WITH_LIMITS",
+  "method": "Independent retained-source diff, closed historical Receiver schema comparison and focused test/log/hash readback. No tests rerun, owner graph, browser, IndexedDB, primary process, Maya or Receiver calls.",
+  "candidate_SHA256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+  "accepted_base_machine_SHA256": "6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980",
+  "historical_manifest_SHA256": "330c0d9968f0bd24f6522d65f14f064598c3c9a1736b4a2c64c6bfd3386090ad",
+  "test_source_SHA256": "fae68af78d76a89a845c278abb7c24c16cd181ba54b9fe0b448b370b2af970cf",
+  "test_result_SHA256": "ee02ea3a4a6246d0fef3b065157c3fe799c1aaa6559cb5ca4887fca42d6ae110",
+  "test_log_SHA256": "6f91505e51452517e5ec2cc34c71c558d2853ae70d284d32e2ec4817f1b3af63",
+  "verified_boundaries": [
+    "The exact accepted old330 manifest bytes are embedded and hash checked. Compatibility accepts only signed active history for that explicit generation. No discovery, caller-provided generation map or historical-record migration is added.",
+    "All thirteen current runtime files and exactly three Receiver source pins remain mandatory; no fallback to the old nine-file current runtime. Historical manifest describes past witnesses, not permission to skip verification of current executable code.",
+    "Original M HMAC, prepared graph verification, original control/evidence hashes, permanent old tombstone, linked archive/forensic projection, both witness signatures and sameReceiver remain checked.",
+    "Both historical challenges have exact closed field sets and P/M bindings, canonical UUIDs, proper boolean/digest types, nonnegative safe creation time and exactly15000ms expiry. Historical Receiver pins must match the known old manifest.",
+    "Unknown generations and every non-active historical state remain HOLD; active status drift still returns a pure HOLD observation. Compatibility alone does not archive ordinary unconfirmed work, change foreign-row ownership or unblock the current Tripo row.",
+    "classify performs no writes and preserved synthetic M/snapshot hashes stay identical. Existing ordinary signed new-work accounting is not a migration and remains the original routine behavior."
+  ],
+  "review_finding_closed": "Reviewer identified missing old-native type constraints when M and both challenges changed together. Final candidate adds those checks; fourteen joint malformed signed-M/challenge cases reject. No broader relaxation was introduced.",
+  "focused_QA": {
+    "retained_result": "Eleven Node tests PASS/exit0; all thirteen file drifts, missing/extra/nine-file downgrade, initial/final semantic mutations, witness/M/forensic/tomb tamper, historical non-active/unknown, status drift and normal-unconfirmed blocking covered.",
+    "qualification": "In-memory synthetic key/snapshots and an explicit prepared-verifier seam; accepted production prepared verifier and actual owner private history were not re-exercised. No real Chrome, IDB, DCC, full CI or final-composition claim."
+  },
+  "remaining_gate": "Parent must compose the retirement/core/controller/background/UI and current manifest, review projection/CAS/normal accounting and test the exact final thirteen-file generation. This isolated machine module acceptance is not production cutover or approval to mutate current history.",
+  "reviewer_live_actions": 0,
+  "reviewer_source_changes_or_test_reruns": 0
+}

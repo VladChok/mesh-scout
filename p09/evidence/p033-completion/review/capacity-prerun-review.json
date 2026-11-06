@@ -1,0 +1,25 @@
+{
+  "status": "PASS_ONE_ISOLATED_4K_CAPACITY_RUN_PLAN_WITH_LIMITS",
+  "method": "Independent static read of frozen launcher, prepared manifest and narrowed reused native harness. No reviewer execution, primary/API/process/network query or source changes.",
+  "launcher_SHA256": "965462d338abd599ae049c94a120cb7309d015905b81ee88bf53a630c6a71fa1",
+  "harness_SHA256": "92ece9b1ddaa5eadad0939510b29950f1673c9224bce4684533a3408fcc1d6b4",
+  "candidate_receiver_SHA256": "5a8baef21cee5823d21775cfbec9eb5bb0e9a20d4890cf0e14d7d2a7abdcb9c7",
+  "approved_scope": [
+    "Exactly one hidden factory/background Blender and one new isolated mayapy -I -B, in sequence. Blender python-exit-code1 prevents continuing after its script failure. Source/hash/result and exact version guards fail closed.",
+    "Only dedicated QA profile/application-data/import/temp/Python/Blender-user roots are supplied; old MAYA/MESHSCOUT/PYTHON/BLENDER overrides removed and userSetup Python skipped. No current owner process is opened or contacted.",
+    "Maya new/force and sentinel creation occur only in the fresh standalone process. A new owned Receiver uses port0, refuses primary ports and verifies temp-root containment before close. No HTTP is sent; backend import is invoked directly in that isolated process.",
+    "One owned4096-square RGBA PNG/cube is converted through actual Blender and imported in actual Maya. Reused harness checks sentinel preservation, geometry, UV/normal/material corners, standardSurface/BaseColor/sRGB/SHA and native decode. Unrelated broad regression tail is removed.",
+    "Own DCC processes exit normally. Timeout or assertion is HOLD without force kill or retry. Precreated directories and launch marker prevent a second attempt."
+  ],
+  "required_final_proof": [
+    "Both child exit codes and version/API; actual one-case results; source/fixture/PNG hashes; Blender decoded pixels and Maya MImage dimensions; independent per-corner material/UV/normal and old-node preservation results.",
+    "Distinguish the already validated two4K aggregate rejection from the one actual DCC import. The DCC harness is a direct backend test, not Chrome transport, primary Receiver/Timer or GPU viewport proof."
+  ],
+  "limits": [
+    "Capacity feature changes only per-image16→64MiB; aggregate64MiB, dimensions4096, embedded8MiB and payload32MiB remain required. No exact Tripo dimensions or live cure is established.",
+    "No source-copy adoption, installed changes, browser reconciliation, archive, new Send, working Maya action or current forensic-state modification is authorized by this prereview.",
+    "No peak-memory instrumentation is present; successful real decode/import is bounded functional evidence, not a general memory benchmark or support for arbitrary assets/full PBR."
+  ],
+  "actual_run": "NOT_RUN_AT_PREREVIEW",
+  "reviewer_live_actions": 0
+}

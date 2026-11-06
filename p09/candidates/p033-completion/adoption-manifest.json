@@ -1,0 +1,114 @@
+{
+  "status": "SOURCE_CANDIDATE_NOT_INSTALLED",
+  "cohort_sha256": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac",
+  "target_count": 15,
+  "targets": [
+    {
+      "domain": "extension",
+      "file": "background.js",
+      "operation": "replace",
+      "before_sha256": "1f135e2189235c42249bef8a1b95ae553ee30af5bf6421cf9502d886b217ba5d",
+      "candidate_sha256": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-core.js",
+      "operation": "replace",
+      "before_sha256": "b95cbaa3009b297cdd06e78d2f8e9af0a6c3f560db96a004b0d29ba786429579",
+      "candidate_sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine.js",
+      "operation": "replace",
+      "before_sha256": "6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980",
+      "candidate_sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-ui.js",
+      "operation": "replace",
+      "before_sha256": "fb4e33e109791c1ef8b4ae301b43578b26220b80e74124a37c23c8602fc1688e",
+      "candidate_sha256": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery.html",
+      "operation": "replace",
+      "before_sha256": "c060e0a886dac06fb600572a33cef46c681ecb978532853e8d09eadd24f2d645",
+      "candidate_sha256": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99"
+    },
+    {
+      "domain": "extension",
+      "file": "review-store.js",
+      "operation": "replace",
+      "before_sha256": "5bccba20958bab4fe6849a499867e8edbccb5c02d00a29732349cbec7457ff44",
+      "candidate_sha256": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05"
+    },
+    {
+      "domain": "extension",
+      "file": "review-controller.js",
+      "operation": "replace",
+      "before_sha256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343",
+      "candidate_sha256": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea"
+    },
+    {
+      "domain": "extension",
+      "file": "review-retirement.js",
+      "operation": "add",
+      "before_sha256": null,
+      "candidate_sha256": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf"
+    },
+    {
+      "domain": "extension",
+      "file": "direct-bridge.js",
+      "operation": "replace",
+      "before_sha256": "44120657b8fc59d7449891c2d61239a4aef888952ad9bae23f70cd9d4db9d5a3",
+      "candidate_sha256": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2"
+    },
+    {
+      "domain": "extension",
+      "file": "review-ui.js",
+      "operation": "replace",
+      "before_sha256": "a3470106942c9dc3667814bfd9037f9811e2aa5088afe33b5ee311695a5e4832",
+      "candidate_sha256": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508"
+    },
+    {
+      "domain": "extension",
+      "file": "direct-popup.js",
+      "operation": "replace",
+      "before_sha256": "4a4102f2f84dc8ede17fc277a4c3a66fc2ba416a3365024ab159115847392d27",
+      "candidate_sha256": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine-cohort.json",
+      "operation": "replace",
+      "before_sha256": "330c0d9968f0bd24f6522d65f14f064598c3c9a1736b4a2c64c6bfd3386090ad",
+      "candidate_sha256": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac"
+    },
+    {
+      "domain": "maya",
+      "file": "mesh_scout_receiver.py",
+      "operation": "replace",
+      "before_sha256": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "candidate_sha256": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48"
+    },
+    {
+      "domain": "maya",
+      "file": "mesh_scout_recovery.py",
+      "operation": "replace",
+      "before_sha256": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809",
+      "candidate_sha256": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+    },
+    {
+      "domain": "maya",
+      "file": "mesh_scout_clean_maya.py",
+      "operation": "replace",
+      "before_sha256": "84fff3b2b3dab78653c2d2699bb28e74c73e4b347694a70ee9d72afa5593873e",
+      "candidate_sha256": "5cd5da01cc62114eb852ebfdd4bba869dd5a185a7d7e26b3301c650931f581a9"
+    }
+  ],
+  "ACL": "Future fresh preflight and copy-only ACL preservation required; no ACL written by freezer",
+  "rollback": "Before any owner retirement: exact private file backups and ACLs, cold Maya and extension Off. After retirement: file rollback cannot erase the signed preservation record; old code stays HOLD. Do not roll back IDB or replay."
+}
