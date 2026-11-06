@@ -9,12 +9,29 @@ on:
       - codex/mesh-scout-ripper-review-p03
       - codex/p03-1-unified-preview
       - codex/p03-1-historical-recovery
+      - codex/p03-2-g0-readonly-exporter
 
 permissions:
   contents: read
 
 jobs:
+  p032-readonly-boundary:
+    if: github.ref == 'refs/heads/codex/p03-2-g0-readonly-exporter'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Focused G0A diagnostics and owner authority (no private fixture)
+        shell: pwsh
+        run: |
+          node --check p09/payload/extension/recovery-diagnostics.js
+          node --check p09/payload/extension/background.js
+          node --check p09/payload/extension/recovery-ui.js
+          node --test p09/tests/test_p032_readonly_diagnostics.cjs p09/tests/test_p031_recovery.cjs
   p09-unit:
+    if: github.ref != 'refs/heads/codex/p03-2-g0-readonly-exporter'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
