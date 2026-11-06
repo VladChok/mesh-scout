@@ -1,0 +1,30 @@
+name: P03.3 skip exact zero-area triangles on working copy
+on:
+  push:
+    branches: [codex/p03-2-automated-handshake-g1]
+    paths: ['p09/candidates/p033-degenerate/**', '.github/workflows/p033-degenerate.yml']
+  pull_request:
+    paths: ['p09/candidates/p033-degenerate/**', '.github/workflows/p033-degenerate.yml']
+permissions:
+  contents: read
+jobs:
+  exact-zero-and-regressions:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Focused working-copy face and corner preservation
+        run: python -B -m unittest discover -s p09/candidates/p033-degenerate/tests -p 'test_worker_*.py' -v
+      - name: Independent malformed data and tiny valid triangle cases
+        run: python -B -m unittest discover -s p09/candidates/p033-degenerate/review -p 'test_*.py' -v
+      - name: Apply exact candidate source only inside disposable CI checkout
+        run: Copy-Item -Path p09/candidates/p033-degenerate/source/*.py -Destination p09/payload/maya/
+      - name: Existing conservative seams and clean metadata
+        run: python -B -m unittest discover -s p09/tests -p test_p096_clean.py -v
+      - name: Existing rollback outcomes
+        run: python -B -m unittest discover -s p09/tests -p test_p096c_rollback.py -v
+      - name: Existing material identity
+        run: python -B -m unittest discover -s p09/tests -p test_p094_fbx_material_identity.py -v
