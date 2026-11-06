@@ -1,0 +1,51 @@
+{
+  "authority_comment": 6686170955,
+  "date": "2026-11-06",
+  "status": "HOLD_SUPPORTED_PRIMARY_ENTRY_UNAVAILABLE",
+  "provenance": "Direct Windows Computer Use tool responses plus read-only OS and private workspace checks. No inferred live timer values.",
+  "os_identity": {
+    "pid": 116564,
+    "native_process_created_filetime": "134384430084648976",
+    "native_creation_matches_accepted_startup": true,
+    "WMI_rounding_note": "WMI reports ...970; native Get-Process reports the accepted ...976. WMI has lower time precision, not proof of a different process.",
+    "listener": "127.0.0.1:17556",
+    "listener_owner": 116564,
+    "receiver_HTTP_calls": 0
+  },
+  "supported_UI_observations_in_order": [
+    "Maya window selected from returned windows; title untitled without asterisk. Title is not an in-process scene-safety proof.",
+    "Script Editor open confirmed by accessibility after a click returned coordinate input geometry is unavailable. No blind repeat of that click.",
+    "Existing Python editor and execute controls visible; editor contains a previous Codex read-only command. No replacement or execution performed.",
+    "Screenshot capture failed: FrameArrived timed out: timed out waiting on channel. Accessibility-only reading remained available initially.",
+    "Fresh state immediately before intended entry: window is minimized; call activate_window, refresh with get_window, then retry get_window_state.",
+    "get_window recovered the same returned Maya window binding.",
+    "activate_window failed: user input was detected in this window; call get_window_state before continuing.",
+    "Required fresh get_window_state again reported window is minimized. No further app input issued."
+  ],
+  "attempt_journal_readback": {
+    "files_present": ["config.private.json"],
+    "config_bytes": 707,
+    "config_SHA256": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+    "attempt_started_exists": false,
+    "raw_pair_files_exist": false,
+    "probe_SHA256_bound": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31"
+  },
+  "actions": {
+    "new_probe_text_insertions": 0,
+    "probe_execute_actions": 0,
+    "primary_diagnostic_callbacks_registered": 0,
+    "Bridge_lifecycle_calls": 0,
+    "Receiver_HTTP_calls": 0,
+    "scene_write_save_reset_calls": 0,
+    "Chrome_activation_actions": 0,
+    "IDB_status_archive_Send_actions": 0,
+    "installed_file_or_ACL_changes": 0
+  },
+  "limits": [
+    "No new primary timer result; no evidence of permanent timer failure.",
+    "No current in-process profile/scene/runtime identity proof because the probe did not execute.",
+    "Chrome last accepted state was Off; this task did not activate it or read a fresh Chrome state.",
+    "No window-lock or Escape cause inferred from driver errors.",
+    "Recover supported driver entry before consuming the one authorized pair; if process identity changes, HOLD."
+  ]
+}

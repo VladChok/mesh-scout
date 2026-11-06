@@ -1,0 +1,44 @@
+{
+  "status": "CORRECTED_METADATA_PROVENANCE_ONLY",
+  "authority": "PR31 FRIDAY6686170955; reconcile discrepancy flagged by FRIDAY6685966179",
+  "observedUTC": "2026-11-06T13:44:12.242200+00:00",
+  "scope": "Read existing retained review metadata and one retained private startup log only. No current primary queries or historical evidence edits.",
+  "supersedes_metadata_claim_only": {
+    "artifact": "p032-timer-diag/review-existing.json",
+    "artifact_SHA256": "d3ed4f95876fc1daa6cf07a5cacbb43d6a2cf31390ede492c47c0117b4604ab4",
+    "incorrect_field": "startup_log_provenance.initial_inspection_empty_SHA256",
+    "incorrect_value": "2c2cc5494b38980fc1956c299251d7f37295970467ca3df431692d18dd79a2f1",
+    "error": "The nonempty retained log digest was duplicated into the field describing an earlier reported zero-byte listing. It is not a verified digest of a historical empty file.",
+    "original_artifact_changed": false
+  },
+  "retained_log_verified": {
+    "artifact_alias": "PATCH2_PRIVATE_STARTUP/maya-startup.private.log",
+    "bytes_read": 7993,
+    "SHA256": "2c2cc5494b38980fc1956c299251d7f37295970467ca3df431692d18dd79a2f1",
+    "mtimeUTC": "2026-11-06T12:50:38.000070+00:00",
+    "stable_size_and_mtime_across_read": true,
+    "matches_existing_latest_retained_digest": true,
+    "raw_log_published": false,
+    "log_modified": false
+  },
+  "historical_listing": {
+    "previously_reported_bytes": 0,
+    "previously_reported_mtimeUTC": "2026-11-06T12:50:38.000070+00:00",
+    "provenance": "Earlier listing as recorded in the retained review; not a retained byte capture of the historical state.",
+    "SHA256": null,
+    "SHA256_verified": false,
+    "actual_historical_empty_bytes_proven": false,
+    "difference_cause": "UNKNOWN",
+    "flush_or_visibility_timing_causality": "NOT_ESTABLISHED"
+  },
+  "correct_interpretation": "The verified retained artifact is 7993 bytes. The earlier zero-byte listing remains an unverified historical observation with no corresponding verified byte digest. The two observations do not establish that the file was actually empty or explain a flush, visibility or timing mechanism. Existing runtime/timer hypotheses receive no new causal support from this metadata correction.",
+  "actions": {
+    "retained_log_reads": 1,
+    "historical_evidence_edits": 0,
+    "private_log_writes": 0,
+    "current_Maya_Receiver_process_or_port_queries": 0,
+    "Chrome_or_IDB_calls": 0,
+    "timer_research_or_tests": 0,
+    "install_or_runtime_changes": 0
+  }
+}

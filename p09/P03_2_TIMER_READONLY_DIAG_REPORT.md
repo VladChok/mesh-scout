@@ -1,3 +1,47 @@
+> **Standing finish-loop update — 2026-11-06, FRIDAY [#6686170955](https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6686170955): BLOCKED_WITH_EVIDENCE — supported primary GUI entry unavailable.** The earlier sections below are the retained retrospective diagnosis, not a new runtime claim.
+
+## Current bounded result
+
+| Gate | Actual result |
+|---|---|
+| PRIMARY_TIMER_PAIR | **NOT_RUN / ENTRY_HOLD**; no new probe text entered or executed, no attempt marker or raw pair |
+| MAYA_RUNTIME_READY | **HOLD**; same process and OS listener confirmed, new in-process pair still unavailable |
+| CHROME | **NOT_ACTIVATED** in this task; last accepted state OFF, no fresh Chrome UI attestation |
+| HISTORICAL_ARCHIVE | **NOT_RUN**; owner native click and explicit confirmation still required |
+| NEW_SEND | **NOT_RUN / HOLD** |
+| OWNER_ACTION | No report transfer, Console, Python command, JSON or timer requested |
+| NEXT NECESSARY OPERATION | Restore a supported GUI/main-thread entry, then consume the already-authorized single pair in the same process; changed process requires HOLD |
+
+### What actually ran
+
+Three existing subagents were used: DIAGNOSTIC prepared the new probe and eight narrow fake tests; REVIEWER reviewed its exact source independently; the evidence worker reconciled the retained log metadata. No invented parallel runtime or primary test claim.
+
+Fresh read-only Windows checks confirmed Maya PID **116564**, native creation FILETIME **134384430084648976**, and **127.0.0.1:17556 owned by 116564**. WMI's rounded microsecond value ends in 970; the native process value ends in 976 and matches the accepted launch. This is precision loss, not evidence of a different process. No Receiver HTTP or signing call was made.
+
+The supported Windows driver initially exposed Script Editor's Python field and execute controls. A previous Codex command remained there; it was neither replaced nor executed. The subsequent required fresh observation reported **window is minimized**. After rehydrating the same returned window, activation returned **user input was detected in this window; call get_window_state before continuing**. The required refresh again reported **window is minimized**. Earlier screenshot capture also failed with **FrameArrived timed out**. Input stopped; no unsupported bridge, process injection, port command or blind execution was attempted. These are tool failures, not proof of a Maya Timer defect, locked desktop or owner Escape.
+
+Owner-private journal readback contains only the 707-byte config. The single-use attempt marker, raw sample files and result do not exist. Config SHA256: `f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5`. Thus no diagnostic callbacks were registered and the one permitted pair remains unconsumed.
+
+### Minimal diagnostic correction prepared
+
+Frozen [probe source](evidence/p032-standing-loop/primary_pair.py), SHA256 `436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31`, is a workspace-only observer, not an installed component. It binds its own SHA and process/profile, protects an unknown modified scene, persists both raw points before freshness/runtime predicates, uses a nonblocking Receiver-lock snapshot, and returns to natural idle between two callbacks. Its finite diagnostic Qt object is parented to the existing QApplication and cleans itself up. There are no Bridge lifecycle calls, new Bridge MTimer, sleeps, event pumping, HTTP, scene writes or signatures.
+
+Eight targeted fake cases PASS: healthy pair; stale sample0 still preserving sample1; generation change; last_error; new error events; diagnostics failure; runtime guard failure; capture-error cleanup. [Results](evidence/p032-standing-loop/source-fake-tests.json), SHA256 `0f1a75e739c8dc2f4f8b9b827e07ae289f179121954fed3f7243e203d5b95347`. These validate the new diagnostic code only; they do not prove primary runtime. Accepted product CI, 11+2 installation evidence and the one real isolated Maya matrix below were reused, not rerun. Neither the **2-second freshness bound** nor the **15-second witness TTL** changed.
+
+[Independent review](evidence/p032-standing-loop/probe-source-review.json) and [entry evidence](evidence/p032-standing-loop/entry-evidence.json) bind the ready source and the actual HOLD. A future primary PASS still requires independent review of BOTH actual raw samples, including diagnostic consistency, relevant events, advancing ticks, unchanged generation, exact source guard and idle Receiver. A source PASS does not activate Chrome.
+
+### Evidence correction and safe boundary
+
+[Log provenance reconciliation](evidence/p032-standing-loop/log-evidence-reconciliation.json), SHA256 `f268c11b5d9b1cc90eaf6ea850e1aff1bb595d752d1723fe1c06cd87c4594261`: the retained log is **7,993 bytes**, SHA256 `2c2cc5494b38980fc1956c299251d7f37295970467ca3df431692d18dd79a2f1`. The prior “initial empty” metadata incorrectly reused that nonempty digest. The historical zero-byte listing has no verified byte digest; actual historical emptiness or flush causality remains unproven. Original evidence was preserved.
+
+**ROOT_CAUSE_UNKNOWN remains unchanged.** No product defect was proven by this blocked entry. No installed files/ACL, primary scene, Bridge lifecycle, pairing, Native Messaging, IndexedDB/status, FORGE or other extensions were changed. No restart/reinstall, Chrome activation, archive, Send, merge or release. Private config/paths and raw source identities stay private.
+
+The exact remaining blocker is supported agent input into the existing Maya, **not missing owner installation permission**. The report is delivered directly to PR #31. No owner technical copy/paste or new broad study is needed.
+
+---
+
+## Retained retrospective report (before standing GO)
+
 # P03.2 G1 — bounded TIMER_NOT_RECENT diagnosis
 
 **ROOT_CAUSE_UNKNOWN. Confirmed observer evidence-loss defect. Isolated timer-mechanism QA PASS.**
@@ -86,3 +130,4 @@ Acceptance remains actual tick advancement, freshness under the unchanged <2 s r
 - Preserve known/unknown boundaries and the original threshold. Startup overlap is a correlation until timing evidence establishes causality.
 
 Supporting evidence is under `p09/evidence/p032-timer-diag/`. **MAYA_RUNTIME_READY=HOLD; CHROME remains under the existing OFF gate; ARCHIVE/SEND=NOT_RUN.** No live status refresh was performed during this read-only diagnosis. No product-source change, merge or public release.
+
