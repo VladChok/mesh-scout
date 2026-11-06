@@ -1,0 +1,73 @@
+{
+  "status": "PASS_INDEPENDENT_PRIMARY_READONLY_PAIR_WITH_LIMITS",
+  "scope": "One later-owner-approved native read-only pair in current Maya195916; not historical archive or model Send",
+  "method": "Independent read of retained attempt, scene-before, both raw samples, completion result and root sanitized readback; independent SHA-256 readback. No probe/parser rerun, GUI, Maya/Receiver/HTTP/process query, installation or source change.",
+  "raw_evidence_SHA256": {
+    "live-entry/current-primary-pair-readback.json": "d915afc5f3b7c69cdb1c846c4b949d9627994e78309370662e616b44ce09574a",
+    "attempt-started.private.json": "9c87499cd467ce5d81065cf43e5186b618f4afe5b52eba6769794465591e3924",
+    "scene-before.private.json": "75533686676e460c453026603d13050194b41bff0624906cd039124a4a57f041",
+    "sample-0.raw.private.json": "0203bdeced31d574c5cfb2d4ef9bfd01287d0f53d74ce4986ace7c57b3224eef",
+    "sample-1.raw.private.json": "54432a227425817c246c9f8ca3326e79b7efb811aab0697f795297f727a3ec28",
+    "result.private.json": "6a762fbe8d530c7f86d58b67bcf2d3abe77ec3f4c569f6928f0300e1be2a4c73"
+  },
+  "bound_identity": {
+    "pid": 195916,
+    "native_creation_filetime": "134384541282788520",
+    "probe_SHA256": "5ff3625f3bfaf183476e32c31d1d3daee3d7d43acfc77d73a3018b087a01844a",
+    "config_SHA256": "1fe0d4e73bfa583353424c70948c77bd58888373f99c8d781fe38a211db96960",
+    "reviewed_wrapper_SHA256": "60bb01f6329899f7424c3805bf611d13f5780823f79c8bac441d1b5fe7e24719",
+    "profile_API": "Native bootstrap profile/loaded-root/API20260300 assertions necessarily passed before scheduling, under the previously byte-reviewed identity-only derivative; no separate new reviewer live query.",
+    "source_guard": {
+      "status": "PASS",
+      "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809",
+      "compiled_code_linetable_physical_source": true,
+      "listener17556_owner_PID": 195916
+    }
+  },
+  "independent_raw_assessment": {
+    "sample_ids": [0, 1],
+    "raw_sample_monotonic": [118676.687, 118678.187],
+    "raw_last_tick_at": [118676.359, 118677.984],
+    "tick_counts": [1656, 1660],
+    "ages_from_raw_subtraction_seconds": [0.32800000000861473, 0.20300000000861473],
+    "both_ages_finite_nonnegative_under_unchanged_two_seconds": true,
+    "sample_interval_seconds": 1.5,
+    "tick_progress": 4,
+    "generation": [1, 1],
+    "owned_enabled_timer": "Both raw timer enabled, callable dispatch and stored handle; diagnostics independently agree timer_callback_owned=true, dispatch_enabled=true, cleanup_pending=false, same ticks/generation/ages.",
+    "main_thread": "Both captures record actual main-thread execution inside the finite own Qt callback; idle-queue internals were not instrumented.",
+    "errors_events": "last_error null and diagnostics_error null in both; identical started-only event list, no new error events.",
+    "Receiver": "Same bootstrap receiver, HTTP thread alive, owned port17556, nonblocking receiver lock acquired, busy/pending false, queue/ready/uploads/active jobs all zero at both captures.",
+    "scene_before_and_both_samples": {"named": false, "modified": false, "meshes": 0, "references": 0},
+    "scene_proof_scope": "Unchanged coarse aggregates plus reviewed code without scene mutation. No all-node UUID/attribute snapshot was taken in this primary pair.",
+    "raw_persistence_order": "Both fsync end marks are no later than verification_start118678.187, guard begins118678.187 and ends118678.203. Reviewed source persists both files before invoking verification. Equal clock values reflect recorded clock granularity, not zero-cost fsync or strictly separated measured timestamps.",
+    "completion": "PASS_TWO_POINT_READONLY, no hold reasons, no automatic retry, no bootstrap-hold or stopped-on-error marker."
+  },
+  "observer_cleanup": {
+    "status": "OWN_OBSERVER_STOP_PATH_COMPLETED",
+    "evidence": "Completion is written only after stopping and disconnecting this probe's single-shot Qt timer and requesting deleteLater. No further callback is scheduled; result reports zero own diagnostic timers remaining.",
+    "limits": "No live Qt-object inventory was queried. Deferred object deletion completion is not separately instrumented. Existing Bridge MTimer/Receiver are not stopped, replaced or reloaded.",
+    "callback_exit_mark": "118678.203 is a mark before final completion-file write, not an after-return timing measurement."
+  },
+  "authorization_history": [
+    "Original old-process wrapper correctly refused P033_WRONG_PROCESS_HOLD before runpy/marker; that refusal remains historical evidence and is not relabeled PASS.",
+    "Later explicit owner GO approved current195916 binding for the same read-only purpose. Prior independent byte/config/wrapper comparison accepted only identity changes; original436ca/f7c4/308175 artifacts remain preserved.",
+    "Owner manually executed the current local wrapper through the Maya-native MEL source route after requesting a simple Python expression; no agent hidden GUI or remote execution was used.",
+    "The new current pair is now consumed. Do not re-source, rebind or retry without new scope; no follow-on action is automatic."
+  ],
+  "remaining_gates": {
+    "readiness_result": "Actual primary two-point Timer/Receiver/source readiness PASS at these two observations only.",
+    "sustained_future_liveness": "NOT_ESTABLISHED beyond the sampled interval; not a scheduling lease or indefinite guarantee.",
+    "historical_TIMER_NOT_RECENT_cause": "UNKNOWN; current success does not prove why the earlier different-process sample failed.",
+    "Chrome": "No toggle or current Chrome-state proof in this pair.",
+    "protected_IDB_archive": "NOT_RUN; no IDB read/write or signed recovery witness used. A separate explicit owner decision and genuine trusted owner archive click/confirmation with independent evidence are still required.",
+    "new_GLB_Send": "NOT_RUN; separate future owner action after legitimately admitted new work and safe scene gates.",
+    "recovery_counter_preservation": "Probe source calls neither health nor idle-witness and has no lifecycle/signing path. Primary recovery counters were not independently sampled before/after; unchanged counters were demonstrated in prior isolated QA, not newly measured here."
+  },
+  "publication": "Publish only sanitized readback/review and accepted hashes. Raw sample source paths, bound wrapper/config and owner private evidence remain local. Raw SHA values above differ from any LF-normalized public-copy SHA; index those separately.",
+  "reviewer_primary_actions": 0,
+  "reviewer_probe_parser_test_reruns": 0,
+  "reviewer_installed_source_or_scene_changes": 0
+}

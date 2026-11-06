@@ -1,0 +1,44 @@
+{
+  "status": "PASS_OWNER_APPROVED_CURRENT_IDENTITY_BINDING_ONLY",
+  "primary_readiness": "NOT_RUN_NOT_ESTABLISHED",
+  "authority": "Later explicit owner chat GO for current Maya195916 and the same one read-only pair; this supersedes the earlier old-process target restriction only. No archive, Send, installation, reload or restart authorization follows.",
+  "method": "Independent read-only source-byte/config-object/wrapper-AST comparison of retained workspace artifacts, using ordinary-owner private reads only. No reviewer primary GUI, process, Maya, Receiver, HTTP or IDB queries; no tests rerun.",
+  "candidate_raw_SHA256": "072615fa6885280e9063a148c76babc1b18bb454ff4c4a4272785d653536c0fb",
+  "new_frozen_bindings": {
+    "pid": 195916,
+    "native_creation_filetime": "134384541282788520",
+    "probe_SHA256": "5ff3625f3bfaf183476e32c31d1d3daee3d7d43acfc77d73a3018b087a01844a",
+    "config_SHA256": "1fe0d4e73bfa583353424c70948c77bd58888373f99c8d781fe38a211db96960",
+    "wrapper_SHA256": "60bb01f6329899f7424c3805bf611d13f5780823f79c8bac441d1b5fe7e24719",
+    "short_alias_byte_identical": true
+  },
+  "originals_independently_preserved": {
+    "probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "config_SHA256": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+    "wrapper_SHA256": "308175b2a0c0f16463f69e48d060823f3750af788e3f4208cef416d3f145018a"
+  },
+  "independent_comparisons": [
+    "New probe is byte-identical to the accepted original after replacing exactly one top-level PID/native-creation assertion. All functions, 17556 port, thresholds, original source pins and checks remain unchanged.",
+    "Configuration changed only pid, process_created_filetime and probe_SHA256. Original expected profile/source/API/authority fields remain identical; new output namespace is separate and derives from new probe location.",
+    "Decoded MEL JSON and Python AST invoke exec in an empty globals dictionary. Literal probe/config paths bind the new namespace, native PID/time and exact hashes; absent-attempt check precedes runpy. No dynamic remote input or new endpoint.",
+    "Both designated old and new namespaces had all six attempt/raw/result/error markers absent at this retained-artifact read. This is not a new Maya runtime check.",
+    "Root candidate records fresh expected executable, native creation, sole 17556 same-owner listener and exact installed three source pins. Those OS/disk facts are root-retained provenance, not independent reviewer live observations.",
+    "Old P033_WRONG_PROCESS_HOLD occurred at the wrapper first PID assertion before runpy or attempt marker. It is retained as a guard refusal, not relabeled Timer success or evidence of who restarted Maya.",
+    "Internal original probe authority constant is retained as schema/provenance; actual permission for the new identity comes from later explicit owner GO, not the old PID-specific FRIDAY text."
+  ],
+  "next_action_scope": "One owner-performed Maya-native source of the new reviewed local MEL (or the same native MEL-source expression explicitly requested by owner). No automated input or second execution. Any further identity/profile/scene/hash/resource HOLD stops; no silent rebind or automatic retry.",
+  "pending_native_guards": [
+    "Wrapper PID/mainthread/native-time/hash checks before runpy.",
+    "Probe expected profile/API/already-loaded module roots and unmodified scene before scheduling its finite diagnostic timer.",
+    "Both raw samples before freshness assertions, then source/compiled-code/line-table/physical-source and listener guards.",
+    "Independent actual raw tick/age/generation/errors/diagnostics/idle/scene consistency review before any primary readiness PASS."
+  ],
+  "limits": [
+    "No current in-memory source, API, scene or Timer readiness is proven by this binding review. Candidate disk/OS preflight is insufficient for actual pair PASS.",
+    "Previous source/isolated proof is reused because executable collector functions are unchanged. No fresh primary or isolated run occurred in this review.",
+    "Bound wrapper/config and raw source paths remain owner-private. Publish sanitized review/pins only.",
+    "Historical prepared state, Native Messaging/pairing, installed files/ACL/settings, Chrome state and FORGE are not modified or newly audited here. Archive and new Send remain separate future owner actions."
+  ],
+  "reviewer_primary_actions": 0,
+  "reviewer_source_changes_or_test_reruns": 0
+}

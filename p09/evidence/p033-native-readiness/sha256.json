@@ -20,8 +20,8 @@
     },
     {
       "path": "p09/P03_3_NATIVE_READINESS_PROOF.md",
-      "raw_sha256": "09244b06416e36d994943e238a5000f3e20ca4f604c1a94d4d5e0d49c5d7678f",
-      "published_sha256": "09244b06416e36d994943e238a5000f3e20ca4f604c1a94d4d5e0d49c5d7678f"
+      "raw_sha256": "6dc9de9bb748dcc1889a3a1962656ab2c33c070a899e679d6a72275bd32e68bb",
+      "published_sha256": "6dc9de9bb748dcc1889a3a1962656ab2c33c070a899e679d6a72275bd32e68bb"
     },
     {
       "path": "p09/evidence/p033-native-readiness/proof.json",
@@ -87,6 +87,28 @@
       "path": "p09/demo/p033-first-cube-basecolor.png",
       "raw_sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
       "published_sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/current-primary-pair-readback.json",
+      "raw_sha256": "d915afc5f3b7c69cdb1c846c4b949d9627994e78309370662e616b44ce09574a",
+      "published_sha256": "1b4180252579519d8ad0202810533feb1ee0cd92949c4b9d657b73fedf6621e4"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/current-195916-binding-review.json",
+      "raw_sha256": "14b52f5fe1d17b1fc7c23921da8ab270a8667c3e76dbb8f503af7651e688015e",
+      "published_sha256": "14b52f5fe1d17b1fc7c23921da8ab270a8667c3e76dbb8f503af7651e688015e"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/independent-current-runtime-review.json",
+      "raw_sha256": "beb92f9e7d6d32c7b76431ba81060d1d88ecd16dd6dc07efa868734b5c405dbd",
+      "published_sha256": "beb92f9e7d6d32c7b76431ba81060d1d88ecd16dd6dc07efa868734b5c405dbd"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/current-195916-preparation-snapshot.json",
+      "raw_sha256": "072615fa6885280e9063a148c76babc1b18bb454ff4c4a4272785d653536c0fb",
+      "published_sha256": "1ecfee04b524e02608c9a9b55bdd8dd410cc152d99bc034ceeb18dbf2cfe7b2d"
     }
-  ]
+  ],
+  "primary_update": "One owner-authorized current195916 read-only pair; source/fixture/isolated evidence reused. Preparation snapshot and binding review precede actual pair; actual readback/runtime review supersede their NOT_RUN status.",
+  "authority": "Later explicit owner chat GO for current Maya and manual native MEL source; no automatic archive, Chrome activation or Send."
 }

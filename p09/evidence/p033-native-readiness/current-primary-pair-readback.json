@@ -1,0 +1,148 @@
+{
+  "status": "PASS_PRIMARY_READONLY_PAIR",
+  "checks": {
+    "probe": true,
+    "config": true,
+    "identity": true,
+    "probe_verdict": true,
+    "fresh_raw_ages": true,
+    "advancing": true,
+    "same_generation": true,
+    "diagnostic_consistency": true,
+    "raw_before_verify": true,
+    "scene": true,
+    "idle": true,
+    "no_error": true,
+    "guard": true,
+    "observer_stopped": true
+  },
+  "samples": [
+    {
+      "sample_id": 0,
+      "monotonic_time": 118676.687,
+      "tick_count": 1656,
+      "last_tick_at": 118676.359,
+      "last_tick_age": 0.32800000000861473,
+      "generation": 1,
+      "timer_enabled": true,
+      "callback_state": {
+        "stored_handle_present": true,
+        "stored_callback_present": true,
+        "callable": true,
+        "code_name": "dispatch",
+        "registration_proven_by_handle": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "inside_probe_Qt_callback": true,
+        "idle_queue_state": "NOT_INSTRUMENTED"
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 117883.078
+        }
+      ],
+      "diagnostics": {
+        "ticks": 1656,
+        "last_tick_age": 0.32800000000861473,
+        "generation": 1,
+        "timer_callback_owned": true,
+        "dispatch_enabled": true,
+        "timer_handle_present": true,
+        "http_thread_alive": true,
+        "cleanup_pending": false
+      },
+      "scene": {
+        "named": false,
+        "modified": false,
+        "meshes": 0,
+        "references": 0
+      },
+      "queue": 0,
+      "ready": 0,
+      "uploads": 0,
+      "active_jobs": 0,
+      "busy": false,
+      "pending_receiver": false,
+      "server_port": 17556,
+      "http_thread_alive": true,
+      "receiver_lock_acquired": true,
+      "receiver_same_as_bootstrap": true
+    },
+    {
+      "sample_id": 1,
+      "monotonic_time": 118678.187,
+      "tick_count": 1660,
+      "last_tick_at": 118677.984,
+      "last_tick_age": 0.20300000000861473,
+      "generation": 1,
+      "timer_enabled": true,
+      "callback_state": {
+        "stored_handle_present": true,
+        "stored_callback_present": true,
+        "callable": true,
+        "code_name": "dispatch",
+        "registration_proven_by_handle": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "inside_probe_Qt_callback": true,
+        "idle_queue_state": "NOT_INSTRUMENTED"
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 117883.078
+        }
+      ],
+      "diagnostics": {
+        "ticks": 1660,
+        "last_tick_age": 0.20300000000861473,
+        "generation": 1,
+        "timer_callback_owned": true,
+        "dispatch_enabled": true,
+        "timer_handle_present": true,
+        "http_thread_alive": true,
+        "cleanup_pending": false
+      },
+      "scene": {
+        "named": false,
+        "modified": false,
+        "meshes": 0,
+        "references": 0
+      },
+      "queue": 0,
+      "ready": 0,
+      "uploads": 0,
+      "active_jobs": 0,
+      "busy": false,
+      "pending_receiver": false,
+      "server_port": 17556,
+      "http_thread_alive": true,
+      "receiver_lock_acquired": true,
+      "receiver_same_as_bootstrap": true
+    }
+  ],
+  "guard": {
+    "status": "PASS",
+    "source_pins": {
+      "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+    },
+    "code_linetable_physical_source": true,
+    "listener17556_owner_PID": 195916
+  },
+  "raw_file_sha256": {
+    "attempt-started.private.json": "9c87499cd467ce5d81065cf43e5186b618f4afe5b52eba6769794465591e3924",
+    "scene-before.private.json": "75533686676e460c453026603d13050194b41bff0624906cd039124a4a57f041",
+    "sample-0.raw.private.json": "0203bdeced31d574c5cfb2d4ef9bfd01287d0f53d74ce4986ace7c57b3224eef",
+    "sample-1.raw.private.json": "54432a227425817c246c9f8ca3326e79b7efb811aab0697f795297f727a3ec28",
+    "result.private.json": "6a762fbe8d530c7f86d58b67bcf2d3abe77ec3f4c569f6928f0300e1be2a4c73"
+  },
+  "readback_Maya_HTTP_GUI_actions": 0,
+  "archive_Send": "NOT_RUN"
+}
