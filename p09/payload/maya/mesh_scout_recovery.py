@@ -68,7 +68,16 @@ def _verify_loaded_code(state,receiver):
         path=str(Path(module.__file__).resolve())
         if path not in compiled:compiled[path]=compile(Path(path).read_bytes(),path,'exec',dont_inherit=True,optimize=0)
         expected=_code_at(compiled[path],names)
-        if not callable(fn) or not hasattr(fn,'__code__') or fn.__code__!=expected or fn.__code__.co_filename!=expected.co_filename or fn.__code__.co_linetable!=expected.co_linetable:raise ValueError('MACHINE_RUNTIME_SOURCE_HOLD')
+        if not callable(fn) or not hasattr(fn,'__code__'):raise ValueError('MACHINE_RUNTIME_SOURCE_HOLD')
+        actual=fn.__code__
+        # CPython can cache the same Windows file under mixed / and \\ separators.
+        # Compare the physical source file, not the raw co_filename spelling.
+        try:
+            filename=actual.co_filename
+            same_source=isinstance(filename,str) and Path(filename).is_absolute() and os.path.samefile(filename,path)
+        except (OSError,ValueError,TypeError):
+            same_source=False
+        if actual!=expected or not same_source or actual.co_linetable!=expected.co_linetable:raise ValueError('MACHINE_RUNTIME_SOURCE_HOLD')
 
 def collect_machine_witness(challenge,state,receiver):
     validate_challenge(challenge)
