@@ -1,0 +1,140 @@
+{
+  "status": "PASS_SOURCE_REVIEW_WITH_LIMITS",
+  "scope": "Frozen source candidate and isolated evidence only; no production installation or live resolution approval",
+  "cohortSHA256": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac",
+  "adoptionManifestSHA256": "1780ea446093d0933afbc0842fabd161f994d65f78aae1e058b32f6cf466b31b",
+  "targetCount": 15,
+  "operations": {
+    "replace": 14,
+    "add": 1
+  },
+  "sourcePins": {
+    "extension/background.js": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+    "extension/recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "extension/recovery-machine.js": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+    "extension/recovery-ui.js": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399",
+    "extension/recovery.html": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+    "extension/review-store.js": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+    "extension/review-controller.js": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+    "extension/review-retirement.js": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+    "extension/direct-bridge.js": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+    "extension/review-ui.js": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+    "extension/direct-popup.js": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+    "extension/recovery-machine-cohort.json": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac",
+    "maya/mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+    "maya/mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+    "maya/mesh_scout_clean_maya.py": "5cd5da01cc62114eb852ebfdd4bba869dd5a185a7d7e26b3301c650931f581a9"
+  },
+  "method": [
+    "Independent concrete source/diff review; exact fifteen candidate hashes and current13 runtime cohort verified",
+    "Reviewer executed eleven targeted Node module/composition tests during edit window; parent reports final exact candidate twelve checks PASS including one Node render test over five states",
+    "Independent retained real native HMAC pair verification and actual fixed UV/4K result readback; no DCC tests rerun by reviewer",
+    "Reviewed isolated Chrome screenshots and explicit source/data/network seams; no primary GUI/HTTP/IDB actions"
+  ],
+  "resolvedFindings": [
+    "Retirement original target and bytes remain unconfirmed and immutable; grant is signed separate metadata, never fake cancellation or rejection",
+    "Durable intent precedes witness I/O; all transitions bind original row/digest and complete DB projection by CAS",
+    "Interrupted/requesting/pending/invalid grants stay HOLD and single-use; unknown rows never receive a generic exemption",
+    "No fallible postcommit eligibility check; strict witness ordering and completion deadline",
+    "Status drift is pure observation for diagnostics, but operational gates latch signed HOLD after transaction completion/abort; late accounting race fixed",
+    "First new work records retirement and ordinary historical machine accounting in same transaction before I/O",
+    "Current13 source verification remains mandatory; only the exact accepted330 historical active chain is compatible, never nonactive/unknown generations",
+    "Reload STATUS uses trusted owner context and pure full classifier, keeps completed/interrupted attempts disabled, and avoids a general Preview-availability promise",
+    "UV fix duplicates point-shared UV indices only; exact corner UV values, geometry, normals/material guards retained"
+  ],
+  "isolatedEvidence": {
+    "Chrome": {
+      "groups": 8,
+      "version": "156.0.8078.80",
+      "actual": "Trusted button/confirm + actual IDB and composed store/controller/core/machine",
+      "seams": [
+        "Exact synthetic prepared-verifier graph",
+        "Synthetic JS HMAC Receiver; no real HTTP/Receiver/Maya/GPU capture"
+      ],
+      "32MiB": {
+        "bytes": 33554432,
+        "elapsedSeconds": 5.2834565000084694,
+        "witnesses": 2,
+        "TTL_ms": 15000,
+        "rowPreserved": true
+      },
+      "byteQualification": "Full Chrome run cohort0f10bb35138d9892009410b80ef40d5f4333b4d34d501e45712930b6a83178d6 used pre-final-text UI9da33d03deeae508835e2b37cc4d56d431a51b1daba312ef07f60bea2cec2d85. Final UIa25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399 differs only persisted active label; one Node test over five render states covers final text. Not a full final-byte Chrome rerun."
+    },
+    "native": {
+      "actualMayaAPI": 20260300,
+      "pid": 205680,
+      "exit": 0,
+      "ephemeralPort": 57999,
+      "MTimerTicks": [
+        1,
+        3
+      ],
+      "signedWitnesses": 2,
+      "observedMilliseconds": [
+        420,
+        826
+      ],
+      "TTL_ms": 15000,
+      "oldLedgerPreserved": true,
+      "scope": "Actual new native format, code anchors and HMAC with synthetic target metadata and explicit standalone idle pumping"
+    },
+    "capacityUV": {
+      "actualMayaAPI": 20260300,
+      "fixedPid": 80552,
+      "exit": 0,
+      "nativeShells": 6,
+      "receiptShells": 6,
+      "UVids": 24,
+      "facesCompared": 12,
+      "cornersCompared": 36,
+      "sentinelNodesPreserved": 58,
+      "MImageDecoded": [
+        4096,
+        4096
+      ],
+      "PNG_SHA256": "8119e6a55eadf5843fda651ed17f693936559fdab5a4048dee652076e73cab3c",
+      "scope": "One owned cube; earlier two diagnostic HOLDs retained; full PBR PARTIAL"
+    },
+    "nativeFocused": {
+      "reportedTests": 12,
+      "timer": "Synthetic in owned ephemeral Python Receiver; distinct from actual mayapy proof"
+    },
+    "copyRollback": {
+      "partialWrites": [
+        1,
+        7,
+        15
+      ],
+      "result": "PASS on owned test files",
+      "limits": "Test-byte forward/reverse and scratch file ACL persistence, not actual atomic install, primary ACL cloning or current live authorization"
+    }
+  },
+  "evidenceSHA256": {
+    "chrome/ui-reload-run/chrome-results.json": "d479462a05a6ab040e5327be0ff9e2f4b85cbba0347dfded0c81655d0b87054f",
+    "chrome/ui-reload/test_status_render.cjs": "ad7c23ebe123a041ca06d51bd6a1aadd5dc0493e7c3408370ead90344619b832",
+    "native-retirement-real/runtime/result.json": "9792ca58bb13228d422f31dd7abaa8e1d51c8d7744b4f1c31cb6f6d23af2bdae",
+    "capacity/capacity-result.json": "ccde2176e7a4f0a0c059437c0b2fce0724adf74663ce52b48926db8ee65f150c",
+    "copy-rollback-results.json": "bb2baedc823e6c2343b0f043fcd3da18f51ade403c2586263fb799d305bcd3ca"
+  },
+  "remainingLimits": [
+    "CI/publication commit not yet available at this source-review freeze; parent must bind final CI/commit separately",
+    "No real current owner graph was supplied to these source tests; synthetic prepared verification is not independent live history validation",
+    "Separate Chrome-stub and real mayapy signer tests are not one Chrome-to-Maya retirement roundtrip",
+    "Current Tripo image dimensions remain UNKNOWN; one4K support does not promise arbitrary Tripo import or unlimited memory",
+    "Capacity run used receiver5a8 (import validation/capacity source); new native fa16 adds challenge/ledger routing and retains those import paths; no claim that all final files ran together in the DCC test",
+    "Existing G0 diagnostics do not understand the new retirement projection and may report HOLD on its metadata; retirement-aware operational policy is the accepted gate",
+    "Idle witnesses and owner quiescence are point-in-time checks, not a Receiver lease or cross-API atomicity",
+    "Cached before-SHAs are a proposal, not fresh installed SHA/ACL/absence/scene/process proof; deployment remains a separate controlled gate",
+    "Do not roll back, remove or rewrite IDB/audit to make older files work; after retirement older code must HOLD. No replay of old target"
+  ],
+  "productionActionsByReviewer": {
+    "installedWrites": 0,
+    "primaryGUI": 0,
+    "primaryHTTP": 0,
+    "liveIDB": 0,
+    "MayaCalls": 0,
+    "Sends": 0,
+    "archive": 0
+  },
+  "findingsRemaining": []
+}

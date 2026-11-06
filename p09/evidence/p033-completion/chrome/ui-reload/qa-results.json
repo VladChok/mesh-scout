@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_AND_ISOLATED_UI_PASS_FINAL_REVIEW_PENDING",
+  "sourcePins": {
+    "background.js": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+    "review-retirement.js": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+    "recovery-ui.js": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399"
+  },
+  "behavior": "Trusted recovery-page status bootstrap; persisted active/held attempts render disabled on reload; no Receiver request, record mutation or operational drift latch",
+  "readBoundaryLimit": "Uses existing store.snapshot readwrite transaction without record writes. This is not the G0 strict readonly-IDB export boundary.",
+  "realChrome": {
+    "version": "156.0.8078.80",
+    "report": "../ui-reload-run/chrome-results.json",
+    "reportSHA256": "d479462a05a6ab040e5327be0ff9e2f4b85cbba0347dfded0c81655d0b87054f",
+    "cases": 8,
+    "screenshots": 5,
+    "restartActiveAndHeldButtonsDisabled": true,
+    "restartWitnessRequests": 0,
+    "boundaryBytes": 33554432,
+    "boundaryElapsedSeconds": 5.2834565000084694,
+    "boundaryResult": "ACTIVE_ORIGINAL_ROW_AND_MACHINE_HASHES_PRESERVED",
+    "TTLMilliseconds": 15000,
+    "testedCohort": "0f10bb35138d9892009410b80ef40d5f4333b4d34d501e45712930b6a83178d6",
+    "postRunDifference": "Final UI changes only persisted-active message: removed global Preview-availability promise because later tracked work can still block Preview. No handler/guard/protocol change after the real run."
+  },
+  "finalTextUnit": {
+    "file": "test_status_render.cjs",
+    "status": "PASS",
+    "states": ["active","ready","hold","not_applicable","ERROR"],
+    "checks": "Initial disabled; exactly one trusted status request; only ready enables; active message does not promise global Preview; HOLD/error stay disabled"
+  },
+  "limits": [
+    "Synthetic exact prepared-graph verifier seam and synthetic HMAC witness seam; no live Receiver proof in Chrome test",
+    "Disposable owned headless Chrome only; nativeMessaging removed and all host permissions removed; loopback-bypass proxy prevents primary HTTP",
+    "Preview admission checked at controller/capture gate; no GPU capture or model Send",
+    "Parent must compose three files, regenerate cohort and run final CI; no primary install performed"
+  ]
+}

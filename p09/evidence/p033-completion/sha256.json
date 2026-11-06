@@ -1,6 +1,7 @@
 {
-  "status": "SOURCE_COMPOSITION_QA_IN_PROGRESS_NOT_INSTALLED",
+  "status": "P03_3_SOURCE_QA_PASS_WITH_LIMITS_NOT_INSTALLED",
   "exact_bytes": "UTF8 raw line endings preserved in Git blobs",
+  "source_commit": "bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5",
   "files": [
     {
       "path": "p09/candidates/p033-completion/integration/extension/background.js",
@@ -199,6 +200,10 @@
       "sha256": "bb2baedc823e6c2343b0f043fcd3da18f51ade403c2586263fb799d305bcd3ca"
     },
     {
+      "path": "p09/evidence/p033-completion/windows-ci.json",
+      "sha256": "8f635be2ac2b17bf27a15db350fcea47bf21fbe01b99314d95edac46f96aac61"
+    },
+    {
       "path": "p09/evidence/p033-completion/native-retirement-real/NATIVE_QA_REPORT.md",
       "sha256": "17c3f09de948ae728991866b9b269798db3ecca94ba8c9e133179ebcae800684"
     },
@@ -215,8 +220,12 @@
       "sha256": "d479462a05a6ab040e5327be0ff9e2f4b85cbba0347dfded0c81655d0b87054f"
     },
     {
+      "path": "p09/evidence/p033-completion/chrome/ui-reload/qa-results.json",
+      "sha256": "4bd288b4582cc325386d59e15a199fdb81eee7f7c5b2035ba5abfcb2d78299e6"
+    },
+    {
       "path": "p09/P03_3_TRIPO_COMPLETION_QA_REPORT.md",
-      "sha256": "4333b73e41fc1075bc74418dbc2dbebf17d434f42e6f6e9955af78d6382a4a61"
+      "sha256": "78ac6295c33c09a4e2052fb2223b2755a58e6cc5c6e2122225f3618c1d879927"
     },
     {
       "path": "p09/evidence/p033-completion/review/capacity-fixed-independent-review.json",
@@ -241,6 +250,10 @@
     {
       "path": "p09/evidence/p033-completion/review/native-retirement-real-independent-review.json",
       "sha256": "ec889f2c86a7216843e025ae628bb8899318d9e1337e639db45ca71328818637"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/P033_COMPLETION_FINAL_INDEPENDENT_REVIEW.json",
+      "sha256": "61b4dd3cef4e49a599e288617ebebba7da1252dc6168cb42f9849c8c37c95b17"
     },
     {
       "path": "p09/evidence/p033-completion/review/uv-fix-prerun-review.json",

@@ -1,6 +1,8 @@
 # P03.3 — bounded image import, UV islands and protected Review closure
 
-Status at this draft: **SOURCE_QA_IN_PROGRESS / PRIMARY_UNCHANGED**. Final Chrome bootstrap review and Windows CI are pending. Nothing in this report authorizes a model Send or declares the owner's current Review resolved.
+Final status: **P03_3_SOURCE_QA_PASS_WITH_LIMITS / READY_FOR_CONTROLLED_ADOPTION / PRIMARY_UNCHANGED**. Independent final review and exact-source Windows CI PASS. Nothing in this report declares the owner's current Review resolved or a primary model retested.
+
+Frozen source commit: `bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5`. Cohort SHA-256: `79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac`. Adoption manifest SHA-256: `1780ea446093d0933afbc0842fabd161f994d65f78aae1e058b32f6cf466b31b`. All 15 published target blobs and the workflow were independently read back against the frozen publication index.
 
 The owner asked to fix the failure on additional models. Three agents worked independently: native/cohort worker, actual Blender/Maya worker, and security/evidence reviewer. The orchestrator composed the candidate and prepared the exact adoption and rollback plan.
 
@@ -34,14 +36,18 @@ No Console, JSON handoff, PowerShell or owner countdown is required for the prop
 | Image/refusal protocol | PASS | Eight real ephemeral Receiver tests; no Maya consumer or primary port |
 | Client and related Review regressions | PASS | 25 Node tests including delayed-probe race, unknown outcomes and no replay |
 | Historical cohort compatibility | PASS | 11 focused Node tests with explicit synthetic prepared-verifier seam |
-| Independent retirement composition | PASS at reviewed cutoff | Actual composed core/machine/overlay; synthetic signed old history; CAS, status drift, restart and new-work accounting |
-| Chrome | Pending final bootstrap rerun | First seven scenarios passed in real isolated Chrome with signed HTTP and prepared-verifier seams; no real model Send |
-| Windows CI | PENDING | Exact final source commit required |
+| Independent retirement composition | PASS | Actual composed core/machine/overlay; synthetic signed old history; CAS, status drift, restart and new-work accounting |
+| Chrome | PASS WITH LIMITS | Eight real isolated Chrome scenarios, five screenshots; signed HTTP and prepared-verifier seams, no model Send. A 32-MiB retained payload completed in 5.283 seconds with the unchanged TTL |
+| Windows CI | PASS | [Run 42272125237](https://github.com/VladChok/mesh-scout/actions/runs/42272125237), job 128079059071, exact frozen source: 48 Node +26 Python tests and byte-exact cohort/adoption check |
 | Test-copy rollback | PASS | Partial writes after 1,7,15 files restored bytes and scratch-file ACLs; this is not fresh primary ACL proof |
 
 The first Maya shell check and the capture-first diagnostic correctly exited HOLD (native 3 versus receipt 6). The fixed run exited zero. These failed observations are retained, not hidden or weakened. Full PBR, arbitrary production model fidelity, peak RAM limits, GPU capture on the private Tripo page and primary adoption are not claimed.
 
 The real Chrome UI test and real native witness test are separate component chains; no single end-to-end primary retirement is claimed. Unchanged G0 diagnostics uses the old unprojected machine view and may report HOLD after the new preservation record. It is not the retirement acceptance oracle; the authenticated operation result and composed admission policy are.
+
+The Chrome run used the final functional bootstrap with an earlier completion sentence. Independent review removed that sentence from the persisted-active display because later work can independently block Preview. This final text-only change passed one Node test covering five states; the screenshots are explicitly from before that wording correction. Backend eligibility and the genuine button/confirmation were unchanged. The exact final files passed Windows CI; no claim of a second full final-byte Chrome run is made.
+
+Independent final review: `p09/evidence/p033-completion/review/P033_COMPLETION_FINAL_INDEPENDENT_REVIEW.json`, SHA-256 `61b4dd3cef4e49a599e288617ebebba7da1252dc6168cb42f9849c8c37c95b17`. No blocking findings remain within this source scope.
 
 ## Exact future adoption and rollback
 

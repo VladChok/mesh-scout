@@ -1,0 +1,25 @@
+{
+  "scope": "Real isolated Chrome screenshots; synthetic state and signed HTTP seam. Captured before final persisted-active sentence removal; final text independently tested. Not primary UI or real Send.",
+  "files": [
+    {
+      "path": "p09/evidence/p033-completion/chrome/screenshots/01-confirmation-cancel.png",
+      "sha256": "c5ebf8f44650a1b6a0da321c4edb8524b8583309f3436a62fa1243b889869bab"
+    },
+    {
+      "path": "p09/evidence/p033-completion/chrome/screenshots/02-retirement-success.png",
+      "sha256": "0be9b40fe38629e385c4bb5242b74b1dfca2d2f43a915bb2bdcbe956540776c9"
+    },
+    {
+      "path": "p09/evidence/p033-completion/chrome/screenshots/03-after-owned-restart.png",
+      "sha256": "0be9b40fe38629e385c4bb5242b74b1dfca2d2f43a915bb2bdcbe956540776c9"
+    },
+    {
+      "path": "p09/evidence/p033-completion/chrome/screenshots/04-receiver-rejection.png",
+      "sha256": "c382808cc40b594efa432c63187dc5d70f49b36e654d68c1203f6ae0adaea026"
+    },
+    {
+      "path": "p09/evidence/p033-completion/chrome/screenshots/05-32mib-boundary.png",
+      "sha256": "0be9b40fe38629e385c4bb5242b74b1dfca2d2f43a915bb2bdcbe956540776c9"
+    }
+  ]
+}
