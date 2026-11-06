@@ -1,0 +1,84 @@
+{
+  "status": "PASS_INDEPENDENT_ISOLATED_MECHANISM_REVIEW_PRIMARY_CAUSE_UNKNOWN",
+  "reviewedUTC": "2026-11-06T13:18:15.252016+00:00",
+  "authority": 6685394862,
+  "method": "Read retained isolated scripts and recorded results, checked artifact/source hashes and assertions; no rerun or primary calls.",
+  "cohort": {
+    "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+    "Maya_API": 20260300,
+    "new_isolated_PID": 149004,
+    "QA_port": 59961,
+    "exit_code": 0,
+    "source3_exact_unchanged": true,
+    "primary_queries": 0,
+    "HTTP_requests": 0,
+    "scene_unchanged": true,
+    "single_run": true
+  },
+  "mechanisms": {
+    "healthy": {
+      "ticks": [
+        3,
+        6
+      ],
+      "ages": [
+        0.046000000002095476,
+        0.375
+      ],
+      "observed_entry_schedule_seconds": 1.5160000000032596
+    },
+    "injected_mainthread_block": {
+      "deliberate_control": "2.4s sleep inside isolated Qt callback; not observed on primary",
+      "ticks": [
+        6,
+        6
+      ],
+      "age_after": 2.797000000005937,
+      "recover_after_pumping": {
+        "ticks": 11,
+        "age": 0.046999999991385266
+      },
+      "conclusion": "Proves temporary non-dispatch can trigger same freshness predicate and later recover."
+    },
+    "deliberate_callback_removal": {
+      "deliberate_control": "Removed only newly created QA-owned MTimer callback; primary never touched",
+      "ticks": [
+        20,
+        20
+      ],
+      "age_after": 2.514999999999418,
+      "stored_handle_enabled_callable_still_true": true,
+      "active_pumping": true,
+      "conclusion": "Negative proves cached handle/ownership/enabled fields and no logged error do not prove actual callback advancement."
+    },
+    "Qt_only": {
+      "tick_delta": 5,
+      "explicit_Maya_idle_pump_delta": 0,
+      "age_after": 0.39100000000325963,
+      "conclusion": "Qt event processing also advanced this timer in this standalone run; a claim that Qt never services Maya timers is disproven here."
+    }
+  },
+  "minimal_diagnostic_correction": "Capture raw ticks, last tick time/nullable age, monotonic entry/check/end, ownership/generation/error/events and I/O/scheduling timings BEFORE any readiness assertion. Record raw failure evidence and stop, without changing2s or15s safety thresholds. This is an observer/source-isolated recommendation, not permission to patch or instrument primary.",
+  "qualification": [
+    "Controlled disposable mayapy explicitly pumps events and skips owner startup scripts; not the primary GUI/plugin workload.",
+    "Injected sleep/removal are experiments, not proven causes of the primary failure.",
+    "Source guard/identity+fsync measured about.031s in isolation does not bound unmeasured primary I/O or plugin cost; entry/postcapture fsync is not fully included in that phase metric.",
+    "Source capture writes are synchronous; record their timing or avoid unmeasured writer blocking for a later separately approved probe.",
+    "All retained primary evidence still supports ROOT_CAUSE_UNKNOWN; startupplugin timing is compatible with transient starvation, not a causal proof."
+  ],
+  "gate": {
+    "TIMER_SUSTAINED_PRIMARY_READINESS": "HOLD_UNKNOWN_CAUSE",
+    "Chrome": "KEEP_OFF",
+    "Archive": "NOT_RUN/HOLD",
+    "Send": "NOT_RUN/HOLD",
+    "next_primary_observation": "Requires separately scoped owner GO; none executed by reviewer."
+  },
+  "evidence_SHA256": {
+    "result.json": "07e45efa99d8e8130dd56130b455fc8fb4e459dfae8b16139b9a8aa0a900f302",
+    "launch.json": "25ae375d2c56e5c54f5b5327bb32040e9f2b6e4c85b12323ba9f1419117015c7",
+    "timer_matrix.py": "f7c0b9842a8973181ea84dd3b332cc26fd3f6b5eca3718df0fac2af253183505",
+    "launch_matrix.py": "7e400372613e230a108ff6f49b7fc44895eb8e54c6e669fadcf32e9e6eb3b74d"
+  },
+  "reviewer_new_runs_or_primary_calls": 0,
+  "reviewer_source_or_installed_mutations": 0
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS_ISOLATED_TIMER_MECHANISM",
+  "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+  "mayapy_api": 20260300,
+  "own_child_pid": 149004,
+  "normal_exit_code": 0,
+  "isolated_profile": true,
+  "QA_port": 59961,
+  "primary_queries": 0,
+  "primary_port_used": false,
+  "HTTP_requests": 0,
+  "scene_unchanged": true,
+  "one_run": true,
+  "elapsed_seconds": 12.686999999990803,
+  "freshness_threshold_seconds": 2,
+  "timer_period_seconds": 0.4,
+  "capture_before_verify": true,
+  "outcomes": {
+    "normal_pumped_timer": true,
+    "controlled_block_stale_same_tick": true,
+    "controlled_block_recovers_after_pump": true,
+    "qt_only_observation": {
+      "tick_delta": 5,
+      "fresh": true,
+      "idle_pump_delta": 0
+    },
+    "removed_callback_stale_despite_pumping": true
+  },
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+    "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+  },
+  "artifacts_SHA256": {
+    "result.json": "07e45efa99d8e8130dd56130b455fc8fb4e459dfae8b16139b9a8aa0a900f302",
+    "launch.json": "25ae375d2c56e5c54f5b5327bb32040e9f2b6e4c85b12323ba9f1419117015c7",
+    "timer_matrix.py": "f7c0b9842a8973181ea84dd3b332cc26fd3f6b5eca3718df0fac2af253183505",
+    "launch_matrix.py": "7e400372613e230a108ff6f49b7fc44895eb8e54c6e669fadcf32e9e6eb3b74d"
+  },
+  "limitation": "Controlled standalone mechanisms, not proof of the primary GUI timer failure cause."
+}

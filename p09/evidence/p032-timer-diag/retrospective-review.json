@@ -1,0 +1,155 @@
+{
+  "status": "ROOT_CAUSE_UNKNOWN_CONFIRMED_OBSERVER_EVIDENCE_LOSS",
+  "authority": "Issue29/FRIDAY6685394862 READONLY_DIAG_GO",
+  "reviewedUTC": "2026-11-06T13:18:14.478609+00:00",
+  "method": "Only retained startup source, raw artifacts and their write timestamps; no live process/Maya/Receiver/GUI/IDB query, new timer, source patch or QA run.",
+  "known": {
+    "primary_identity_same": true,
+    "pid": 116564,
+    "sample0": {
+      "ticks": 6,
+      "last_tick_age_seconds": 0.5940000000118744,
+      "capturedUnix": 1793969424.3152938,
+      "loaded_source_code_guard": "PASS",
+      "thread_listener_idle": "PASS",
+      "scene": {
+        "named": false,
+        "modified": false,
+        "meshes": 0,
+        "references": 0
+      }
+    },
+    "sample1_failure": "AssertionError TIMER_NOT_RECENT at observer line41",
+    "sample1_identity_and_prior_guards": "Identity persisted; subsequent code/physicalsource/listener/thread/ownedhandle/idle predicates passed before line41 by source execution order.",
+    "observer_stopped": {
+      "pid": 116564,
+      "sample": 1,
+      "new_diagnostic_timers_remaining": 0,
+      "retry": false
+    },
+    "log_bytes": 7993
+  },
+  "confirmed_evidence_loss_cause": {
+    "finding": "Failure-first assertion discards the diagnostic values needed to interpret its own failure.",
+    "order": [
+      "Qt callback main-thread check, profile/module hashes/native PID then identity file+fsync.",
+      "Synchronous source/line/file verifier and listener OS check, receiver lock/counter snapshot, owned handle/enabled/thread assertions.",
+      "Reads last_tick_at then asserts non-None and age<2 BEFORE result construction and sample JSON write.",
+      "On AssertionError writes only stopped marker and traceback; no second ticks/age/error/event snapshot is preserved."
+    ],
+    "not_a_disk_write_failure": "Exact retained AssertionError proves control took failure path before sample1 write. Identity/stop/error files exist.",
+    "missing": [
+      "Raw sample1 ticks and generation",
+      "last_tick_at and monotonic timestamp at check",
+      "Computed last_tick_age and whether last was None",
+      "Callback entry/end and actual registration times",
+      "Duration of file reads/compile/OS checks/fsync",
+      "timer_callback_owned/dispatch_enabled alongside raw state",
+      "last_error/events and event-loop/busy observations"
+    ]
+  },
+  "scheduling_and_timing": {
+    "source_initial_Qt_singleShot_ms": 10000,
+    "source_second_Qt_singleShot_ms": 1500,
+    "second_schedule_order": "Only after successful sample0 construction, write, flush and fsync returns.",
+    "mainthread_work": "Synchronous maya.cmds read queries, file/source reads and compile, metadata checks, lock snapshot and file flush/fsync; no timer registration of Maya MTimerMessage by observer.",
+    "no_in_observer": [
+      "time.sleep",
+      "blocking wait/join",
+      "external process polling",
+      "explicit Qt processEvents/Maya event pumping",
+      "Bridge lifecycle call/signing HTTP"
+    ],
+    "retained_write_wall_times_UTC": {
+      "identity-0.json": "2026-11-06T12:50:24.298152+00:00",
+      "identity-1.json": "2026-11-06T12:50:37.888867+00:00",
+      "sample-0.json": "2026-11-06T12:50:24.315294+00:00",
+      "observer-stopped-on-error.json": "2026-11-06T12:50:37.904869+00:00",
+      "startup-error-1.private.txt": "2026-11-06T12:50:37.910866+00:00",
+      "maya-startup.private.log": "2026-11-06T12:50:38.000070+00:00"
+    },
+    "identity0_to_identity1_write_seconds": 13.590715,
+    "sample0_capture_to_identity1_write_seconds_approx": 13.5735731,
+    "identity1_to_stopped_write_seconds": 0.0160016,
+    "interpretation": "Write observation points are about13.59s apart, not a measured1.5s callback interval. Timer registration/entry/exit and fsync durations were not recorded. Cannot allocate delay among late scheduling, pre-identity work, sample0 fsync before scheduling or unrelated main-thread activity.",
+    "clock_limit": "File write wall timestamps and capturedUnix are not monotonic tick measurements or proof of clock stability; no precise callback lateness or threshold-age calculation is justified."
+  },
+  "unknown": [
+    "Whether sample1 last_tick_at was None or age>=2; exact value absent.",
+    "Whether existing timer continued advancing, paused temporarily, stopped, counter reset or delayed during main-thread activity.",
+    "Whether observer overhead, normal startup/plugin activity, event-loop scheduling, clock/threshold behavior or a genuine callback fault caused the predicate failure.",
+    "No positive evidence attributes the failure to the Windows path fix."
+  ],
+  "decision_tree": {
+    "TIMER_OBSERVER_STARVATION": "NOT_PROVEN; requires matching isolated positive reproduction plus primary timing evidence.",
+    "TIMER_CALLBACK_STOPPED": "NOT_PROVEN; needs sustained raw non-advancement under known active event servicing.",
+    "TIMER_SAMPLE_CLOCK_OR_THRESHOLD": "NOT_PROVEN; raw monotonic check/last data absent.",
+    "ROOT_CAUSE_UNKNOWN": "CURRENT verdict; operational readiness remains HOLD."
+  },
+  "single_minimal_future_primary_observation": {
+    "authorization": "NOT_AUTHORIZED by current retrospective GO; require separately scoped owner permission and a supported in-process main-thread mechanism before execution. No Console/PowerShell/JSON handoff or timer race for owner.",
+    "scope": "One bounded non-blocking read-only two-point observation of the existing callback, without restart/reload/repair, signing/HTTP, IDB/extensionOn or scene action. No explicit event-loop pumping or sleep on Maya main thread.",
+    "capture_before_assert": "Persist raw ticks, generation, enabled/ownership, last_tick_at, monotonic check time/nullable age, last_error and bounded events for BOTH points, plus actual callback/registration/I/O timing and clean-stop marker; judge only AFTER raw evidence is secured.",
+    "qualification": "Avoid synchronous diagnostic fsync between first capture and scheduling second without recording duration; observer itself must not silently become an unmeasured blocker. Do not raise the2s threshold to obtain PASS."
+  },
+  "gate": {
+    "MAYA_RUNTIME_READY": "HOLD_UNKNOWN_CAUSE",
+    "CHROME": "KEEP_OFF",
+    "ARCHIVE": "NOT_RUN/HOLD",
+    "SEND": "NOT_RUN/HOLD",
+    "owner_action_needed_now": "NONE",
+    "no_new_live_observation_or_patch_authorized": true
+  },
+  "evidence_SHA256": {
+    "observer": "3b9e97670fb70470d1b2f1f07de7dce76f0a1b5c9cba10e835e2ab45e0f20910",
+    "sample0": "73df051744379377a9ad9643e76eaaa8e8d843e721a51d724432c85ba4dcb478",
+    "identity0": "9124b699666d904c69caf8715eab9f48b8b760af3ba8a888858966a22549fa69",
+    "identity1": "9124b699666d904c69caf8715eab9f48b8b760af3ba8a888858966a22549fa69",
+    "stopped": "028f08791fce63a31c9c0e3f7b00296afb52b9e43e86682c73b196200e2f2107",
+    "error1_raw_private_do_not_publish": "dbc9889a6050c781d9a8b2d2efa9da58af99ffbf3cbf61ab7f994da68090e876",
+    "startup_log_latest_retained": "2c2cc5494b38980fc1956c299251d7f37295970467ca3df431692d18dd79a2f1"
+  },
+  "reviewer_new_primary_calls": 0,
+  "reviewer_primary_mutations": 0,
+  "startup_log_provenance": {
+    "initial_inspection_reported_empty_bytes": 0,
+    "initial_inspection_empty_SHA256": "2c2cc5494b38980fc1956c299251d7f37295970467ca3df431692d18dd79a2f1",
+    "latest_retained_bytes": 7993,
+    "latest_retained_SHA256": "2c2cc5494b38980fc1956c299251d7f37295970467ca3df431692d18dd79a2f1",
+    "latest_retained_mtimeUTC": "2026-11-06T12:50:38.000070+00:00",
+    "visibility_or_flush_timing_cause": "NOT_ESTABLISHED; prior empty-log observation is superseded, not evidence that startup had no plugin work.",
+    "initial_inspection_reported_mtimeUTC": "2026-11-06T12:50:38.000070+00:00"
+  },
+  "sanitized_startup_log_correlation": {
+    "clock_alignment": "Log local HH:MM:SS aligned to task Asia/Krasnoyarsk UTC+07; log text only second resolution, not shared monotonic timestamps.",
+    "events": [
+      {
+        "logger": "Arnold startup block",
+        "local_time": "19:50:17",
+        "evidence": "log started followed by Arnold header"
+      },
+      {
+        "logger": "V-Ray startup messages",
+        "local_time": "19:50:24"
+      },
+      {
+        "logger": "V-Ray plugin loading / count73 / finished loading",
+        "local_time": "19:50:37"
+      },
+      {
+        "logger": "Arnold second startup block",
+        "local_time": "19:50:37"
+      }
+    ],
+    "first_sample_local_time": "19:50:24.315",
+    "second_identity_local_time": "19:50:37.889",
+    "conclusion": "Startup plugin work is temporally correlated with the retained approximately13.59s observation gap. A busy-startup/idle-starvation mechanism is compatible and now supported as a hypothesis.",
+    "not_proven": [
+      "Same main thread blocked for the entire gap",
+      "Which plugin or observerI/O caused lateness",
+      "Exact order inside the19:50:37 second bucket",
+      "Actual primary callback permanently stopped"
+    ],
+    "privacy": "Raw paths/hardware/host details excluded; original log remains private."
+  }
+}
