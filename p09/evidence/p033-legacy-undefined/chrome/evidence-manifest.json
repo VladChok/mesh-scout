@@ -1,0 +1,17 @@
+{
+  "scope": "Owned isolated Chrome lifecycle and pure unchanged native schema validation",
+  "files": {
+    "NATIVE_COMPATIBILITY_PLAN.md": "3303e62e5f78d318d050ce771bfd53c4f596c965cfdb7e5b0b39387161f7a4b6",
+    "CHROME_LEGACY_QA_REPORT.md": "e0297ad1c91ee9d3290bc29e9bd073f65ada894132363c8d1b63ab98033de7b6",
+    "execution.json": "40c52ee61bf7aefdd1af497c0c9c5133ddcbe34be42ec037718eaae69fa6fd76",
+    "run_legacy_chrome.py": "b32220a42c00e5575a9b51c0e2133a71fa68334ba4d84a42ae702da0be4a3489",
+    "setup-legacy-seam.js": "8afb3b8411734ec93487afd0601071843d869871752a9f92f8b4b2336843aa4c",
+    "check_native_wire.py": "fbe10ba6fae00942be50b99aa5e9597c18ff2c78c4e1295e71bb82b37b6d46ff",
+    "runtime/legacy-chrome-results.json": "3d7526e3e20a0ffc39939795cbfa9501805582590e8964419bb2aba90e8e07c3",
+    "runtime/native-wire-result.json": "efb82cb1b3c0171244ed1f04c9c9582f7216ea13c3ffb6f76596a443c58c8063",
+    "runtime/synthetic-native-challenges.json": "500f35d3ea325560651c5cc9fc1e62070daa5fb7b27566f6130b2051c85d8c55",
+    "runtime/01-legacy-ready.png": "ecd2c77e2b68ed6639ddf95afc38e5dc8b211069eb10e7666ff0371cd594e169",
+    "runtime/02-legacy-active.png": "f4db1c060d75eb44f72bbe16d5e727ada57421b83ad2f9c764627e052c77277f",
+    "runtime/03-legacy-after-owned-restart.png": "8f033081c751c3c6ee9258b2297e61085dc772c9a61de007646d295482df7c75"
+  }
+}

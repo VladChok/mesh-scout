@@ -1,0 +1,24 @@
+{
+  "status": "OWNER_REPORTED_UI_SUCCESS",
+  "acceptance": "PRIMARY_LEGACY_RECOVERY_ACCEPT_WITH_LIMITS",
+  "source_commit": "318d1d268e78a8a203db072768d4adb4570c4701",
+  "installed_cohort_sha256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+  "requested_action": "Enable only Mesh Scout; open recovery page; use upper retirement button and one genuine owner confirmation; do not use older archive button or Send",
+  "action_question_id": "call_c18f3fe1bdce4772be864468468366f4",
+  "owner_action_reply": "сделал",
+  "result_question_id": "call_94d0218b2c2a4b3a94846e72b51f2821",
+  "owner_result_reply": "«Готово… Можно открыть новый Preview»",
+  "provenance": "Explicit owner report of visible installed UI result, not an automated primary capture or raw database export",
+  "source_contract": "This success branch follows owner authority and missing-payload acknowledgement, two fresh signed native idle witnesses, exact typed-row/full-DB CAS and the final active grant write; original record remains retained and old-ID replay stays forbidden",
+  "limits": [
+    "The live grant, two signed witness bodies and original-row hashes were not independently read or exported in this acceptance step",
+    "The prior model's missing bytes and import outcome remain unknown; no payload SHA verification or reconstruction is claimed",
+    "No new model Preview/capture/import fidelity result is claimed",
+    "Point-in-time recovery result is not a continuous Receiver lease or guarantee for arbitrary models"
+  ],
+  "agent_Receiver_HTTP_calls": 0,
+  "agent_primary_DB_calls": 0,
+  "agent_Maya_lifecycle_or_scene_actions": 0,
+  "agent_model_Send": 0,
+  "next_step": "Owner may create a fresh model Preview and perform a new explicitly chosen import; never retry the preserved historical job"
+}

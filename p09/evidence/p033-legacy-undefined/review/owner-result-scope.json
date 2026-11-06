@@ -1,0 +1,24 @@
+{
+  "status": "PRIMARY_LEGACY_RECOVERY_ACCEPT_WITH_LIMITS",
+  "actual_terminal_evidence": "OWNER_REPORTED_UI_SUCCESS",
+  "model_e2e": "MODEL_E2E_NOT_RUN",
+  "reviewed_at_utc": "2026-11-06T20:59:05.905233+00:00",
+  "source_commit": "318d1d268e78a8a203db072768d4adb4570c4701",
+  "installed_cohort_sha256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+  "evidence_sha256": {
+    "owner-result.json": "aad9c32cc0435323c84e7ccac563b97f9d47591113cd3d9b2de0d4a7cc1eb086",
+    "source-review.json": "877f27b78bdf93dd417e5b7d17a8efb2fa648f7a0cac63dcf0a54da369de2d77",
+    "independent-installed-postcheck.json": "c4cfa79a22ee20a66e8d2987b30d730ea9a1f4fdb383fda3266f2c9104335189"
+  },
+  "method": "Read retained owner-result and accepted source/install review artifacts only; no new live queries, database reads, HTTP, GUI, Maya calls or tests.",
+  "assessment": "The combined labels accurately distinguish accepted source/install boundaries from the owner-reported visible terminal recovery result. Source-backed success requires two fresh 15-second signed idle witnesses and exact typed-row/full-database CAS; this acceptance step did not independently read live witness bodies, HMACs, row hashes or the active grant.",
+  "historical_import_outcome": "UNKNOWN",
+  "historical_payload": "Absent bytes remain absent. The retained SHA is declared row metadata, not freshly verified against model bytes. No payload reconstruction or old-job retry is accepted.",
+  "rollback_caveat": "An active signed grant is bound to its accepted cohort. File rollback cannot erase or migrate signed history or restore the previous database state; preserve all records and require separately reviewed compatible recovery before any rollback-related continuation.",
+  "next_model_test": "Separate fresh Preview and explicitly chosen new import; no new model end-to-end result is claimed and the historical job must not be retried.",
+  "limits": [
+    "Owner report is not an independent raw-IDB audit.",
+    "Two-witness protocol is point-in-time evidence, not a continuous Receiver lease.",
+    "No additional owner technical audit step is required solely for this evidence-scope acceptance."
+  ]
+}

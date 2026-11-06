@@ -1,0 +1,92 @@
+{
+  "source_commit": "318d1d268e78a8a203db072768d4adb4570c4701",
+  "terminal_status": "PRIMARY_LEGACY_RECOVERY_ACCEPT_WITH_LIMITS",
+  "evidence_scope": "OWNER_REPORTED_UI_SUCCESS",
+  "model_e2e": "MODEL_E2E_NOT_RUN",
+  "files": [
+    {
+      "path": "p09/evidence/p033-legacy-undefined/owner-observation.json",
+      "sha256": "622ee39c6232d43d5fb45bb641fc5fdedbcadc9f1ae100bd45b064301f68b854"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/owner-result.json",
+      "sha256": "aad9c32cc0435323c84e7ccac563b97f9d47591113cd3d9b2de0d4a7cc1eb086"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/review.json",
+      "sha256": "877f27b78bdf93dd417e5b7d17a8efb2fa648f7a0cac63dcf0a54da369de2d77"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/review/owner-result-scope.json",
+      "sha256": "1793a120d60b0a82f83f7d72cdf96ed07396f1cdf714ef9428d0cc20a2457c7d"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/windows-ci.json",
+      "sha256": "a9a72347af96c4134831431d94ee98023efbeee96a3174f9f06a5034e8435e73"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/source-readback.json",
+      "sha256": "6efc27faeba54c6c5d57560bc01eb01ffef7b336a62821b395d8e69523bc915a"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/CHROME_LEGACY_QA_REPORT.md",
+      "sha256": "e0297ad1c91ee9d3290bc29e9bd073f65ada894132363c8d1b63ab98033de7b6"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/evidence-manifest.json",
+      "sha256": "b59165429ca2e780b019ef9769a2fb0af13ec8b54cfb7fd533ee57fa0d5cf917"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/runtime/legacy-chrome-results.json",
+      "sha256": "3d7526e3e20a0ffc39939795cbfa9501805582590e8964419bb2aba90e8e07c3"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/runtime/native-wire-result.json",
+      "sha256": "efb82cb1b3c0171244ed1f04c9c9582f7216ea13c3ffb6f76596a443c58c8063"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/runtime/01-legacy-ready.png",
+      "sha256": "ecd2c77e2b68ed6639ddf95afc38e5dc8b211069eb10e7666ff0371cd594e169"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/runtime/02-legacy-active.png",
+      "sha256": "f4db1c060d75eb44f72bbe16d5e727ada57421b83ad2f9c764627e052c77277f"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/chrome/runtime/03-legacy-after-owned-restart.png",
+      "sha256": "8f033081c751c3c6ee9258b2297e61085dc772c9a61de007646d295482df7c75"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/adoption/public/prepared.json",
+      "sha256": "3cb793629baa8ca719f0c415fd8f8e027bad99a3d7d9e9e22eb1dbb41453765d"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/adoption/public/scratch.json",
+      "sha256": "7ea80161082da9cb0afa7949b2f00ae92b00657da92c849585140ddc259832c5"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/adoption/public/installed.json",
+      "sha256": "051b0d3e3a52d80bf42be5d7ff1927b561f0f24b0d0848ec3122043f8c63d268"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/adoption/review/approval.json",
+      "sha256": "7c9d1b291440650e8923e0e02a7c063570785cbbdec2320f55427ed62719d62e"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/adoption/review/actual-postcheck.json",
+      "sha256": "c4cfa79a22ee20a66e8d2987b30d730ea9a1f4fdb383fda3266f2c9104335189"
+    },
+    {
+      "path": "p09/P03_3_LEGACY_UNDEFINED_RECOVERY_REPORT.md",
+      "sha256": "cd05cff2397de79cdccb86b7a210428fbc70a451cafeb6ef1c39cdda80c8be70"
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/adoption/adopt3.py",
+      "sha256": "32ad50ad610e12d6467866e2e4499b4bd0b19919ad3f887bfad0cee2965e0e24"
+    },
+    {
+      "path": "p09/evidence/p033-legacy-undefined/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  ]
+}
