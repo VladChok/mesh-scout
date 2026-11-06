@@ -1,0 +1,21 @@
+{
+  "status": "P03_3_REAL_FIRST_GLB_TO_MAYA_PASS_WITH_LIMITS",
+  "archive": "PASS_SOURCE_BACKED_OWNER_UI_WITH_LIMITS",
+  "new_job_id": "ba5063fd-c15d-457f-ab90-c0b57341f353",
+  "new_GLb_arrival": "Owner visual arrival plus actual done/CLEAN_PASS receipt and saved model/PNG SHA match",
+  "geometry_UV_pivot_material": "Actual Maya product receipt; no second independent live probe",
+  "initial_invalid_count_assertion": "Retained HOLD in initial-receipt-readback.json; compared glTF accessor entries to a different Maya UV table representation",
+  "UV_source_to_working_GLb": "PASS_OFFLINE_INDEXED_CORNERS_AND_TRIANGLES",
+  "UV_Maya_presence": "UVMap, 20 coordinate entries, 6 shells; accepted Maya end-stage guard preserves imported FBX UV tables/assignments",
+  "UV_normals_original_to_final_across_FBX": "PARTIAL_NOT_NEWLY_INDEPENDENTLY_REMEASURED",
+  "full_PBR": "PARTIAL_BASECOLOR_ONLY",
+  "rollback": "NOT_REQUIRED",
+  "new_primary_test_imports_observed": 1,
+  "agent_Send_calls": 0,
+  "owner_confirmation": "New GLB arrived in current empty disposable primary scene",
+  "retained_initial_readback_SHA256": "c6c0394ee16ec702f03cd1221c93b9e5920e2c44c35db8034c7dc06abe838983",
+  "uv_reconciliation_SHA256": "f7bb47368d850cb311da80f7535cc9045346d0df9dda3aa60e40d724f3d2b1b9",
+  "independent_review_SHA256": "e91091a2634d82ff47032fa1f195e775b511bf8517115f00637f7470c6ba8bfc",
+  "installed_changes_restarts_health_IDB_reset_FORGE_merge_release": 0,
+  "cleanup": "Only owned fixture server stopped normally; Maya/Chrome left running"
+}

@@ -1,0 +1,145 @@
+{
+  "status": "HOLD_NEW_GLB_RECEIPT",
+  "captured_unix": 1793984032.919763,
+  "job_id": "ba5063fd-c15d-457f-ab90-c0b57341f353",
+  "receipt_SHA256": "7873e98ce8bc5bd5388ffd48ad90eddb871a807708684e8c57fba758ccea39c5",
+  "checks": {
+    "new_job_not_historical": true,
+    "done_clean_delivered": true,
+    "actual_GLb_and_receipt_SHA": true,
+    "one_connected_closed_cube": true,
+    "UV_present": false,
+    "base_center_and_scale_cm": true,
+    "zero_pivots": true,
+    "identity_TRS": true,
+    "one_BaseColor_sRGB_source_PNG": true,
+    "job_owned_cleanup": true,
+    "product_scene_preservation_witness": true,
+    "success_requires_no_rollback": true
+  },
+  "actual_source_GLB_SHA256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+  "actual_source_PNG": [
+    {
+      "filename": "528e722d7bf8c96896b12097.png",
+      "sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
+      "bytes": 79
+    }
+  ],
+  "job": {
+    "status": "done",
+    "result": "PARTIAL",
+    "clean_status": "CLEAN_PASS",
+    "clean_reason": "CLEAN_OK",
+    "clean_delivered": true,
+    "fbx_fidelity": "PARTIAL",
+    "meshes": 1,
+    "vertices": 8,
+    "uv_layers": 1,
+    "uv_coordinates": 20,
+    "materials": 1,
+    "images": 1,
+    "linked_images": 1,
+    "missing_assets": 0,
+    "rollback": {
+      "status": "NOT_REQUIRED"
+    }
+  },
+  "actual_Maya_product_receipt": {
+    "status": "SOURCE_QA_PASS",
+    "asset_name": "first_cube",
+    "normalization_mode": "bottom_center_static_cm_Y_up",
+    "source_glb_sha256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+    "source_asset_sha256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+    "working_glb_sha256": "a1a981665c1250649204b6fe3b217ddac9f827cdf71a505a195fe3e02082333d",
+    "original_bbox": [
+      -50.0,
+      -8.146033980693801e-06,
+      -50.0000162920673,
+      50.0,
+      100.00000814603266,
+      49.99999999999934
+    ],
+    "resulting_bbox": [
+      -50.0,
+      0.0,
+      -50.00000762939453,
+      50.0,
+      100.00001525878906,
+      50.00000762939453
+    ],
+    "world_origin": [
+      0,
+      0,
+      0
+    ],
+    "rotatePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scalePivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "TRS": {
+      "translate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "meshes": [
+      {
+        "name": "|first_cube_GEO|first_cube_GEOShape",
+        "vertices": 8,
+        "triangles": 12,
+        "faces": 12,
+        "connected_components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "uv_shells": 6,
+        "uv_sets": [
+          "UVMap"
+        ],
+        "hard_normal_vertices": 8,
+        "color_sets": [],
+        "hard_edges": 12,
+        "face_corner_data_sha256": "dc84c9108fc456f18bfa37673c5433b85477772d4740bac41611473bf2e8fd1d"
+      }
+    ],
+    "materials": [
+      {
+        "png_sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
+        "png_exists": true,
+        "color_space": "sRGB",
+        "source_material": "P033_FirstCube_d8196e49_MAT",
+        "shader": ":first_cube_MAT",
+        "sg": ":first_cube_SG",
+        "file": ":first_cube_BaseColor_FILE",
+        "place": ":first_cube_BaseColor_UV"
+      }
+    ],
+    "deleted_job_owned_debris_count": 7,
+    "native_shading_support": [
+      ":first_cube_MaterialInfo_01"
+    ],
+    "job_owned_cleanup": true,
+    "basecolor": "PASS",
+    "full_pbr": "PARTIAL",
+    "old_uuid_matrix_preserved": true
+  },
+  "independent_measurement_scope": "Disk receipt readback and actual saved GLB/PNG hashes. Geometry/UV/TRS/material/preservation metrics were measured by the product in Maya, not a second independent in-process probe. standardSurface and normals preservation are accepted source-path checks, not newly remeasured by this reader.",
+  "owner_visual_confirmation": "Owner reports model arrived in Maya",
+  "Send_or_Maya_HTTP_calls": 0
+}

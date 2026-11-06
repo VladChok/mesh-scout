@@ -1,0 +1,88 @@
+{
+  "status": "PASS_FIRST_NEW_DIRECT_GLB_TO_PRIMARY_MAYA_WITH_LIMITS",
+  "scope": "Issue33 narrow first real novel GLB arrival and Clean import; not full WebGL Ripper, Raw, cross-format or release requalification",
+  "job_id": "ba5063fd-c15d-457f-ab90-c0b57341f353",
+  "method": "Independent read of retained actual raw receipt, initial reader HOLD, saved job-specific material/weld sidecars and focused worker reconciliation; independent read-only hash inventory of the exact owned job artifact directory and accepted source guards. No additional conversion/import, Send, GUI, Maya/Receiver/HTTP/process call, live scene probe or pipeline test.",
+  "archive_gate": {
+    "accepted_review_SHA256": "c44f4a3284f4720cfbcf7ae9c9937af035599261a231ad29ccb484f7774cb866",
+    "evidence": "Owner-supplied screenshot of terminal archive success plus active/VERIFIED/DIAGNOSTIC_MACHINE_SNAPSHOT/hasNewWork=false and five sessions/zero chunks before new work.",
+    "qualification": "Source-backed owner-UI verification of signed historical tombstone/audit preservation, not an independent raw-IDB/HMAC audit or observation of the native confirmation event. Old outcome stays unresolved and old upload must never be replayed."
+  },
+  "actual_disk_SHA256": {
+    "payload.glb": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+    "receipt.json_and_retained_raw_receipt": "7873e98ce8bc5bd5388ffd48ad90eddb871a807708684e8c57fba758ccea39c5",
+    "clean_working.glb": "a1a981665c1250649204b6fe3b217ddac9f827cdf71a505a195fe3e02082333d",
+    "source_BaseColor_PNG": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
+    "import.fbx": "d6e4c0e14bb2e15f68aceb6bb77d5201b8a5ec583bf2d322d8fe17292a28eaf6",
+    "material_manifest.json": "a26aad4c8d9b25d9f1204fd526724997f24956f2f3e8dde62646358b33687412",
+    "mesh_scout_weld_report.json": "0ab4449e05109d7e63427fd3a262ebde82acd16122ab39cefd84efb765cf66d9"
+  },
+  "raw_review_artifact_SHA256": {
+    "initial_new_receipt_readback_HOLD": "c6c0394ee16ec702f03cd1221c93b9e5920e2c44c35db8034c7dc06abe838983",
+    "uv-reconciliation-worker.json": "f7bb47368d850cb311da80f7535cc9045346d0df9dda3aa60e40d724f3d2b1b9",
+    "accepted_mesh_scout_clean_maya.py": "c108eb3c920270e770c1f0cbf57ce8ae6cc007f6e3bc3a1e8fbdc323b164cb59",
+    "accepted_mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c"
+  },
+  "actual_delivery": {
+    "new_job_not_historical": true,
+    "new_owned_payload_not_historical": true,
+    "source_GLb_bytes": 2336,
+    "source_PNG_bytes": 79,
+    "Receiver_status": "done",
+    "clean_status": "CLEAN_PASS",
+    "clean_reason": "CLEAN_OK",
+    "clean_delivered": true,
+    "overall_result": "PARTIAL",
+    "fbx_fidelity": "PARTIAL",
+    "full_PBR": "PARTIAL",
+    "owner_confirmation": "Owner reports the model arrived in Maya; no independent automated Maya screenshot claimed.",
+    "receipt_scope": "Actual running product generated the retained job receipt and measured Maya metrics. Source_QA_PASS is its existing Clean receipt label, not a claim that this delivery was only an isolated test."
+  },
+  "Maya_product_measurements": {
+    "mesh_count": 1,
+    "vertices": 8,
+    "triangles": 12,
+    "connected_components": 1,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "UV_sets": ["UVMap"],
+    "UV_coordinate_table_entries": 20,
+    "UV_shells": 6,
+    "hard_normal_vertices": 8,
+    "hard_edges": 12,
+    "face_corner_data_SHA256": "dc84c9108fc456f18bfa37673c5433b85477772d4740bac41611473bf2e8fd1d",
+    "bbox_cm": [-50.0, 0.0, -50.00000762939453, 50.0, 100.00001525878906, 50.00000762939453],
+    "base_Y_and_base_XZ_center": "Zero within measured precision; approximately one-metre cube in centimetre Maya coordinates",
+    "rotatePivot": [0.0, 0.0, 0.0],
+    "scalePivot": [0.0, 0.0, 0.0],
+    "translate": [0.0, 0.0, 0.0],
+    "rotate": [0.0, 0.0, 0.0],
+    "scale": [1.0, 1.0, 1.0],
+    "owned_asset_names": ["first_cube_GEO", "first_cube_MAT"],
+    "BaseColor": "Product PASS; actual saved PNG exists and SHA matches source, receipt reports sRGB; one image linked, missing_assets0",
+    "standardSurface_and_BaseColor_wiring": "Accepted successful source path creates standardSurface and connects file.outColor to baseColor; no second live node-type/plug read was performed by reviewer.",
+    "cleanup": "Seven job-owned intermediary nodes reported removed, required native shading support retained; ownership journal has no outside dependencies.",
+    "old_objects": "Product old_uuid_matrix_preserved=true; a UUID/matrix witness, not a complete independent DG/settings audit.",
+    "rollback": "NOT_REQUIRED; no artificial primary failure or retry was introduced."
+  },
+  "UV_count_reconciliation": {
+    "initial_reader": "Original HOLD_NEW_GLB_RECEIPT remains byte-unchanged. Its sole false check required Maya UV count24 to equal the GLB attribute accessor count24.",
+    "finding": "That scalar equality is not a per-corner UV fidelity invariant. Worker actual saved-GLB decoding finds24 UV/accessor vertices and36 indexed corners but20 unique geometric-position/UV pairs in both source and working GLB.",
+    "worker_proof_reviewed_not_rerun": "Position/UV corner multisets agree and all12 oriented triangles match using cyclic rotations only, no winding reversal; oriented comparison rounds positions to1e-6 and keeps UV values unchanged.",
+    "interpretation": "Twenty final Maya UV entries are compatible with reuse of twenty distinct position/UV tuples. Six measured shells and exact per-stage preservation checks support UV presence and the narrow result. Count reduction alone is not observed UV loss, but does not independently prove the downstream deduplication algorithm.",
+    "Blender_guard": "Actual saved sidecar reports full per-loop UV/material equality before/after welding and per-corner normal preservation; accepted source asserts those invariants.",
+    "Maya_guard": "Accepted source captures imported-FBX UV u/v tables, assigned per-face UV IDs and normals, rebuilds them, then compares exact UV tables/IDs and face topology and normal dot-products above0.9999 against that FBX snapshot before Clean success.",
+    "unweakened_limit": "Original GLB directly to final Maya per-corner UV/normal equality across FBX was not independently measured. Receipt does not retain final raw UV/normal arrays or source correspondence; a digest cannot reconstruct them. Cross-FBX fidelity remains PARTIAL. No guard was relaxed, product/source edited, prior HOLD deleted or Send repeated."
+  },
+  "report_review": {
+    "file_alias": "P03_3_REAL_FIRST_GLB_TO_MAYA_REPORT.md",
+    "status": "PASS_WORDING_WITH_DECLARED_LIMITS",
+    "basis": "Clearly distinguishes owner-UI archive from raw audit, actual direct GLB import from Ripper Preview failure, product Maya measurements from independent in-process remeasurement, preserved initial count HOLD and full-PBR/cross-FBX PARTIAL. No material overclaim identified.",
+    "remaining_scope": "No current Ripper Advanced/Basic pass, Raw primary pass, broad CI, installation, provider fix, full product release or public release claim follows."
+  },
+  "publication": "Only sanitized receipt metrics, owned fixture hashes, worker reconciliation and review should be public. Keep raw receipt paths, configuration, scene-node UUID inventory and private original records local. Record separate publication hashes for LF-normalized copies; raw hashes above are immutable local evidence bindings.",
+  "stop_boundary": "This narrow first-new-model result is complete with limits. Do not repeat Send to satisfy invalid count equality or run additional production QA without a concrete new task. Preserve the new cube in the owner-approved scene and permanent historical no-retry.",
+  "reviewer_primary_actions": 0,
+  "reviewer_Send_conversion_import_test_reruns": 0,
+  "reviewer_installed_or_scene_changes": 0
+}

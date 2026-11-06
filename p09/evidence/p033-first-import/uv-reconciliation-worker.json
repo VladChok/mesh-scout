@@ -1,0 +1,83 @@
+{
+  "schema": "mesh-scout-p033-uv-count-reconciliation-v1",
+  "job_id": "ba5063fd-c15d-457f-ab90-c0b57341f353",
+  "scope": "OFFLINE_SAVED_ARTIFACTS_ONLY",
+  "verdict": "UV_COUNT_COMPATIBLE_WITH_LOSSLESS_REUSE",
+  "root_count_assertion": "Comparing glTF TEXCOORD accessor count 24 to Maya polyEvaluate(uvcoord=True) count 20 is not a valid UV-fidelity equality test.",
+  "actual_data": {
+    "source_glb_sha256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+    "working_glb_sha256": "a1a981665c1250649204b6fe3b217ddac9f827cdf71a505a195fe3e02082333d",
+    "source_and_working_each": {
+      "primitives": 1,
+      "position_accessor_count": 24,
+      "uv_accessor_count": 24,
+      "indexed_triangle_corners": 36,
+      "unique_geometric_positions": 8,
+      "unique_position_uv_pairs": 20,
+      "unique_uv_values": 4,
+      "triangles": 12
+    },
+    "independent_binary_decode": {
+      "method": "Python stdlib struct/json decoding of each saved GLB's actual bufferViews, accessors, byte offsets/stride, and triangle indices; no conversion or import executed.",
+      "exact_position_uv_corner_multiset_equal": true,
+      "oriented_triangle_position_uv_multiset_equal": true,
+      "oriented_triangle_comparison": "Canonical cyclic rotation only, not reversed winding; positions rounded to 1e-6, UV float values unchanged; all 12 triangles match.",
+      "original_file_mutations": 0
+    },
+    "maya_receipt": {
+      "clean_status": "CLEAN_PASS",
+      "uv_coordinates": 20,
+      "vertices": 8,
+      "triangles": 12,
+      "connected_components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "uv_shells": 6,
+      "uv_sets": ["UVMap"],
+      "face_corner_data_sha256": "dc84c9108fc456f18bfa37673c5433b85477772d4740bac41611473bf2e8fd1d",
+      "png_sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218"
+    }
+  },
+  "preservation_evidence": [
+    {
+      "stage": "source GLB to saved working GLB",
+      "status": "PASS_OFFLINE_CORNER_UV_MAPPING",
+      "basis": "Independent actual binary decode and corner/triangle comparison above; UV count is unchanged at 24 at this stage. The count drop is downstream of the saved GLB derivative."
+    },
+    {
+      "stage": "Blender pre-weld to post-weld",
+      "status": "PASS_RECORDED_AND_SOURCE_GUARDED",
+      "basis": "Saved mesh_scout_weld_report.json reports corner_uv_materials_preserved=true and corner_normals_preserved=true, with six UV shells. mesh_scout_clean_blender.py:58 compares the entire per-loop UV and material data before marking preservation."
+    },
+    {
+      "stage": "Maya FBX-import snapshot to final clean mesh",
+      "status": "PASS_RECORDED_AND_SOURCE_GUARDED",
+      "basis": "mesh_scout_clean_maya.py:405 captures UV u/v arrays plus per-face counts and assigned UV IDs; line483 snapshots imported FBX meshes; line565 restores those tables and assignments. Following measured snapshot, the guard compares measured['uvs'] == state['uvs'] and identical face indices before CLEAN_PASS, and separately verifies normals/colors."
+    },
+    {
+      "stage": "original GLB directly to final Maya face-corner UVs across FBX",
+      "status": "PARTIAL_NOT_INDEPENDENTLY_MEASURED",
+      "basis": "Final raw Maya UV arrays/IDs and pre-FBX-to-Maya correspondence are not retained in the receipt. A digest alone cannot reconstruct them. The 20 count is compatible with the source's 20 unique position/UV pairs, but does not independently prove the exact downstream deduplication algorithm or exclude every possible cross-FBX UV change."
+    }
+  ],
+  "interpretation": "Twenty Maya UV table entries can represent the source's twenty distinct geometric-position/UV pairs without changing any face-corner coordinates. Six UV shells and the per-stage preservation guards are positive evidence. The 24-to-20 scalar difference alone is not evidence of UV loss and should not be the sole HOLD criterion. Retain cross-FBX end-to-end UV-fidelity PARTIAL rather than claiming an independent full-fidelity proof.",
+  "artifact_sha256": {
+    "receipt.json": "7873e98ce8bc5bd5388ffd48ad90eddb871a807708684e8c57fba758ccea39c5",
+    "new-receipt.raw.private.json": "7873e98ce8bc5bd5388ffd48ad90eddb871a807708684e8c57fba758ccea39c5",
+    "maya-adapter/material_manifest.json": "a26aad4c8d9b25d9f1204fd526724997f24956f2f3e8dde62646358b33687412",
+    "maya-adapter/mesh_scout_weld_report.json": "0ab4449e05109d7e63427fd3a262ebde82acd16122ab39cefd84efb765cf66d9",
+    "maya-adapter/import.fbx": "d6e4c0e14bb2e15f68aceb6bb77d5201b8a5ec583bf2d322d8fe17292a28eaf6",
+    "accepted_mesh_scout_clean_maya.py": "c108eb3c920270e770c1f0cbf57ce8ae6cc007f6e3bc3a1e8fbdc323b164cb59",
+    "accepted_mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c"
+  },
+  "guard_limits": {
+    "receipt_uv_coordinate_definition": "mesh_scout_maya.py:245 uses cmds.polyEvaluate(mesh_name, uvcoord=True), not the source glTF accessor count.",
+    "live_Maya_reads": 0,
+    "HTTP_calls": 0,
+    "Send_calls": 0,
+    "conversion_or_import_runs": 0,
+    "installed_file_changes": 0,
+    "root_readback_changes": 0
+  },
+  "recommended_next_step": "Independent reviewer may accept this count reconciliation for the narrow first-model result while preserving the explicit cross-FBX UV-fidelity limit; do not repeat Send or rerun the pipeline merely to satisfy the invalid accessor-count equality."
+}
