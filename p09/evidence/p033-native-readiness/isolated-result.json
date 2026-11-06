@@ -1,0 +1,37 @@
+{
+  "status": "PASS_ISOLATED_NATIVE_ENTRY",
+  "source_HEAD": "f29f998b5bd02a1b7b7ac7ee226c5eb7d574f269",
+  "QA_QCoreApplication_created": false,
+  "frozen_probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+  "QA_probe_SHA256": "5d22c57ebcd0c4a75674262e18ab0958943286264eee3e9040ff19ea6e8f3b79",
+  "QA_probe_adaptations": [
+    "own PID/native creation",
+    "ephemeral port instead of17556",
+    "QA output/profile/config paths"
+  ],
+  "collector_function_AST_unchanged_except_QA_port": true,
+  "ticks": [
+    3,
+    6
+  ],
+  "ages": [
+    0.062000000005355105,
+    0.3279999999940628
+  ],
+  "raw_capture_before_verify": true,
+  "source_guard": "PASS",
+  "scene_unchanged": true,
+  "recovery_state_unchanged": true,
+  "wrong_identity_refused_before_attempt": true,
+  "duplicate_refused": true,
+  "primary_calls": 0,
+  "HTTP_calls": 0,
+  "source_MEL_proven": true,
+  "owner_UI_file_selection": "NOT_RUN",
+  "new_diagnostic_timers_remaining": 0,
+  "limits": [
+    "Standalone harness pumps Qt/Maya idle outside the untouched collector; primary GUI natural-idle behavior not proven.",
+    "No owner File menu gesture or production Timer measurement performed.",
+    "No archive, model Send or recovery signature."
+  ]
+}

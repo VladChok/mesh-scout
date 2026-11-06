@@ -1,0 +1,25 @@
+{
+  "fixture_id": "d8196e49-2fe1-4b66-997f-8c6fe5426f49",
+  "asset_name": "P033_FirstCube_d8196e49",
+  "GLB_SHA256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+  "PNG_SHA256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
+  "glb_bytes": 2336,
+  "png_bytes": 79,
+  "mesh_count": 1,
+  "positions": 24,
+  "geometric_positions": 8,
+  "triangles": 12,
+  "uv_coordinates": 24,
+  "materials": 1,
+  "embedded_png": 1,
+  "bounds_m": [
+    -0.5,
+    0,
+    -0.5,
+    0.5,
+    1,
+    0.5
+  ],
+  "Send": "NOT_RUN",
+  "primary_scene_actions": 0
+}

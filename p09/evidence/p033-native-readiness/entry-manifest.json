@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_PHASE_B_OWNER_ACTION_REQUIRED",
+  "file": "P03_3_READONLY_CHECK.mel",
+  "sha256": "308175b2a0c0f16463f69e48d060823f3750af788e3f4208cef416d3f145018a",
+  "bytes": 1807,
+  "probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+  "config_SHA256_from_retained_evidence": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+  "expected_pid": 116564,
+  "expected_native_creation": "134384430084648976",
+  "private_config_read_or_changed": false,
+  "live_identity_checked": false,
+  "native_owner_action": "Maya Script Editor > File > Source Script > select this MEL file once",
+  "automatic_follow_on_archive_or_Send": false
+}

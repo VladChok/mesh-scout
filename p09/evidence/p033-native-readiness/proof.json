@@ -1,0 +1,237 @@
+{
+  "status": "PASS_SOURCE_AND_ISOLATED_NATIVE_ENTRY_WITH_LIMITS",
+  "issue": 33,
+  "source_HEAD": "f29f998b5bd02a1b7b7ac7ee226c5eb7d574f269",
+  "route": "Owner Maya Script Editor > File > Source Script selects a local MEL file, using documented MEL python command to execute exact frozen guarded pair.",
+  "new_installed_components": 0,
+  "product_patches": 0,
+  "actual_isolated": {
+    "launches": 1,
+    "exit_code": 0,
+    "exit_provenance": "Observed launcher exec completed0; mayapy child exit_code0 reported after normal wait; finally stops only own QA Bridge and standalone.",
+    "maya_api": 20260300,
+    "pid": 193792,
+    "QA_port": 53370,
+    "QCoreApplication_created": false,
+    "MELsource_actions": 3,
+    "healthy_two_point_pairs": 1,
+    "wrong_PID_refused_before_attempt": true,
+    "duplicate_refused_unchanged_evidence": true,
+    "scene_unchanged": true,
+    "recovery_before": {
+      "epoch": 0,
+      "seen": 0,
+      "attempt": null,
+      "phases": [],
+      "mailbox": 0,
+      "jobs": 0,
+      "uploads": 0
+    },
+    "recovery_after": {
+      "epoch": 0,
+      "seen": 0,
+      "attempt": null,
+      "phases": [],
+      "mailbox": 0,
+      "jobs": 0,
+      "uploads": 0
+    },
+    "samples": [
+      {
+        "sample_id": 0,
+        "monotonic_time": 116928.265,
+        "scheduled_monotonic": 116928.265,
+        "requested_delay_seconds": 0.0,
+        "callback_entry_monotonic": 116928.265,
+        "capture_end_monotonic": 116928.265,
+        "tick_count": 3,
+        "last_tick_at": 116928.203,
+        "last_tick_age": 0.062000000005355105,
+        "generation": 1,
+        "timer_enabled": true,
+        "callback_state": {
+          "stored_handle_present": true,
+          "stored_callback_present": true,
+          "callable": true,
+          "code_name": "dispatch",
+          "registration_proven_by_handle": false
+        },
+        "main_thread_state": {
+          "is_main_thread": true,
+          "inside_probe_Qt_callback": true,
+          "idle_queue_state": "NOT_INSTRUMENTED"
+        },
+        "last_error": null,
+        "events": [
+          {
+            "phase": "started",
+            "at": 116926.984
+          }
+        ],
+        "receiver_same_as_bootstrap": true,
+        "busy": false,
+        "pending_receiver": false,
+        "receiver_lock_acquired": true,
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "active_jobs": 0,
+        "http_thread_alive": true,
+        "server_port": 53370,
+        "diagnostics": {
+          "ticks": 3,
+          "last_tick_age": 0.062000000005355105,
+          "generation": 1,
+          "timer_callback_owned": true,
+          "dispatch_enabled": true,
+          "timer_handle_present": true,
+          "http_thread_alive": true,
+          "cleanup_pending": false
+        },
+        "diagnostics_error": null,
+        "scene": {
+          "named": false,
+          "modified": false,
+          "meshes": 0,
+          "references": 0
+        }
+      },
+      {
+        "sample_id": 1,
+        "monotonic_time": 116929.765,
+        "scheduled_monotonic": 116928.265,
+        "requested_delay_seconds": 1.5,
+        "callback_entry_monotonic": 116929.765,
+        "capture_end_monotonic": 116929.765,
+        "tick_count": 6,
+        "last_tick_at": 116929.437,
+        "last_tick_age": 0.3279999999940628,
+        "generation": 1,
+        "timer_enabled": true,
+        "callback_state": {
+          "stored_handle_present": true,
+          "stored_callback_present": true,
+          "callable": true,
+          "code_name": "dispatch",
+          "registration_proven_by_handle": false
+        },
+        "main_thread_state": {
+          "is_main_thread": true,
+          "inside_probe_Qt_callback": true,
+          "idle_queue_state": "NOT_INSTRUMENTED"
+        },
+        "last_error": null,
+        "events": [
+          {
+            "phase": "started",
+            "at": 116926.984
+          }
+        ],
+        "receiver_same_as_bootstrap": true,
+        "busy": false,
+        "pending_receiver": false,
+        "receiver_lock_acquired": true,
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "active_jobs": 0,
+        "http_thread_alive": true,
+        "server_port": 53370,
+        "diagnostics": {
+          "ticks": 6,
+          "last_tick_age": 0.3279999999940628,
+          "generation": 1,
+          "timer_callback_owned": true,
+          "dispatch_enabled": true,
+          "timer_handle_present": true,
+          "http_thread_alive": true,
+          "cleanup_pending": false
+        },
+        "diagnostics_error": null,
+        "scene": {
+          "named": false,
+          "modified": false,
+          "meshes": 0,
+          "references": 0
+        }
+      }
+    ],
+    "verification": {
+      "status": "PASS_TWO_POINT_READONLY",
+      "hold_reasons": [],
+      "timer_advanced": true,
+      "generation_stable": true,
+      "new_error_events": [],
+      "raw_capture_before_verification": true,
+      "verification_start_monotonic": 116929.781,
+      "guard_duration_seconds": 0.014999999999417923,
+      "io_records": {
+        "0": {
+          "file": "sample-0.raw.private.json",
+          "start_monotonic": 116928.265,
+          "end_monotonic": 116928.265,
+          "fsync": true
+        },
+        "1": {
+          "file": "sample-1.raw.private.json",
+          "start_monotonic": 116929.765,
+          "end_monotonic": 116929.765,
+          "fsync": true
+        }
+      },
+      "new_diagnostic_timers_remaining": 0
+    },
+    "source_guard_status": "PASS",
+    "HTTP_signatures_archive_Send_primary_calls": 0
+  },
+  "reuse": {
+    "frozen_probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "QA_probe_SHA256": "5d22c57ebcd0c4a75674262e18ab0958943286264eee3e9040ff19ea6e8f3b79",
+    "QA_adaptations": [
+      "own PID/native creation",
+      "ephemeral port instead of17556",
+      "QA output/profile/config paths"
+    ],
+    "function_AST_equivalence_except_port": true,
+    "old8fake_tests": "REUSED_NOT_RERUN"
+  },
+  "hashes": {
+    "builder": "4e31b779e999b7ad2f1895c92805f0b4c37951d3cc185e6ec9af3c548d704323",
+    "launcher": "ac23a24213db7f099d317be6438fdcb1a564861991899531903315e1962dd04e",
+    "runner": "7f5e1bbf7aafa3b3ce7315c6afb28ea91c75c1695e7de254dfe54a9327de6d2c",
+    "raw_actual_result": "23d21e71ae02980ba001270488feca4628f81e74ed136af26196426e33e1e8fb",
+    "raw_native_evidence": "c73b01aa50675f51e975988db646994cb8c0bf83d078dc12ba8eeb304a8d1ea8",
+    "owner_entry": "308175b2a0c0f16463f69e48d060823f3750af788e3f4208cef416d3f145018a"
+  },
+  "owner_entry": {
+    "file_alias": "outputs/P03_3_CHECK_MAYA_READONLY.mel",
+    "status": "PREPARED_NOT_EXECUTED",
+    "retained_expected_pid": 116564,
+    "retained_native_creation": "134384430084648976",
+    "probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "config_SHA256": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+    "private_config_read_or_modified": false,
+    "fresh_primary_identity_verified": false,
+    "on_identity_change": "HOLD before consuming original attempt; do not silently rebind."
+  },
+  "docs": [
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Scripting/files/GUID-B66020CC-1BBE-4EA1-B1DE-A288B044DD80.htm",
+      "claim": "Source Script executes text-file contents; Load Script is distinct and loads editor contents."
+    },
+    {
+      "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Tech-Docs/Commands/python.html",
+      "claim": "MEL python command executes a Python string."
+    }
+  ],
+  "limits": [
+    "Standalone harness pumps Qt/Maya idle outside the untouched collector; primary GUI natural-idle behavior not proven.",
+    "No owner File menu gesture or production Timer measurement performed.",
+    "No archive, model Send or recovery signature.",
+    "Native Source Script action is tested through actual MEL engine in standalone, not by clicking the owner File menu.",
+    "Wrapper is owner-private and is not a network endpoint or installed component. Do not publish its bound local paths.",
+    "Source-only GO does not authorize working Maya execution, archive or model Send."
+  ],
+  "next_owner_action": "After Phase B GO and fresh original identity/scene gate: in Maya Script Editor choose File > Source Script and select P03_3_CHECK_MAYA_READONLY.mel exactly once; no text/JSON transfer.",
+  "current_live_gate": "PRIMARY_RUNTIME_NOT_RUN / ARCHIVE_NOT_RUN / SEND_NOT_RUN"
+}

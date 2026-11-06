@@ -1,0 +1,32 @@
+{
+  "status": "PASS_ONE_FOCUSED_ISOLATED_NATIVE_ENTRY_PLAN_WITH_LIMITS",
+  "authority": "Issue33 PhaseA source and isolated GO; full issue read through approved GitHub connector",
+  "reviewed_SHA256": {
+    "build_native_entry.py": "4e31b779e999b7ad2f1895c92805f0b4c37951d3cc185e6ec9af3c548d704323",
+    "launch_isolated.py": "ac23a24213db7f099d317be6438fdcb1a564861991899531903315e1962dd04e",
+    "isolated_runner.py": "7f5e1bbf7aafa3b3ce7315c6afb28ea91c75c1695e7de254dfe54a9327de6d2c"
+  },
+  "method": "Static independent read/hash verification only; no reviewer launch, tests, primary or provider calls.",
+  "freeze_amendment": "Before execution worker added explicit baseline-manifest ref/pin assertions and show_ui=False on own QA stop, then a retained QA-only QCoreApplication instance (create a non-widget app only if absent) with explicit evidence field. Deltas reread and accepted; prior 34fec and 22d44 runner pins superseded. Builder/launcher unchanged. Runtime directory remains absent at final prereview.",
+  "accepted_scope": [
+    "One fresh hidden-console mayapy process with -I -B, isolated profile, application data, imports, temporary and Python user directories; previous MAYA/MESHSCOUT/PYTHON environment overrides removed and userSetup Python skipped.",
+    "Initialize only the disposable Maya standalone. Copy exact accepted three Maya source bytes into contained QA scripts; fake QA pairing token and ephemeral port are confined to that process. Start and finally stop only that newly created QA Bridge.",
+    "Owner-selected local MEL uses documented python command, isolated Python globals and literal bindings. PID/native creation/mainthread, exact probe/config SHA and no-attempt checks precede runpy. No network endpoint, generic remote execution service or installed component is added.",
+    "QA derivative changes only literal process identity and ephemeral port plus its own output/config/profile location. Explicit AST comparison verifies collector functions equivalent after port substitution; production frozen probe remains untouched.",
+    "Actual MEL source boundary is tested with wrong-PID refusal before marker, one healthy pair and duplicate refusal without evidence mutation. Only the outer standalone harness pumps Qt/Maya idle; never the diagnostic callbacks.",
+    "Both raw samples persist before freshness/resource interpretation; independent final readback must examine actual ticks/ages/generation/errors/owned callback, source guard and scene/recovery counter equality. No health/witness HTTP or recovery signature is used."
+  ],
+  "conditions": [
+    "Parent must ensure exact reviewed source/hashes and fresh isolated environment before one execution. No retry/relaunch on HOLD or timeout; no forced termination or live application intervention.",
+    "Final evidence must retain wrong-PID and duplicate outcomes, both raw samples, result, source pins, scene equality and recovery epoch/seen/attempt/phases/mailbox equality. A result label alone is insufficient.",
+    "A primary owner wrapper, if later generated, requires separate exact source/config/identity/private custody binding and final inspection. This review does not approve generic arbitrary bindings as a production action."
+  ],
+  "limitations": [
+    "No actual run at this preflight. Existing eight fake tests and earlier provider/Timer matrices are reused, not rerun.",
+    "Standalone MEL source proves an execution boundary; it does not automate or test the real owner File menu selection, preserve an actual primary editor buffer by observation, or prove primary natural idle behavior.",
+    "Primary process/profile/scene/port, installed files, original one-use marker/config, protected recovery state, Chrome Off and Native Messaging/pairing are out of execution scope.",
+    "Primary runtime check, historical owner archive/native confirmation and new model Send remain three separate future gates."
+  ],
+  "reviewer_primary_actions": 0,
+  "reviewer_tests_or_source_changes": 0
+}

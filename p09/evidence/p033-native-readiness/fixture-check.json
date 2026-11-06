@@ -1,0 +1,15 @@
+{
+  "status": "PASS_BINARY_STRUCTURE_ONLY",
+  "fixture_id": "d8196e49-2fe1-4b66-997f-8c6fe5426f49",
+  "GLB_SHA256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+  "PNG_SHA256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
+  "mesh_count": 1,
+  "geometric_positions": 8,
+  "uv_vertices": 24,
+  "triangles": 12,
+  "outward_winding": true,
+  "embedded_png_crc_sha_match": true,
+  "external_asset_URIs": 0,
+  "Maya_import": "NOT_RUN",
+  "Send": "NOT_RUN"
+}
