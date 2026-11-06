@@ -1,0 +1,71 @@
+{
+  "status": "DRIVER_SESSION_OR_CAPTURE_FAILURE",
+  "production_E2E": "HOLD_RESTORE_SUPPORTED_INPUT",
+  "underlying_cause": "UNKNOWN",
+  "authority_comment": 6687186704,
+  "method": "Full FRIDAY comment read; independent static pre-execution review followed by readback of retained synthetic fixture readiness, single supported capture result and normal-exit evidence. No reviewer GUI, primary process, Maya, Receiver, Chrome or IDB calls; no test reruns.",
+  "raw_evidence_SHA256": {
+    "capture_fixture.py": "9a77e0c19e4786239f3a96032d075d5b785594562d6b982ad10de577406a2f87",
+    "launch_selfcheck.py": "3ebae43480ecaa5821ee5bfba0d30c46c3d23d5755ee9755f408e840e7b0bbb4",
+    "selfcheck-plan.json": "05b0f49831046eabb0f9ad2eb7be462341d0199bcfdae650e84a0f0536859a3e",
+    "selfcheck-source-review.json": "97890f5cf7d6d9511d52a0ce5f63a2d396813edc7fbf20907790c2cd54d7e9c1",
+    "capture-result.json": "252fd458bb1ebabdefb564af56efe0ffcd89dabccf2a2ed56fe69c406944222a",
+    "selfcheck-runtime/launch.json": "ce0e01af282572ad9fe57e93117723c887676110d2bd8c99b2bea8287b958667",
+    "selfcheck-runtime/attempt.json": "fa0f9dacb3b69fde8d853ed8b12132724b6848b8508868f8402290158a082d47",
+    "selfcheck-runtime/process.json": "f896628addef4a0c78251d963e8cd061b630bad848f0c4b9a9862658af938314",
+    "selfcheck-runtime/ready.json": "40d6f58a264c1fb79e0b9005bfcfe799ef1ac4d4213c9eac71668d8287aa58fb",
+    "selfcheck-runtime/before-exit.json": "598ebb0ffb308f354780d37ced16f8d1b241e8778112df5a827f3bac101ea9e8",
+    "selfcheck-runtime/exit.json": "efd82b4d089c30ce9cd519646b1a02a79b7bcad5886dc5f24a1d1c31a15eb57e",
+    "diagnostic-findings.json": "afe079830aa086b13cd06e9cfeb2f8c133af0641971f114a9d16dbeb413b576f"
+  },
+  "freeze_resolution": "Initial fixture 1c0591 was superseded before execution by 9a77e0, adding finally-based own teardown. Reviewer reread revised source and root updated only the launcher pin; actual launch evidence binds 9a77e0. No unreviewed fixture ran.",
+  "actual_control": {
+    "pid": 180160,
+    "toolkit": "Qt 6.5.3 via existing interpreter; no Maya modules or Bridge initialization",
+    "title_match_count_reported_by_root": 1,
+    "actual_returned_window_id_reported_by_root": 1580142,
+    "first_paint_completed": true,
+    "visible_and_exposed": true,
+    "minimized": false,
+    "active": false,
+    "dimensions": [420, 180],
+    "unexpected_active_marker_present": false,
+    "supported_capture_calls": 1,
+    "result": "window capture timed out: timed out waiting on channel",
+    "screenshot_returned": false,
+    "input_tested": false,
+    "before_exit_still_visible_exposed_inactive": true,
+    "normal_exit_code": 0,
+    "own_lifetime_seconds": 60.0,
+    "stdout_and_stderr_bytes": 0
+  },
+  "findings": [
+    "Control eligibility is demonstrated by fixture-owned first-paint/readiness evidence, an actual unique provider-returned identity and matching process evidence. The same capture timeout occurs beyond the owner's active Maya window.",
+    "DRIVER_SESSION_OR_CAPTURE_FAILURE describes the observed supported capture boundary. It does not identify a particular backend bug, session fault, GPU, OS compatibility issue or permission cause.",
+    "MAYA_WINDOW_GEOMETRY_FAILURE alone is not supported: primary geometry was unavailable, but an eligible independent Qt control also cannot be captured. This does not rule out additional Maya-specific geometry issues.",
+    "No generic provider reset or repair was attempted. Lightweight calls were working, so their documented reset recovery predicate was not established.",
+    "The bounded metadata/documentation triage initially classified UNRESOLVED_PROVIDER_CAPABILITY before control execution. That historical narrower evidence is superseded only for the final capture-boundary classification, not the exact-cause UNKNOWN.",
+    "One launch and one capture were consumed. No activation/input, alternative capture, polling, relaunch, forced teardown, primary retry, product change or new permission grant is justified by this result."
+  ],
+  "provider_fix": {
+    "supported_exact_remedy": "NOT_ESTABLISHED",
+    "supported_next_step": "Use the sanitized prepared incident in the documented provider feedback/support channel. No external submission was performed by this reviewer.",
+    "permission": "No new owner permission was needed for the approved disposable selfcheck. Any newly proposed tool installation, host/session repair, settings/security change, restart or expanded scope needs specific approval; no such change is proposed as a proven fix."
+  },
+  "unchanged_gate": {
+    "frozen_primary_probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "primary_pair": "NOT_RUN_UNCONSUMED",
+    "Maya_Timer_root_cause": "UNKNOWN",
+    "Maya_runtime_ready": "HOLD",
+    "Chrome": "LAST_ACCEPTED_OFF; no fresh Chrome query in this review",
+    "archive_Send": "NOT_RUN"
+  },
+  "qualification": [
+    "Root is the sole supported tool actor. Reviewer independently read retained files and source; provider calls and absence of primary actions are reported execution provenance, not a reviewer-wide instrumented trace.",
+    "One Qt control on one host/session is not a matrix of toolkits, monitors, DPI, renderers or environments. No input liveness or real primary Timer result is proven.",
+    "No primary file/security/IDB audit was repeated. Preservation is the approved source boundary plus retained action reports, not a new complete live-state attestation.",
+    "Hashes above bind raw local evidence. LF-normalized public copies require canonical publication hashes; no raw config, owner paths, tokens, editor contents or scene data belong in the support packet."
+  ],
+  "reviewer_live_actions": 0,
+  "reviewer_runtime_changes_or_test_reruns": 0
+}

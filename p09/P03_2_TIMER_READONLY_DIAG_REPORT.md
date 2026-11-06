@@ -1,3 +1,7 @@
+> **Latest provider incident, 2026-11-06 — DRIVER_SESSION_OR_CAPTURE_FAILURE / BLOCKED_WITH_EVIDENCE.** One source-reviewed disposable Qt control reproduced the same capture timeout outside primary Maya; it closed normally. Exact cause and supported repair remain UNKNOWN. No primary GUI retry or Timer probe ran. See the [focused incident report](P03_2_GUI_PROVIDER_INCIDENT_REPORT.md) and its independent evidence review. The records below are historical; their OS/process observations were not refreshed during this provider-only stage.
+
+---
+
 > **GUI follow-on — FRIDAY [#6686797016](https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6686797016), 2026-11-06: GUI_ENTRY_UNAVAILABLE / owner visibility confirmed; supported capture still fails.** Maya is readable through the supported accessibility API, but the single supported input failed. The approved Timer pair has not executed.
 
 ## Latest actual result

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ONE_ISOLATED_CAPTURE_SELFCHECK_SOURCE_WITH_LIMITS",
+  "authority_comment": 6687186704,
+  "fixture_SHA256": "9a77e0c19e4786239f3a96032d075d5b785594562d6b982ad10de577406a2f87",
+  "plan_SHA256": "05b0f49831046eabb0f9ad2eb7be462341d0199bcfdae650e84a0f0536859a3e",
+  "method": "Independent static read of fixture and exact root-only selfcheck plan; no launch, test or primary/provider query by reviewer.",
+  "scope": "One disposable Qt control using existing interpreter/PySide6 only; not an alternative primary Maya entry or input workflow.",
+  "required_execution_boundaries": [
+    "Root only launches once with -I -B and CREATE_NO_WINDOW for the console; environment writable paths must be isolated child directories under the dedicated runtime workspace.",
+    "Exclusive attempt marker prohibits relaunch. No maya modules, Bridge imports, SDK calls, HTTP or primary data are present in source.",
+    "Fixture requests no focus/activation, presents static synthetic content only and has no input controls. Existing QApplication is refused; own app/window/timer are disposed through normal auto-exit at 60 seconds.",
+    "Before capture root must read first-paint ready evidence: visible, exposed, nonminimized, inactive, 420x180, no unexpected-active marker. If eligibility is absent/false, stop without capture or relaunch.",
+    "One list_windows selection by unique actual returned fixture identity, then one supported combined screenshot/accessibility capture only. No activate/click/key/text/input, reset, alternative capture or polling.",
+    "Let fixture close normally. Missing normal-exit evidence remains a teardown qualification; do not force termination or repair the host."
+  ],
+  "result_rules": {
+    "ready_control_capture_timeout": "DRIVER_SESSION_OR_CAPTURE_FAILURE extending beyond active Maya; underlying provider/session/graphics cause remains unknown.",
+    "control_capture_success": "One static Qt capture works; primary Maya cause and input capability remain unproven. No primary retry authorized.",
+    "control_ineligible_or_missing": "UNRESOLVED_PROVIDER_CAPABILITY; do not label generic capture failure."
+  },
+  "no_new_permissions_or_repairs": true,
+  "provider_reset": "Not justified: lightweight calls work; no documented recovery predicate established.",
+  "primary_pair": "NOT_RUN_UNCONSUMED; frozen source/config unchanged",
+  "actual_selfcheck": "NOT_RUN_AT_SOURCE_REVIEW",
+  "freeze_amendment": "Worker added finally-based own window/app cleanup around diagnostic writes in unexpected-active and timed-exit branches. Exact revised source independently reread before launch; earlier 1c0591 source approval is superseded. Launcher must bind current 9a77e0 source; no launch or test by reviewer.",
+  "reviewer_live_actions": 0
+}
