@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "time": "2026-11-06T00:40:16.844385+00:00",
+  "source_candidate": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "runtime_cohortSHA": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "files_after": 40,
+  "replaced": 6,
+  "created": 6,
+  "untouched_neighbors": 28,
+  "original_security_preserved": true,
+  "natural_create_security_matches_template": true,
+  "protected_components_unchanged": 14,
+  "IDB_operations": 0,
+  "Maya_actions": 0,
+  "Send": 0
+}

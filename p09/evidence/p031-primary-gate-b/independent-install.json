@@ -1,0 +1,33 @@
+{
+  "status": "PASS_INDEPENDENT_ACTUAL_INSTALL12",
+  "time_utc": "2026-11-06T00:40:55.106914+00:00",
+  "source_product": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "runtime_cohortSHA256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "helperSHA256": "7ba484146644fe470c4bec1d083b61d77e44c4ad5d506a65218c61da04b7e725",
+  "manifestSHA256": "27ab62996b1f4a3fd3ed8362352605109d0d00d555d27630db37cd5b86b58793",
+  "checks": {
+    "exact40_closed_names": true,
+    "all12_candidateSHA": true,
+    "replace6_original_security": true,
+    "new6_natural_security": true,
+    "neighbor28_full_snapshots_and_FileIDs": true,
+    "all40_recorded_after_snapshots_and_FileIDs": true,
+    "replace6_new_FileIDs": true,
+    "root_security": true,
+    "nested_closed_directories_security": true,
+    "protected14_full_snapshots": true,
+    "one_journal_exact12_verified": true,
+    "sealed_original_IDB_backup_unchanged": true
+  },
+  "counts": {
+    "files": 40,
+    "replace": 6,
+    "new": 6,
+    "neighbors": 28,
+    "protected": 14
+  },
+  "reviewer_installed_writes": 0,
+  "reviewer_GUI_IDB_Maya_process_or_lifecycle_actions": 0,
+  "new_permission_grants": 0,
+  "primary_activation_or_archive_verdict": "NOT_IN_SCOPE_OF_THIS_FILE_CHECK"
+}

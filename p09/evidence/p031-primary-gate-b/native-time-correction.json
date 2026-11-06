@@ -1,0 +1,37 @@
+{
+  "status": "PASS_NATIVE_RECEIVER_IDENTITY_PRECISION_FIX",
+  "time_utc": "2026-11-06T00:38:48.893850+00:00",
+  "pid": 82988,
+  "listener": "127.0.0.1:17556",
+  "listener_owner": 82988,
+  "independent_win32_query_at_utc": "2026-11-06T00:36:07.998976+00:00",
+  "CIM_FILETIME": "134383737983615310",
+  "native_GetProcessTimes_FILETIME": "134383737983615319",
+  "difference_100ns_ticks": 9,
+  "same_process_not_restart": true,
+  "query_access": "PROCESS_QUERY_LIMITED_INFORMATION",
+  "helperSHA256": "7ba484146644fe470c4bec1d083b61d77e44c4ad5d506a65218c61da04b7e725",
+  "manifestSHA256": "27ab62996b1f4a3fd3ed8362352605109d0d00d555d27630db37cd5b86b58793",
+  "receiver_scriptsSHA256": {
+    "v1_rejected_CIM_precision": "dfec42b331f0a7625a6573ba2933a3a01fbf60900d9ceacda88694ee3138d035",
+    "v2_exact_native_identity": "b4539b948d2be7cd92787c7c1fde9a1ebacaa3c83ef94f4474e24978aa6c9e72"
+  },
+  "v2_delta": {
+    "functional": "One expectedFILETIME literal310\u2192319",
+    "format": "14CRLF pairs become LF; lengths1646\u21921632 bytes",
+    "frozen_recovery_probe_product_bytes": "UNCHANGED"
+  },
+  "actual_browser_export": {
+    "bodySHA256": "a94555f759ffc42db0dde390765f5d0e42c10818d4a5bc30f4e8643932db929c",
+    "typed_graph_recomputed_offline": true,
+    "DB_SHA256": "bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de",
+    "row_SHA256": "9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645",
+    "current_status_SHA256": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "local_settings_SHA256": "3b5600fae302fce55b35e34d363b7e4539ed14e6f09d5cec8dff114daacb71c8"
+  },
+  "actual_owner_receiver_v2_proof": "PENDING_NOT_INFERRED",
+  "journal_absent": true,
+  "installed_writes": 0,
+  "GUI_Maya_lifecycle_calls": 0,
+  "permission_grants": 0
+}
