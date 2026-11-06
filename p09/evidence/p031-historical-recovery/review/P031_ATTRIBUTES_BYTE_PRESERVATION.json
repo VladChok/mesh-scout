@@ -1,0 +1,21 @@
+{
+  "status": "PASS_ATTRIBUTES_PRESERVE_AUTHENTICATED_BYTES",
+  "reviewed_source_head": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "attributes_scope_exact12": true,
+  "attribute_rule": "text eol=lf",
+  "actual_git_checkout_filter_with_autocrlf_true_core_eol_crlf_matches_original12": {
+    "background.js": true,
+    "recovery-codec.js": true,
+    "recovery-core.js": true,
+    "recovery-probe.py": true,
+    "recovery-ui.js": true,
+    "recovery.html": true,
+    "review-controller.js": true,
+    "review-store.js": true,
+    "recovery-cohort.json": true,
+    "popup.html": true,
+    "popup.js": true,
+    "direct-popup.js": true
+  },
+  "runtime_or_installed_changes": false
+}

@@ -1,0 +1,13 @@
+{
+  "status": "FRESH_PRIVATE_34_BACKUP_AND_12_CANDIDATE_PASS",
+  "time": "2026-11-06T00:02:13.998332+00:00",
+  "source": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "files_before": 34,
+  "replace": 6,
+  "create_absent": 6,
+  "protected_components": 14,
+  "original_backupSHA": "4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b",
+  "no_admin": true,
+  "installed_writes": 0,
+  "ACL_changes_to_working": 0
+}

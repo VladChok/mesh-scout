@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "replace6_create6_roundtrip": true,
+  "original_bytes_metadata_security_restored_on_copies": true,
+  "created6_removed_on_copies": true,
+  "no_overwrite_create_conflict": true,
+  "neighbor_unchanged": true,
+  "rollback_original_FileID_restoration_claim": false,
+  "installed_writes": 0
+}

@@ -23,7 +23,9 @@ function meshScoutStatusText(value){
     if($('review-resume'))$('review-resume').hidden=!info?.canResume;
     if(!info||info.phase==='idle')return;
     ignoredStatus=JSON.stringify(lastStatus);
-    $('direct-status').textContent=(phaseText[info.phase]||'HOLD · Состояние Preview не подтверждено.')+
+    const historical=info.phase==='unconfirmed'&&info.id==='fc90f416-1e6f-4eb9-a528-48b7774ccc6f';
+    const text=historical?'HOLD · Старая отправка не подтверждена. Для Maya нужна согласованная архивация; просмотр и скачивание — отдельно.':phaseText[info.phase];
+    $('direct-status').textContent=(text||'HOLD · Состояние Preview не подтверждено.')+
       (info.id?' Сессия: '+info.id:'')+(info.receiverJobId?' Job: '+info.receiverJobId:'');
   }
   if($('review-resume'))$('review-resume').onclick=async()=>{
@@ -39,7 +41,7 @@ function meshScoutStatusText(value){
   function updateTarget(){
     const review=target==='maya'&&captureEngine==='ripper'&&!$('direct-model').value;
     $('direct-send').textContent=review?'3D Preview → Maya':'⬢ Отправить в '+labels[target];
-    $('ripper-preview').textContent=review?'3D Preview → Maya':'Предпросмотр GLB';
+    $('ripper-preview').textContent=review?'3D Preview → Maya':'Смотреть / Скачать GLB';
     $('direct-status').textContent='Получатель: '+labels[target];
     $('clean-options').hidden=target!=='maya'||review;
     if($('review-hint'))$('review-hint').hidden=!review;
@@ -81,7 +83,17 @@ function meshScoutStatusText(value){
     const active=Boolean(directStatus?.text&&!directStatus.receipt&&!directStatus.error&&directStatus.text!=='Отменено');
     setBusy(submitting||active);
     const reviewState=await chrome.runtime.sendMessage({type:'P03_REVIEW_STATUS'});
-    if(reviewState?.ok){const info=reviewState.result;showReview(info.phase==='bridge_busy'&&!reviewContext()?{phase:'idle'}:info);if(info.phase!=='idle'&&(info.id||reviewContext()))return;}
+    if(reviewState?.ok){
+      const info=reviewState.result;
+      showReview(info.phase==='bridge_busy'&&!reviewContext()?{phase:'idle'}:info);
+      // Only authenticated worker policy can classify this exact historical status.
+      // A different/new status is never hidden and storage.session is never cleared.
+      if(info.phase==='idle'&&info.historicalArchived===true&&info.historicalNoticeAllowed===true&&!active&&!submitting){
+        $('direct-status').textContent='Старая отправка заархивирована; результат остаётся неизвестным. Можно открыть новый Preview.';
+        return;
+      }
+      if(info.phase!=='idle'&&(info.id||reviewContext()))return;
+    }
     if(JSON.stringify(directStatus)===ignoredStatus)return;
     if(directStatus&&directStatus.target===target)$('direct-status').textContent=meshScoutStatusText(directStatus);
     else if(active)$('direct-status').textContent='Отправка в '+(labels[directStatus.target]||'DCC')+' · '+meshScoutStatusText(directStatus);

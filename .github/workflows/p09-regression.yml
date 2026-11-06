@@ -8,6 +8,7 @@ on:
       - codex/mesh-scout-ripper-first-p02
       - codex/mesh-scout-ripper-review-p03
       - codex/p03-1-unified-preview
+      - codex/p03-1-historical-recovery
 
 permissions:
   contents: read

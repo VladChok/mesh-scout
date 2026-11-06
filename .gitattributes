@@ -1,0 +1,13 @@
+# Keep authenticated recovery package bytes identical on Windows checkouts.
+p09/payload/extension/background.js text eol=lf
+p09/payload/extension/direct-popup.js text eol=lf
+p09/payload/extension/popup.html text eol=lf
+p09/payload/extension/popup.js text eol=lf
+p09/payload/extension/review-controller.js text eol=lf
+p09/payload/extension/review-store.js text eol=lf
+p09/payload/extension/recovery-codec.js text eol=lf
+p09/payload/extension/recovery-cohort.json text eol=lf
+p09/payload/extension/recovery-core.js text eol=lf
+p09/payload/extension/recovery-probe.py text eol=lf
+p09/payload/extension/recovery-ui.js text eol=lf
+p09/payload/extension/recovery.html text eol=lf

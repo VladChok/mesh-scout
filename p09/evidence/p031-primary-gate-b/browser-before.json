@@ -1,0 +1,12 @@
+{
+  "capturedUnix": 1793925258.223,
+  "dbSHA": "bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de",
+  "protectedRowSHA": "9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645",
+  "statusSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+  "localSettingsSHA": "3b5600fae302fce55b35e34d363b7e4539ed14e6f09d5cec8dff114daacb71c8",
+  "bridge_busy": false,
+  "active_capture_preview_count": 0,
+  "bodySHA": "a94555f759ffc42db0dde390765f5d0e42c10818d4a5bc30f4e8643932db929c",
+  "status": "PASS_FRESH_OWNER_PRIVATE_BACKUP",
+  "IDB_mutations": 0
+}

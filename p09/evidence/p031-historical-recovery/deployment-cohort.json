@@ -1,0 +1,98 @@
+{
+  "source_base": "99b47ab5e66361fff2c77ffb7143ba7fe0da8e57",
+  "product_candidate": "a06a242fd3634ace53dff19d692c495a9658607b",
+  "runtime_cohort_SHA256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "future_files": [
+    {
+      "file": "background.js",
+      "action": "REPLACE_EXISTING",
+      "before_SHA256": "4c2b5a60822c5c1278b340a7b6efd574467c14070ca9b400b571e7ce1636b9e5",
+      "candidate_SHA256": "43f352bd7157d49080f3448e0ae1a302ca0c9ce10117143ba9764d3a0a690fb6",
+      "bytes": 25274
+    },
+    {
+      "file": "direct-popup.js",
+      "action": "REPLACE_EXISTING",
+      "before_SHA256": "809a5a1af798e88ade01e163ae53f177ebe50759e62d2a7e6d3ff95d9e806fa0",
+      "candidate_SHA256": "4a4102f2f84dc8ede17fc277a4c3a66fc2ba416a3365024ab159115847392d27",
+      "bytes": 10436
+    },
+    {
+      "file": "popup.html",
+      "action": "REPLACE_EXISTING",
+      "before_SHA256": "a87eb7cb63d6e8cb4acce0ae8eb13d832db46a6c6350cd068a46995bf88d635a",
+      "candidate_SHA256": "65f41318982620778e177eff723c0f53d06babf7820f3b3b8a940afa8d9cbb78",
+      "bytes": 8248
+    },
+    {
+      "file": "popup.js",
+      "action": "REPLACE_EXISTING",
+      "before_SHA256": "27695b0261a794928369176485b1c3d803e673c430753e501dfc8d7b03f802e6",
+      "candidate_SHA256": "30f243a14b8aa90e3fe75eddc26a726e32283b05dde67d917a547f6287a9e1c1",
+      "bytes": 14415
+    },
+    {
+      "file": "recovery-codec.js",
+      "action": "ADD_ABSENT",
+      "before_SHA256": null,
+      "candidate_SHA256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "bytes": 5140
+    },
+    {
+      "file": "recovery-cohort.json",
+      "action": "ADD_ABSENT",
+      "before_SHA256": null,
+      "candidate_SHA256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+      "bytes": 737
+    },
+    {
+      "file": "recovery-core.js",
+      "action": "ADD_ABSENT",
+      "before_SHA256": null,
+      "candidate_SHA256": "49933e77bcc2a703aa5b17a95294523cc54484c04188939a5a0e88c45abfc2ab",
+      "bytes": 21470
+    },
+    {
+      "file": "recovery-probe.py",
+      "action": "ADD_ABSENT",
+      "before_SHA256": null,
+      "candidate_SHA256": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+      "bytes": 4705
+    },
+    {
+      "file": "recovery-ui.js",
+      "action": "ADD_ABSENT",
+      "before_SHA256": null,
+      "candidate_SHA256": "1fb1af7aeef0facaed3fc5be8113c254f768e955748ebdda9c450ceda06e7ce9",
+      "bytes": 2813
+    },
+    {
+      "file": "recovery.html",
+      "action": "ADD_ABSENT",
+      "before_SHA256": null,
+      "candidate_SHA256": "64d0fb7f9be5ca7e754e0a9f4a99bd0eff9a7ace06d5da48d029723095257599",
+      "bytes": 3080
+    },
+    {
+      "file": "review-controller.js",
+      "action": "REPLACE_EXISTING",
+      "before_SHA256": "2d9b340fad8d09a576591101c23e8bd1577f68aa64f92de33e8c0784e7cb7470",
+      "candidate_SHA256": "ab9711a4841fd9994e693fc825dc5fdb0d988380ac8e3d5272ac4f38f87ed25e",
+      "bytes": 17919
+    },
+    {
+      "file": "review-store.js",
+      "action": "REPLACE_EXISTING",
+      "before_SHA256": "f47c3072ea04d47d6cbda8d21a3c6dcbc0eea5fb275c5409054adf86f661f536",
+      "candidate_SHA256": "5bccba20958bab4fe6849a499867e8edbccb5c02d00a29732349cbec7457ff44",
+      "bytes": 5848
+    }
+  ],
+  "replace": 6,
+  "add": 6,
+  "current_installed": 34,
+  "future_total": 40,
+  "unchanged_neighbors": 28,
+  "installed_writes": 0,
+  "live_archive": false
+}

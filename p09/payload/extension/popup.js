@@ -99,6 +99,7 @@ function paint(state){
   el('gpu').hidden=advanced;
   el('ripper-actions').hidden=!advanced;
   el('ripper-preview').disabled=!state.enabled||!advanced;
+  el('download-preview').disabled=!state.enabled||!advanced;
   el('ripper-pick').disabled=!state.enabled||!advanced;
   const g=state.gpu||{status:'idle'};
   const m=el('gpu-summary'),r=state.ripper||{status:'idle'};
@@ -173,6 +174,14 @@ function attachActions(){
       notice(mode==='ripper'?'Advanced Ripper включён. Вкладка перезагружается.':'Basic GPU включён. Вкладка перезагружается.');
     }catch(e){notice(e.message,true);await reloadState(true);}
   });
+  // Independent viewer/download lane: no P03 Review claim and no DCC route.
+  el('download-preview').addEventListener('click',async()=>{
+    const output=el('download-preview-status');
+    try{
+      await ask('RIPPER_TRIGGER',{action:'preview'});
+      output.textContent='Выбери меши в Preview и нажми Download для скачивания GLB. Отправка в Maya остаётся отдельной.';
+    }catch(e){output.textContent=e.message;}
+  });
   el('ripper-preview').addEventListener('click',async()=>{
     try{
       // Same trusted P03 entry as the primary button; legacy Download stays available.
@@ -231,7 +240,7 @@ async function initialize(){
     const [tab]=requested===null?await chrome.tabs.query({active:true,currentWindow:true}):[await chrome.tabs.get(Number(requested))];
     if(!tab||!Number.isInteger(tab.id)||!/^https?:\/\//.test(tab.url||'')){
       notice('Открой обычную страницу, не chrome:// или file://.',true);
-      for(const id of ['start','stop','scan','clear','export','gpu','ripper-preview','ripper-pick','gpu-engine','send-target','direct-send'])el(id).disabled=true;
+      for(const id of ['start','stop','scan','clear','export','gpu','ripper-preview','download-preview','ripper-pick','gpu-engine','send-target','direct-send'])el(id).disabled=true;
       return;
     }
     tabId=tab.id;await reloadState(true);

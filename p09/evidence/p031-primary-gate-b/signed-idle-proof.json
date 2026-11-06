@@ -1,0 +1,70 @@
+{
+  "status": "PASS_ACTUAL_SIGNED_IDLE_PROOF_ARCHIVE_OUTCOME_UNKNOWN_HOLD",
+  "scope": "INDEPENDENT_RETAINED_FILE_RECONCILIATION_ONLY",
+  "cryptographic_check_at_utc": "2026-11-06T00:57:20.278082+00:00",
+  "artifact_written_at_utc": "2026-11-06T00:59:10.450669+00:00",
+  "signature_HMAC_valid_against_unchanged_protected_pair_key": true,
+  "key_or_MAC_or_raw_nonce_published": false,
+  "actual_owner_signed_snapshot_present": true,
+  "one_shot_attempt_marker_present": true,
+  "signature_bodySHA256": "71984ceaf1ae7d0a725007a9028392cb7dd9a66aacd7e2043c1449ace39a8287",
+  "challenge_bodySHA256": "2989af3040577f5e399a8405deecb43738f9266fd5ed9a3d58a93d681f146f4e",
+  "attempt_marker_bodySHA256": "9e7edb8bfceccd2cee2dfa2b15ef1b2c13c00778a340966b3ef65d516c02d53b",
+  "wrapper_bodySHA256": "c0ed3e984ae3796e642086770ff8853ff4b311338c242b3421eb7cd752d20ea8",
+  "frozen_pins": {
+    "mode": "archive",
+    "candidateSHA": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "probeSHA": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+    "sessionId": "fc90f416-1e6f-4eb9-a528-48b7774ccc6f",
+    "payloadSHA": "c482332344389764c55c97f77f8f8c2b6868d2bf6f9ac2d0e458d2a4c86cf911",
+    "rowSHA": "9554f71e5dc9af39acaceee14c83767ec78d159511b7c33561e7c03e98baf645",
+    "dbSHA": "bed0b826278f80fb9399000cc7538514461546eeb8eda8d1f27360485bcae9de",
+    "statusSHA": "6ccc2298a47ab27d364f2ee2129ebcc188b90a48d05fac0aa7f553da919f59b3",
+    "currentStatusSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "backupSHA": "4f2ff7585ac0b3c65db76cd2adf143b2c1dbb3c167a33f63cd3030939ddc495b"
+  },
+  "exact_nonce_operation_and_all_challenge_bindings_match": true,
+  "native_identity": {
+    "pid": 82988,
+    "processCreated": "134383737983615319",
+    "listenerOwnerPid": 82988,
+    "port": 17556,
+    "origin": "chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi"
+  },
+  "idle_snapshot": {
+    "uploads": 0,
+    "queue": 0,
+    "ready": 0,
+    "activeJobs": 0,
+    "busy": false,
+    "pending": false,
+    "timer": true,
+    "threadAlive": true
+  },
+  "timing": {
+    "attempt_startedUnix": 1793926510.3044682,
+    "signed_observedAt_ms": 1793926510313,
+    "attempt_to_observation_ms": 8.5317,
+    "challenge_created_ms": 1793926257696,
+    "challenge_expires_ms": 1793926557696,
+    "signed_before_challenge_expiry": true,
+    "challenge_remaining_ms_when_signed": 47383,
+    "signed_witness_fresh_until_ms": 1793926525313,
+    "signature_age_ms_at_crypto_check": 129965,
+    "challenge_and_signature_expired_at_crypto_check": true
+  },
+  "proof_limits": [
+    "Actual valid signature proves only one point-in-time zero-activity observation; it is not a Receiver lease or reusable witness.",
+    "Retained signature and marker do not prove which file was selected in Chrome, whether a runtime message was sent, or whether any IDB transaction committed.",
+    "Generic UI catch with No file chosen is consistent with a missing selection, but neither exact cause nor absence of RPC/archive is inferred from screenshot.",
+    "Current backend archive state remains UNKNOWN/HOLD pending owner read-only persisted-state/export evidence.",
+    "No repeated probe, Prepare, Apply, Abort, restore, TTL override, automatic retry or model Send is authorized by this check."
+  ],
+  "reviewer_actions": {
+    "artifact_write": "Sanitized reviewer JSON only",
+    "live_IDB_GUI_Maya_calls": 0,
+    "new_probe_or_signature": 0,
+    "installed_writes": 0,
+    "permission_grants": 0
+  }
+}
