@@ -1,0 +1,33 @@
+{
+  "fixture_kind": "SYNTHETIC_SCHEMA_EXAMPLE_NOT_A_LIVE_RECEIPT",
+  "note": "The eight real isolated HTTP tests checked this contract with generated job/session UUIDs and actual computed digests. These fixed identifiers are for client fixture reuse only.",
+  "receipt": {
+    "proofschema": "mesh-scout-prequeue-rejection/v1",
+    "requested_mode": "clean",
+    "clean_maya": true,
+    "review_provenance": {
+      "schema": "mesh-scout-review/v1",
+      "session_id": "11111111-1111-4111-8111-111111111111",
+      "engine": "webglripper-1.3.2",
+      "selected_indices": [0],
+      "selected_names": ["QA_mesh"],
+      "selected_count": 1,
+      "triangles": 12,
+      "texture_count": 1
+    },
+    "review_provenance_trust": "UNTRUSTED_SELECTION_METADATA_NOT_AUTHORIZATION",
+    "status": "error",
+    "result": "REJECTED",
+    "job_id": "22222222-2222-4222-8222-222222222222",
+    "payload_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "error": "Image dimension/memory limit",
+    "error_code": "PAYLOAD_IMAGE_LIMIT",
+    "failure_stage": "payload_validation",
+    "import_outcome": "REJECTED_BEFORE_QUEUE",
+    "scene_import_started": false,
+    "no_scene_changes": true,
+    "no_scene_changes_scope": "this_job",
+    "clean_delivered": false,
+    "raw_delivered": false
+  }
+}

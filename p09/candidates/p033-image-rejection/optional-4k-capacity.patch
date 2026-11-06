@@ -1,0 +1,11 @@
+--- a/p09/payload/maya/mesh_scout_receiver.py
++++ b/p09/payload/maya/mesh_scout_receiver.py
+@@ -112,7 +112,7 @@
+             at += 2 + size
+     else:
+         raise ValueError('Unsupported image: only PNG/JPEG supported by direct bridge')
+-    if not width or not height or width > 4096 or height > 4096 or width * height * 4 > 16 * 1024 * 1024:
++    if not width or not height or width > 4096 or height > 4096 or width * height * 4 > 64 * 1024 * 1024:
+         raise ValueError('Image dimension/memory limit')
+     return width * height * 4
+ 

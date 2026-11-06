@@ -1,0 +1,56 @@
+{
+  "status": "PASS_SOURCE_AND_FOCUSED_QA_WITH_LIMITS_NOT_DEPLOYABLE_YET",
+  "current_Tripo_attempt": "Receiver image-validation rejection evidenced; protected browser unconfirmed row remains unchanged. No retrospective typed-proof adoption or new Send.",
+  "method": "Independent source diffs and test/harness/evidence readback only. Receiver test plan prereviewed before one worker-owned ephemeral-port execution. No reviewer test rerun, Maya/Chrome/IDB/HTTP/process query or installed-file mutation.",
+  "candidate_raw_SHA256": {
+    "mesh_scout_receiver.py": "38fd66b4f5da94e567d993df45bc6a13fefb004cd1283b12bbf36f25b4323fc6",
+    "direct-bridge.js": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+    "review-controller.js": "13da10cc7d3448b9033a91b279bb2053afa833b14bf314301656bd37189e709d",
+    "review-ui.js": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+    "optional-4k-capacity.patch": "7276a0199b5499f408581e4b956be99d1ffc3a459bf41df1ef7108a1fe20c404"
+  },
+  "focused_evidence_raw_SHA256": {
+    "test_prequeue_rejection.py": "ff29304e2479e4af0ac6e82c02cee136f9e007e1e45f60dac30a88b58a7e434c",
+    "qa-results.json": "98186a5e8ed4de99ffa03881eb6ff3b9a2eb8b9040639571f3b84e62def94e7d",
+    "test-stderr.log": "e22d54a57b912e5a67d9047fb7475d89a4686a1888243bc17560856e473a1516",
+    "test_prequeue_client.cjs": "b3ca35ab98fa7043a0fb5a67074a3af648383a1b8fa7417185b44ffd6bd05411",
+    "test_p03_review_regression.cjs": "53594d38dd5e13c779196dd098a6b61efe048dcea5de1ec2bb8d2b4cdc95b568",
+    "client-tests.log": "5bea24ae6fe6dcbef1801327a9cf2f05134c0896e59de6aedb04d1144ef30d25"
+  },
+  "Receiver_contract": [
+    "Typed rejection is limited to three exact deterministic image-validation reasons and known Clean/Raw modes. Actual digest matches commit SHA before validation; status must remain receiving, the same owned upload must exist, and target job must be absent from the queue.",
+    "Only validate_payload ValueError is caught. Checksum mismatch, network failure, unknown validation/runtime errors, preserve/storage errors, invalid provenance and inconsistent queued identity cannot receive this positive rejection proof.",
+    "The closed terminal receipt binds job_id, actual payload_sha256, stored sanitized review_provenance and requested_mode. It states payload_validation/REJECTED_BEFORE_QUEUE, job-scoped scene_import_started=false and both delivered=false. It has no fabricated rollback PASS.",
+    "HTTP200 acknowledges a processed terminal rejection, not import success. Upload is released and no preserve/enqueue/import is called on this branch; successful payload retains its original202 queued contract."
+  ],
+  "client_and_controller_contract": [
+    "Commit or polling receipt is accepted only with exact proof schema, error/result/stage/outcome, job/SHA/session/mode and no-import/delivery assertions, closed error code and absent rollback. Malformed proof cannot piggyback old rollback-PASS or claimed Clean success.",
+    "Controller independently rechecks against persisted receiverJobId, immutable row SHA/session and selected mode before future held classification. Existing unconfirmed rows remain nonretryable and are not reconciled by this candidate.",
+    "Future positively rejected selection uses existing held plus rejected_before_queue marker. Both Clean and Raw are disabled in UI and backend. Only an explicit local close can cancel that held stage; no Receiver cancellation, automatic fallback, polling loop or resend is added.",
+    "Raw server error text is not rendered. Image-limit message now says the texture failed size/memory validation, rather than falsely asserting actual dimensions or a4K source."
+  ],
+  "independent_findings_resolved": [
+    "Reviewer found a delayed document-probe race: the outer rejection check alone could permit a second-mode claim after the row became held/rejected. Final source repeats the marker check inside the atomic store.change claim. A new focused async negative test pauses the probe, changes the current row, resumes Raw confirmation and proves no send or row mutation.",
+    "Reviewer noted zero/unknown dimensions share the image-limit error. Final generic UI wording avoids asserting that every such failure exceeds a numeric limit."
+  ],
+  "actual_focused_QA": {
+    "Receiver": "Eight tests PASS on one real owned Receiver port59731, no Maya/Chrome/primary ports;0.798s/exit0 per retained worker output. Covers Clean/Raw proof bindings, replay, checksum, unknown/runtime/preserve errors, queued-identity negative, invalid provenance and unchanged valid queue contract.",
+    "client_controller": "Twenty-five Node tests PASS: nine new prequeue cases including the race, plus sixteen retained controller regressions. Transport uses mocked fetch; controller/storage and UI use fakes, not real Chrome/IndexedDB/DOM rendering or DCC.",
+    "reviewer_execution": "No test or pipeline run. Results and current source hashes were independently read; client log provenance is the root's recorded run, not a self-authenticating runtime cohort attestation."
+  },
+  "optional_capacity": {
+    "baseline_candidate": "Per-image16MiB unchanged, aggregate64MiB/side4096/embedded8MiB/payload32MiB unchanged.",
+    "separate_patch": "Only per-image decoded cap16→64MiB; not applied to baseline or installed files.",
+    "focused_result": "Separate in-memory module accepts one4096-square RGBA image, rejects two by aggregate64MiB, and rejects4097 side. Real compressed synthetic PNG data is used; only validation is exercised.",
+    "limits": "Actual Tripo dimensions remain UNKNOWN. No real4K Blender/Maya decode, memory peak, fidelity, GPU, browser-capture or target-site result is established. This feature proposal is separable from correct rejection reporting."
+  },
+  "deployment_and_live_gates": [
+    "No production adoption is authorized by this source review. Changing review-controller or Receiver pins interacts with recovery-machine cohort330 and existing signed active state. Neither keeping a stale manifest nor silently rewriting stored machine/witness/baseline is acceptable; require a separately reviewed generation-compatible preservation plan.",
+    "Current Tripo session1b1555f2-95d5-4916-b56f-f2b1f83145bd lacks the new payload/session-bound receipt. Do not apply future semantics retroactively, invent rollback proof, clear browser state or invoke old fc90 archive.",
+    "No isolated real Chrome→new Receiver→Maya integration or broad CI was run for this candidate. Future guarded adoption may require such specifically scoped evidence; existing narrow source tests do not imply deployment readiness.",
+    "The prior successful novel direct GLB import is separate and remains accepted. No new success is claimed for this failed Tripo attempt."
+  ],
+  "privacy": "Raw target records and local paths remain owner/Codex nonpublished evidence under existing workspace access; no exclusive-owner ACL guarantee or new grant is required. Publish sanitized code/tests/results only. Example proof receipt is synthetic, never a current-job receipt. Raw hashes need separate canonical-LF publication hashes where normalized.",
+  "reviewer_live_actions": 0,
+  "reviewer_installed_or_source_edits": 0
+}

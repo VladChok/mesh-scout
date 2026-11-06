@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "cases": 8,
+  "source_sha256": "38fd66b4f5da94e567d993df45bc6a13fefb004cd1283b12bbf36f25b4323fc6",
+  "QA_loopback_port": 59731,
+  "primary_calls": 0,
+  "Maya_or_Chrome_processes": 0,
+  "limits_in_baseline_candidate_unchanged": true,
+  "optional_4K_delta": "IN_MEMORY_ONLY_NOT_BASELINE_NOT_INSTALLED",
+  "actual_Tripo_dimensions": "UNKNOWN",
+  "real_4K_DCC_memory_QA": "NOT_RUN"
+}

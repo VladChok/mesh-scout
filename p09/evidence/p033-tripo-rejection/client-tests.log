@@ -1,0 +1,33 @@
+✔ MAIN cannot start, read, confirm or cancel a review; no DCC calls before confirmation (7.7966ms)
+✔ source binding uses browser tab/frame/document, rejects unsolicited chunks and replay (0.9929ms)
+✔ staged GLB SHA binds trusted confirmation; selected bytes reach Bridge unchanged only once (2.0461ms)
+✔ explicit Raw acknowledgement, same staged bytes after verified Clean HOLD, never automatic fallback (0.8851ms)
+✔ source navigation invalidates stage; failed document probe cannot upload (0.7386ms)
+✔ long review opens no DCC; capture/transfer/stage deadlines and bounded selection reject safely (0.4433ms)
+✔ cancel and empty/no valid GLB stage cannot produce an import (0.3872ms)
+✔ concurrent confirms serialize; no second mode while first job unresolved (0.7232ms)
+✔ unconfirmed cancellation/restart survives TTL and blocks new review (1.636ms)
+✔ stale cancellation snapshot rechecks current phase atomically and preserves completed job (0.7146ms)
+✔ busy popup metadata and explicit resume retain exact stage without starting/cancelling a job (0.6841ms)
+✔ capturing resume probes exact source document, stale review/source tabs cannot resume (0.5801ms)
+✔ protected and unknown phases survive TTL, resume and navigation; no implicit receiver I/O (1.7179ms)
+✔ resume rechecks phase after probe racing confirmation and does not focus/cancel importing job (0.4995ms)
+✔ held resume preserves failed Clean attempt; job identity is persisted before first upload (0.6398ms)
+✔ new Raw claim never misidentifies previous held Clean job as its current receiver job (0.7193ms)
+✔ commit typed refusal is returned without poll, raw error rendering, cancel or retry (9.9937ms)
+✔ strict receipt rejects each binding/proof drift, including invented rollback (0.8758ms)
+✔ network loss, legacy HTTP400 and foreign proof stay unconfirmed, never retry (4.85ms)
+✔ same typed receipt from jobs polling is strictly classified (1.5996ms)
+✔ future refusal is held with exact proof; Clean/Raw replay denied; explicit close has no Receiver call (2.754ms)
+✔ malformed proof cannot use rollback PASS or claimed Clean success to downgrade unknown (1.7426ms)
+✔ old unconfirmed row is never reconciled or retried by this candidate (0.7848ms)
+✔ rejection racing a delayed document probe is rechecked at atomic claim, no Raw retry (0.74ms)
+✔ UI disables both modes for confirmed prequeue rejection; close remains available (6.5444ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.7645
