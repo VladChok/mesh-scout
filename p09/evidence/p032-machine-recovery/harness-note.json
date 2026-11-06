@@ -1,0 +1,5 @@
+{
+  "path": "p09/tests/p032_activation_edges_qa.py",
+  "canonical_LF_SHA256": "ff339d772835d749a76077d98b726e42a0ac24be99cad91ed0f087cabb7383b0",
+  "scope": "Two final forged/missing drift-audit assertions added after product commit; this isolated-only harness is published with evidence. Runtime and focused-CI test bytes remain PIN."
+}

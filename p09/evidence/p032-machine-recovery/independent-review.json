@@ -1,0 +1,156 @@
+{
+  "format": "mesh-scout-p032-g1-independent-source-review/v1",
+  "status": "PASS_SOURCE_REVIEW_WITH_LIMITS",
+  "reviewed_at_UTC": "2026-11-06T10:44:35.415132+00:00",
+  "authority": "Issue29 comment6682269511; source-only",
+  "source_candidate": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+  "runtime_cohort_SHA256": "8f4146da6ce211201fef9d712bd0e36190045d7bcd356065a4e78ae88c6d6a3d",
+  "historical_cohort_retained_SHA256": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+  "unresolved_blocking_source_findings": [],
+  "byte_binding": {
+    "method": "Raw git-show blob SHA comparison, without checkout newline conversion",
+    "extension_files": 43,
+    "maya_files": 7,
+    "critical_extension9_and_Maya3": true,
+    "deployment11_candidate_hashes": true,
+    "runtime_working_changes": false,
+    "postcommit_harness_only_delta": {
+      "path": "p09/tests/p032_activation_edges_qa.py",
+      "actual_used_raw_SHA256": "ff339d772835d749a76077d98b726e42a0ac24be99cad91ed0f087cabb7383b0",
+      "actual_used_canonical_LF_SHA256": "ff339d772835d749a76077d98b726e42a0ac24be99cad91ed0f087cabb7383b0",
+      "note": "Two additional forged/missing drift-audit assertions added after candidate commit; no runtime bytes changed. Parent must commit this harness delta for reproducibility."
+    }
+  },
+  "findings_closed": [
+    {
+      "id": "DOWNLOAD_NORMAL_AND_PREPARED",
+      "resolution": "Normal recovery policy fallback and narrow preview controller lane preserve normal/prepared Download; protected native gate remains HOLD.",
+      "evidence": "19-case ordinary gate + 7-case prepared controller/native separation."
+    },
+    {
+      "id": "ACTIVATION_POSTCHECK_BOUNDARY",
+      "resolution": "Durable requesting/pending/finalizing HOLD before final eligibility CAS; no fallible post-active guard; exact row/full projection CAS and two fresh same-Receiver witnesses."
+    },
+    {
+      "id": "OBSERVED_DRIFT_LOST_ON_RESTART",
+      "resolution": "Operational observation commits authenticated exact whole-state/M CAS to held_after_active_drift plus immutable signed drift audit retaining prior active M graph. Reject after committed latch; create abort flushed only after completed transaction.",
+      "evidence": "Actual full-browser restart retains HOLD after volatile status clears; forged/missing D fail closed. Earlier632 candidate failing witness retained; superseded."
+    },
+    {
+      "id": "STALE_LOADED_SOURCE",
+      "resolution": "Actual Receiver type/bound methods, instantiated Handler dispatch aliases/body/OPTIONS, Maya tick/start/timer dispatch and helper code anchored to pinned disk source."
+    },
+    {
+      "id": "ROUTE_FALLTHROUGH_AND_SIZE",
+      "resolution": "Recovery route family, method, duplicate headers, closed JSON keys and bounded request/streamed16KiB response reject before legacy expiry."
+    }
+  ],
+  "independently_reviewed_evidence": {
+    "real_Chrome_stub_receiver_groups": 19,
+    "real_Chrome_activation_CAS_groups": 7,
+    "actual_Chrome_to_mayapy": {
+      "Maya_API": 20260300,
+      "actual_MTimer_ticks": 20,
+      "one_confirmation": true,
+      "signed_HTTP_witnesses": 2,
+      "elapsed_seconds": 0.863,
+      "exact_source_Maya3": true,
+      "model_Sends": 0,
+      "scene_guard": "Disposable empty scene UUID set, modified flag, units and up-axis unchanged; no scene-save calls. Not a deep valuable-scene fidelity test."
+    },
+    "backend_reuse": "Epoch drift/wrong source/stalled-main-thread actual mayapy evidence reused only because all3 backend raw Git SHA values are unchanged.",
+    "focused_CI": {
+      "run": 42204510300,
+      "job": 127847665024,
+      "head": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+      "result": "success",
+      "independently_checked_via": "GitHub REST run+jobs read",
+      "other_jobs": "p032-readonly-boundary and p09-unit skipped, not broad regression PASS."
+    }
+  },
+  "preserved_source_invariants": [
+    "Original prepared control/evidence exact bytes and prior full typed prepared graph retained; same operation and exact historical target/payload pins.",
+    "Permanent historical UUID nonretry, forensic rows nonGC; unknown/foreign/HMAC-invalid rows remain protected.",
+    "Legacy PREPARE/APPLY/ABORT routes hard-HOLD; no generic status reset, pairing rewrite, native host change or arbitrary script endpoint.",
+    "Pure G0 classifier/diagnostics remain read-only. Durable latch applies to OPERATIONALLY_OBSERVED drift; a read-only diagnostic alone is a point-in-time report, not a persistent writer."
+  ],
+  "limitations": [
+    "SOURCE acceptance only; G1 live deployment/archive and Maya Send remain HOLD pending exact separate owner GO.",
+    "Prepared fixture is reconstructed from authenticated original3339 private evidence and QA-key signed frozen legacy prepared implementation; production-shaped3/0 with signed absent status, not a byte-identical current primary DB clone.",
+    "Exact production17556 end-to-end not exercised. Isolated chain changes two fixed-port literals in a private machine.js copy and recomputes QA cohort; Maya sources remain canonical Git, bridge.PORT=0 selects ephemeral listener.",
+    "Two15s signed idle observations plus owner quiescence acknowledgement are not a cross-system lease or atomic IDB/storage/Receiver transaction.",
+    "Requesting/pending/finalizing/held and ambiguous results have no automatic retry or recovery; further restoration requires separately reviewed authority.",
+    "No fresh primary installation/process/profile/ACL/IDB/Receiver/scene check was run in this source review; preserved installation facts in deployment proposal are cached accepted evidence, not current preflight.",
+    "No complete Ripper/Blender/Clean-import matrix or primary UI/Send test was rerun; focused source capability only."
+  ],
+  "deployment_recommendation": {
+    "status": "PROPOSAL_ACCEPTED_FOR_FUTURE_REVIEW_ONLY",
+    "targets": {
+      "extension_replace": 6,
+      "extension_new_absence_required": 2,
+      "active_USER_Maya_replace": 2,
+      "active_USER_Maya_new_absence_required": 1,
+      "total": 11
+    },
+    "required_before_execution": [
+      "Exact owner GO for frozen11-file payload and explicit Receiver capability.",
+      "Fresh actual primary extension/Maya profile/source/port identity; owner scene protection; no hot reload.",
+      "Fresh owner-private full backup and scope/ACL/FileID/new-name-absence guards; proof on copies; cold-only file update and independent postcheck.",
+      "Protect APP mirror6, userSetup, other USER scripts, pairing, native host/registry, settings, ACL and FORGE; no broad ACL or permission grants.",
+      "Retain full current prepared/forensic data through a supported reviewed boundary; do not reset volatile status."
+    ],
+    "rollback": "File rollback is separate from forensic-state rollback: restore8 backed-up replacement files and remove3 newly created files only with exact owned SHA/ACL/FileID guards; never delete/archive/rehydrate IDB through a file rollback. If any machine attempt exists, preserve it and keep HOLD; older diagnostic source may correctly reject unknown machine rows. No automatic retry/uninstaller/scene reset."
+  },
+  "privacy": {
+    "sanitized_JSON_scan": true,
+    "screenshots": "Final real-chain screenshot viewed; shared sanitized success/pending layouts reviewed. No personal paths, tokens, MACs, raw nonce or private DB records exposed.",
+    "publication": "Normalize public JSON copy to LF before computing publication index SHA; retain raw local/private bytes unchanged."
+  },
+  "evidence_files": {
+    "headless-final/headless-machine.json": {
+      "raw_local_SHA256": "ee13509c286da3014948011654dff2e8b0b388e82d5960565db2648490108504",
+      "canonical_LF_SHA256": "ee13509c286da3014948011654dff2e8b0b388e82d5960565db2648490108504"
+    },
+    "activation-audit-final/activation-edges.json": {
+      "raw_local_SHA256": "9849101b3846c780ac3a26ccd5fa8ebebd847847ad43a179be6e6f1154678373",
+      "canonical_LF_SHA256": "9849101b3846c780ac3a26ccd5fa8ebebd847847ad43a179be6e6f1154678373"
+    },
+    "real-chain-final/real-machine-chain.json": {
+      "raw_local_SHA256": "b2feef98761f27f2bc186abafcb9320bf5fa73bddf9e773430d694c47e74e675",
+      "canonical_LF_SHA256": "b2feef98761f27f2bc186abafcb9320bf5fa73bddf9e773430d694c47e74e675"
+    },
+    "actual-epoch-run2.json": {
+      "raw_local_SHA256": "f31beb28e96b71d29a54b99e8f31a4e428f23537efe89039ff3e4b76a25067b0",
+      "canonical_LF_SHA256": "f31beb28e96b71d29a54b99e8f31a4e428f23537efe89039ff3e4b76a25067b0"
+    },
+    "actual-wrong-pin-final.json": {
+      "raw_local_SHA256": "f0afa13045c27ce7c0f574bb60158432445bf425f4da3205f45409069102ae54",
+      "canonical_LF_SHA256": "f0afa13045c27ce7c0f574bb60158432445bf425f4da3205f45409069102ae54"
+    },
+    "actual-stall-final.json": {
+      "raw_local_SHA256": "d4ddebb8e3adda0782b5e395552299f56c8419f0ce85f8da99d4d7869a3999f1",
+      "canonical_LF_SHA256": "d4ddebb8e3adda0782b5e395552299f56c8419f0ce85f8da99d4d7869a3999f1"
+    },
+    "deployment-proposal.json": {
+      "raw_local_SHA256": "a52e6886772e06c86ebcfb1ced1f1c4019fdeac650316c86a5b25ae9cd836120",
+      "canonical_LF_SHA256": "a52e6886772e06c86ebcfb1ced1f1c4019fdeac650316c86a5b25ae9cd836120"
+    },
+    "headless-final/isolated-one-confirm-success.png": {
+      "raw_local_SHA256": "ce73aac73df17e1c5c43549c7e81eefd3c151a0ef6eba2c2fb99ce90c99d20e2"
+    },
+    "headless-final/isolated-pending-no-retry.png": {
+      "raw_local_SHA256": "2bff124c7923a0b6a81c43fdc412d28dc009776c3252d185953d791b2b3df290"
+    },
+    "real-chain-final/isolated-real-chrome-maya-success.png": {
+      "raw_local_SHA256": "ce73aac73df17e1c5c43549c7e81eefd3c151a0ef6eba2c2fb99ce90c99d20e2"
+    }
+  },
+  "reviewer_actions": {
+    "source_edits": 0,
+    "primary_GUI_or_IDB_or_Receiver_or_Maya_calls": 0,
+    "installed_writes": 0,
+    "permission_grants": 0,
+    "test_suite_reruns": 0,
+    "work": "Read-only source/harness/evidence/CI inspection and independent raw Git/evidence hash checks; writes limited to reviewer scratch artifacts."
+  }
+}

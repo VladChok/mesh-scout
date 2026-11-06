@@ -42,6 +42,13 @@ with sync_playwright() as pw:
   restart();after=status();report['post_active_observed_drift']={'before_restart':drift,'after_restart':after}
   assert after['hold'],'OBSERVED_ACTIVE_STATUS_DRIFT_LOST_AFTER_BROWSER_RESTART'
   report['tests'].append('observed_post_active_status_drift_durably_HOLDs_even_after_volatile_status_clears_on_restart')
+  intact=sw.evaluate('''async()=>{const p=await P031Recovery.policy();return p.retained.has(P032Machine.machineId);}''');assert intact is True
+  sw.evaluate("P03ReviewStore.atomic(async a=>{const d=a.snapshot.stores.find(s=>s.name==='sessions').values.find(v=>v.id.endsWith('~machine_drift'));if(!d)throw Error('QA_NO_DRIFT_AUDIT');await a.write(s=>s.put({...d,mac:'0'.repeat(64)}));})")
+  forged=sw.evaluate("P031Recovery.policy().then(p=>({hold:p.hold,retained:p.retained.size}))");assert forged=={'hold':True,'retained':0}
+  report['tests'].append('forged_drift_audit_HMAC_rejected_held_state_not_reactivated')
+  sw.evaluate("P03ReviewStore.atomic(async a=>{const d=a.snapshot.stores.find(s=>s.name==='sessions').values.find(v=>v.id.endsWith('~machine_drift'));await a.write(s=>s.delete(d.id));})")
+  missing=sw.evaluate("P031Recovery.policy().then(p=>({hold:p.hold,retained:p.retained.size}))");assert missing=={'hold':True,'retained':0}
+  report['tests'].append('missing_drift_audit_HOLD_without_repair_or_retry')
   fresh();press();assert not status()['hold']
   created=sw.evaluate('''async()=>{const id=crypto.randomUUID();await P031Recovery.gate('capture',()=>P03ReviewStore.create({id,phase:'arming',expires:Date.now()+60000},Date.now()));const r=await P03ReviewStore.get(id),m=await P03ReviewStore.get(P032Machine.machineId);return {phase:r.phase,work:m.data.hasWork,tracked:m.data.workIds.includes(id),hold:await P031Recovery.maintenance()};}''')
   assert created=={'phase':'arming','work':True,'tracked':True,'hold':False}

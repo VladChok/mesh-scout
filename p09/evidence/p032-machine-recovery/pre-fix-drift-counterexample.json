@@ -1,0 +1,30 @@
+{
+  "scope": "NARROW_ACTIVATION_CAS_REAL_ISOLATED_CHROME",
+  "source_git_head": "6320dad2a6583c60475a6348dcac1d270d288035",
+  "primary_calls": 0,
+  "signed_receiver": "TEST_STUB",
+  "tests": [
+    "prepared_controller_download_lane_admitted_while_Maya_native_Send_gate_remains_HOLD",
+    "actual_browser_restart_after_finalizing_commit_keeps_durable_HOLD_no_resume",
+    "foreign_IDB_writer_after_initial_witness_full_projection_CAS_HOLD_no_tomb"
+  ],
+  "post_active_observed_drift": {
+    "before_restart": {
+      "row": "active",
+      "hold": true,
+      "requests": [
+        "initial",
+        "final"
+      ],
+      "own": true,
+      "target": "archived_unresolved"
+    },
+    "after_restart": {
+      "row": "active",
+      "hold": false,
+      "requests": [],
+      "own": false,
+      "target": "archived_unresolved"
+    }
+  }
+}
