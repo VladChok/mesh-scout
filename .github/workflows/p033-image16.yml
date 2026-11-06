@@ -1,0 +1,32 @@
+name: P03.3 bounded 16MiB embedded image
+on:
+  push:
+    branches: [codex/p03-2-automated-handshake-g1]
+    paths: ['p09/candidates/p033-image16/**', '.github/workflows/p033-image16.yml']
+  pull_request:
+    paths: ['p09/candidates/p033-image16/**', '.github/workflows/p033-image16.yml']
+permissions:
+  contents: read
+jobs:
+  image16-and-history:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: p09/candidates/p033-image16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact candidate and mandatory current runtime pins
+        run: python -B verify_cohort.py
+      - name: Encoded image boundaries and unchanged other budgets
+        run: python -B test_image16.py
+      - name: Previous active history authentication without migration
+        run: node --test review/test_active_cohort.cjs
+      - name: Existing operative regressions with new module
+        run: node --require ./tests/current_preload.cjs --test ../p033-completion/review/tests/retirement-adversarial.cjs ../p033-completion/review/tests/retirement-composed.cjs
