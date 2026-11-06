@@ -64,7 +64,7 @@ class RecoveryTests(unittest.TestCase):
    try:recovery.collect_machine_witness(challenge(),{},self.rec)
    except ValueError as e:errors.append(str(e))
   t=threading.Thread(target=work);t.start();t.join();self.assertEqual(errors,['MACHINE_MAIN_THREAD_HOLD'])
-    def test_runtime_same_file_spelling_and_foreign_path_rejection(self):
+  def test_runtime_same_file_spelling_and_foreign_path_rejection(self):
   # Real Windows imports may use / and \\ interchangeably in co_filename.
   # Keep the complete code and line-table comparison for every anchor.
   import os,tempfile
