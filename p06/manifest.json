@@ -1,0 +1,20 @@
+{
+  "files": {
+    "__init__.py": "60ceca38ba383f8e07e2fae8a65c4e5e6c96c53092742bd1f8d884ee0be4137f",
+    "__main__.py": "bb03bce96d68ffeec6a9de6677c8247666154b65f600c5389a871f4c4f13d526",
+    "colors.py": "523b35d288969ec81003b23ce7a2fdf8a7eb1e8e9e97763203ac126014842ed1",
+    "projection.py": "35ad35986c0b256a333af61759282f0d40cf0c12b22b177f2d5216dbc2190200",
+    "proposal.py": "48ea9a244efd6216754a527f59264df78616639f22a6947e05bd12b8649d2ba9",
+    "requirements-preview.txt": "2cedaaa93ff577a2ff050416932f6955bdbc0a749f12ceefa80a1ad437ed7ad6",
+    "review_page.py": "a7ef4749166984df557b756c52001d839b7d38c3743f2b7e92e766cc28b06fbd",
+    "reviewer.js": "02a21fa1de2d7376d303b469947fd71fc3a5ba72fb13ec573c827624d118d819",
+    "sheet.py": "bd857cbb1751c4de51ad14c070ee948c64509d24af3bafa7653ba4e6e6c64991"
+  },
+  "module": "mesh-scout-retopo-proposals",
+  "operations": [
+    "prepare",
+    "review-sheet",
+    "propose"
+  ],
+  "version": "0.1.0"
+}
