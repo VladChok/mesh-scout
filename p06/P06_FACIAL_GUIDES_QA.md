@@ -16,6 +16,18 @@ The three proposals share zero source triangles. Their masks, complete face refe
 
 These bands are operator proposals. Each contains complete captured triangles, so the border can be jagged around a curved eyelid or lip. A single view establishes sampled visibility on the front. The owner can decide separately whether each band is an appropriate starting point. Anatomical edge flow and deformation have not been established by these measurements.
 
+### Owner-reviewed plan for this model
+
+After inspecting the actual overlay, the owner explicitly accepted both eyelid regions and the mouth. The local reviewer recorded all 305 unique triangles in five component-scoped decision spans. The P06 command reproduced the accepted P05 plan and generated one semantic plan and one retopology proposal, with zero mirror approvals. The two artifact hashes and their source binding were checked. The reviewed image, face lists, decisions and output files remain private.
+
+| Accepted area | Source open edges | Edges to adjacent faces outside the mask | Boundary components found |
+|---|---:|---:|---|
+| Image-left eyelids | 69 | 33 | 2 branched components |
+| Image-right eyelids | 58 | 34 | 1 branched component and the 3 edges around one selected triangle |
+| Mouth | 161 | 52 | 2 branched components and closed contours of 3, 5 and 10 edges |
+
+The owner-approved region labels establish where to place guides. The observed source edges contain branches in all three areas. A closed boundary around an individual triangle supplies no independent evidence for an anatomical loop. A local comparison image shows the approved masks alongside visible measured edges. The next task is designing directed eyelid and lip guides on a separate copy. This stage generated planning documents and a visualization, with no changes to the working Maya scene or source mesh.
+
 ### Source and isolated acceptance
 
 Verified release manifest SHA-256 `89c1f8692c499b06e373f0e4488b0508052a5fd55f1bd2e0e06d16615bf28fdd`. The module accepts the verified P05 release `7ecae54ec85f816adbbfac08371afeb2574e7d96cf40bb7804286345340a9e95`.
