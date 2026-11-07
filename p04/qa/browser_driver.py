@@ -9,6 +9,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -29,7 +30,9 @@ def wait(fn,limit=180):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--local-config',type=Path,required=True);p.add_argument('--config-sha256',required=True)
-    p.add_argument('--chrome',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--chrome',required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--p03-image16',action='store_true',help='Use the accepted P03.3 IMAGE16 extension/receiver source cohort in this disposable QA only')
+    a=p.parse_args()
     assert sha(a.local_config)==a.config_sha256
     cfg=json.loads(a.local_config.read_bytes());repo=Path(__file__).resolve().parents[2]
     sys.path.insert(0,str(repo/'p04'));from build_overlay import build,inventory
@@ -40,11 +43,21 @@ def main():
     work=Path(tempfile.mkdtemp(prefix='p04web-')).resolve();a.out.mkdir(parents=True,exist_ok=False)
     (a.out/'private-root.txt').write_text(str(work),encoding='utf8')
     for d in ['profile','local','roaming','temp','blender','workspace','forge/jobs']:(work/d).mkdir(parents=True,exist_ok=True)
+    if a.p03_image16:
+        baseline=work/'p03-extension';shutil.copytree(repo/'p09/payload/extension',baseline)
+        for file in baseline.rglob('*'):
+            if file.is_file():file.write_bytes(file.read_bytes().replace(b'\r\n',b'\n'))
+        for file in (repo/'p09/candidates/p033-image16/integration/extension').rglob('*'):
+            if file.is_file():
+                target=baseline/file.relative_to(repo/'p09/candidates/p033-image16/integration/extension');target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
+        maya=work/'p03-maya';shutil.copytree(repo/'p09/payload/maya',maya)
+        for directory in ['p09/candidates/p033-image16/integration/maya','p09/candidates/p033-degenerate/source']:
+            for file in (repo/directory).glob('*.py'):shutil.copyfile(file,maya/file.name)
     host={k:cfg[k] for k in ['mayapy','mayapy_sha256','maya_exe_sha256','blender','blender_sha256','dependencies']}
     host.update(jobs=str(work/'forge/jobs'),mesh_scout=str(Path(cfg['release'])/'mesh-scout'))
     (work/'host.json').write_text(json.dumps(host),encoding='utf8')
     origin='chrome-extension://phnlbpccdjaoiekeaideeabkmfjpmlmi'
-    request=dict(work=str(work),repo=str(repo),release=cfg['release'],host=str(work/'host.json'),python=sys.executable,origin=origin)
+    request=dict(work=str(work),repo=str(repo),release=cfg['release'],host=str(work/'host.json'),python=sys.executable,origin=origin,p03_image16=a.p03_image16)
     req=work/'request.json';req.write_text(json.dumps(request),encoding='utf8')
     env={k:v for k,v in os.environ.items() if not k.upper().startswith(('MAYA','PYTHON','MESHSCOUT','BLENDER','MTOA','ARNOLD','OCIO','QT_'))}
     env.update(MAYA_APP_DIR=str(work/'profile'),MAYA_SKIP_USERSETUP_PY='1',MAYA_DISABLE_CIP='1',MAYA_DISABLE_CER='1',
@@ -58,11 +71,14 @@ def main():
     cohort={f.relative_to(repo).as_posix():sha(f) for f in sources}
     report=dict(schema='p04-real-browser-e2e/v1',scope='REAL_GPU_CAPTURE_TRUSTED_UI_ACTUAL_NATIVE_RECEIPT_AND_FORGE',cases=[],
         primary_modified=False,receipt_or_terminal_state_injected=False,base_head='7c14de4d963421c15456a9a13552f13300c2b416',source_cohort=cohort)
+    if a.p03_image16:report.update(p03_extension_before=inventory(baseline),p03_maya_before=inventory(maya),p03_source_profile='P03_3_IMAGE16_AND_789e0b')
     try:
         wait(lambda:(work/'control.private.json').is_file() or child.poll() is not None,120)
         assert child.poll() is None,'QA_NATIVE_SERVICE_FAILED'
         control=json.loads((work/'control.private.json').read_bytes())
-        ext=work/'extension';overlay=build(ext);before=inventory(ext)
+        ext=work/'extension'
+        overlay=build(ext,source_root=baseline,source_inventory=report['p03_extension_before'],source_label=report['p03_source_profile']) if a.p03_image16 else build(ext)
+        before=inventory(ext)
         report.update(qa_ports={k:control[k] for k in ['receiver_port','forge_port']},producer_metadata_profile=overlay['producer_metadata_profile'],overlay_before_qa=before)
         manifest=json.loads((ext/'manifest.json').read_bytes());manifest['permissions'].remove('nativeMessaging');manifest['host_permissions']=['http://127.0.0.1/*']
         (ext/'manifest.json').write_text(json.dumps(manifest),encoding='utf8')

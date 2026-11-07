@@ -1,6 +1,6 @@
 # Следующий этап: рабочая установка
 
-Статус: проект следующего этапа, без установки. Source/isolated GO и продолжающаяся техническая автономия не заменяют отдельное разрешение на рабочие программы и файлы.
+Статус: `PREPARED_NOT_INSTALLED`. Operator bootstrap, текущая P03.3 cohort, точный193-файловый пакет и backup/restore rehearsal подготовлены. Фактическая отдельная Maya проверила подключение, новый Raw receipt, отключение и повторное подключение без усыновления старого receipt. См. [состав и инструкции](OPERATOR_HOST_PREPARATION.md). Рабочие программы и файлы не изменены.
 
 ## Что уже доказано
 
@@ -8,17 +8,17 @@
 
 FORGE Demo.cmd запускает отдельную Maya с собственным fixture и ручной кнопкой Inspect. Это доступная демонстрация, а не bootstrap рабочей Maya. Isolated-only marker нельзя ставить рабочему профилю или обходить ради установки.
 
-## Требуемый production bootstrap
+## Подготовленный production bootstrap
 
-До запроса разрешения на установку надо подготовить и отдельно проверить:
+Подготовлены и отдельно проверяются:
 
 1. Явную операторскую команду, подключающуюся к уже действующему проверенному P03 receiver и его токену. Она не запускает новый Bridge и не усыновляет старые receipts.
 2. Manifest с точными profile/import/job roots, executable/code pins и портами. Рабочий профиль должен называться рабочим, не QA.
 3. Один новый script и отдельный shelf-файл: например, <MAYA_PROFILE>/2026/scripts/mesh_scout_forge_p04.py и <MAYA_PROFILE>/2026/prefs/shelves/shelf_MeshScout_FORGE.mel. Существующие P03-файлы, userSetup и чужие полки не меняются.
-4. Инвентаризацию фактического unpacked extension target и новых Maya destinations. Первый sandbox-only read extension target был недоступен; это не разрешение менять ACL. При необходимости использовать обычный разрешённый read-only процесс владельца.
+4. Инвентаризацию фактического unpacked extension44 и новых Maya destinations. Read-only процесс владельца подтвердил P09 LF плюс точный14-файловый IMAGE16 integration overlay; неизвестного source drift не осталось. Права доступа не менялись.
 5. Точные новые bytes/SHA, резервную копию baseline и репетицию отката на копии. Занятый или изменившийся destination означает HOLD.
 
-Нынешняя панель намеренно не реализует production bootstrap. Его нельзя незаметно заменить вызовом isolated launcher.
+`operator_host` реализует отдельный рабочий bootstrap. Isolated launcher и его QA marker остаются прежним отдельным входом; рабочий профиль не выдаётся за QA.
 
 ## Одно разрешение перед применением
 

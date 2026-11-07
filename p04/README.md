@@ -10,7 +10,7 @@ The extension-owned review page enables **Проверить в FORGE** after a 
 
 `adapter.Ledger(receiver)` observes a real authenticated receiver's terminal callback, then binds its in-memory job to the **actual receipt-file bytes** and unchanged original `payload.glb`. It reuses P03's metadata validator. Selection metadata remains declarative, never proof of artist ownership or authentication. No disk scan, browser receipt JSON, SHA alone or historical receipt grants ledger authority. A fresh companion must observe a new genuinely completed job. Terminal success requires `done`, exact Clean/Raw delivery and `rollback=NOT_REQUIRED`. Unknown, queued, expired, wrong root/source, duplicate session or changed receipt HOLD. Records expire after20min, cap200; retries cannot extend expiry.
 
-`adapter.attach(receiver, runner)` explicitly activates the observer and a separate loopback capability on17557, reusing the **existing** receiver origin/bearer. No credentials, pairing, ACL or registry changes occur. It must only be called in an authorized isolated host before QA imports. `service.close()` refuses while QA is active. Importing modules has no side effects. The origin/token never enter website MAIN.
+`adapter.attach(receiver, runner)` explicitly activates the observer and a separate loopback capability on17557, reusing the **existing** receiver origin/bearer. No credentials, pairing, ACL or registry changes occur. The default QA callers remain isolated. The separately prepared `operator_host` permits an explicit working-profile connection only after full source/profile/live-receiver checks and before a new import. `service.close()` refuses while QA is active. Importing modules has no side effects. The origin/token never enter website MAIN.
 
 The browser wire has exactly `session_id`, `job_uuid`, `source_glb_sha256`; `inspect`/`cancel` add `receipt_sha256` returned by local status. Paths, URLs, profiles, commands, outputs and approvals are absent. HTTP POST routes are exactly `status`, `inspect`, `cancel`. Authentication checks exact Origin, Host and bearer, including duplicate-header rejection. Bodies are bounded1024B and reject duplicate JSON keys. Listener concurrency is bounded6. Unknown service/delivery/errors surface HOLD.
 
@@ -26,7 +26,7 @@ runner = PinnedForge(release_root=verified_rc02, import_root=receiver.import_roo
 service = attach(receiver, runner)
 ```
 
-The existing FORGE host configuration's `mesh_scout` must resolve to `verified_rc02/mesh-scout`; `jobs` must exist under `qa_output`. QA output/imports/release roots cannot overlap. FORGE Host separately verifies mayapy/maya/Blender hashes and creates disposable profiles/workspaces. This companion never attaches to or operates an existing Maya process.
+The existing FORGE host configuration's `mesh_scout` must resolve to `verified_rc02/mesh-scout`; `jobs` must exist under `qa_output`. QA output/imports/release roots cannot overlap. FORGE Host separately verifies mayapy/maya/Blender hashes and creates disposable profiles/workspaces. Diagnostic children do not attach to existing Maya scenes. The optional operator entry runs inside Maya to attach its verified existing P03 receiver and show the panel; it performs no scene operations.
 
 The exact accepted RC02 archive SHA is `556fcfa4e6c9a2c594acef35faa38e301c043cbdaefcc7a618e45be6d6eb217b`, candidate `97c1770a46f659db17b545872b1072d490d6a5e1`. Runtime uses the verified assembled release, not a moving source branch. `pins.verify_release` verifies the pinned manifest/Build_Lock plus **every member and complete inventory** before import; additional Python files/bytecode also HOLD. Worker startup uses a separate controller Python with `-I -B`; only the fixed reviewed worker path is executed. No dependency files are patched.
 
@@ -45,6 +45,8 @@ The browser summary uses readable text; source/job/report SHA details are collap
 Companion ledger/attempt state is volatile: crash/restart does **not** resume or adopt historical work. New authorization requires a new live receiver completion in the isolated host; lost authority surfaces HOLD. This is a source integration, not a production install or primary Chrome/Maya E2E claim. Unit fixtures that synthesize receipts prove gate behavior only; native evidence must come from actual isolated P03 import receipts plus real FORGE output.
 
 ## Focused checks
+
+The working-profile preparation, exact file transaction and current P03.3 source cohort are documented in [OPERATOR_HOST_PREPARATION.md](OPERATOR_HOST_PREPARATION.md). `build()` also accepts an explicit pinned source snapshot to preserve installed P03.3 neighbors. It never replaces a working extension with the older default payload. The exact193-file package and restore rehearsal are prepared separately; this repository does not claim an installed working profile.
 
 ```text
 python -B -m unittest discover -s p04/tests -p "test_*.py" -v

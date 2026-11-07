@@ -13,13 +13,14 @@ def main():
     assert hashlib.sha256(request.read_bytes()).hexdigest() == sys.argv[2]
     cfg = json.loads(request.read_bytes()); work = Path(cfg['work']); repo = Path(cfg['repo'])
     assert Path(os.environ['MAYA_APP_DIR']) == work/'profile'
-    sys.path[:0] = [str(repo/'p04'),str(repo/'p09/payload/maya'),str(repo/'p09/tests')]
+    source=work/'p03-maya' if cfg.get('p03_image16') else repo/'p09/payload/maya'
+    sys.path[:0] = [str(repo/'p04'),str(source)]
     import maya.standalone
     maya.standalone.initialize(name='python')
     import maya.cmds as cmds
     import mesh_scout_maya as bridge
     from mesh_scout_receiver import Receiver
-    from real_p096_clean_qa import scene_snapshot
+    from operator_qa import scene_snapshot
     from adapter import attach
     from runner import PinnedForge
     assert cmds.about(apiVersion=True) == 20260300 and cmds.about(batch=True)

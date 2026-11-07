@@ -15,12 +15,30 @@ def inventory(root):
             for p in sorted(root.rglob('*')) if p.is_file()}
 
 
-def build(destination):
+def build(destination, *, source_root=None, source_inventory=None, source_label=None):
+    # A working installation can contain accepted P03 updates beyond BASE.
+    # Use its explicit pinned snapshot, preserve every neighbor byte-for-byte,
+    # and do not mislabel that observed snapshot as the older Git commit.
+    external = source_root is not None
+    if external:
+        if not isinstance(source_inventory, dict) or not isinstance(source_label, str) or not source_label:
+            raise ValueError('HOLD_SOURCE_SNAPSHOT')
+        base = Path(source_root).absolute()
+    else:
+        if source_inventory is not None or source_label is not None:
+            raise ValueError('HOLD_SOURCE_SNAPSHOT')
+        base = BASE
     destination = Path(destination).absolute()
-    if destination.exists() or destination == BASE or destination.is_relative_to(BASE) or BASE.is_relative_to(destination):
+    if destination.exists() or destination == base or destination.is_relative_to(base) or base.is_relative_to(destination):
         raise ValueError('HOLD_OUTPUT_DIRECTORY')
-    before = inventory(BASE)
-    shutil.copytree(BASE, destination)
+    before = inventory(base)
+    if external and before != source_inventory:
+        raise ValueError('HOLD_SOURCE_SNAPSHOT')
+    if any(p.is_symlink() or (getattr(p.lstat(),'st_file_attributes',0)&0x400) for p in [base,*base.rglob('*')]):
+        raise ValueError('HOLD_SOURCE_REPARSE')
+    if any((base/name).exists() for name in ('forge-controller.js','forge-background.js','forge-ui.js','P04_Overlay.json')):
+        raise ValueError('HOLD_OVERLAY_ALREADY_PRESENT')
+    shutil.copytree(base, destination)
     for source in (ROOT / 'extension').glob('*.js'):
         shutil.copyfile(source, destination / source.name)
     # New capture only: retain inert provenance where RC02 already supports it.
@@ -58,12 +76,14 @@ def build(destination):
         raise ValueError('HOLD_SOURCE_LAYOUT')
     text = text.replace('<footer>', section + '<footer>').replace('</body>', '<script src="forge-ui.js"></script></body>')
     html.write_text(text, encoding='utf8', newline='\n')
-    if inventory(BASE) != before:
+    if inventory(base) != before:
         raise ValueError('HOLD_BASE_CHANGED')
-    record = dict(schema='mesh-scout-p04-overlay/v1', base_commit=BASE_COMMIT, source_only=True,
+    record = dict(schema='mesh-scout-p04-overlay/v1', base_commit=None if external else BASE_COMMIT, source_only=True,
                   producer_metadata_profile='p04-scene-provenance/v1',
                   original_files=before, overlay_files=inventory(destination),
                   original_product_changes=[], production_install='NOT_AUTHORIZED')
+    if external:
+        record['observed_source_profile'] = source_label
     (destination / 'P04_Overlay.json').write_text(json.dumps(record, indent=2), encoding='utf8')
     return record
 

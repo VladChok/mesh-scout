@@ -1,0 +1,514 @@
+{
+  "schema": "p04-real-browser-e2e/v1",
+  "scope": "REAL_GPU_CAPTURE_TRUSTED_UI_ACTUAL_NATIVE_RECEIPT_AND_FORGE",
+  "cases": [
+    {
+      "mode": "clean",
+      "status": "PASS · Проверен диагностический пакет",
+      "summary": "Вершины: 24\nТреугольники: 12\nТекстуры: 1\nUV: VERIFIED_CORNERS\nОшибка world corners, см: 0.000016292069290102518\nМаксимальная ошибка UV: 0\nМинимальный dot нормалей: 1\nЗамечания сканирования: 2\nКоды: EXTERNAL_PIVOT",
+      "binding": "CLEAN_PASS · Исходный GLB: c91600571290ccc081b5d2e43b9c340591169b8d86c621d3cf424aac0f584b6f\nReceipt: 8e6b07705a3db2b9b2afc6afe0621e1022aa5ce8f38132287bd3e976cd0592f5\nJob: 479bb276-8f4d-42fa-b849-2efe34b85761",
+      "proof": "SHA отчёта: 4f393a4a294c521491f70ceaf71364ce7d8e2f615a68152c5df2c44969e3e8fc\nSHA диагностики: f390bd7e6db44f8a0b7ac099590dea93347813c9072440f0bfd5de70d6d28eef\nSHA манифеста: e5cc4091df75e2cde140c7f5e0974a0e11a85f5627e19a8ba6471a4b628336f7",
+      "technical_details_collapsed_by_default": true,
+      "technical_details_opened_by_actual_click": true
+    },
+    {
+      "mode": "raw",
+      "status": "PASS · Проверен диагностический пакет",
+      "summary": "Вершины: 24\nТреугольники: 12\nТекстуры: 1\nUV: VERIFIED_CORNERS\nОшибка world corners, см: 0.000016292069290102518\nМаксимальная ошибка UV: 0\nМинимальный dot нормалей: 1\nЗамечания сканирования: 2\nКоды: EXTERNAL_PIVOT",
+      "binding": "RAW_IMPORTED_WITH_WARNINGS · Исходный GLB: e89b03f9356004adbd33ee51c589e8a45371ebf024201573d577ebbd96ad53f8\nReceipt: 6d6ea3175eb2f011e3fa4d04801b07d0178dd0e304b8a44c3d9c2fccdfb6a7b8\nJob: 44c9757b-a421-46ce-9f70-b8baf9b326e5",
+      "proof": "SHA отчёта: 4c652b47a5a7393d14a010301cf254262eee8955feb9e195048e20b42c0e5d95\nSHA диагностики: 8d3bab0bf60c203b92b41859121fd0e8ccad6c3008569bed64ed32c3c0423d9d\nSHA манифеста: 9e7bef8ab99d365241beaf8940fde0ba63869914643312db036e4369ec851007",
+      "technical_details_collapsed_by_default": true,
+      "technical_details_opened_by_actual_click": true
+    }
+  ],
+  "primary_modified": false,
+  "receipt_or_terminal_state_injected": false,
+  "base_head": "7c14de4d963421c15456a9a13552f13300c2b416",
+  "source_cohort": {
+    "p04/adapter.py": "da17ee7e8f873c4a6d552b866d9499d5abbf35a6cbf7114a19dcee767a3e9239",
+    "p04/build_overlay.py": "617dc7da98a2b0946a6871d6f7b496a9d41338b1e5197a0d30dc383679ac2463",
+    "p04/operator_qa.py": "dc2150b416f1f08f048640438a4326f7ce10d76660314edf33a300d5ddfc1dd5",
+    "p04/pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "p04/process_tree.py": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+    "p04/runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "p04/server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "p04/summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "p04/worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946",
+    "p04/extension/forge-background.js": "762e06fda9b20a297f126ece923e3c03b35234a95fc0399b1415eb3191580708",
+    "p04/extension/forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "p04/extension/forge-ui.js": "854a1e25bf00e2db399d826c03f81ba51a06627f3a1fb9eabb9f59bb87d7c358",
+    "p04/qa/browser_driver.py": "20d42ac296a79d118479500309c0899eebf8f7ba3113f25ab677ac00c5c6da48",
+    "p04/qa/browser_service.py": "3480e8d9a244b0045244ce7716aae215da5e974febf9d58610b87451ce6e224c"
+  },
+  "p03_extension_before": {
+    "background.js": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+    "blender-guide.html": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d",
+    "blob-bridge.js": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02",
+    "blob-hook.js": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85",
+    "collector.html": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb",
+    "collector.js": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f",
+    "detector.js": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35",
+    "direct-bridge.js": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+    "direct-page-bridge.js": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634",
+    "direct-popup.js": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+    "gpu-bridge.js": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2",
+    "gpu-glb.js": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4",
+    "gpu-hook.js": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+    "LICENSE": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c",
+    "manifest.json": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+    "package-core.js": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029",
+    "popup.css": "5cc514339e06ecbf5c0ab6dd0c42a9cc5b7c78a1ef59de2a9c31bdb9d7f1b303",
+    "popup.html": "65f41318982620778e177eff723c0f53d06babf7820f3b3b8a940afa8d9cbb78",
+    "popup.js": "30f243a14b8aa90e3fe75eddc26a726e32283b05dde67d917a547f6287a9e1c1",
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-cohort.json": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "recovery-diagnostics.js": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+    "recovery-machine-cohort.json": "6da74d7940d496b82ed70494c120c435332a75a223f339323978778a83510d3c",
+    "recovery-machine.js": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+    "recovery-probe.py": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+    "recovery-ui.js": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+    "recovery.html": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+    "review-controller.js": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+    "review-retirement.js": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+    "review-store.js": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+    "review-ui.js": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+    "review.css": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "review.html": "3ef3539efe373782378dfeedf1214d5201be66f8554146c5ad2b879843cec795",
+    "ripper-bridge.js": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "sha256.js": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17",
+    "source-policy.js": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5",
+    "vendor/webglripper/INTEGRATION.md": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c",
+    "vendor/webglripper/LICENSE": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c",
+    "vendor/webglripper/viewer.js": "6b2392ee7bf84418b1449abbb592ccde38f65bc9583cac69dfbd3899f1cc4242",
+    "vendor/webglripper/webglripper.js": "3c40e0a7d5c6d8cd3019469afa931cda53ff05c97344b2105728cae2520ec938",
+    "zip-store.js": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2"
+  },
+  "p03_maya_before": {
+    "__pycache__/mesh_scout_clean_blender.cpython-313.pyc": "3f73b06e051deaf4b12fa8a0fa9760fc1eab276bdd3050a5289c11cedfa699a8",
+    "__pycache__/mesh_scout_clean_topology.cpython-313.pyc": "b316bb01a66eb3850ea8ed7dc1ee9430ce25f22c4722e564089ac7fd96835c77",
+    "maya_convert.py": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+    "mesh_scout_clean_maya.py": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d",
+    "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+  },
+  "p03_source_profile": "P03_3_IMAGE16_AND_789e0b",
+  "qa_ports": {
+    "receiver_port": 53300,
+    "forge_port": 53301
+  },
+  "producer_metadata_profile": "p04-scene-provenance/v1",
+  "overlay_before_qa": {
+    "background.js": "7d51c474e41620d2c1c57f64003bab516fa2b95fe76759bca9541ded212703e3",
+    "blender-guide.html": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d",
+    "blob-bridge.js": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02",
+    "blob-hook.js": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85",
+    "collector.html": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb",
+    "collector.js": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f",
+    "detector.js": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35",
+    "direct-bridge.js": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+    "direct-page-bridge.js": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634",
+    "direct-popup.js": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+    "forge-background.js": "762e06fda9b20a297f126ece923e3c03b35234a95fc0399b1415eb3191580708",
+    "forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "forge-ui.js": "854a1e25bf00e2db399d826c03f81ba51a06627f3a1fb9eabb9f59bb87d7c358",
+    "gpu-bridge.js": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2",
+    "gpu-glb.js": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4",
+    "gpu-hook.js": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+    "LICENSE": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c",
+    "manifest.json": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+    "P04_Overlay.json": "b73e635a9d17533ba50a79c3dde713441a821d00dc90d9574c07485a840b0b29",
+    "package-core.js": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029",
+    "popup.css": "5cc514339e06ecbf5c0ab6dd0c42a9cc5b7c78a1ef59de2a9c31bdb9d7f1b303",
+    "popup.html": "65f41318982620778e177eff723c0f53d06babf7820f3b3b8a940afa8d9cbb78",
+    "popup.js": "30f243a14b8aa90e3fe75eddc26a726e32283b05dde67d917a547f6287a9e1c1",
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-cohort.json": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "recovery-diagnostics.js": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+    "recovery-machine-cohort.json": "6da74d7940d496b82ed70494c120c435332a75a223f339323978778a83510d3c",
+    "recovery-machine.js": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+    "recovery-probe.py": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+    "recovery-ui.js": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+    "recovery.html": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+    "review-controller.js": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+    "review-retirement.js": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+    "review-store.js": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+    "review-ui.js": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+    "review.css": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "review.html": "b2a897fafc917ca26e3ee44d15ef3cf0f9dae929271519421d0112dddea9f809",
+    "ripper-bridge.js": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "sha256.js": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17",
+    "source-policy.js": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5",
+    "vendor/webglripper/INTEGRATION.md": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c",
+    "vendor/webglripper/LICENSE": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c",
+    "vendor/webglripper/viewer.js": "6b2392ee7bf84418b1449abbb592ccde38f65bc9583cac69dfbd3899f1cc4242",
+    "vendor/webglripper/webglripper.js": "d564ae611133fc70e08b8dd708e58cdadbb7a9eb0357b12fba777f2a08a5d527",
+    "zip-store.js": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2"
+  },
+  "qa_changes": {
+    "background.js": "191896eb7f7e8ba997ea3850555b4404147e61ce9d343c04fb60c6d1f590c5b1",
+    "direct-bridge.js": "f6c6c330d0d3aebada8b6b885c52f31bf17faccc5755124fa46be250f812482f",
+    "forge-background.js": "7f884e027040b4e30d5e619adecc589d205996c7684d79007b80862ed9a95a2a",
+    "manifest.json": "1ccea18bd6015cacd35bb9c0c09aada9e6be1cd0689defdeb0edaa576e98aa4a"
+  },
+  "overlay_after_qa": {
+    "background.js": "191896eb7f7e8ba997ea3850555b4404147e61ce9d343c04fb60c6d1f590c5b1",
+    "blender-guide.html": "d5d62f91688c866c5c78b0050cdefd9989459086deb63492afe5fe59f246e56d",
+    "blob-bridge.js": "e5d5da690f543aae707b37ee97ea14c3d135cb1d13d92279dd313c607a089c02",
+    "blob-hook.js": "bb64b886ac141cc74e1df855815a47cc22a5867a3014bca7dc0324063a4d0d85",
+    "collector.html": "4ab65f0565fc1ba2fa087e6b39d6434f1aa40cb2e9896479eebcfe882c0092cb",
+    "collector.js": "98dbdd96f379efd2b0f1a104f854877a4c192f810fed04ab5c19728a9e06859f",
+    "detector.js": "c8cc157393c3a7ce586c66f25b0cde1707e4604992b7462136f7f8f5dba6de35",
+    "direct-bridge.js": "f6c6c330d0d3aebada8b6b885c52f31bf17faccc5755124fa46be250f812482f",
+    "direct-page-bridge.js": "fe2b9fde1c990f66397945307fed1746be73ed1a15e9c671395f4e9a456d3634",
+    "direct-popup.js": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+    "forge-background.js": "7f884e027040b4e30d5e619adecc589d205996c7684d79007b80862ed9a95a2a",
+    "forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "forge-ui.js": "854a1e25bf00e2db399d826c03f81ba51a06627f3a1fb9eabb9f59bb87d7c358",
+    "gpu-bridge.js": "30cb0dc95f665160ce54d0e6816cfb990b24630ddf97e4dc6843d8dc64142bd2",
+    "gpu-glb.js": "bc2a2039301e81611700df7e8475614b9559a4d4d4add14fb6d6b0ef075ce2d4",
+    "gpu-hook.js": "408e3c06e69536e62b6c43238e783ccd1c09919783cf4c77875ce1983e3af7de",
+    "LICENSE": "9ee197b9f75789874cb9e6844c28f47d6d4876d37f45183ceb843843e724816c",
+    "manifest.json": "1ccea18bd6015cacd35bb9c0c09aada9e6be1cd0689defdeb0edaa576e98aa4a",
+    "mesh_scout_blender_bridge_addon.zip": "f276c24a17e47d57443b62fdf112f6cbd379aaf870407d93c6e956b03c55ec45",
+    "p03-review-content.js": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+    "P04_Overlay.json": "b73e635a9d17533ba50a79c3dde713441a821d00dc90d9574c07485a840b0b29",
+    "package-core.js": "8d9f111e304290f24a64c8aa02acec14669c69803996e7d6a65ec8097e9c6029",
+    "popup.css": "5cc514339e06ecbf5c0ab6dd0c42a9cc5b7c78a1ef59de2a9c31bdb9d7f1b303",
+    "popup.html": "65f41318982620778e177eff723c0f53d06babf7820f3b3b8a940afa8d9cbb78",
+    "popup.js": "30f243a14b8aa90e3fe75eddc26a726e32283b05dde67d917a547f6287a9e1c1",
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-cohort.json": "858d34e90cfeefc72ce9ec011be29531fc6affe9fa071337f1a2de2eb9b3c619",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "recovery-diagnostics.js": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+    "recovery-machine-cohort.json": "6da74d7940d496b82ed70494c120c435332a75a223f339323978778a83510d3c",
+    "recovery-machine.js": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+    "recovery-probe.py": "c421ba28d836a3bbe3abac3e9173a9112f9135b1da83cfd8f052f3e568691fb9",
+    "recovery-ui.js": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+    "recovery.html": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+    "review-controller.js": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+    "review-retirement.js": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+    "review-store.js": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+    "review-ui.js": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+    "review.css": "73f3917a56d7285fc728e2685ea9b39b4cc9199aacafa053c8d923fa8be8e18d",
+    "review.html": "b2a897fafc917ca26e3ee44d15ef3cf0f9dae929271519421d0112dddea9f809",
+    "ripper-bridge.js": "6763ea8b397ae7f94ebfbed860af7b7439a730f0dac6606e3eff141d7c181d6b",
+    "sha256.js": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17",
+    "source-policy.js": "37d51d4c1cf9138cdf2a4ab63aa8a8385c9e92235e4e7913d66e728b1b0a6bc5",
+    "vendor/webglripper/INTEGRATION.md": "a2f20c18262080ded7503a4ce647f80e94d0091cd49534d8a10ab2443df9c04c",
+    "vendor/webglripper/LICENSE": "c1ee249e40496153b0337c06db127fb54d6d987d0f2cf2e90537e017bbbdff4c",
+    "vendor/webglripper/viewer.js": "6b2392ee7bf84418b1449abbb592ccde38f65bc9583cac69dfbd3899f1cc4242",
+    "vendor/webglripper/webglripper.js": "d564ae611133fc70e08b8dd708e58cdadbb7a9eb0357b12fba777f2a08a5d527",
+    "zip-store.js": "18e23d682ab4e5d099c5f4312e8acb2e38cdac95e45d957b41993fbff25ddea2"
+  },
+  "chrome_version": "156.0.8078.80",
+  "chrome_sha256": "46461accbdc87dc88a5bdd6d611be095dd6147db009863d794f742ca90662efa",
+  "fetch_routes": [
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/health"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/uploads/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/uploads/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/commit/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/479bb276-8f4d-42fa-b849-2efe34b85761"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/inspect"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/health"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/uploads/44c9757b-a421-46ce-9f70-b8baf9b326e5"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/uploads/44c9757b-a421-46ce-9f70-b8baf9b326e5"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/commit/44c9757b-a421-46ce-9f70-b8baf9b326e5"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/44c9757b-a421-46ce-9f70-b8baf9b326e5"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/44c9757b-a421-46ce-9f70-b8baf9b326e5"
+    },
+    {
+      "origin": "http://127.0.0.1:53300",
+      "path": "/v1/jobs/44c9757b-a421-46ce-9f70-b8baf9b326e5"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/inspect"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    },
+    {
+      "origin": "http://127.0.0.1:53301",
+      "path": "/v1/forge/status"
+    }
+  ],
+  "status": "PASS",
+  "native": {
+    "schema": "p04-browser-native/v1",
+    "maya_api": 20260300,
+    "sentinel_preserved": true,
+    "jobs": [
+      {
+        "job_uuid": "479bb276-8f4d-42fa-b849-2efe34b85761",
+        "status": "done",
+        "clean_status": "CLEAN_PASS",
+        "raw_status": null,
+        "import_result": "PARTIAL",
+        "source_sha256": "c91600571290ccc081b5d2e43b9c340591169b8d86c621d3cf424aac0f584b6f",
+        "receipt_sha256": "8e6b07705a3db2b9b2afc6afe0621e1022aa5ce8f38132287bd3e976cd0592f5",
+        "forge": {
+          "status": "PASS",
+          "session_id": "0a01481d-b7ae-4094-8ca2-119725b31c5d",
+          "job_uuid": "479bb276-8f4d-42fa-b849-2efe34b85761",
+          "source_glb_sha256": "c91600571290ccc081b5d2e43b9c340591169b8d86c621d3cf424aac0f584b6f",
+          "receipt_sha256": "8e6b07705a3db2b9b2afc6afe0621e1022aa5ce8f38132287bd3e976cd0592f5",
+          "selected": {
+            "schema": "mesh-scout-review/v1",
+            "session_id": "0a01481d-b7ae-4094-8ca2-119725b31c5d",
+            "engine": "webglripper-1.3.2",
+            "selected_indices": [
+              1
+            ],
+            "selected_names": [
+              "mesh_001"
+            ],
+            "selected_count": 1,
+            "triangles": 12,
+            "texture_count": 1
+          },
+          "maya_mode": "clean",
+          "import_status": "CLEAN_PASS",
+          "topology_acceptance": "NOT_VERIFIED",
+          "import_result": "PARTIAL",
+          "diagnostic_status": "DIAGNOSTIC_VERIFIED",
+          "scope": "READ_ONLY_DIAGNOSTIC_ONLY",
+          "asset_acceptance": "NOT_VERIFIED",
+          "artistic_acceptance": "NOT_VERIFIED",
+          "forge_job_id": "f2102a06350c4358a59abc64fe571f1c",
+          "images": 31,
+          "summary": {
+            "comparison": {
+              "max_uv_error": 0.0,
+              "min_normal_dot": 1.0,
+              "uv": "VERIFIED_CORNERS",
+              "world_corner_error_cm": 1.6292069290102518e-05
+            },
+            "issues": {
+              "codes": [
+                "EXTERNAL_PIVOT"
+              ],
+              "codes_complete": true,
+              "count": 2
+            },
+            "schema": "mesh-scout-forge-summary/v1",
+            "source": {
+              "texture_count": 1,
+              "triangles": 12,
+              "vertices": 24
+            }
+          },
+          "unavailable_domains": [],
+          "inspection_sha256": "4f393a4a294c521491f70ceaf71364ce7d8e2f615a68152c5df2c44969e3e8fc",
+          "diagnostic_sha256": "f390bd7e6db44f8a0b7ac099590dea93347813c9072440f0bfd5de70d6d28eef",
+          "manifest_sha256": "e5cc4091df75e2cde140c7f5e0974a0e11a85f5627e19a8ba6471a4b628336f7"
+        }
+      },
+      {
+        "job_uuid": "44c9757b-a421-46ce-9f70-b8baf9b326e5",
+        "status": "done",
+        "clean_status": null,
+        "raw_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "import_result": "PARTIAL",
+        "source_sha256": "e89b03f9356004adbd33ee51c589e8a45371ebf024201573d577ebbd96ad53f8",
+        "receipt_sha256": "6d6ea3175eb2f011e3fa4d04801b07d0178dd0e304b8a44c3d9c2fccdfb6a7b8",
+        "forge": {
+          "status": "PASS",
+          "session_id": "54e23996-0738-4986-b3ea-ecd7b9a5d245",
+          "job_uuid": "44c9757b-a421-46ce-9f70-b8baf9b326e5",
+          "source_glb_sha256": "e89b03f9356004adbd33ee51c589e8a45371ebf024201573d577ebbd96ad53f8",
+          "receipt_sha256": "6d6ea3175eb2f011e3fa4d04801b07d0178dd0e304b8a44c3d9c2fccdfb6a7b8",
+          "selected": {
+            "schema": "mesh-scout-review/v1",
+            "session_id": "54e23996-0738-4986-b3ea-ecd7b9a5d245",
+            "engine": "webglripper-1.3.2",
+            "selected_indices": [
+              1
+            ],
+            "selected_names": [
+              "mesh_001"
+            ],
+            "selected_count": 1,
+            "triangles": 12,
+            "texture_count": 1
+          },
+          "maya_mode": "raw_preserve",
+          "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+          "topology_acceptance": "NOT_VERIFIED",
+          "import_result": "PARTIAL",
+          "diagnostic_status": "DIAGNOSTIC_VERIFIED",
+          "scope": "READ_ONLY_DIAGNOSTIC_ONLY",
+          "asset_acceptance": "NOT_VERIFIED",
+          "artistic_acceptance": "NOT_VERIFIED",
+          "forge_job_id": "10c5d89310e8465cbecda1475497c23d",
+          "images": 31,
+          "summary": {
+            "comparison": {
+              "max_uv_error": 0.0,
+              "min_normal_dot": 1.0,
+              "uv": "VERIFIED_CORNERS",
+              "world_corner_error_cm": 1.6292069290102518e-05
+            },
+            "issues": {
+              "codes": [
+                "EXTERNAL_PIVOT"
+              ],
+              "codes_complete": true,
+              "count": 2
+            },
+            "schema": "mesh-scout-forge-summary/v1",
+            "source": {
+              "texture_count": 1,
+              "triangles": 12,
+              "vertices": 24
+            }
+          },
+          "unavailable_domains": [],
+          "inspection_sha256": "4c652b47a5a7393d14a010301cf254262eee8955feb9e195048e20b42c0e5d95",
+          "diagnostic_sha256": "8d3bab0bf60c203b92b41859121fd0e8ccad6c3008569bed64ed32c3c0423d9d",
+          "manifest_sha256": "9e7bef8ab99d365241beaf8940fde0ba63869914643312db036e4369ec851007"
+        }
+      }
+    ]
+  }
+}

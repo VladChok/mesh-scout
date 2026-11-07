@@ -137,7 +137,9 @@ class Controller:
             status = self.result.get('status') if self.result else 'HOLD' if self.problem else 'NO_RECEIPT' if self.connected else 'DISCONNECTED'
             busy = self.working or self.closed
             reason = self.problem or (self.result or {}).get('reason')
-            return dict(connected=self.connected, status=status, label='Проверка локального receipt…' if self.working else LABELS.get(status, LABELS['HOLD']),
+            label=LABELS.get(status,LABELS['HOLD'])
+            if reason=='HOLD_EXPIRED_RECEIPT':label='Подтверждение импорта истекло. Выполни новый импорт, затем повтори проверку.'
+            return dict(connected=self.connected, status=status, label='Проверка локального receipt…' if self.working else label,
                         reason=reason, rows=copy.deepcopy(self.rows), selected=self.selected,
                         result=copy.deepcopy(self.result), working=self.working,
                         can_inspect=not busy and self.connected and status == 'READY' and active is None,

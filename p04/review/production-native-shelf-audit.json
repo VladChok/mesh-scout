@@ -1,0 +1,39 @@
+{
+  "schema": "p04-independent-operator-native-shelf-audit/v1",
+  "attempt": "operator-native-shelf-qa-v7",
+  "status": "PASS",
+  "report_sha256": "8af5df26f1d087000cd88df585e639486ac5c7514d888153e617a827057fb45b",
+  "current_runtime14_match": true,
+  "actual_runtime14_bytes_match": true,
+  "generated_entry_and_shelf_reproduced_exactly": true,
+  "actual_shelf_loader": true,
+  "ordinary_entry_import": false,
+  "forge_shelf_clicks": 2,
+  "disconnect_shelf_clicks": 2,
+  "visible_shelf_reported": true,
+  "shelf_style": "textOnly",
+  "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+  "receipt_sha256": "a6994e875421b2951e2a78b99067471f2f28da85f0064533bdcd1f3b13622c54",
+  "preserved_source_receipt_bytes_match": true,
+  "png_sha256": {
+    "operator-ready.png": "14aa9240eacf73d65f17f1721841e1d452b446158dd7b480d01e1390359612cf",
+    "operator-shelf.png": "9110e03e9fab399c0fa0ecd3580da0ad56adca4496fe7df20085e676b65eb50c"
+  },
+  "reviewer_launched_native": false,
+  "primary_modified": false,
+  "actual_guarded_inspect": "NOT_RUN",
+  "scene_preservation": "HARNESS_ASSERTION_NOT_INDEPENDENT_LIVE_OBSERVATION",
+  "reviewer_visual_observation": {
+    "images_viewed": [
+      "operator-shelf.png",
+      "operator-ready.png"
+    ],
+    "scope": "NATIVE_QT_WIDGET_GRABS_NOT_ENTIRE_DESKTOP",
+    "shelf_labels_visible": [
+      "FORGE",
+      "Disconnect"
+    ],
+    "ready_state_visible": "RAW_IMPORTED_WITH_WARNINGS_PARTIAL",
+    "diagnostic_visible": "NOT_CONFIRMED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "p04-independent-operator-host-review/v1",
+  "verdict": "ACCEPT_PREPARED_WITH_LIMITS",
+  "blocking_findings": [],
+  "deployment_state": "PREPARED_NOT_INSTALLED_NOT_ACTIVATED",
+  "deployment_manifest_sha256": "fdebf1b18ac21a43d7bb1dfb67177d1915abde790e32951116cf9368c06b19fb",
+  "reviewed_source_sha256": {
+    "p04/adapter.py": "da17ee7e8f873c4a6d552b866d9499d5abbf35a6cbf7114a19dcee767a3e9239",
+    "p04/build_overlay.py": "617dc7da98a2b0946a6871d6f7b496a9d41338b1e5197a0d30dc383679ac2463",
+    "p04/extension/forge-background.js": "762e06fda9b20a297f126ece923e3c03b35234a95fc0399b1415eb3191580708",
+    "p04/extension/forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "p04/extension/forge-ui.js": "854a1e25bf00e2db399d826c03f81ba51a06627f3a1fb9eabb9f59bb87d7c358",
+    "p04/operator_host/__init__.py": "cce986d936ba1a62b902de8361ddc2a0550cd624aced41e926a50c2c9921e238",
+    "p04/operator_host/bootstrap.py": "e127a16c45806818c338303e3b9e648408c9bc54c36f93ade5fe10e5cd9db28e",
+    "p04/operator_host/config.py": "2ffaf1eef4c1711ed0d3df73cf7a800bc79346f016f642934989bfcae4cd93a9",
+    "p04/operator_host/deploy.py": "fbe511d654df41180e6678137dc6610a1286e89b755c7e9dc84263bf0426ff9d",
+    "p04/operator_host/prepare.py": "b85cb108666316e2b0491933df64c63bd4aeec9a906aa3ccffeec23c9571742d",
+    "p04/pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "p04/process_tree.py": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+    "p04/runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "p04/server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "p04/summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "p04/ui/__init__.py": "11223593c99e68c9dfd6b03269c1439aa0aa615ef48b663c9dcac9d8492d79ea",
+    "p04/ui/controller.py": "40aa3666984c0c47a60ade3b4480ba96632f866d7bd41591d475954c595c7a54",
+    "p04/ui/maya_panel.py": "a75daaf17b7671bff257ce1076b9e690546cc23195960c22096f4fab5f7640f3",
+    "p04/worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946"
+  },
+  "runtime_files": 14,
+  "prepared_files": 193,
+  "existing_replacements": 3,
+  "new_files": 190,
+  "frozen_rc02_files": 167,
+  "extension_neighbors_preserved": 41,
+  "qa_primary_extension_comparison": {
+    "files": 44,
+    "raw_byte_identical": 43,
+    "only_raw_difference": "popup.css: 75 CRLF changed to LF in disposable QA",
+    "primary_popup_css_lf_sha_equals_qa": true,
+    "executable_program_bytes_differ": false,
+    "actual_primary_all44_equal_prepared_baseline": true
+  },
+  "reviewer_executed_checks": {
+    "new_operator_python": 12,
+    "status": "PASS"
+  },
+  "consolidated_checks_observed": {
+    "source_python": 61,
+    "source_node": 8,
+    "reviewer_python": 51,
+    "reviewer_node": 7,
+    "total_current_p04": 127,
+    "status": "PASS",
+    "record_sha256": "7c269a118d60472cd0abcc76f57964f9a09705b05ce83a5b2e1a042cf0908f2e",
+    "runner": "ROOT_AGENT_NOT_THIS_REVIEW_TURN"
+  },
+  "evidence_sha256": {
+    "production-prepared-v4-audit.json": "af48ab0b323963e9ebc938bf6f4b4101137a12a854ce9505773ea969d5bcb29c",
+    "production-native-shelf-audit.json": "e3f071535577bd77e48e2a5b617b6fb7d57110ce9c4f25df7cd95f0a83309bec",
+    "production-browser-audit.json": "89594961903603c0e150950feef36f146ab214fa06b2e94168f496afc821bd88",
+    "production-native-entry-audit.json": "be38d63b5d514d2c55971b07d3d211e95a5323ea2aaf61f8b12fe3c0f53e6950",
+    "production-acl-baseline-audit.json": "db8ca8ab12c895d2d270af989254ed8323051681bb331c427a99e5499786975e",
+    "production-qa-baseline-comparison.json": "3d865a92322353999403a188055acc8945244512670302688af1967dff2ac9fc",
+    "operator-focused.log": "01552abbe2e8539698a8695cdcf4d6db8e45299d263eb45f71329e31027b9654"
+  },
+  "validated_boundaries": [
+    "Exact primary profile; receiver 17556 and FORGE 17557 fixed; isolated QA identity cannot substitute.",
+    "Existing receiver/origin/token/pair reused only after live handler/code/socket/generation checks; no bridge.start.",
+    "Expected raw source symbols, globals, classes and imported dispatch aliases verified before activation and work.",
+    "Whole approved P03 cohort, runtime14, frozen RC02 inventory, host/source and four executable pins.",
+    "Fresh live terminal ledger only; all preactivation IDs excluded; inflight work refuses activation.",
+    "Explicit inspect/cancel/status; exact active cancellation survives TTL/restart without permitting new work.",
+    "Shelf entry SHA verified before raw execution; no ordinary-import/pyc trust or foreign module reload.",
+    "Disconnect restores only owned state; no automatic scene import, repair, export, autoload or attributes from browser.",
+    "All193 stage bytes and real destination baselines checked; three original backups and restore rehearsals exact.",
+    "Source payload verified before write-ahead intent; rollback rechecks each row and refuses later user edits.",
+    "Read-only OWNER/GROUP/DACL actual target/temp equality required before existing-file replacement; no ACL setter."
+  ],
+  "limits": [
+    "Reviewer made no primary writes, temporary target files, application reloads or Maya/Chrome launches.",
+    "Primary live activation and an inspect through its production wrapper remain NOT_RUN; isolated shelf and browser evidence are distinct.",
+    "Actual future target/temp security-descriptor equality is not pre-proven. Authorized apply must HOLD on mismatch; no permission fallback.",
+    "SACL is not read, compared or promised; no privilege is enabled.",
+    "Scene preservation is a controlled QA harness assertion, not an independent live observation of owner scenes.",
+    "Native shelf evidence does not establish normal Maya exit code zero; containment cleanup and normal exit are distinct.",
+    "Foreign cached modules or changed primary runtime must HOLD; never clear/reload modules or close unsaved scenes to bypass it.",
+    "Diagnostic PASS does not grant asset/topology/artistic acceptance. Fixture scan reports two EXTERNAL_PIVOT issues.",
+    "Prepared-source acceptance grants no installation, reload, auth/ACL/pairing or deployment authority."
+  ]
+}

@@ -34,13 +34,14 @@ def _owns(name, token):
 
 
 class Panel:
-    def __init__(self, controller, *, title='Mesh Scout → FORGE · P04 ISOLATED QA'):
+    def __init__(self, controller, *, title='Mesh Scout → FORGE · P04 ISOLATED QA', context_label='P04 ISOLATED QA', connection_label='Локальный QA-хост'):
         import maya.cmds as cmds
         import maya.api.OpenMaya as om
         self.cmds, self.om, self.controller, self.timer = cmds, om, controller, None
         self.controls, self.job_ids = {}, []
         self.token = uuid4().hex
         self.report_owned = False
+        self.context_label,self.connection_label=context_label,connection_label
         self.last_refresh = time.monotonic()
         require(not cmds.window(WINDOW, exists=True), 'HOLD_UI_NAME_COLLISION')
         cmds.window(WINDOW, title=title, widthHeight=(420, 475), sizeable=True, closeCommand=self.close)
@@ -99,7 +100,7 @@ class Panel:
         cmds, state = self.cmds, self.controller.snapshot()
         if not _owns(WINDOW, self.token):
             return
-        cmds.text(self.controls['connection'], edit=True, label='Локальный QA-хост подключён' if state['connected'] else 'HOLD · Локальный QA-хост недоступен')
+        cmds.text(self.controls['connection'], edit=True, label=self.connection_label+' подключён' if state['connected'] else 'HOLD · '+self.connection_label+' недоступен')
         rows = state['rows']; ids = [row['job_uuid'] for row in rows]
         if ids != self.job_ids:
             for item in cmds.optionMenu(self.controls['jobs'], query=True, itemListLong=True) or []:
@@ -119,7 +120,7 @@ class Panel:
         if row:
             mode = row['import_status']+' · '+row['import_result']+'\n'+('Raw сохраняет ограничения; это не Clean PASS.' if row['maya_mode']=='raw_preserve' else 'Clean receipt не доказывает manifold topology.')
         cmds.text(self.controls['mode'], edit=True, label=mode)
-        label = state['label'] + (' · '+state['reason'] if state['reason'] else '')
+        label = state['label'] + (' · '+state['reason'] if state['reason'] and state['reason']!='HOLD_EXPIRED_RECEIPT' else '')
         cmds.text(self.controls['status'], edit=True, label=label)
         for name, key in [('inspect','can_inspect'),('cancel','can_cancel'),('report','can_report')]:
             cmds.button(self.controls[name], edit=True, enable=state[key], annotation='' if state[key] else label)
@@ -127,6 +128,7 @@ class Panel:
         summary = full.split('\nJob:',1)[0]
         cmds.scrollField(self.controls['summary'], edit=True, text=summary)
         details = '\n'.join(f'{key}: {row[key]}' for key in ['job_uuid','session_id','source_glb_sha256','receipt_sha256']) if row else '—'
+        if state['reason']:details+='\nПричина: '+state['reason']
         if result and result.get('status') == 'PASS':
             details += '\n'+'\n'.join(f'{key}: {result[key]}' for key in ['inspection_sha256','diagnostic_sha256','manifest_sha256'])
         cmds.scrollField(self.controls['details'], edit=True, text=details)
@@ -138,7 +140,7 @@ class Panel:
         if cmds.window(REPORT, exists=True):
             require(_owns(REPORT, self.token), 'HOLD_UI_NAME_COLLISION')
             cmds.deleteUI(REPORT)
-        cmds.window(REPORT, title='FORGE · Проверенный отчёт · P04 ISOLATED QA', widthHeight=(620, 520))
+        cmds.window(REPORT, title='FORGE · Проверенный отчёт · '+self.context_label, widthHeight=(620, 520))
         _stamp(REPORT, self.token)
         cmds.paneLayout()
         cmds.scrollField(editable=False, wordWrap=True, text=report_text(state['result']))
@@ -157,13 +159,13 @@ class Panel:
                 self.cmds.deleteUI(name)
 
 
-def show(controller):
+def show(controller, **options):
     global _panel
     if _panel is not None:
         _panel.destroy()
     candidate = Panel.__new__(Panel)
     try:
-        candidate.__init__(controller)
+        candidate.__init__(controller,**options)
     except BaseException:
         if hasattr(candidate, 'token'):
             candidate.destroy()
