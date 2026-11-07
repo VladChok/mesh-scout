@@ -1,0 +1,77 @@
+{
+  "schema": "p04-independent-browser-artifact-audit/v1",
+  "attempt": "browser-e2e-03",
+  "report_sha256": "87ac76a3a1e8e877353cbb7f78949247d8073ebb2263d34450b092c2a13fa22c",
+  "cases": [
+    {
+      "mode": "clean",
+      "job_uuid": "a7c40213-7a25-4626-ad40-5dbba242e57e",
+      "source_sha256": "fe2bbca4378667d82921721f7d3571ebd792b753dfc94c8701be3cbdd71cb84a",
+      "receipt_sha256": "959456dcb64d31b26608c177803e7d95f559d1e68d733d2b5959b0739558e8be",
+      "images": 31,
+      "all_state_pins_and_pngs_verified": true,
+      "returned_summary_matches_actual_reports": true,
+      "displayed_counts_metrics_issues_and_hashes_verified": true,
+      "summary": {
+        "schema": "mesh-scout-forge-summary/v1",
+        "source": {
+          "vertices": 24,
+          "triangles": 12,
+          "texture_count": 1
+        },
+        "comparison": {
+          "world_corner_error_cm": 1.6292069290102518e-05,
+          "max_uv_error": 0.0,
+          "min_normal_dot": 1.0,
+          "uv": "VERIFIED_CORNERS"
+        },
+        "issues": {
+          "count": 2,
+          "codes": [
+            "EXTERNAL_PIVOT"
+          ],
+          "codes_complete": true
+        }
+      },
+      "producer_metadata_profile": "p04-scene-provenance/v1",
+      "asset_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "mode": "raw",
+      "job_uuid": "0425ae36-c9e9-4987-9582-3b492904a395",
+      "source_sha256": "88b9620b6a53ef4e837a94d2d2ff7b16c9dbe70f77327e604efe745e6f6cb82e",
+      "receipt_sha256": "98460ba0c690381406c7c408b4fa85b88804e3de54b7612bc836168d3b0d8f4b",
+      "images": 31,
+      "all_state_pins_and_pngs_verified": true,
+      "returned_summary_matches_actual_reports": true,
+      "displayed_counts_metrics_issues_and_hashes_verified": true,
+      "summary": {
+        "schema": "mesh-scout-forge-summary/v1",
+        "source": {
+          "vertices": 24,
+          "triangles": 12,
+          "texture_count": 1
+        },
+        "comparison": {
+          "world_corner_error_cm": 1.6292069290102518e-05,
+          "max_uv_error": 0.0,
+          "min_normal_dot": 1.0,
+          "uv": "VERIFIED_CORNERS"
+        },
+        "issues": {
+          "count": 2,
+          "codes": [
+            "EXTERNAL_PIVOT"
+          ],
+          "codes_complete": true
+        }
+      },
+      "producer_metadata_profile": "p04-scene-provenance/v1",
+      "asset_acceptance": "NOT_VERIFIED"
+    }
+  ],
+  "reviewer_launched_browser": false,
+  "reviewer_launched_native": false,
+  "scene_preservation": "HARNESS_ASSERTION_NOT_INDEPENDENT_LIVE_OBSERVATION",
+  "primary_installation": "NOT_AUTHORIZED"
+}

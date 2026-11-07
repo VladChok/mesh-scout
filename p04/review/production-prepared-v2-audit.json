@@ -1,0 +1,40 @@
+{
+  "schema": "p04-independent-prepared-deployment-audit/v1",
+  "status": "PREPARED_NOT_INSTALLED",
+  "manifest_sha256": "97d6e66df14c1db851feb6a7e037297f5b18b93621f0725448b450644e02b86b",
+  "file_count": 193,
+  "all_stage_sha256_verified": true,
+  "all_current_target_baselines_verified": true,
+  "counts": {
+    "extension": 6,
+    "maya_scripts": 1,
+    "maya_shelves": 1,
+    "runtime": 183,
+    "diagnostics": 2
+  },
+  "old_replacements": 3,
+  "new_files": 190,
+  "backup_originals_and_restore_rehearsals_verified": 3,
+  "prepared_record_exact": true,
+  "apply_journal_absent": true,
+  "extension_baseline_files": 44,
+  "extension_staged_product_files": 47,
+  "extension_nondeployed_metadata": [
+    "P04_Overlay.json"
+  ],
+  "extension_replaced": 3,
+  "extension_new": 3,
+  "extension_unchanged_neighbors": 41,
+  "source_cohort_matches_current": true,
+  "p04_runtime_files": 14,
+  "p03_receiver_cohort": "P03_3_IMAGE16_AND_789e0b",
+  "p03_actual_and_normalized_approved_pins_match": true,
+  "existing_pair_sha_unchanged": true,
+  "all_four_executable_hashes_match": true,
+  "frozen_rc02_files": 167,
+  "frozen_rc02_exact_inventory_and_manifest_verified": true,
+  "entry_and_shelf_reproduced_exactly_from_pinned_config": true,
+  "production_mode_and_fixed_ports_verified": true,
+  "reviewer_primary_writes": false,
+  "reviewer_apps_reloaded": false
+}

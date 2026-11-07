@@ -1,0 +1,37 @@
+{
+  "schema": "p04-independent-preview-fix-checks/v1",
+  "status": "PASS",
+  "unique_checks": 11,
+  "runs": [
+    {
+      "name": "preview-candidate-crypto",
+      "tests": 8,
+      "exit_code": 0,
+      "log": "preview-candidate-crypto.log",
+      "log_sha256": "8d8e0e10018b1a7712b6aaeebf2fc9226b4eee3ebca9a4fef72a2c9bf85ebb18",
+      "publication": "SANITIZED_SUCCESS_LOG"
+    },
+    {
+      "name": "preview-independent-build",
+      "tests": 3,
+      "exit_code": 0,
+      "log": "preview-independent-build.log",
+      "log_sha256": "5492c7d66e41f57bfb6a5bbff1338c61de87a060ebb23795c2a68df06b5b0729",
+      "publication": "SANITIZED_SUCCESS_LOG"
+    }
+  ],
+  "candidate_machine_cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "source_sha256": {
+    "p04/build_overlay.py": "5d0bc64d2bb0b7735c0b3a7aaba597bb7926d536628303608a9fcc4cf95f7eb3",
+    "p04/qa/preview_compat.py": "181458273c3054cdfc5881674a72217cf64cdbd9a66834ef4acc902e59ce579f",
+    "p04/review/recovery_history_fixture.js": "9bdd6a9621416f3acba6e6e5f346191f110acb58facafab276b51540336dbce8",
+    "p04/review/test_independent_recovery_cohort.cjs": "150d4f987af2fb7d908e258d6d95ccc7cce188915230557666d09bb900313a27",
+    "p04/review/test_independent_preview_build.py": "241662aae36c4361fb582fab3bc570ba58dab55c55924f3f16304fe4600f7c90"
+  },
+  "candidate_verifiers_identical_to_approved": true,
+  "prepared_backup_verifier": "EXPLICIT_SYNTHETIC_SEAM_ASSERTING_ORIGINAL_GRAPH_KEY_STATUS",
+  "owner_db_integrity": "NOT_VERIFIED",
+  "browser_used": false,
+  "http_requests": 0,
+  "primary_files_written": false
+}

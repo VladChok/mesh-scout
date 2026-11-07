@@ -1,0 +1,61 @@
+{
+  "schema": "p04-independent-native-artifact-audit/v1",
+  "attempt": "native-attempt-03",
+  "report_sha256": "61c427a36b5f689de42a45e6c27c22680708c53fd4d397af0fed8a69a871e8d6",
+  "cases": [
+    {
+      "case": "supported-clean",
+      "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+      "receipt_sha256": "7257af02495779033db5185f269da5fe77d3abd0b783cacaa90b5a13191fc342",
+      "import_status": "CLEAN_PASS",
+      "import_result": "PARTIAL",
+      "status": "PASS",
+      "images": 31,
+      "manifest_sha256": "d4908a08a9dc60366ad3867917b2f93ab6ecea475f3282b66e043efd27fa86ad",
+      "inspection_sha256": "ecbe0b905e5909c510b75a1611abc7d372998fbca067d55aa7f9e458d00c03a9",
+      "diagnostic_sha256": "5163abc67dc0c11bf453e10fd18be398081a49e2c5eba388618a86005c9f1c62",
+      "all_state_pins_verified": true,
+      "all_pngs_decoded": true,
+      "independent_native_reader": true,
+      "stale_hold_reason": "HOLD_FORGE_UNCONFIRMED"
+    },
+    {
+      "case": "supported-raw",
+      "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+      "receipt_sha256": "9acbf0078fad15603b8e13c05a9a2e4e352e51ae24fc714a139c8d4327e6067f",
+      "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "status": "PASS",
+      "images": 31,
+      "manifest_sha256": "9f6b61000ad212720e565c9f218002834bf744161e18b5e81cbf835af5303a9c",
+      "inspection_sha256": "feab4b131edb42b113df72750bcc3e30c05169b613e100cbcb0ac6e505de22d0",
+      "diagnostic_sha256": "5d7e20e72246b2487564e6f7d32ac24d9002a51a29a25cae4981548023733091",
+      "all_state_pins_verified": true,
+      "all_pngs_decoded": true,
+      "independent_native_reader": true,
+      "stale_hold_reason": "HOLD_FORGE_UNCONFIRMED"
+    },
+    {
+      "case": "unsupported-multi-raw",
+      "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+      "receipt_sha256": "42918da5a07c29fcfc302004b2a810c03d47e06380887f46931e201a83301850",
+      "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "status": "HOLD",
+      "reason": "HOLD_FORGE_DIAGNOSTIC"
+    },
+    {
+      "case": "missing-image-raw",
+      "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+      "receipt_sha256": "2ca7828b04dab992800d1745d83bf34c30b3ecee3a7d7e014a6b97128b00f099",
+      "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "status": "HOLD",
+      "reason": "HOLD_FORGE_DIAGNOSTIC"
+    }
+  ],
+  "browser_e2e": "NOT_RUN",
+  "production": "NOT_TOUCHED",
+  "scene_preservation": "HARNESS_ASSERTION_NOT_INDEPENDENTLY_REOBSERVED",
+  "native_runs_by_reviewer": 0
+}

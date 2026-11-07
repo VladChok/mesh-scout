@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "tests-python",
+    "exit_code": 0,
+    "summary": [
+      "test_pending_inspect_cannot_be_teardown_or_selected_away (test_ui_controller.UIControllerTests.test_pending_inspect_cannot_be_teardown_or_selected_away) ... ok",
+      "test_receiver_failure_disables_new_inspect_unknown_metrics_stay_unknown (test_ui_controller.UIControllerTests.test_receiver_failure_disables_new_inspect_unknown_metrics_stay_unknown) ... ok",
+      "test_demo_rejects_unmanifested_and_mutated_source_before_any_launch (test_ui_demo.OperatorDemoTests.test_demo_rejects_unmanifested_and_mutated_source_before_any_launch) ... ok",
+      "test_product_runner_limits_remain_default_and_not_operator_wire_arguments (test_ui_demo.OperatorDemoTests.test_product_runner_limits_remain_default_and_not_operator_wire_arguments) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 67 tests in 15.412s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "suite": "tests-node",
+    "exit_code": 0,
+    "summary": [
+      "\u2714 OFF error explains the actual Preview precondition without enabling/reloading or changing URL send mode (1.0776ms)",
+      "\u2139 tests 12",
+      "\u2139 suites 0",
+      "\u2139 pass 12",
+      "\u2139 fail 0",
+      "\u2139 cancelled 0",
+      "\u2139 skipped 0",
+      "\u2139 todo 0",
+      "\u2139 duration_ms 565.297"
+    ]
+  },
+  {
+    "suite": "review-python",
+    "exit_code": 0,
+    "summary": [
+      "test_close_preserves_later_foreign_owner_and_writer (test_independent_ui_lifecycle.CompanionLifecycle.test_close_preserves_later_foreign_owner_and_writer) ... ok",
+      "test_failed_partial_toolbar_can_be_cleaned_without_unrelated_ui (test_independent_ui_lifecycle.WidgetLifecycle.test_failed_partial_toolbar_can_be_cleaned_without_unrelated_ui) ... ok",
+      "test_stale_panel_does_not_delete_foreign_replacement (test_independent_ui_lifecycle.WidgetLifecycle.test_stale_panel_does_not_delete_foreign_replacement) ... ok",
+      "test_stale_toolbar_flag_does_not_delete_foreign_replacement (test_independent_ui_lifecycle.WidgetLifecycle.test_stale_toolbar_flag_does_not_delete_foreign_replacement) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 54 tests in 19.733s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "suite": "review-node",
+    "exit_code": 0,
+    "summary": [
+      "\u2714 cohort wrong inventory or failed-then-retry never skips the raw thirteen checks (10.3287ms)",
+      "\u2139 tests 15",
+      "\u2139 suites 0",
+      "\u2139 pass 15",
+      "\u2139 fail 0",
+      "\u2139 cancelled 0",
+      "\u2139 skipped 0",
+      "\u2139 todo 0",
+      "\u2139 duration_ms 299.0094"
+    ]
+  }
+]

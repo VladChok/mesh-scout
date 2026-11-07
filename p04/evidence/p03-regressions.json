@@ -1,0 +1,32 @@
+[
+  {
+    "suite": "p03-python",
+    "exit_code": 0,
+    "summary": [
+      "test_closed_provenance_and_explicit_raw (test_p03_metadata.ReviewMetadataTest.test_closed_provenance_and_explicit_raw) ... ok",
+      "test_mixed_authored_normals_or_uv_never_disables_other_part_verification (test_p03_metadata.ReviewMetadataTest.test_mixed_authored_normals_or_uv_never_disables_other_part_verification) ... ok",
+      "test_reject_conflicts_and_raw_zip (test_p03_metadata.ReviewMetadataTest.test_reject_conflicts_and_raw_zip) ... ok",
+      "test_reject_malformed_not_trusted (test_p03_metadata.ReviewMetadataTest.test_reject_malformed_not_trusted) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 15 tests in 7.081s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "suite": "p03-node",
+    "exit_code": 0,
+    "summary": [
+      "\u2714 new Raw claim never misidentifies previous held Clean job as its current receiver job (0.8862ms)",
+      "\u2139 tests 36",
+      "\u2139 suites 0",
+      "\u2139 pass 36",
+      "\u2139 fail 0",
+      "\u2139 cancelled 0",
+      "\u2139 skipped 0",
+      "\u2139 todo 0",
+      "\u2139 duration_ms 2089.6031"
+    ]
+  }
+]

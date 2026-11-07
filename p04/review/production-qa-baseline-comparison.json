@@ -1,0 +1,20 @@
+{
+  "schema": "p04-independent-qa-primary-extension-comparison/v1",
+  "primary_manifest_sha256": "fdebf1b18ac21a43d7bb1dfb67177d1915abde790e32951116cf9368c06b19fb",
+  "qa_report_sha256": "0747066015118f785cf990bc849e2161fae0b5944a35e3a2bedeb6cc000c36a7",
+  "inventory_files": 44,
+  "raw_byte_identical_files": 43,
+  "raw_differences": [
+    "popup.css"
+  ],
+  "only_difference": "POPUP_CSS_CRLF_TO_LF",
+  "primary_popup_css_sha256": "a94b94b3b623a061f7e5e399244520338d9b9470208753d1475ca04f9851bd0d",
+  "qa_popup_css_sha256": "5cc514339e06ecbf5c0ab6dd0c42a9cc5b7c78a1ef59de2a9c31bdb9d7f1b303",
+  "primary_popup_css_lf_sha256": "5cc514339e06ecbf5c0ab6dd0c42a9cc5b7c78a1ef59de2a9c31bdb9d7f1b303",
+  "normalized_bytes_match": true,
+  "primary_crlf_count": 75,
+  "executable_program_bytes_differ": false,
+  "primary_bytes_changed_by_reviewer": false,
+  "apps_launched_by_reviewer": false,
+  "actual_primary_all44_equal_prepared_baseline": true
+}

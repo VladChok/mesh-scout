@@ -1,0 +1,15 @@
+test_foreign_conversion_and_visual_cannot_be_relabelled (test_forge_project.ProjectBoundary.test_foreign_conversion_and_visual_cannot_be_relabelled) ... <PINNED_RC02>\maya-toolkit\scripts\maya_toolkit\asset_paths.py:13: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  if any(part == ".." or part.endswith((".", " ")) or PureWindowsPath(part).is_reserved()
+<PINNED_RC02>\maya-toolkit\scripts\maya_toolkit\asset_paths.py:16: DeprecationWarning: pathlib.PurePath.is_reserved() is deprecated and scheduled for removal in Python 3.15. Use os.path.isreserved() to detect reserved paths on Windows.
+  if (raw.replace(chr(92), "/").startswith("//") or ":" in raw[len(windows.drive):] or windows.is_reserved()
+ok
+test_forged_native_success_does_not_commit (test_forge_project.ProjectBoundary.test_forged_native_success_does_not_commit) ... ok
+test_missing_uv_capture_is_opt_in_and_bound_to_native_absence (test_forge_project.ProjectBoundary.test_missing_uv_capture_is_opt_in_and_bound_to_native_absence) ... ok
+test_relative_host_fields_denied_before_jobs_created (test_forge_project.ProjectBoundary.test_relative_host_fields_denied_before_jobs_created) ... ok
+test_source_pin_required_before_import (test_forge_project.ProjectBoundary.test_source_pin_required_before_import) ... ok
+test_verified_diagnostic_cannot_repair_or_export (test_forge_project.ProjectBoundary.test_verified_diagnostic_cannot_repair_or_export) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.284s
+
+OK

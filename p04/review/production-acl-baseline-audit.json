@@ -1,0 +1,129 @@
+{
+  "schema": "p04-independent-readonly-acl-baseline/v1",
+  "scope": "OWNER_GROUP_DACL_ONLY",
+  "security_information_mask": 7,
+  "existing_files": 3,
+  "rows": [
+    {
+      "root": "extension",
+      "relative": "background.js",
+      "file": {
+        "owner_group_dacl_sha256": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+        "control": 33796,
+        "owner_sha256": "f80a1ffaa65bc9753029d98a1bcb065900d35d79ffd11db0c9f0b6c4e34d62e7",
+        "group_sha256": "721b689cbeef7b8bdb94b57de30a3b442368e533120c9196c4874f06977b831f",
+        "dacl_present": true,
+        "dacl_null": false,
+        "dacl_sha256": "b8f0758c6680809267421cb8f51663daf6caed2ae9111aaa59356ba5c9d04a73",
+        "ace_count": 4,
+        "ace_flags": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "inherited_ace_count": 4
+      },
+      "parent": {
+        "owner_group_dacl_sha256": "b9a3a636694eac0b3ecadd9c6d8ef93b678b864a09d92921728167e661e150c5",
+        "control": 33796,
+        "owner_sha256": "f80a1ffaa65bc9753029d98a1bcb065900d35d79ffd11db0c9f0b6c4e34d62e7",
+        "group_sha256": "721b689cbeef7b8bdb94b57de30a3b442368e533120c9196c4874f06977b831f",
+        "dacl_present": true,
+        "dacl_null": false,
+        "dacl_sha256": "093c28e05c052c8d625f45ae3fee9fc1feb63ed483b9a1ea9f6cdd68be395226",
+        "ace_count": 4,
+        "ace_flags": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "inherited_ace_count": 4
+      },
+      "descriptor_matches_parent": false
+    },
+    {
+      "root": "extension",
+      "relative": "review.html",
+      "file": {
+        "owner_group_dacl_sha256": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+        "control": 33796,
+        "owner_sha256": "f80a1ffaa65bc9753029d98a1bcb065900d35d79ffd11db0c9f0b6c4e34d62e7",
+        "group_sha256": "721b689cbeef7b8bdb94b57de30a3b442368e533120c9196c4874f06977b831f",
+        "dacl_present": true,
+        "dacl_null": false,
+        "dacl_sha256": "b8f0758c6680809267421cb8f51663daf6caed2ae9111aaa59356ba5c9d04a73",
+        "ace_count": 4,
+        "ace_flags": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "inherited_ace_count": 4
+      },
+      "parent": {
+        "owner_group_dacl_sha256": "b9a3a636694eac0b3ecadd9c6d8ef93b678b864a09d92921728167e661e150c5",
+        "control": 33796,
+        "owner_sha256": "f80a1ffaa65bc9753029d98a1bcb065900d35d79ffd11db0c9f0b6c4e34d62e7",
+        "group_sha256": "721b689cbeef7b8bdb94b57de30a3b442368e533120c9196c4874f06977b831f",
+        "dacl_present": true,
+        "dacl_null": false,
+        "dacl_sha256": "093c28e05c052c8d625f45ae3fee9fc1feb63ed483b9a1ea9f6cdd68be395226",
+        "ace_count": 4,
+        "ace_flags": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "inherited_ace_count": 4
+      },
+      "descriptor_matches_parent": false
+    },
+    {
+      "root": "extension",
+      "relative": "vendor/webglripper/webglripper.js",
+      "file": {
+        "owner_group_dacl_sha256": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+        "control": 33796,
+        "owner_sha256": "f80a1ffaa65bc9753029d98a1bcb065900d35d79ffd11db0c9f0b6c4e34d62e7",
+        "group_sha256": "721b689cbeef7b8bdb94b57de30a3b442368e533120c9196c4874f06977b831f",
+        "dacl_present": true,
+        "dacl_null": false,
+        "dacl_sha256": "b8f0758c6680809267421cb8f51663daf6caed2ae9111aaa59356ba5c9d04a73",
+        "ace_count": 4,
+        "ace_flags": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "inherited_ace_count": 4
+      },
+      "parent": {
+        "owner_group_dacl_sha256": "b9a3a636694eac0b3ecadd9c6d8ef93b678b864a09d92921728167e661e150c5",
+        "control": 33796,
+        "owner_sha256": "f80a1ffaa65bc9753029d98a1bcb065900d35d79ffd11db0c9f0b6c4e34d62e7",
+        "group_sha256": "721b689cbeef7b8bdb94b57de30a3b442368e533120c9196c4874f06977b831f",
+        "dacl_present": true,
+        "dacl_null": false,
+        "dacl_sha256": "093c28e05c052c8d625f45ae3fee9fc1feb63ed483b9a1ea9f6cdd68be395226",
+        "ace_count": 4,
+        "ace_flags": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "inherited_ace_count": 4
+      },
+      "descriptor_matches_parent": false
+    }
+  ],
+  "target_temporary_files_created": false,
+  "acl_setters_used": false,
+  "sacl_read_or_privilege_enabled": false,
+  "future_same_directory_temp_equivalence": "NOT_VERIFIED_MUST_COMPARE_ACTUAL_TEMP_AFTER_AUTHORIZED_CREATION"
+}

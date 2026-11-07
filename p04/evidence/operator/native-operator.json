@@ -1,0 +1,55 @@
+{
+  "schema": "mesh-scout-p04-operator-native-qa/v1",
+  "status": "PASS",
+  "isolated": true,
+  "primary_modified": false,
+  "actual_generated_entry": true,
+  "actual_maya_api": 20260300,
+  "actual_p03_image16_cohort": true,
+  "actual_generated_shelf": true,
+  "shelf_loaded_via_mel": true,
+  "ordinary_entry_imported": false,
+  "shelf_button_labels": [
+    "Disconnect",
+    "FORGE"
+  ],
+  "forge_shelf_clicks": 2,
+  "shelf_buttons_visible": true,
+  "shelf_style": "textOnly",
+  "shelf_button_size": [
+    100,
+    32
+  ],
+  "disconnect_shelf_clicks": 2,
+  "shelf_sha256": "da672d911fb9b50c9671c01a80552f8eadd31d1d851d67f36295220a4110e72a",
+  "entry_sha256": "f318d9a4bfcf8d4504b0a00583f55854734cc2c66389ea8de4f221820a77146f",
+  "fixed_ports": [
+    17556,
+    17557
+  ],
+  "new_terminal_ready": true,
+  "no_auto_inspect": true,
+  "disconnect_restored_writer": true,
+  "reattach_dropped_ledger": true,
+  "old_callback_not_adopted": true,
+  "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+  "receipt_sha256": "a6994e875421b2951e2a78b99067471f2f28da85f0064533bdcd1f3b13622c54",
+  "scene_unchanged_by_operator": true,
+  "heartbeats": 5,
+  "runtime_code": {
+    "ui/controller.py": "40aa3666984c0c47a60ade3b4480ba96632f866d7bd41591d475954c595c7a54",
+    "server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "adapter.py": "da17ee7e8f873c4a6d552b866d9499d5abbf35a6cbf7114a19dcee767a3e9239",
+    "operator_host/config.py": "2ffaf1eef4c1711ed0d3df73cf7a800bc79346f016f642934989bfcae4cd93a9",
+    "summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "process_tree.py": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+    "worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946",
+    "ui/__init__.py": "11223593c99e68c9dfd6b03269c1439aa0aa615ef48b663c9dcac9d8492d79ea",
+    "operator_host/__init__.py": "cce986d936ba1a62b902de8361ddc2a0550cd624aced41e926a50c2c9921e238",
+    "runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "operator_host/prepare.py": "b85cb108666316e2b0491933df64c63bd4aeec9a906aa3ccffeec23c9571742d",
+    "ui/maya_panel.py": "a75daaf17b7671bff257ce1076b9e690546cc23195960c22096f4fab5f7640f3",
+    "operator_host/bootstrap.py": "e127a16c45806818c338303e3b9e648408c9bc54c36f93ade5fe10e5cd9db28e"
+  }
+}

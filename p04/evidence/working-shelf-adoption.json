@@ -1,0 +1,68 @@
+{
+  "status": "PRIMARY_EXISTING_SHELF_REPAIR_APPLIED",
+  "maya_api": 20260300,
+  "current_profile_and_installed_entry_verified": true,
+  "initial_attempt": "HOLD_UNEXPECTED_ORDER before any write",
+  "old_process_guard": "HOLD_WRONG_MAYA after primary restart; replaced with actual profile/file identity checks",
+  "same_native_shelf": true,
+  "same_native_disconnect": true,
+  "original_button_count": 1,
+  "original_disconnect_width": 9,
+  "repaired": {
+    "created": 1,
+    "restyled": 1,
+    "file_written": true,
+    "before_sha": "0523a4de3db2aacee231b5ccd5046f402f2242167a72e16b7e49cc7f5b04b0ce",
+    "after_sha": "c7255a7030285a6eb7c896482b0b61f0ce9b23b3fe6d010b710e4bd6a81fdec4"
+  },
+  "buttons": [
+    {
+      "label": "FORGE",
+      "enabled": true,
+      "width": 111,
+      "height": 34,
+      "displayed_at_apply": false,
+      "command_sha": "5a0f730a9344a8aa7591303f766b60584688d9b7286b9151d4eeb40d41bfcba1",
+      "command_matches": true,
+      "icon_matches": true
+    },
+    {
+      "label": "Disconnect",
+      "enabled": true,
+      "width": 111,
+      "height": 34,
+      "displayed_at_apply": false,
+      "command_sha": "314e336b96f658db3c68c7ed1682ef80bfcd4b7082c5735a6aa6fe6687cda6e7",
+      "command_matches": true,
+      "icon_matches": true
+    }
+  ],
+  "uia_button_names": [
+    "FORGE",
+    "Disconnect"
+  ],
+  "native_current_backup": "0523a4de3db2aacee231b5ccd5046f402f2242167a72e16b7e49cc7f5b04b0ce",
+  "original_reference_backup": "ae79e426b43a7a57eb1f11cf7ed7ed89e371cf369550618bc471ab6e732dd9bf",
+  "working_scene_name_dirty_nodes_selection_equal": true,
+  "working_folder": {
+    "count": 26,
+    "changed": [
+      "shelf_MeshScout_FORGE.mel"
+    ],
+    "acl_changes": 0,
+    "prefs_equal": true,
+    "entry_equal": true,
+    "owner_expected": true
+  },
+  "working_operator_actions_invoked": 0,
+  "isolated": {
+    "saved_native_recognized": true,
+    "exact_singleton_rollback": true,
+    "move_failure_restored_single_survivor": true,
+    "inactive_tab_preserved": true,
+    "both_exact_backups": true,
+    "same_disconnect_scene_and_two_clicks": true
+  },
+  "repair_sha": "d59bec236ce717666412f8ee1e9f3c2f84e984fdb9de4f631bcdf76dac482ca1",
+  "independent_review": "PASS for the one-button revision"
+}

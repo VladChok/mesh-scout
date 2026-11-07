@@ -1,0 +1,182 @@
+{
+  "verdict": "ISOLATED_EXISTING_SHELF_REPAIR_PASS",
+  "maya_api": 20260300,
+  "primary": {
+    "shelf_sha": "ae79e426b43a7a57eb1f11cf7ed7ed89e371cf369550618bc471ab6e732dd9bf",
+    "shelf_bytes": 2986,
+    "entry_sha": "5373b77da61e347224c63fadf0ace96af51b6490806d964b8ddda8b5800dd44d",
+    "prepared_file_sha": "c7255a7030285a6eb7c896482b0b61f0ce9b23b3fe6d010b710e4bd6a81fdec4",
+    "repair_sha": "de972d9cadfcd50e37d71ed24868ad13e70bac94ab9ff7ede7177abaa9e42bbe",
+    "image_sha": {
+      "forge-label.png": "8093dbd64a4d608c4b097f5b0881ec9b641367d1141caea2457e6f26bf66b06e",
+      "disconnect-label.png": "de9f014901a89a568b46c3b0ca669b4e086f31d46e1255a48dd39f56fd33dc58"
+    },
+    "unchanged_commands_sha": {
+      "FORGE": "5a0f730a9344a8aa7591303f766b60584688d9b7286b9151d4eeb40d41bfcba1",
+      "Disconnect": "314e336b96f658db3c68c7ed1682ef80bfcd4b7082c5735a6aa6fe6687cda6e7"
+    },
+    "primary_writes": 0,
+    "unknown_commands_and_image_substitutions_refused": true,
+    "all_26_shelf_files_unchanged": true,
+    "child_array": "NOT_OBSERVED_IN_PRIMARY",
+    "layout_docTag": "NOT_OBSERVED_IN_PRIMARY",
+    "operator_ui": "HOLD_PENDING_OWNER"
+  },
+  "isolated": {
+    "before": [
+      {
+        "label": "FORGE",
+        "style": "iconOnly",
+        "actual_width": 9,
+        "actual_height": 34,
+        "image": ""
+      },
+      {
+        "label": "Disconnect",
+        "style": "iconOnly",
+        "actual_width": 9,
+        "actual_height": 34,
+        "image": ""
+      }
+    ],
+    "name_collision": "loadNewShelf.mel:97 A shelf already exists with this name.",
+    "after_collision_children": 0,
+    "restyle": {
+      "created": 0,
+      "restyled": 2,
+      "file_written": true,
+      "before_sha": "ec319e1328dbba32c70899516a1d707909364a7c01400043d76ad46a50217ea4",
+      "after_sha": "daa8b26c26f75782d40ce45f9e4421447d7fb5501b187e00ec581f8242462753"
+    },
+    "empty_repair": {
+      "created": 2,
+      "restyled": 0,
+      "file_written": true,
+      "before_sha": "ec319e1328dbba32c70899516a1d707909364a7c01400043d76ad46a50217ea4",
+      "after_sha": "daa8b26c26f75782d40ce45f9e4421447d7fb5501b187e00ec581f8242462753"
+    },
+    "repeat": {
+      "created": 0,
+      "restyled": 0,
+      "file_written": false,
+      "before_sha": "daa8b26c26f75782d40ce45f9e4421447d7fb5501b187e00ec581f8242462753",
+      "after_sha": "daa8b26c26f75782d40ce45f9e4421447d7fb5501b187e00ec581f8242462753"
+    },
+    "readback": [
+      {
+        "label": "FORGE",
+        "style": "iconOnly",
+        "button_type": "QmayaShelfButton",
+        "actual_width": 111,
+        "actual_height": 34,
+        "visible": true,
+        "enabled": true,
+        "image": "forge-label.png",
+        "command_sha": "68bef0ff576cd12bc5a7b41ace0bce5f864ffa104ea4d24316958999e29687d3"
+      },
+      {
+        "label": "Disconnect",
+        "style": "iconOnly",
+        "button_type": "QmayaShelfButton",
+        "actual_width": 111,
+        "actual_height": 34,
+        "visible": true,
+        "enabled": true,
+        "image": "disconnect-label.png",
+        "command_sha": "61fcb859239f65d9b8067e5b46006b8fb8aed79c54d04bf9df475d81ede44db5"
+      }
+    ],
+    "clicks_routed_to_qa_only": [
+      "FORGE",
+      "Disconnect"
+    ],
+    "backup_exact": true,
+    "rollback_existing": true,
+    "rollback_created": true,
+    "undo_postcommit_fault": true,
+    "foreign_or_changed_state_denied": [
+      "foreign child",
+      "forged command",
+      "foreign visibility callback",
+      "foreign layout",
+      "shelf hash",
+      "entry hash",
+      "shared registration"
+    ],
+    "scene_shelves_selection_and_receiver_module_presence_unchanged": true,
+    "native_saved_shelf_sha": "afa3399b3cb10e7de10b2c51ad1ac2c5559aeeb736c4864c7321f200a50ed109",
+    "cold_native": {
+      "buttons": [
+        {
+          "label": "FORGE",
+          "style": "iconOnly",
+          "button_type": "QmayaShelfButton",
+          "actual_width": 111,
+          "actual_height": 34,
+          "visible": true,
+          "enabled": true,
+          "image": "forge-label.png",
+          "command_sha": "68bef0ff576cd12bc5a7b41ace0bce5f864ffa104ea4d24316958999e29687d3"
+        },
+        {
+          "label": "Disconnect",
+          "style": "iconOnly",
+          "button_type": "QmayaShelfButton",
+          "actual_width": 111,
+          "actual_height": 34,
+          "visible": true,
+          "enabled": true,
+          "image": "disconnect-label.png",
+          "command_sha": "61fcb859239f65d9b8067e5b46006b8fb8aed79c54d04bf9df475d81ede44db5"
+        }
+      ],
+      "repeat": {
+        "created": 0,
+        "restyled": 0,
+        "file_written": false,
+        "before_sha": "afa3399b3cb10e7de10b2c51ad1ac2c5559aeeb736c4864c7321f200a50ed109",
+        "after_sha": "afa3399b3cb10e7de10b2c51ad1ac2c5559aeeb736c4864c7321f200a50ed109"
+      },
+      "preserved": true
+    },
+    "cold_direct": {
+      "buttons": [
+        {
+          "label": "FORGE",
+          "style": "iconOnly",
+          "button_type": "QmayaShelfButton",
+          "actual_width": 111,
+          "actual_height": 34,
+          "visible": true,
+          "enabled": true,
+          "image": "forge-label.png",
+          "command_sha": "68bef0ff576cd12bc5a7b41ace0bce5f864ffa104ea4d24316958999e29687d3"
+        },
+        {
+          "label": "Disconnect",
+          "style": "iconOnly",
+          "button_type": "QmayaShelfButton",
+          "actual_width": 111,
+          "actual_height": 34,
+          "visible": true,
+          "enabled": true,
+          "image": "disconnect-label.png",
+          "command_sha": "61fcb859239f65d9b8067e5b46006b8fb8aed79c54d04bf9df475d81ede44db5"
+        }
+      ],
+      "repeat": {
+        "created": 0,
+        "restyled": 0,
+        "file_written": false,
+        "before_sha": "daa8b26c26f75782d40ce45f9e4421447d7fb5501b187e00ec581f8242462753",
+        "after_sha": "daa8b26c26f75782d40ce45f9e4421447d7fb5501b187e00ec581f8242462753"
+      },
+      "preserved": true
+    }
+  },
+  "independent_review": {
+    "status": "PASS_IN_SCOPE",
+    "repair_sha": "de972d9cadfcd50e37d71ed24868ad13e70bac94ab9ff7ede7177abaa9e42bbe",
+    "note": "Different reviewer; no primary execution. Out-of-order/Disconnect-only -> HOLD."
+  }
+}

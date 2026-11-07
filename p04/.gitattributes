@@ -1,0 +1,2 @@
+# Byte pins in reports must survive Windows/Linux checkouts unchanged.
+* -text whitespace=cr-at-eol

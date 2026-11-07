@@ -1,0 +1,17 @@
+{
+  "schema": "mesh-scout-p04-preview-file-fix-result/v1",
+  "status": "INSTALLED_FILES_ONLY_VERIFIED",
+  "files": 5,
+  "unchanged_neighbors": 42,
+  "total_extension_files": 47,
+  "current_cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "current_tests": 148,
+  "retained_frozen_checks": 235,
+  "total_distinct_checks": 383,
+  "history_db_reads": 0,
+  "history_db_writes": 0,
+  "apps_reloaded": false,
+  "loaded_chrome_runtime": "NOT_VERIFIED",
+  "owner_preview": "NOT_VERIFIED",
+  "next_action": "Owner reloads existing Mesh Scout extension, enables capture with Find on page, then opens Preview."
+}

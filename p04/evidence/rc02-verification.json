@@ -1,0 +1,19 @@
+{
+  "schema": "mesh-scout-p04-rc02-verification/v1",
+  "status": "VERIFIED_BYTE_IDENTICAL_RC02",
+  "candidate_commit": "97c1770a46f659db17b545872b1072d490d6a5e1",
+  "candidate_tree": "3149662a0d090124ef759bb23e7971e0d3678b6f",
+  "archive_sha256": "556fcfa4e6c9a2c594acef35faa38e301c043cbdaefcc7a618e45be6d6eb217b",
+  "manifest_sha256": "c25b5de27ffe1afabd8b434b196150422381504667c8e01aa069aa31130edcac",
+  "build_lock_sha256": "e3b6758d68bc683c3888e0d253fb5153da69725520d0236031af42b79e1743ac",
+  "source_revisions_sha256": "1fb0319994f01019a5b79bc8c03024848da2bb0eb802b7a9c0519464ad67b4e9",
+  "members_verified": 167,
+  "sources": {
+    "artist": "9c43da4109c8d3af2bf7c9b7a126673bac358410",
+    "core": "46d5e5e03b1656108f9fbcb4daf6c097ba2b8ae9",
+    "installer": "eef45ae0aa9b9e006dc79159634e0d89eb2070d9",
+    "release": "288cf83a2ae7e3334be052ea9bf23a9ba65f8b4a",
+    "scout": "5ab26e81ab00eeda3c722e2eb6d6448ade01757f"
+  },
+  "native_execution": "NOT_RUN"
+}
