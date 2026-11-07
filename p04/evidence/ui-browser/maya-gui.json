@@ -1,0 +1,69 @@
+{
+  "schema": "mesh-scout-p04-native-gui-qa/v1",
+  "status": "PASS",
+  "maya_api": 20260300,
+  "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+  "receipt_sha256": "092ef83c5687ceb983888a9fe4e2b00c010fc688877817bf4f90c3fb17339636",
+  "forge": {
+    "status": "PASS",
+    "session_id": "542ce777-3cb6-4236-ac3d-ebf0550d4114",
+    "job_uuid": "79b0153d-0471-4f5a-b282-c6ffbd2a59a4",
+    "source_glb_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+    "receipt_sha256": "092ef83c5687ceb983888a9fe4e2b00c010fc688877817bf4f90c3fb17339636",
+    "selected": {
+      "schema": "mesh-scout-review/v1",
+      "session_id": "542ce777-3cb6-4236-ac3d-ebf0550d4114",
+      "engine": "webglripper-1.3.2",
+      "selected_indices": [
+        0
+      ],
+      "selected_names": [
+        "P04OwnedCube"
+      ],
+      "selected_count": 1,
+      "triangles": 12,
+      "texture_count": 1
+    },
+    "maya_mode": "raw_preserve",
+    "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+    "topology_acceptance": "NOT_VERIFIED",
+    "import_result": "PARTIAL",
+    "diagnostic_status": "DIAGNOSTIC_VERIFIED",
+    "scope": "READ_ONLY_DIAGNOSTIC_ONLY",
+    "asset_acceptance": "NOT_VERIFIED",
+    "artistic_acceptance": "NOT_VERIFIED",
+    "forge_job_id": "0fed619d45a6464c8fecee69aaae5cdf",
+    "images": 31,
+    "summary": {
+      "comparison": {
+        "max_uv_error": 1.1175870895385742e-08,
+        "min_normal_dot": 1.0,
+        "uv": "VERIFIED_CORNERS",
+        "world_corner_error_cm": 1.6292069290102518e-05
+      },
+      "issues": {
+        "codes": [],
+        "codes_complete": true,
+        "count": 0
+      },
+      "schema": "mesh-scout-forge-summary/v1",
+      "source": {
+        "texture_count": 1,
+        "triangles": 12,
+        "vertices": 24
+      }
+    },
+    "unavailable_domains": [],
+    "inspection_sha256": "6a7b177d182ecfca251e752f0a7f05792512f2c4e57792ce999d2978f01de04c",
+    "diagnostic_sha256": "486d8f77a0e157ea1e77e4553677e6fe40799a288e088b4dcfd3296bac8f61e7",
+    "manifest_sha256": "2294bc083bffdd20b21424a7aef8579bf34ab5866288af94a70053872d584414"
+  },
+  "gui_heartbeats_during_inspect": 53,
+  "no_receipt_disabled": true,
+  "explicit_native_button_clicked": true,
+  "report_button_clicked": true,
+  "session_entry_reopened_same_job": true,
+  "scene_unchanged_by_panel": true,
+  "primary_modified": false,
+  "persistent_shelf_writes": false
+}

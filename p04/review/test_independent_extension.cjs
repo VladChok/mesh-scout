@@ -53,7 +53,8 @@ test('UI keeps unknown report metrics and issues distinct from numeric zero',asy
  const text=nodes['forge-report'].textContent;
  assert.match(text,/Замечания сканирования: NOT_VERIFIED/);
  assert.doesNotMatch(text,/Максимальная ошибка UV: 0|Вершины: 0|Замечания сканирования: 0/);
- assert.match(text,new RegExp('e'.repeat(64)));
+ assert.doesNotMatch(text,new RegExp('e'.repeat(64)));
+ assert.match(nodes['forge-proof'].textContent,new RegExp('e'.repeat(64)));
 });
 test('UI presents actual numerical report values and measured zero issue count as text',async()=>{
  const nodes=await renderSummary({schema:'mesh-scout-forge-summary/v1',source:{vertices:24,triangles:12,texture_count:1},comparison:{uv:'VERIFIED_CORNERS',world_corner_error_cm:0.001,max_uv_error:0.002,min_normal_dot:0.999},issues:{count:0,codes:[],codes_complete:true}});

@@ -1,0 +1,18 @@
+{
+  "schema": "mesh-scout-p04-browser-gui-evidence/v1",
+  "source_commit": "0f2d43108885ffc19975256f9a4dedef0a136e89",
+  "verdict": "P04_BROWSER_AND_MAYA_GUI_QA_ACCEPT_WITH_LIMITS",
+  "files": {
+    "browser-e2e.json": "7f0216c15a7c4e4b2aaafe592607ff1df0e5063071fd5916789abb4db1e706af",
+    "checks.json": "a02f02ca287f0f2dd5ddf7a196bd93a95b01ef99c0f6da71e22aa2c0f9d4574d",
+    "maya-gui-source-cohort.json": "a33bc80ce3d64e8bdc636d14505c03d1f08473f503e572a0fb6a59ece6f91151",
+    "maya-gui.json": "6a02472e4cc0faa8550e67ca3048915348b0c20acdc38ab1b4daac68e1d262a0",
+    "maya-panel.png": "18437410172fe81ee1a3c0b65f689fc8fdcb65f903778851f4ae643fbb033d56"
+  },
+  "followup_report_sha256": "68cb44cf4d3b0c612e47c64bee8e34d937cf6ffe26c2ec0b7783353e27565c76",
+  "independent_review_sha256": "6d6fb96da65f105071b917b555a8079bbb4176cd31f4424e62ba11f395813c46",
+  "independent_markdown_sha256": "80c8940d58a0723bbc7e8a315d4e993835286032a315816c64aee35555fdc540",
+  "demo_manifest_sha256": "3f5b72b64b305c5e1c03f1dbd7fe2e1580ba4972cf975aa03c97c626af33fb1e",
+  "production_installed": false,
+  "semantic_retopo_implementation": false
+}

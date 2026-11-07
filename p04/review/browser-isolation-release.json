@@ -1,0 +1,16 @@
+{
+  "schema": "p04-independent-browser-isolation-audit/v1",
+  "report_sha256": "7572f301588dae3289395673cdd4bb29c1fa77f9187f86737c1d2a5efbafe428",
+  "qa_ports": {
+    "receiver_port": 64343,
+    "forge_port": 64344
+  },
+  "overlay_exact_inventory_verified": true,
+  "only_recorded_four_qa_transport_changes": true,
+  "native_messaging_permission_absent": true,
+  "native_bootstrap_disabled": true,
+  "production_endpoints_absent": true,
+  "actual_fetch_origins_exclude_production_ports": true,
+  "source_cohort_current_changes": [],
+  "collapsed_default_and_actual_expansion_all": true
+}

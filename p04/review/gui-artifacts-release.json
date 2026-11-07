@@ -1,0 +1,79 @@
+{
+  "schema": "p04-independent-native-ui-artifact-audit/v1",
+  "result_sha256": "6a02472e4cc0faa8550e67ca3048915348b0c20acdc38ab1b4daac68e1d262a0",
+  "source_cohort_sha256": "a33bc80ce3d64e8bdc636d14505c03d1f08473f503e572a0fb6a59ece6f91151",
+  "workspace_and_executed_staged_source_match": true,
+  "source_glb_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+  "receipt_byte_sha256": "092ef83c5687ceb983888a9fe4e2b00c010fc688877817bf4f90c3fb17339636",
+  "all_state_source_report_manifest_pins_verified": true,
+  "all_31_native_visual_pngs_decoded": true,
+  "summary_matches_actual_bound_reports": true,
+  "distinct_material_producer_reader_pids": true,
+  "gui_heartbeats_during_inspect": 53,
+  "observed_harness_checks": {
+    "no_receipt_disabled": true,
+    "explicit_native_button_clicked": true,
+    "report_button_clicked": true,
+    "session_entry_reopened_same_job": true
+  },
+  "gui_pngs": {
+    "01-empty.png": {
+      "sha256": "d7c828e31d396a1b1e59a83c3a1c876e66dbf4b158759dafd00955afb48e848f",
+      "dimensions": [
+        420,
+        475
+      ]
+    },
+    "02-ready.png": {
+      "sha256": "224d14935a76b4500ba74830ea9deb1c57e808c2ab9e07cd68d616ccbc8b5cb1",
+      "dimensions": [
+        420,
+        475
+      ]
+    },
+    "03-running.png": {
+      "sha256": "9f92563a239e62c53477bb574d2c0db9740f7fd78964d8f316929670c647d970",
+      "dimensions": [
+        420,
+        475
+      ]
+    },
+    "04-pass.png": {
+      "sha256": "18437410172fe81ee1a3c0b65f689fc8fdcb65f903778851f4ae643fbb033d56",
+      "dimensions": [
+        420,
+        475
+      ]
+    },
+    "05-report.png": {
+      "sha256": "4d46f112176033aa1987922d73796120633f2b4933ed174b7af7b35c01847bfb",
+      "dimensions": [
+        620,
+        520
+      ]
+    },
+    "06-reopened.png": {
+      "sha256": "633fc4eece375a670421e86ac3e295e9076fe1e328c4ea4a8aa96b6260439415",
+      "dimensions": [
+        420,
+        475
+      ]
+    }
+  },
+  "reviewer_viewed_pngs": [
+    "01-empty.png",
+    "04-pass.png",
+    "06-reopened.png"
+  ],
+  "product_process_limits": {
+    "memory_gib": 4,
+    "processes": 8
+  },
+  "outer_gui_qa_limits": {
+    "memory_gib": 12,
+    "processes": 24
+  },
+  "reviewer_launched_native": false,
+  "scene_preservation": "HARNESS_ASSERTION_NOT_INDEPENDENT_LIVE_OBSERVATION",
+  "primary_installation": "NOT_AUTHORIZED"
+}
