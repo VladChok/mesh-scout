@@ -1,0 +1,59 @@
+{
+  "installed": {
+    "status": "THREE_BACKEND_FILES_INSTALLED",
+    "files": {
+      "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+      "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+      "mesh_scout_clean_maya.py": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d"
+    },
+    "neighbors_unchanged": 508,
+    "installed_acl_writes": 0,
+    "after": "e35fd7ee36e92ab9a5d4f87a5270099505f7f65a98000e8e7bb4d5fb48acfe35"
+  },
+  "backup_rehearsal": {
+    "status": "BACKUP_AND_ROLLBACK_REHEARSAL_PASS",
+    "backup": 3,
+    "forward": 3,
+    "reverse": 3,
+    "manifest": "43283ff0f04619cf43409f7ba5c1271bb2af44932b821c54a5ba6152ccd21b74",
+    "installed_writes": 0,
+    "cold": {
+      "query_success": true,
+      "maya_count": 0,
+      "listener_count": 0
+    }
+  },
+  "runtime": {
+    "status": "PASS_PRIMARY_AUTOSTART_RUNTIME",
+    "pid": 209544,
+    "ticks": [
+      14,
+      18
+    ],
+    "last_tick_age_seconds": [
+      0.297,
+      0.313
+    ],
+    "same_receiver_and_callback": true,
+    "listener_owner": [
+      209544,
+      209544
+    ],
+    "disk_and_resolution_checks": true,
+    "scene_at_last_sample": {
+      "named": false,
+      "modified": false,
+      "meshes": 0,
+      "references": 0
+    },
+    "active_jobs_at_last_sample": 0,
+    "observer_detached": true
+  },
+  "new_primary_e2e": "AWAITING_OWNER_SEND",
+  "new_receipts": [],
+  "source_commit": "789e0b21095fddb14cc230ac1fb5ceb370b588c6",
+  "source_windows_ci": 42303310951,
+  "owner_closed_primary_normally": true,
+  "automatic_sends": 0,
+  "checked_utc": "2026-11-07T07:30:39.965376+00:00"
+}
