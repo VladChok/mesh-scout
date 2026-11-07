@@ -1,0 +1,31 @@
+name: P06C editable eyelid topology
+on:
+  pull_request:
+    paths: ['p06_quads/**', '.github/workflows/p06c-eyelid.yml']
+permissions:
+  contents: read
+jobs:
+  topology:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned numerical dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r p06_quads/requirements.txt
+      - name: Verify optional module and accepted upstream pins
+        run: |
+          python -B p06_quads/tools/pin.py
+          python -B -c "from p06_quads.job import prerequisite; print(prerequisite())"
+      - name: Verify topology, error bounds, texture transfer and job isolation
+        shell: pwsh
+        run: |
+          $qaFixtures = Join-Path (Get-Location).Path '.p06c-fixtures'
+          New-Item -ItemType Directory -Path $qaFixtures -ErrorAction Stop | Out-Null
+          $env:TMPDIR = $qaFixtures
+          $env:TEMP = $qaFixtures
+          $env:TMP = $qaFixtures
+          python -B -m unittest discover -s p06_quads/tests -v

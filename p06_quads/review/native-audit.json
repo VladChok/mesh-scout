@@ -1,0 +1,199 @@
+{
+  "approved_input_faces": 74,
+  "archive_exact_native_scene_and_two_texture_files": true,
+  "bake_bytes_preserved": true,
+  "baked_color_size_px": [
+    1024,
+    640
+  ],
+  "base_nurbs_curves_preserved": 3,
+  "both_diagonals": {
+    "analytic_max_ray_distance_mm": 0.4212049451787492,
+    "fraction_approved_front": 0.9999999999999292,
+    "maximum_uncovered_triangle_area_px2": 8.799427853034558e-11,
+    "minimum_visible_normal_dot": 0.2626429806634804,
+    "normal_area_fraction_over_60deg": 0.0008620597708611598,
+    "normal_area_median_deg": 0.6831805861197214,
+    "normal_area_p95_deg": 19.553951195391935,
+    "normal_worst_deg": 74.77305475817818,
+    "overlap_roundoff_px2": 1.8410231672483235e-11,
+    "projected_area_px2": 5802.286556628606,
+    "worst_normal_fragment_px2": 1.851392955209974e-05
+  },
+  "columns": 82,
+  "comparison_png": {
+    "dimensions": [
+      1296,
+      1128
+    ],
+    "panels": [
+      {
+        "angle_deg": 0,
+        "different_before_after_pixels": 14532,
+        "new_quad_wire_pixels": 6576,
+        "original_wire_pixels": 4734
+      },
+      {
+        "angle_deg": 45,
+        "different_before_after_pixels": 14460,
+        "new_quad_wire_pixels": 6658,
+        "original_wire_pixels": 4742
+      },
+      {
+        "angle_deg": 90,
+        "different_before_after_pixels": 6351,
+        "new_quad_wire_pixels": 3121,
+        "original_wire_pixels": 2263
+      }
+    ]
+  },
+  "flow_spacing": {
+    "center_column_world_arc_chord_max_mm": 2.327984328586979,
+    "center_column_world_arc_chord_min_mm": 0.3272909840871663,
+    "inner_boundary": {
+      "maximum_extra_turn_over_center_deg": 20.230713190242056,
+      "maximum_single_column_excursion_px": 0.7597255771088083,
+      "maximum_width_jump_per_center_arc_px": 0.8603238152003344
+    },
+    "native_quad_edge_ratio_max": 28.970036018268765,
+    "native_quad_edge_ratio_p95": 7.532956461040697,
+    "outer_boundary": {
+      "maximum_extra_turn_over_center_deg": 28.11647762744954,
+      "maximum_single_column_excursion_px": 2.5378063896480256,
+      "maximum_width_jump_per_center_arc_px": 2.395809403667368
+    }
+  },
+  "independent_views": {
+    "0": {
+      "angle_deg": 0,
+      "appearance_scope": "VISIBLE_SUPPORT",
+      "full_original_plus_patch_new_silhouette_pixels": 0,
+      "patch_support_px": 15297,
+      "pixel_size_mm": 0.15840387674999998,
+      "reference_support_px": 15297,
+      "support_iou": 1.0,
+      "support_mask_hausdorff_mm": 0.0,
+      "visible_patch_pixels_with_0_01mm_tolerance": 11332,
+      "visible_reference_pixels_with_0_01mm_tolerance": 15297,
+      "window_resolution": 384
+    },
+    "45": {
+      "angle_deg": 45,
+      "appearance_scope": "VISIBLE_SUPPORT",
+      "full_original_plus_patch_new_silhouette_pixels": 0,
+      "patch_support_px": 15447,
+      "pixel_size_mm": 0.15192711855084864,
+      "reference_support_px": 15440,
+      "support_iou": 0.9974778503524543,
+      "support_mask_hausdorff_mm": 0.15192711855084864,
+      "visible_patch_pixels_with_0_01mm_tolerance": 11179,
+      "visible_reference_pixels_with_0_01mm_tolerance": 15440,
+      "window_resolution": 384
+    },
+    "90": {
+      "angle_deg": 90,
+      "appearance_scope": "VISIBLE_SUPPORT",
+      "full_original_plus_patch_new_silhouette_pixels": 0,
+      "patch_support_px": 18244,
+      "pixel_size_mm": 0.09583522075312464,
+      "reference_support_px": 18381,
+      "support_iou": 0.9848796878387167,
+      "support_mask_hausdorff_mm": 0.1916704415062493,
+      "visible_patch_pixels_with_0_01mm_tolerance": 11018,
+      "visible_reference_pixels_with_0_01mm_tolerance": 16238,
+      "window_resolution": 384
+    }
+  },
+  "largest_sampled_true_surface_distance_mm": 0.27503446808770043,
+  "max_native_center_guide_distance_mm": 0.31717462202135605,
+  "mirrored": false,
+  "native_diagonal_counts": {
+    "02": 190,
+    "13": 302
+  },
+  "native_diagonals": {
+    "analytic_max_ray_distance_mm": 0.38725179646778574,
+    "fraction_approved_front": 0.9999999999999015,
+    "maximum_uncovered_triangle_area_px2": 8.799427853034558e-11,
+    "minimum_visible_normal_dot": 0.26273856496491865,
+    "normal_area_fraction_over_60deg": 0.0008826318073437792,
+    "normal_area_median_deg": 0.6404082662039189,
+    "normal_area_p95_deg": 19.592193344323615,
+    "normal_worst_deg": 74.76737884341071,
+    "overlap_roundoff_px2": 8.543943330607817e-12,
+    "projected_area_px2": 2901.143278314307,
+    "worst_normal_fragment_px2": 1.8515137792475544e-05
+  },
+  "native_face_corner_minimum_smooth_geometric_normal_dot": 0.7379328068220306,
+  "nearest_original_vertex_min_mm": 0.09548561222712056,
+  "new_vertices_over_10_microns_from_any_original": 574,
+  "new_vertices_over_2_microns_from_any_original": 574,
+  "private_hash_bindings_verified": true,
+  "quad_bands": 6,
+  "relocated_reopen_distinct_process": true,
+  "schema": "eyelid-independent-saved-copy/v1",
+  "separate_patch": true,
+  "shortest_distance_probe_count": 44280,
+  "source_color_size_px": [
+    2048,
+    2048
+  ],
+  "source_mesh": {
+    "max_uv_error": 7.022883292985017e-09,
+    "max_world_position_error_m": 1.571149164980989e-08,
+    "maximum_scene_y_cm": 99.95117188,
+    "minimum_scene_y_cm": 1.5711338008372877e-06,
+    "source_triangles": 11783,
+    "source_vertices": 10400
+  },
+  "source_texture_bytes_preserved": true,
+  "stitched": false,
+  "texture_comparison": {
+    "active_source_faces_with_uv_seam": 0,
+    "covered_texels": 161994,
+    "cyclic_closure": {
+      "mean_channel_error": 0.09027777777777778,
+      "p95_peak": 1.0,
+      "p99_peak": 1.0,
+      "probes": 384,
+      "worst_peak": 1.0
+    },
+    "inside_chart_texel_centers": {
+      "mean_channel_error": 0.0,
+      "p95_peak": 0.0,
+      "p99_peak": 0.0,
+      "probes": 161994,
+      "unique_source_fraction": 1.0,
+      "worst_peak": 0.0
+    },
+    "margin_texels": 16.0,
+    "minimum_per_quad_interior_texels": 8,
+    "near_source_uv_seam": {
+      "probes": 0
+    },
+    "subtexel_interiors": {
+      "mean_channel_error": 0.09473450203252033,
+      "p95_peak": 1.0,
+      "p99_peak": 1.0,
+      "probes": 31488,
+      "worst_peak": 1.0
+    },
+    "uv_projection_max_error": 1.2343679972950938e-06
+  },
+  "topology": {
+    "boundary_cycle_lengths": [
+      82,
+      82
+    ],
+    "edges": 1066,
+    "euler_characteristic": 0,
+    "minimum_both_diagonal_triangle_area_mm2": 0.012975772194548589,
+    "projected_self_intersections": 0,
+    "quads": 492,
+    "valence_3": 164,
+    "valence_4": 410,
+    "vertices": 574,
+    "world_corner_angle_max_deg": 158.95614961973243,
+    "world_corner_angle_min_deg": 21.732125143323962
+  }
+}
