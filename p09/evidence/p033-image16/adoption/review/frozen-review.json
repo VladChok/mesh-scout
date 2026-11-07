@@ -1,0 +1,25 @@
+{
+  "status": "PASS_INDEPENDENT_FROZEN_EXACT3_COLD_PREFLIGHT",
+  "approvalSHA256": "301255c0f35c15184b8be512e428ea14879fbb7d2c588dcd8cebc7e85d1593fe",
+  "actualCounts": {
+    "extension": 44,
+    "maya": 511
+  },
+  "unchangedExtensionNeighbors": 42,
+  "privateSealedBackupAndCandidateFiles": 6,
+  "protectedFiles": 15,
+  "scope": "Independent fresh read-only full two-root inventory/FileIDs/root/directory/ACL/native/retainedforensics/backup/candidate/dependency and repeated actual OS cold checks, plus scratch restored bytes/security/no-stage readback.",
+  "ownerGate": {
+    "Off_evidence": "OWNER_REPORTED",
+    "idle_evidence": "OWNER_REPORTED",
+    "browser_off_verified": false,
+    "Maya_and_17556": "OS_VERIFIED_CLOSED"
+  },
+  "limits": [
+    "Off and owner idle are owner-reported, not browser/OS-verified.",
+    "Copy-only reverse metadata verification is an accepted helper execution proof; reviewer independently confirmed current restored scratch SHA/security/attributes, without rerunning rehearsal.",
+    "No primary DB/live signed-grant read, no installation or runtime activation performed.",
+    "This approval is for frozen helper and one exact3 cold apply within existing owner authorization; source image increase does not qualify the dense model Clean or Raw."
+  ],
+  "authorship": "Historical-active compatibility was authored here and independently reviewed by parent, not self-certified by this deployment review."
+}

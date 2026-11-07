@@ -1,0 +1,37 @@
+{
+  "status": "EDITABLE_RETAINED_CORNERS_VERIFIED_TOPOLOGY_PARTIAL",
+  "face_indices_equal": true,
+  "retained_faces": 18240,
+  "corner_count": 54720,
+  "max_point_component_error_cm": 1.629560795279872e-05,
+  "max_UV_corner_error": 0.0,
+  "normal_dot_min": 0.9999998650729991,
+  "normal_mismatch_corners": 0,
+  "material_count": 1,
+  "face_assignments": 18240,
+  "all_faces_same_verified_SG": true,
+  "PNG_SHA256": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+  "PNG_dimensions": [
+    4096,
+    4096
+  ],
+  "MA_node_types": {
+    "transform": 1,
+    "mesh": 1,
+    "materialInfo": 1,
+    "shadingEngine": 1,
+    "standardSurface": 1,
+    "file": 1,
+    "place2dTexture": 1,
+    "lightLinker": 1
+  },
+  "MA_has_script_or_expression": false,
+  "MA_has_python_command": false,
+  "MA_SHA256": "da0762e100950ab909268f9828cab6a1550708bcb4410daff270bfc40934a4e4",
+  "FBX_SHA256": "e671ee3cce62c98c639affb21b2baf151c4553ce4d2acd6ab0a5196d9e2d5f7a",
+  "old_nodes_checked": 58,
+  "old_nodes_preserved": true,
+  "native_UV_shells": 6943,
+  "oriented_edge_components": 6985,
+  "original_strict_UV_metric_assertion": "HOLD_RETAINED_NOT_RELABELED"
+}

@@ -1,0 +1,49 @@
+{
+  "status": "ACCEPT_EDITABLE_MAYA_ARTIFACT_WITH_WARNINGS",
+  "MA_SHA256": "da0762e100950ab909268f9828cab6a1550708bcb4410daff270bfc40934a4e4",
+  "PNG_SHA256": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+  "sourceOriginalGLB_SHA256": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+  "method": "Independent retained raw fresh-isolated MA-import/result/launch review and full face/UV/normal/material/sentinel arithmetic plus exact final short-path file/hash readback. No DCC rerun or primary application call.",
+  "nativeProof": {
+    "API": 20260300,
+    "isolatedProcessPID": 232424,
+    "exitCode": 0,
+    "vertices": 28308,
+    "retainedTriangles": 18240,
+    "corners": 54720,
+    "orientedFaceIndicesExact": true,
+    "UVCountsAndIndicesExact": true,
+    "maxUVCoordinateRoundtripError": 7.450580596923828e-09,
+    "maxPointRoundtripErrorCM": 7.450580596923828e-09,
+    "minNormalDot": 0.9999998496177556,
+    "oldSentinelNodesPreserved": 55,
+    "newScriptExpressionCameraUnknownNodes": 0,
+    "executeScriptNodes": false,
+    "material": "One standardSurface with all18240 faces assigned, verified BaseColor PNG4096 and sRGB",
+    "pivotsAndTRS": "Verified identity/zero and bottom-center basis",
+    "nativeUVShells": 6943
+  },
+  "qualityWarnings": [
+    "Two exact-zero triangles removed only from working derivative; original GLB unchanged. Existing importer also collapsed one exact duplicate indexed triangle before the new filter.",
+    "Remaining winding/nonmanifold/disconnected topology was preserved with no guessed weld: topology PARTIAL, manual repair required.",
+    "Explicit per-corner normal restoration preserves measured vectors but may harden edges; normal-sharing/smoothing structure not preserved.",
+    "UV6943 native-shell count differs from opposite-winding-only metric6985; offline exact-array reconciliation showed47 same-winding UV-shared edges and no measured UV corner-coordinate loss. Original strict harness HOLD remains unchanged.",
+    "Only BaseColor/material connection verified; full PBR and artistic/model acceptance remain PARTIAL.",
+    "Texture path inside MA is absolute to an existing verified local workspace file. Exact Model.ma copy is proven, but portable relocation of texture dependencies is NOT_VERIFIED; keep linked source texture until a separately prepared portable package exists."
+  ],
+  "claimsExcluded": [
+    "No new degenerate/normal product files were installed in working Maya or extension for this artifact test.",
+    "No model was automatically sent/imported to working primary Maya; owner may import the delivered file manually.",
+    "No fully-clean/manifold/topology-shell-contract PASS, new primary model E2E, repaired rig or arbitrary-asset compatibility claim."
+  ],
+  "evidenceSHA256": {
+    "freshResult": "795f87f9b5451687f7ba7e14eca7721fd7e0c178c10905358228a53a7d41b74b",
+    "freshRawSceneSnapshot": "99418dd71fa5766cd4b55e8fa82bb120eac089f0b6b638a58b937714735c8c84",
+    "freshLaunchRecord": "e9d81523c435d9e793bac4b4840ae09c97be8f39df6f1ce4361af8bb64cd5a47",
+    "reopenSource": "d708f4839c802550c9af9ea0f45a62b770a4eae4365f7a786d35fe2b77d6ac57",
+    "reopenLauncher": "7964721e685d7d6045fc7d8baf0f60292c542a68297994c072dbf6a9b7dfae6f",
+    "priorIndependentRetainedReview": "6b11566faef7361d448fe7153ba4a10882a556fefaa0135b3c7c640716c529a6"
+  },
+  "deliveryFile": "Model.ma",
+  "deliveryLocationProof": "Exact final owner-private short-path file was independently hashed; absolute local directory omitted from publication."
+}

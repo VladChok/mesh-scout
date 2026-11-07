@@ -1,0 +1,25 @@
+{
+  "status": "PASS_NATIVE_SOURCE_PROTOCOL_REVIEW_WITH_LIMITS",
+  "sourceSHA256": {
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+    "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48"
+  },
+  "evidenceSHA256": {
+    "test_native_retirement.py": "120050c88ec1eee6d666fb410cad6c52d25ff29394b87d329d78130b9731e4a3",
+    "qa-results.json": "a4b1eb41bfd0a90c243cd75f9af70d8aca393fc42c96eaf1689d18910a964180",
+    "targeted-tests.log": "b4080642ae38498df7a555690ecf7e10ae56b20d7cbbd5c3a46d8e35dd6bf969"
+  },
+  "reviewed": [
+    "Closed exact target/job retirement challenge and digest aliases",
+    "Separate bounded replay ledgers with shared mailbox",
+    "Old validator and collector retained; new validator included in compiled loaded-code anchors",
+    "Original endpoint/auth guards and 15-second freshness retained"
+  ],
+  "testsReported": 12,
+  "limits": [
+    "Tests use synthetic timer in owned ephemeral Python Receiver; no real Maya retirement witness test",
+    "Unknown historical import outcome remains UNKNOWN",
+    "backupSHA=rowSHA and preparedDBSHA=dbSHA bind retained data, not a separate backup file or Receiver model validation",
+    "No production adoption approval"
+  ]
+}

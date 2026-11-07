@@ -1,0 +1,41 @@
+{
+  "source_scope": "three candidate Maya backend modules; no primary installation",
+  "files": [
+    {
+      "path": "p09/candidates/p033-degenerate/source/mesh_scout_clean_blender.py",
+      "sha256": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/source/mesh_scout_clean_maya.py",
+      "sha256": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/source/mesh_scout_clean_topology.py",
+      "sha256": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/tests/test_worker_filter.py",
+      "sha256": "c3ca0375a57da1c8b5751a3208f4109b958b459a640ee51902988bda221f10a3"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/review/test_filter_adversarial.py",
+      "sha256": "ae84fb9cf75a0f57bcbab40767c4825b04d32824aecb109dcb6d9ee28125ab43"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/review/test_normal_restore.py",
+      "sha256": "cc3287588443d7594213bfae1495320fc51d5059463b2efee17b9e693c04828f"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/README.md",
+      "sha256": "db6404246595d3d125b900ffb2aca5a35e2b1f68dc0dfc07d1f48ecb0f74e0b3"
+    },
+    {
+      "path": ".github/workflows/p033-degenerate.yml",
+      "sha256": "b07304ec857a9eef96a1ca9800cfa70675b34ee7543e39fecfd101756513b324"
+    },
+    {
+      "path": "p09/candidates/p033-degenerate/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    }
+  ]
+}

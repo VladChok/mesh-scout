@@ -1,0 +1,53 @@
+{
+  "status": "TARGETED_SOURCE_TEST_PASS_REVIEW_PENDING",
+  "scope": "One fixed Review retirement witness capability; no import-outcome claim",
+  "basePins": {
+    "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809",
+    "mesh_scout_receiver.py": "5a8baef21cee5823d21775cfbec9eb5bb0e9a20d4890cf0e14d7d2a7abdcb9c7"
+  },
+  "candidatePins": {
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+    "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48"
+  },
+  "tests": {
+    "command": "python313 -B work/p033-completion/native-retirement/test_native_retirement.py",
+    "passed": 12,
+    "failed": 0,
+    "exitCode": 0,
+    "testSourceSHA256": "120050c88ec1eee6d666fb410cad6c52d25ff29394b87d329d78130b9731e4a3",
+    "log": "targeted-tests.log",
+    "coverage": [
+      "Closed fixed session/job challenge; UUID/SHA/bool/time/alias schema",
+      "Old challenge fields and original source pins remain strict",
+      "Existing Host/Origin/token/method/exact URL and duplicate-JSON guards",
+      "Separate original and retirement replay ledgers; no reset of either",
+      "Initial/final binding to all stable challenge fields",
+      "Shared mailbox excludes concurrent capabilities",
+      "Timeout consumes attempt and prevents late signing/retry",
+      "Current loaded-code verification includes new validator",
+      "Actual unchanged collector HMAC and process/listener evidence in own ephemeral Python process",
+      "Non-main-thread and busy-state collector rejection",
+      "AST identity of old validator body and unchanged collector/process/listener functions"
+    ],
+    "limits": "Synthetic timer handle/callback/state, not Maya or a live MTimerMessage. Ephemeral port is not production17556. This proves source protocol behavior and own-process collector checks, not primary adoption or the prior import outcome. Final rerun followed changing the AST test to the frozen identical base fixture instead of parent's mutable integration path."
+  },
+  "preservation": {
+    "oldHistoricalLedgerReset": false,
+    "oldCollectorChanged": false,
+    "oldEndpointOrAuthChanged": false,
+    "TTLMilliseconds": 15000,
+    "newEndpoint": false,
+    "newSceneActions": false,
+    "backupAliasMeaning": "Exact row hash for in-place retention only; not a backup-file claim",
+    "oldOutcome": "UNKNOWN; no retry authorized"
+  },
+  "production": {
+    "installedWrites": 0,
+    "primaryMayaCalls": 0,
+    "primaryReceiverCalls": 0,
+    "ChromeOrIndexedDBCalls": 0,
+    "GUIActions": 0,
+    "Sends": 0,
+    "archives": 0
+  }
+}

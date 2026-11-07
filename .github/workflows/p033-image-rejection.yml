@@ -1,0 +1,41 @@
+name: P03.3 image rejection candidate (source only)
+
+on:
+  push:
+    branches: [codex/p03-2-automated-handshake-g1]
+    paths:
+      - 'p09/candidates/p033-image-rejection/**'
+      - '.github/workflows/p033-image-rejection.yml'
+  pull_request:
+    paths:
+      - 'p09/candidates/p033-image-rejection/**'
+      - '.github/workflows/p033-image-rejection.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  focused-candidate:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: p09/candidates/p033-image-rejection
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact client proof, race and related Review regressions
+        shell: pwsh
+        run: |
+          node --test test_prequeue_client.cjs test_p03_review_regression.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Isolated Receiver and optional capacity boundaries
+        shell: pwsh
+        run: |
+          python test_prequeue_rejection.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

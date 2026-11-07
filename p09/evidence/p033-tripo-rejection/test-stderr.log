@@ -1,0 +1,13 @@
+test_bad_provenance_rejected_before_upload_creation (__main__.Tests.test_bad_provenance_rejected_before_upload_creation) ... ok
+test_checksum_mismatch_is_not_typed_proof (__main__.Tests.test_checksum_mismatch_is_not_typed_proof) ... ok
+test_existing_queued_identity_prevents_rejection_proof (__main__.Tests.test_existing_queued_identity_prevents_rejection_proof) ... ok
+test_known_rejection_identity_no_queue_no_preserve_both_modes_and_replay (__main__.Tests.test_known_rejection_identity_no_queue_no_preserve_both_modes_and_replay) ... ok
+test_optional_capacity_delta_is_separate_and_bounded (__main__.Tests.test_optional_capacity_delta_is_separate_and_bounded) ... ok
+test_preserve_failure_is_not_typed_proof (__main__.Tests.test_preserve_failure_is_not_typed_proof) ... ok
+test_unknown_validation_and_runtime_errors_stay_hold (__main__.Tests.test_unknown_validation_and_runtime_errors_stay_hold) ... ok
+test_valid_payload_keeps_original_queued_contract (__main__.Tests.test_valid_payload_keeps_original_queued_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.798s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "algorithm": "SHA-256",
+  "public_text": "UTF-8 without BOM, LF normalized",
+  "reviewed_raw_hashes_verified": true,
+  "entries": [
+    {
+      "path": "p09/evidence/p032-provider-recovery/searcher.json",
+      "raw_sha256": "76c777873cbebde5496a8eabad74dffac0a179d2e75b200b720a00324f9f7016",
+      "published_sha256": "76c777873cbebde5496a8eabad74dffac0a179d2e75b200b720a00324f9f7016"
+    },
+    {
+      "path": "p09/evidence/p032-provider-recovery/worker.json",
+      "raw_sha256": "e67a7d0906a596b00b35fc3b811d7af85f72eb9ae179256e47f23ec0c472cb69",
+      "published_sha256": "e67a7d0906a596b00b35fc3b811d7af85f72eb9ae179256e47f23ec0c472cb69"
+    },
+    {
+      "path": "p09/evidence/p032-provider-recovery/independent-review.json",
+      "raw_sha256": "24bbf26b1bb86665a1cae386f2871485730e3a998c8e669204911e69a2e3c53c",
+      "published_sha256": "24bbf26b1bb86665a1cae386f2871485730e3a998c8e669204911e69a2e3c53c"
+    },
+    {
+      "path": "p09/P03_2_GUI_PROVIDER_RECOVERY_REPORT.md",
+      "raw_sha256": "c9d050750152e445fb698ded8c07274537c7e71099a52fe1e67a659b7d47db79",
+      "published_sha256": "c9d050750152e445fb698ded8c07274537c7e71099a52fe1e67a659b7d47db79"
+    }
+  ]
+}

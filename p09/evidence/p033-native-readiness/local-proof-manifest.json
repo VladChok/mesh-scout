@@ -1,0 +1,31 @@
+{
+  "format": "mesh-scout-p033-native-readiness-local-evidence/v1",
+  "hash_scope": "Exact raw local bytes; canonical public copies require their own publication index.",
+  "SHA256": {
+    "build_native_entry.py": "4e31b779e999b7ad2f1895c92805f0b4c37951d3cc185e6ec9af3c548d704323",
+    "launch_isolated.py": "ac23a24213db7f099d317be6438fdcb1a564861991899531903315e1962dd04e",
+    "isolated_runner.py": "7f5e1bbf7aafa3b3ce7315c6afb28ea91c75c1695e7de254dfe54a9327de6d2c",
+    "proof.json": "04d6486d903528e7c3caecf2ede588cfde33d9ed58e44d8fdf67c5f0edb6baeb",
+    "qa-runtime/execution.json": "64d11922a97afce1f15887fc76a3331fb204c091491652cc73706a5133904d66",
+    "qa-runtime/result.json": "23d21e71ae02980ba001270488feca4628f81e74ed136af26196426e33e1e8fb",
+    "qa-runtime/native-entry-evidence.json": "c73b01aa50675f51e975988db646994cb8c0bf83d078dc12ba8eeb304a8d1ea8",
+    "sample-0.raw.private.json": "bd4283f53daf7b18133d4a95cd13b49de2c8d913775fe95934dc84a0a1f3f0ee",
+    "sample-1.raw.private.json": "abee09459a9e66d24e62ac066727f57bb1b95a836a35c402d165e3c22955d896",
+    "result.private.json": "28c6f21c0e75a02159d5e06c926773bc17677f4a4c162f5893c97a2f502364bc",
+    "outputs/P03_3_CHECK_MAYA_READONLY.mel": "308175b2a0c0f16463f69e48d060823f3750af788e3f4208cef416d3f145018a"
+  },
+  "negative_log_readback": {
+    "wrong_identity": "P033_WRONG_PROCESS_HOLD",
+    "duplicate": "P033_SINGLE_USE_HOLD",
+    "healthy_pair": "PASS_TWO_POINT_READONLY",
+    "readback_only_no_rerun": true
+  },
+  "private_only": [
+    "Generated owner-bound MEL, containing exact local source/config paths",
+    "Raw source identity paths in actual pair/native-entry evidence",
+    "QA log and complete private config"
+  ],
+  "public_safe_summary": "proof.json excludes source paths and uses coarse scene metadata only; generator has no owner paths.",
+  "primary_probe_executed": false,
+  "original_probe_or_config_modified": false
+}

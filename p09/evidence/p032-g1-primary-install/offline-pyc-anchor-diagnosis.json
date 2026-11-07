@@ -1,0 +1,180 @@
+{
+  "status": "PASS_OFFLINE_PYC_SOURCE_COMPARISON_ONLY",
+  "capturedUTC": "2026-11-06T11:40:42.765264+00:00",
+  "python_version": "3.11.9",
+  "actual_loaded_runtime_claim": false,
+  "scope": "Read three generated pyc/source files and compile source in memory only; no Maya/Bridge import, initialization, HTTP, process manipulation or installation write.",
+  "files": {
+    "mesh_scout_maya.py": {
+      "sourceSHA256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "pycSHA256": "512acd8f0eef6a3fba9a6f3686f7f86a2d6b79db13c002f23cb17c72be1cdd0c",
+      "pycFlags": 0,
+      "raw_filename_differs_from_resolved": true,
+      "raw_filename_resolves_to_same_file": true,
+      "loaded_filename_mixed_slashes": true,
+      "normalized_filename_native_backslash": true
+    },
+    "mesh_scout_receiver.py": {
+      "sourceSHA256": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "pycSHA256": "299e06f7b66ed91c9040dec24196d440f22e88b76d58f7a3a5f717861f7fe803",
+      "pycFlags": 0,
+      "raw_filename_differs_from_resolved": true,
+      "raw_filename_resolves_to_same_file": true,
+      "loaded_filename_mixed_slashes": true,
+      "normalized_filename_native_backslash": true
+    },
+    "mesh_scout_recovery.py": {
+      "sourceSHA256": "ddf0a470f743d15405990b3f6f9f41b80f834dbd63126f2e50fb012506f3defe",
+      "pycSHA256": "9a662c26be575e44d2f5b473c5182673df6e65f5a8e567c3c3ca7b774e4a5cf1",
+      "pycFlags": 0,
+      "raw_filename_differs_from_resolved": true,
+      "raw_filename_resolves_to_same_file": true,
+      "loaded_filename_mixed_slashes": true,
+      "normalized_filename_native_backslash": true
+    }
+  },
+  "anchors": [
+    {
+      "file": "mesh_scout_maya.py",
+      "anchor": "_tick",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_maya.py",
+      "anchor": "start",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_maya.py",
+      "anchor": "start.dispatch",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "anchor": "Receiver.__init__",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "anchor": "Receiver.request_recovery_witness",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "anchor": "Receiver.service_recovery_witness",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "anchor": "Receiver.__init__.Handler.dispatch",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "anchor": "Receiver.__init__.Handler.body",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_receiver.py",
+      "anchor": "Receiver.__init__.Handler.do_OPTIONS",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_recovery.py",
+      "anchor": "validate_challenge",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_recovery.py",
+      "anchor": "collect_machine_witness",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_recovery.py",
+      "anchor": "_verify_loaded_code",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_recovery.py",
+      "anchor": "_process_created",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    },
+    {
+      "file": "mesh_scout_recovery.py",
+      "anchor": "_listener_owner",
+      "code_equal_resolved_compile": true,
+      "filename_equal_resolved_compile": false,
+      "line_table_equal_resolved_compile": true,
+      "code_equal_import_filename_compile": true,
+      "filename_equal_import_filename_compile": true,
+      "line_table_equal_import_filename_compile": true
+    }
+  ],
+  "observation": "Persisted generated bytecode filenames refer to same actual source file but differ in mixed slash spelling from Path.resolve native spelling. Exact import-filename compilation controls isolate filename-string comparison.",
+  "qualification": "Pyc is disk evidence, not an in-process function capture; startup traceback confirms actual verifier failure but does not identify which anchor/predicate. Native in-process readonly sample is needed to prove exact failing loaded anchor."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS_UNCHANGED_NATIVE_WIRE_SCHEMA",
+  "native_source_SHA256": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+  "phases": 2,
+  "candidate_cohort_SHA256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+  "candidate_cohort_bound": true,
+  "exact_old_field_set": true,
+  "receiver_pins_unchanged": true,
+  "TTL_ms": 15000,
+  "extra_representation_wire_field_rejected": true,
+  "grant_only_marker": true,
+  "payload_bytes_verified": false,
+  "native_witness_collection": false,
+  "Receiver_instances": 0,
+  "Maya_calls": 0,
+  "network_calls": 0,
+  "limits": [
+    "Pure schema validation at the captured challenge creation time",
+    "Synthetic Chrome witnesses are not real native or owner-state attestations"
+  ]
+}

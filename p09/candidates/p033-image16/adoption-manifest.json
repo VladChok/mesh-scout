@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_ONLY_NOT_INSTALLED",
+  "base_source_commit": "54e7f800a6115ac0c79ef301cad36741dd91ae18",
+  "target_count": 3,
+  "targets": [
+    {
+      "domain": "maya",
+      "file": "mesh_scout_receiver.py",
+      "operation": "replace",
+      "before_sha256": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+      "candidate_sha256": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7"
+    },
+    {
+      "domain": "extension",
+      "file": "review-retirement.js",
+      "operation": "replace",
+      "before_sha256": "d7b5aabc467281dd3e624d59b621b13bee66e819ee2fa4f7bf4721ce0c4776e1",
+      "candidate_sha256": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine-cohort.json",
+      "operation": "replace",
+      "before_sha256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+      "candidate_sha256": "6da74d7940d496b82ed70494c120c435332a75a223f339323978778a83510d3c"
+    }
+  ],
+  "cohort_sha256": "6da74d7940d496b82ed70494c120c435332a75a223f339323978778a83510d3c",
+  "Maya_restart_required": true,
+  "installed_changes": 0,
+  "database_changes": 0,
+  "limits": {
+    "embedded_image_bytes": 16777216,
+    "glb_upload_bytes": 33554432,
+    "texture_axis": 4096,
+    "decoded_image_and_aggregate_bytes": 67108864
+  },
+  "history": "Exact previous8f37 active grant authenticated without rewriting; current runtime still verified"
+}

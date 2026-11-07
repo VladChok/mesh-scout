@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source_candidate": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+  "run_id": 42204510300,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42204510300",
+  "job_id": 127847665024,
+  "job": "p032-machine-boundary",
+  "conclusion": "success",
+  "node_tests": {"pass": 21, "fail": 0},
+  "python_tests": {"receiver": 6, "existing_maya_tick_HTTP": 8, "lifecycle": 12, "legacy_probe": 3, "total": 29, "fail": 0},
+  "other_jobs": {"p032-readonly-boundary": "skipped", "p09-unit": "skipped"},
+  "scope": "Changed recovery/receiver boundary, no private fixture, actual Maya or broad installer/importer run in CI",
+  "verification": "GitHub run metadata, job steps and decoded job-log counts read; no rerun requested"
+}

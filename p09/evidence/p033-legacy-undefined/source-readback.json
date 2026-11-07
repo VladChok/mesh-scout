@@ -1,0 +1,161 @@
+{
+  "status": "PASS_31_SOURCE_BLOBS_EXACT",
+  "source_commit": "318d1d268e78a8a203db072768d4adb4570c4701",
+  "files": [
+    {
+      "path": "p09/candidates/p033-legacy-undefined/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/adoption-manifest.json",
+      "sha256": "3f531de3dedffa4846729aa6f08b5bb2c346c6ff0f543f48f4f7f845b2ccc6a2",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/freeze.py",
+      "sha256": "006053be0783f01b0fc2a452b75d983d464fde836401a75d49c0242509eec56c",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/verify_cohort.py",
+      "sha256": "f8a259a9bc3db2f94e23aafb5f538f04f67e423c7b4093b6f6f80f6e31321d80",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/source-ready.json",
+      "sha256": "59d82ec083c7b7b3d8286f08efcd3871f11a63cefa4fa256f8cc3b035e0e2bc2",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test_legacy_undefined.cjs",
+      "sha256": "7eced253f3dca603e7a2d765d37e25b3a20ce9ae1bce95dc212fb87f351bc8df",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/tests/legacy_preload.cjs",
+      "sha256": "c9d6dd7fef7f7c9f94ad16767156c18b32f14441c913a73c4110b412a5993250",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/review/legacy-composed.cjs",
+      "sha256": "663d9600b622957ca31682c9ffd526055d19c30bdda65c61a2acae20a9ea15f5",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/chrome/check_native_wire.py",
+      "sha256": "fbe10ba6fae00942be50b99aa5e9597c18ff2c78c4e1295e71bb82b37b6d46ff",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/chrome/runtime/synthetic-native-challenges.json",
+      "sha256": "500f35d3ea325560651c5cc9fc1e62070daa5fb7b27566f6130b2051c85d8c55",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/background.js",
+      "sha256": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/direct-bridge.js",
+      "sha256": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/direct-popup.js",
+      "sha256": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery-codec.js",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery-core.js",
+      "sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery-diagnostics.js",
+      "sha256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery-machine-cohort.json",
+      "sha256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery-machine.js",
+      "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery-ui.js",
+      "sha256": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/recovery.html",
+      "sha256": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/review-controller.js",
+      "sha256": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/review-retirement.js",
+      "sha256": "d7b5aabc467281dd3e624d59b621b13bee66e819ee2fa4f7bf4721ce0c4776e1",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/review-store.js",
+      "sha256": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/extension/review-ui.js",
+      "sha256": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test-deps/accepted-recovery-ui.js",
+      "sha256": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test-deps/accepted-review-retirement.js",
+      "sha256": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test-deps/legacy-review-controller.js",
+      "sha256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test-deps/recovery-codec.js",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test-deps/recovery-core.js",
+      "sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+      "exact": true
+    },
+    {
+      "path": "p09/candidates/p033-legacy-undefined/test-deps/recovery-machine.js",
+      "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+      "exact": true
+    },
+    {
+      "path": ".github/workflows/p033-legacy-undefined.yml",
+      "sha256": "ea29fd314bcf90d3cb415061c32a5ce9d6e6a784a44d842e6e41bd030d395049",
+      "exact": true
+    }
+  ]
+}

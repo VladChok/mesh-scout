@@ -1,0 +1,11 @@
+{
+  "status": "PASS_SOURCE_REVIEW_FOR_ONE_ISOLATED_MAYA_RUN",
+  "candidateCleanMayaSHA256": "5cd5da01cc62114eb852ebfdd4bba869dd5a185a7d7e26b3301c650931f581a9",
+  "patchSHA256": "5e12f0d37838b258b26ebdba252666f0e3dd4978346c8b13e4edc697b77c7d23",
+  "launcherSHA256": "aee043db8bd12d2e53d3dc07757975c1bfcdf4e1be6b96e69a5bedb6831b66c7",
+  "method": "Read concrete patch, launcher, six focused test cases and retained cause analysis. No tests or DCC processes launched by reviewer.",
+  "findings": [],
+  "invariants": ["Only duplicates UV indices across edge-disconnected face components", "Preserves each original assigned UV corner coordinate and existing distinct IDs", "Geometry, normals and material guards retained", "Build and verifier use the same explicit target UV table", "Malformed complete indices reject; incomplete auxiliary UV sets unchanged"],
+  "scope": "One fresh isolated Maya-only process with retained converted FBX/PNG and capture-first harness; no Blender repeat, primary application calls or installed changes.",
+  "limits": ["Six offline cases prove algorithm behavior, not native Maya shell count", "Native six-shell acceptance and actual 4K decode remain pending the fixed isolated run", "No claim about whether Blender FBX exporter or Maya FBX importer first deduplicated the UV indices"]
+}

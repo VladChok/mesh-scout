@@ -1,0 +1,10 @@
+{
+  "status": "PASS_OWN_WORKSPACE_DIRECTORY_OWNER_ONLY",
+  "directory_count": 1,
+  "new_workspace_directory": true,
+  "DACL_unchanged": true,
+  "directory_FileID_unchanged": true,
+  "child_files_and_ids_unchanged": true,
+  "installed_ACL_changes": 0,
+  "launch_calls": 0
+}

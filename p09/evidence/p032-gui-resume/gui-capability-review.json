@@ -1,0 +1,88 @@
+{
+  "status": "CAPABILITY_REVIEW_COMPLETE_WITH_LIMITS",
+  "authority_comment": 6686797016,
+  "scope": "Official installed Computer Use SKILL/api/guidance documentation and retained entry-evidence only. Root is the sole UI actor.",
+  "sources": [
+    "computer-use/26.1027.30824/skills/computer-use/SKILL.md",
+    "computer-use/26.1027.30824/docs/api.md",
+    "computer-use/26.1027.30824/docs/guidance.md",
+    "p032-standing-loop/entry-evidence.json",
+    "https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6686797016"
+  ],
+  "source_SHA256": {
+    "SKILL.md": "8211e4b11a19a0dc4f0ace91096c74c5b36037ca4cb2c8988f0f535bb209e951",
+    "api.md": "c36d005fb98ed79837a1a5d4605ebad036cec95864e5646f451425163d5c16af",
+    "guidance.md": "b171b26bc19f49226bb594bf3ed3f36666e5dd063a996c297986b2b461ac8efd",
+    "entry-evidence.json": "8dbd4081f68cb76ee0ebcd5434abcf74d1bdce915ce6cb4ebfbef0425323f12a"
+  },
+  "documented_capabilities": {
+    "normal_activation": "sky.activate_window({window}) is documented as bringing an existing open window to the foreground. Input methods also activate their target automatically.",
+    "identity_recovery": "sky.list_windows/list_apps provide real returned Window objects; get_window({id,app}) rehydrates a previously returned identity. Require exactly one intended target; never fabricate IDs or handles.",
+    "fresh_observation": "get_window_state supports accessibility and/or screenshot. Observe, inspect, perform one supported action, refresh; stale indexes/coordinates cannot be reused.",
+    "explicit_restore_API": false,
+    "minimized_state_setter_API": false,
+    "idle_query_API": false,
+    "user_input_override_or_cooldown_API": false,
+    "restore_limit": "The API does not explicitly promise that activate_window restores a minimized window. The retained runtime error itself prescribed activate_window then get_window and fresh get_window_state, but the actual attempt was refused. A distinct hidden restore mechanism must not be invented."
+  },
+  "retained_observations": {
+    "editor_initially_accessible": true,
+    "later_state": "window is minimized",
+    "activation_result": "user input was detected in this window; call get_window_state before continuing",
+    "required_refresh_result": "window is minimized",
+    "earlier_screenshot_error": "FrameArrived timed out",
+    "probe_text_insertions": 0,
+    "probe_executions": 0,
+    "attempt_consumed": false
+  },
+  "interpretation": {
+    "user_input_detected": "A driver safety refusal associated with reported user input. Honor it immediately; do not force focus/input or infer that a timeout permits retry.",
+    "idle_proof": "These documented APIs expose no direct user-idle predicate. Elapsed time, sleep, successful window enumeration or lack of a fresh error is not positive proof that the owner stopped interacting.",
+    "why_minimized": "UNKNOWN. Existing evidence establishes only the driver-reported minimized state. It does not establish whether the owner, application, desktop transitions or the tool caused it.",
+    "not_supported_conclusions": [
+      "The desktop is locked",
+      "The owner pressed Escape",
+      "Maya Timer failed",
+      "activate_window is guaranteed to restore the minimized window",
+      "A fixed wait disables the user-input guard"
+    ]
+  },
+  "bounded_root_only_order": [
+    "Do not recreate the reviewed probe or run new QA. Preserve its exact SHA and existing one-use config; the attempt is still unconsumed.",
+    "Establish genuine noninteraction through reliable current owner context. If that is unavailable, request one simple nontechnical action: make Maya visible and leave it untouched. Do not ask for command entry, JSON or a countdown.",
+    "Refresh returned-window identity and match the existing authorized Maya PID/creation/profile guards separately. Stop for stale/ambiguous identity, screen mismatch, unexpected modal or changed process.",
+    "If a supported ordinary activation is justified under the current idle condition, permit at most one activate_window using the exact returned Maya Window, then rehydrate via get_window and obtain fresh get_window_state. This is the only retained driver-prescribed recovery path; do not add an undocumented restore call or foreground loop.",
+    "Stop immediately on any new user-input refusal or still-minimized/inaccessible state. If fresh state is usable, inspect the real Script Editor input and focus. Existing text is not permission to replace or execute it; never silently overwrite it.",
+    "Only after root verifies all existing probe guards, safe entry authority and absence of an attempt marker may it place the exact previously approved read-only command through supported input and execute once. This capability review does not itself authorize an insertion or prove a live-safe editor.",
+    "Read back both raw samples and independent result. No witness HTTP, archive, Send, restart, lifecycle, installed file or scene action belongs to this capability recovery."
+  ],
+  "stop_criteria": [
+    "user input detected",
+    "window remains minimized after the one allowed recovery",
+    "stale, ambiguous or changed window/process identity",
+    "screen or desktop mismatch or actual lock evidence",
+    "inaccessible editor, uncertain focus or unverified existing text",
+    "input outcome unknown; no blind retry",
+    "user stop/Escape or turn-ended signal",
+    "no documented ordinary entry route"
+  ],
+  "fallback": {
+    "status": "GUI_ENTRY_UNAVAILABLE",
+    "single_owner_action": "Разверни Maya и оставь её открытой, не нажимая ничего в ней; я попробую поддерживаемый вход один раз.",
+    "not_allowed": "No helper reverse engineering, Win32 focus override, AHK, commandPort, injection, alternate Console/DevTools, security change, process restart or installed diagnostics modification."
+  },
+  "claims": {
+    "live_GUI_entry_proven": false,
+    "current_owner_idle_proven": false,
+    "current_Maya_Timer_result": "NOT_OBSERVED",
+    "working_state_changed": false
+  },
+  "worker_actions": {
+    "UI_calls": 0,
+    "OS_mutations": 0,
+    "current_Maya_Chrome_Receiver_queries": 0,
+    "helper_implementation_reads": 0,
+    "source_or_runtime_changes": 0,
+    "tests_or_timer_research": 0
+  }
+}

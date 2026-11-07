@@ -1,0 +1,20 @@
+{
+  "status": "PASS_INDEPENDENT_READONLY_ACTUAL41_AND_BACKUP",
+  "capturedUnix": 1793964113.080249,
+  "auditSnapshotSHA256": "3f415367724cbbedad2b2b390d2b4456677db11118a21e6cff23699b171e19cd",
+  "accepted_G0B41_exact_snapshots": true,
+  "all41_FileIDs": true,
+  "root_and_nested_security": true,
+  "original14_protected_unchanged": true,
+  "native_files_registry_unchanged": true,
+  "private_owner_SYSTEM_only": true,
+  "full41_copy_hashes": true,
+  "old8_backup_hashes": true,
+  "candidate11_copy_hashes": true,
+  "new_names_absent": 3,
+  "retained_original3339_exact": true,
+  "fresh_complete_current_typed_backup_claim": false,
+  "reviewer_primary_writes": 0,
+  "reviewer_IDB_Receiver_scene_GUI_calls": 0,
+  "qualification": "Independent read-only file/security/backup check only. No actual Off/UI, cold scene or runtime/profile claim. Historical source qualification remains separate."
+}

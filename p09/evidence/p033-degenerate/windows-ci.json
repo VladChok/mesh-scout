@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_commit": "789e0b21095fddb14cc230ac1fb5ceb370b588c6",
+  "run_id": 42303310951,
+  "job_id": 128186303958,
+  "runner": "windows-latest",
+  "checks": ["8 focused filter tests", "6 independent filter tests", "5 independent normal restore tests", "27 existing clean/metadata/material/rollback tests"],
+  "all_job_steps": "completed/success",
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42303310951",
+  "scope": "source candidate and synthetic regressions; actual licensed Blender/Maya evidence recorded separately",
+  "source_blob_readback": {"exact": 10}
+}

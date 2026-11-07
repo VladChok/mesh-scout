@@ -1,0 +1,55 @@
+{
+  "status": "PASS_BOUNDED_PROVIDER_RECOVERY_REVIEW_WITH_LIMITS",
+  "authority_comment": 6687915527,
+  "authority_read": "Full FRIDAY GitHub comment read through the approved connector.",
+  "official_fix": "NOT_FOUND_IN_REVIEWED_SOURCES",
+  "new_isolated_QA": "NOT_RUN_NO_OFFICIAL_CANDIDATE",
+  "production_E2E": "HOLD_EXTERNAL_TOOL",
+  "preservation": "PRESERVED_WITHOUT_NEW_LIVE_ATTESTATION",
+  "reviewed_raw_SHA256": {
+    "searcher.json": "76c777873cbebde5496a8eabad74dffac0a179d2e75b200b720a00324f9f7016",
+    "worker.json": "e67a7d0906a596b00b35fc3b811d7af85f72eb9ae179256e47f23ec0c472cb69"
+  },
+  "method": "Independent retained-artifact and authority review. Searcher fetched the three named public issues and all returned comments, searched/opened official documentation and changelog; worker reused accepted source/QA. Reviewer checked the complete two artifacts and exact hashes, without repeating those searches, source reviews, tests or live queries.",
+  "evidence_authority": [
+    "The supplied openai/codex issue threads are hosted in the official repository but reproduction comments, attempted workarounds and local helper modifications are community reports. Repository location, account name and similar symptoms do not establish OpenAI-supported repair authority.",
+    "The searcher reports all 4, 12 and 3 comments read for issues 58553, 50749 and 57550 respectively. Returned comment timestamps and author associations are null; those metadata are unknown, not evidence of a non-maintainer or absent update.",
+    "Official Computer Use documentation and changelog, as read by the searcher, identify no exact supported fixed build, package SHA, remedy or download for these errors. This is a bounded negative finding, not proof no internal, unreviewed or future fix exists.",
+    "Matching Windows build and package/plugin versions strengthen symptom association only. Neither Windows version causality, a frame-callback deadlock nor the identity of the owner's underlying defect is proven.",
+    "Newer-version and restart/reinstall reports do not establish a guaranteed upgrade outcome. Unsigned/local helper modifications are not allowed candidates; their instructions and bytes were not used."
+  ],
+  "QA_and_source_disposition": [
+    "No concrete official candidate exists to bind a meaningful new disposable validation. Repeating the consumed unchanged Qt capture, old Timer matrix or broad CI would add no verified repair evidence and is correctly NOT_RUN.",
+    "The earlier one-control timeout remains accepted mechanism evidence beyond primary Maya. It is reused historical evidence, not a new test or exact-cause determination.",
+    "No current evidence identifies an unfinished product-source fix. Reusing accepted G1, Windows physical-file guard, focused CI and source review is appropriate; this is not a fresh full product audit or claim of no defects.",
+    "A future official candidate requires exact change/version evidence, scoped owner authority where required and disposable screenshot plus geometry validation first. A separately scoped documented Maya-native entry is only an alternative future proposal; none was implemented or authorized here."
+  ],
+  "retained_gate": {
+    "accepted_installed_source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+    "accepted_report_HEAD": "31ce5181ec0aabc181b08d8213ab12b696e6776a",
+    "one_use_probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "primary_pair": "NOT_RUN_ATTEMPT_UNCONSUMED_PER_ACCEPTED_EVIDENCE",
+    "Maya_runtime_ready": "HOLD",
+    "Maya_Timer_root_cause": "UNKNOWN",
+    "Chrome": "LAST_ACCEPTED_OFF; not freshly queried",
+    "prepared_forensics": "Accepted preserved state; no new IDB read/write or complete current backup claim",
+    "archive_Send": "NOT_RUN",
+    "fresh_primary_or_installation_audit": "NOT_RUN"
+  },
+  "external_escalation": {
+    "duplicate_issue": "DO_NOT_CREATE",
+    "submission": "NOT_RUN",
+    "proposed_route": "Only a separately approved redacted follow-up to the existing issue 58553, using the accepted sanitized packet. No provider response or resolution is claimed.",
+    "owner_action_now": "NONE",
+    "new_permission_request": "NONE: no concrete supported repair or new action is ready to authorize."
+  },
+  "privacy_and_preservation": [
+    "Artifacts contain public references, accepted hashes, source-level gates and summarized versions; no token, raw owner path, editor buffer, model/scene content, private forensic graph or unsigned patch instructions are disclosed.",
+    "Reported actions are read-only/source-only; no install, configuration, ACL, helper, Native Messaging, pairing, FORGE, primary GUI, Receiver or IDB action was performed. Reviewer did not independently instrument or repeat a complete live preservation audit.",
+    "No repeated owner visibility request, technical copy/paste, countdown, speculative repair approval, silent update or indefinite monitoring follows from this review.",
+    "Evidence hashes bind raw local bytes. Any LF-normalized public copies require their own canonical publication hashes."
+  ],
+  "reviewer_live_actions": 0,
+  "reviewer_test_or_source_review_reruns": 0,
+  "reviewer_external_submissions": 0
+}

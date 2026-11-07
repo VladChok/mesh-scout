@@ -1,0 +1,109 @@
+{
+  "status": "WORKER_SOURCE_HANDOFF_COMPLETE_WITH_LIMITS",
+  "authority_comment": 6687915527,
+  "authority_url": "https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6687915527",
+  "date": "2026-11-06",
+  "scope": "Bounded read-only inspection of existing workspace source and accepted reports; no execution, live application access, provider repair or product patch.",
+  "provider": {
+    "accepted_incident": "CROSS_APPLICATION_PROVIDER_CAPTURE_FAILURE_EVIDENCED",
+    "exact_owner_host_root_cause": "UNKNOWN",
+    "candidate_specific_validation_plan": null,
+    "official_supported_fix": "NOT_ESTABLISHED",
+    "searcher_coordination": "patch2_worker reports no supported official candidate after reading the three existing issue threads, comments, official documentation and changelog. Community helper modification is not a supported release. This worker did not duplicate that search.",
+    "isolated_QA": "NOT_RUN",
+    "reason": "No official candidate version or remedy to bind a meaningful new isolated validation. Repeating the already-consumed unchanged capture would add no repair evidence.",
+    "future_validation_gate_only": "If an official supported remedy is identified and required owner authority exists, first specify its exact version/change and reviewed disposable native screenshot plus geometry validation. A candidate-specific procedure is deferred until that evidence exists. Do not infer permission to rerun the old selfcheck, repair the host, reset the helper, or retry primary input."
+  },
+  "source_continuation": {
+    "concrete_uncompleted_source_task_identified": false,
+    "reason": "Accepted G1 already implements one trusted archive action and confirmation, machine-owned witness exchange, preserved prepared graph, signed audit, permanent historical no-retry, and bounded fail-closed transitions. The Windows physical-source identity correction is already accepted and installed. The remaining actual gate is primary sustained Timer readiness through a supported entry, not a demonstrated product-source defect.",
+    "code_inspected": [
+      "Frozen candidate mesh_scout_recovery.py from source 2c1ca225cfcb4041444cc827578c14eb86602b79",
+      "Accepted G1 recovery-machine.js at unchanged SHA 6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980",
+      "Frozen one-use primary_pair.py and its independent source review"
+    ],
+    "preserved_invariants": [
+      "Receiver challenge remains a closed pinned historical schema with unchanged 15000ms lifetime; collector requires existing main-thread/Receiver identity, loaded code/source pins, owned listener, idle queues and live thread.",
+      "os.path.samefile supplements full code and line-table identity; different physical files, wrong pins and runtime identity errors remain HOLD.",
+      "Recovery has requesting/pending/finalizing/active states, exact whole-state CAS and signed forensic retention. An uncertain operation is not retried; old session is permanently nonretryable.",
+      "The primary probe reads raw state before predicates, uses only its own finite Qt scheduling, persists both raw points, then verifies unchanged freshness and advancing ticks; no Bridge lifecycle, HTTP, signatures, scene writes or event pumping.",
+      "Captured callback/error/diagnostics consistency still requires independent actual raw readback; source acceptance and old QA do not establish current primary liveness."
+    ],
+    "new_source_patch": "NOT_NEEDED_ON_CURRENT_EVIDENCE",
+    "not_claimed": "This bounded reuse inspection is not a complete fresh security audit or proof that the product has no defects."
+  },
+  "frozen_identifiers": {
+    "accepted_G1_source": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+    "accepted_installed_source_after_path_patch": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+    "accepted_provider_report_HEAD": "31ce5181ec0aabc181b08d8213ab12b696e6776a",
+    "installed_state_provenance": "Retained accepted installation and FRIDAY decision; not freshly queried.",
+    "Maya_source_SHA256": {
+      "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+    },
+    "recovery_machine_cohort_SHA256": "330c0d9968f0bd24f6522d65f14f064598c3c9a1736b4a2c64c6bfd3386090ad",
+    "one_use_probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "one_use_probe_review_SHA256": "1f425705a94242fbfd366f1b5684b123133ddfe0e8dc585633341585e9436b53",
+    "private_probe_config_SHA256_from_retained_readiness": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+    "probe_state": "NOT_RUN_ATTEMPT_UNCONSUMED_PER_ACCEPTED_EVIDENCE",
+    "fresh_attempt_directory_check": "NOT_RUN"
+  },
+  "reusable_qualification": [
+    {
+      "evidence": "G1 real isolated Chrome/mayapy chain and independent review",
+      "source": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+      "retained_result": "19 Chrome groups plus 7 edge groups accepted; real main-thread two-witness completion in 0.863s, API20260300, 20 MTimer ticks, unchanged disposable scene, no model Send.",
+      "limit": "Production-shaped QA prepared graph, QA key and ephemeral-port adaptations, not a fresh primary17556 proof. Collector predates path correction; do not relabel this as a new post-patch full E2E."
+    },
+    {
+      "evidence": "Focused Windows CI42204510300",
+      "source": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+      "retained_result": "21 Node and 29 targeted Python tests passed; broad jobs skipped."
+    },
+    {
+      "evidence": "Focused Windows CI42216447826 plus independent path-patch review",
+      "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+      "retained_result": "21 Node and 31 targeted Python tests passed; exact three-file source diff and physical-file identity guard reviewed. No live readiness inference."
+    },
+    {
+      "evidence": "Existing isolated Timer matrix result",
+      "SHA256": "07e45efa99d8e8130dd56130b455fc8fb4e459dfae8b16139b9a8aa0a900f302",
+      "retained_result": "Healthy advancing timer, deliberate blocked main-thread starvation/recovery, and removed-callback negative controls accepted.",
+      "limit": "Mechanism evidence only; actual primary TIMER_NOT_RECENT root cause remains UNKNOWN."
+    },
+    {
+      "evidence": "Frozen primary probe source review",
+      "retained_result": "Eight narrow fake tests and independent source review accepted. Probe remains unconsumed.",
+      "limit": "No actual primary bootstrap/native/Qt/pair liveness proven."
+    },
+    {
+      "evidence": "Already-consumed disposable provider control",
+      "capture_result_SHA256": "252fd458bb1ebabdefb564af56efe0ffcd89dabccf2a2ed56fe69c406944222a",
+      "independent_review_SHA256": "7cb09b73e0e101d5a5455e2c5fa096047bcd1c8c38db587fb9d5c311621a5ebc",
+      "retained_result": "One visible/exposed static Qt window; supported capture timed out; normal own exit after 60s; no input.",
+      "limit": "Proves failure outside primary Maya, not exact provider cause or a supported remedy. No repeat authorized by unchanged evidence."
+    }
+  ],
+  "next_guarded_entry": {
+    "current_status": "HOLD_EXTERNAL_TOOL",
+    "prerequisites": [
+      "Official supported provider fix identified, required owner authority and disposable screenshot/geometry validation accepted; alternatively separately approved narrow documented Maya-native entry, not developed under this task.",
+      "Fresh matching primary process/native creation, existing profile, source pins, unchanged safe scene and one-use marker checks before entry. Retained process bindings are historical and not a current attestation.",
+      "Use only the same exact frozen read-only pair with supported main-thread execution. Preserve editor content, capture raw values before verification, stop cleanly after the pair or any safety failure, no blind replay.",
+      "Independent actual raw readback must verify timer advance, unchanged under-2s freshness, generation, owned/enabled callback, diagnostic consistency/errors/events, idle Receiver, source guard and scene aggregates."
+    ],
+    "no_automatic_follow_on": ["Chrome activation", "historical archive", "old Send replay", "new model Send"],
+    "owner_action_now": "NONE",
+    "archive_gate": "Future genuine owner button and explicit confirmation after runtime acceptance; this report neither triggers nor substitutes for it."
+  },
+  "worker_actions": {
+    "new_tests_or_capture_runs": 0,
+    "primary_Maya_Receiver_Chrome_OS_queries": 0,
+    "helper_tool_or_host_changes": 0,
+    "installed_source_ACL_settings_IDB_changes": 0,
+    "source_code_changes": 0,
+    "public_posts": 0,
+    "artifact_written": "worker.json only"
+  }
+}

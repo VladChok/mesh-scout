@@ -1,0 +1,54 @@
+"""Two bounded primary read-only observations; no signing, scene write or lifecycle."""
+from pathlib import Path
+import hashlib,json,os,sys,threading,time,traceback
+from PySide6 import QtCore
+ROOT=Path(__file__).resolve().parent
+PRIVATE=ROOT/'private/startup'
+
+def write(name,obj):
+    with (PRIVATE/name).open('x',encoding='utf8') as stream:
+        json.dump(obj,stream,indent=2);stream.flush();os.fsync(stream.fileno())
+
+def sample(index):
+    try:
+        cfg=json.loads((PRIVATE/'launch.private.json').read_text('utf8'))
+        assert threading.current_thread() is threading.main_thread(),'NOT_MAIN_THREAD'
+        assert os.getpid()==cfg['pid'],'UNEXPECTED_PRIMARY_PID'
+        import maya.cmds as cmds
+        user=Path(cmds.internalVar(userScriptDir=True)).resolve()
+        assert user==Path(cfg['user_scripts']).resolve(),'WRONG_USER_PROFILE'
+        assert Path(cmds.internalVar(userAppDir=True)).resolve()==Path(cfg['user_app_dir']).resolve(),'WRONG_APP_PROFILE'
+        assert Path(os.environ['LOCALAPPDATA']).resolve()==Path(cfg['local_appdata']).resolve(),'WRONG_LOCAL_PROFILE'
+        assert cmds.about(apiVersion=True)==20260300,'WRONG_MAYA_VERSION'
+        mods={}
+        for filename,expected in cfg['pins'].items():
+            mod=sys.modules.get(filename[:-3]);assert mod is not None,'MODULE_NOT_AUTOMATICALLY_LOADED'
+            path=Path(mod.__file__).resolve();assert path.parent==user,'MODULE_ROOT_CHANGED'
+            actual=hashlib.sha256(path.read_bytes()).hexdigest();assert actual==expected,'MODULE_PIN_CHANGED'
+            mods[filename]={'loaded':True,'root':'ACTIVE_MAYA_USER_SCRIPTS','SHA256':actual}
+        bridge=sys.modules['mesh_scout_maya'];recovery=sys.modules['mesh_scout_recovery']
+        receiver=bridge._STATE.get('receiver');assert receiver is not None,'NO_AUTOSTART_RECEIVER'
+        assert recovery._process_created()==cfg['process_created_filetime'],'PID_CREATION_CHANGED'
+        write('identity-'+str(index)+'.json',{'pid':os.getpid(),'processCreated':cfg['process_created_filetime'],'modules':mods,'profile':'PRIMARY_EXISTING_USER','main_thread':True})
+        recovery._verify_loaded_code(bridge._STATE,receiver)
+        assert receiver.server.server_address==('127.0.0.1',17556),'LISTENER_ADDRESS_CHANGED'
+        assert recovery._listener_owner(17556)==os.getpid(),'LISTENER_OWNER_CHANGED'
+        state=bridge._STATE
+        with receiver.lock:
+            counts={'uploads':len(receiver.uploads),'queue':receiver.queue.qsize(),'ready':state['ready'].qsize(),'activeJobs':sum(j.get('status') not in ('done','error','cancelled') for j in receiver.jobs.values()),'jobs':len(receiver.jobs),'busy':state.get('busy') is not None,'pending':state.get('pending_receiver') is not None}
+        assert not any(counts.values()),'STARTUP_NOT_IDLE'
+        assert state.get('timer') is not None and callable(state.get('timer_callback')) and state.get('enabled') is True and receiver.thread.is_alive(),'RUNTIME_NOT_READY'
+        last=state.get('last_tick_at');assert last is not None and time.monotonic()-last<2,'TIMER_NOT_RECENT'
+        result={'status':'PASS_PRIMARY_PATCH_RUNTIME','sample':index,'capturedUnix':time.time(),'pid':os.getpid(),'processCreated':cfg['process_created_filetime'],'maya_api':cmds.about(apiVersion=True),'profile':'PRIMARY_EXISTING_USER','modules':mods,'loaded_code_and_linetable_and_physical_source':True,'receiver':True,'listener':'127.0.0.1:17556','listener_owner_matches_PID':True,'http_thread_alive':True,'timer_handle_and_owned_callback':True,'ticks':state['ticks'],'last_tick_age':time.monotonic()-last,**counts,'scene':{'named':bool(cmds.file(q=True,sceneName=True)),'modified':bool(cmds.file(q=True,modified=True)),'meshes':len(cmds.ls(type='mesh') or []),'references':len(cmds.file(q=True,reference=True) or [])},'Bridge_lifecycle_calls':0,'HTTP_or_signing_calls':0,'scene_save_reset_or_import_calls':0,'archive_calls':0}
+        write('sample-'+str(index)+'.json',result)
+        if index==0:QtCore.QTimer.singleShot(1500,lambda:sample(1))
+        else:
+            prior=json.loads((PRIVATE/'sample-0.json').read_text('utf8'))
+            assert result['ticks']>prior['ticks'],'TIMER_DID_NOT_ADVANCE'
+            assert result['scene']==prior['scene'],'SCENE_AGGREGATE_CHANGED'
+            write('observer-detached.json',{'pid':os.getpid(),'two_samples':True,'timer_advanced':True,'new_diagnostic_timers_remaining':0,'scene_aggregate_unchanged_during_samples':True,'scene_actions':0,'Bridge_actions':0,'HTTP_signatures':0})
+    except Exception:
+        write('observer-stopped-on-error.json',{'pid':os.getpid(),'sample':index,'new_diagnostic_timers_remaining':0,'retry':False})
+        with (PRIVATE/('startup-error-'+str(index)+'.private.txt')).open('x',encoding='utf8') as stream:stream.write(traceback.format_exc())
+
+QtCore.QTimer.singleShot(10000,lambda:sample(0))

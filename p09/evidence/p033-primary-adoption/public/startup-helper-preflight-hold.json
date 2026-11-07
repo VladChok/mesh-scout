@@ -1,0 +1,12 @@
+{
+  "status": "HOLD_BEFORE_MAYA_LAUNCH",
+  "stage": "private_guard",
+  "launcherSHA256": "1e8b1b4ee32b0dc04647c23c7a72f5e7c157b2bfe1960a0bdcc34e388880de4d",
+  "error": "Windows PowerShell could not autoload Microsoft.PowerShell.Security for Get-Acl",
+  "observed_command": "powershell.exe -NoProfile -NonInteractive",
+  "cause_scope": "Diagnostic launcher shell selection; not Maya runtime",
+  "launch_intent_reached": false,
+  "Popen_reached": false,
+  "installed_files_changed": 0,
+  "next_action": "Review minimal helper correction to use the supported pwsh already used by the accepted cold check; retain existing installation and backup"
+}

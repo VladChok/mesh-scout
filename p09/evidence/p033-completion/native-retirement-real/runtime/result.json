@@ -1,0 +1,30 @@
+{
+  "status": "REAL_ISOLATED_RETIREMENT_MTIMER_PAIR_PASS",
+  "Maya_API": 20260300,
+  "pid": 205680,
+  "QA_port": 57999,
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+  },
+  "MTimer_ticks_before": 1,
+  "MTimer_ticks_after": 3,
+  "original_ledger_unchanged": true,
+  "target_attempts": 1,
+  "target_phases": 2,
+  "scene_unchanged": true,
+  "scene_save_reset_calls": 0,
+  "model_imports": 0,
+  "primary_calls": 0,
+  "HTTP_requests": 2,
+  "HMAC_verified": 2,
+  "runtime_code_guard": "ACTUAL_PINNED_COMPILED_ANCHORS",
+  "TTL_ms": 15000,
+  "observations_ms": [
+    420,
+    826
+  ],
+  "coarse_scene_SHA256": "a6147dd400d598b6de081099d608b9d99ce3331ef174d1660100167b4eca9345",
+  "limitation": "Synthetic metadata in one owned standalone Maya with explicit idle pumping; not an owner archive or primary GUI/Timer assertion."
+}

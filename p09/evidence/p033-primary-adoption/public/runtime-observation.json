@@ -1,0 +1,87 @@
+{
+  "status": "RUNTIME_PAIR_HOLD_SECOND_SAMPLE_PASS",
+  "pid": 211528,
+  "pair": {
+    "status": "HOLD_PRIMARY_AUTOSTART_RUNTIME",
+    "pid": 211528,
+    "samples": 2,
+    "timer_advanced": true,
+    "same_receiver_generation_and_callback": true,
+    "scene_aggregate_unchanged_between_samples": true,
+    "scene_dirty_allowed_without_reset": true,
+    "new_events_between_samples": [],
+    "runtime_verdicts": [
+      {
+        "sample": 0,
+        "status": "HOLD_SAMPLE",
+        "reason": "TIMER_NOT_RECENT"
+      },
+      {
+        "sample": 1,
+        "status": "PASS_SAMPLE",
+        "source_code_anchors_verified": true,
+        "listener_owner_pid": 211528,
+        "clean_runtime_proof": "DISK_PIN_ONLY_LAZY_NOT_IMPORTED"
+      }
+    ],
+    "owned_timer_stopped": true,
+    "HTTP_or_witness_calls": 0,
+    "Bridge_lifecycle_calls": 0,
+    "scene_actions": 0
+  },
+  "samples": [
+    {
+      "sample": 0,
+      "capturedUnix": 1793992689.883564,
+      "ticks": 5,
+      "last_tick_at": 130027.656,
+      "last_tick_age": 7.73399999999674,
+      "receiver": true,
+      "http_thread_alive": true,
+      "timer_handle_present": true,
+      "timer_callback_owned": true,
+      "enabled": true,
+      "last_error_present": false,
+      "callback_error_count": 0,
+      "queue": 0,
+      "ready": 0,
+      "uploads": 0,
+      "activeJobs": 0
+    },
+    {
+      "sample": 1,
+      "capturedUnix": 1793992691.4437923,
+      "ticks": 7,
+      "last_tick_at": 130036.671,
+      "last_tick_age": 0.26600000000325963,
+      "receiver": true,
+      "http_thread_alive": true,
+      "timer_handle_present": true,
+      "timer_callback_owned": true,
+      "enabled": true,
+      "last_error_present": false,
+      "callback_error_count": 0,
+      "queue": 0,
+      "ready": 0,
+      "uploads": 0,
+      "activeJobs": 0
+    }
+  ],
+  "detach": {
+    "pid": 211528,
+    "own_QTimer_destroyed": true,
+    "new_diagnostic_timers_remaining": 0,
+    "Bridge_keeps_running": true,
+    "scene_actions": 0,
+    "HTTP_or_witness_calls": 0
+  },
+  "rawSHA256": {
+    "sample-0.private.json": "8d75ce46fd2e3b5543b81db1f987dbe3507fa55651f6d04aa50a12c86dfaf3f8",
+    "sample-1.private.json": "bafd09c131c10307a1a9f0f444f0d17a87013db5623fa5b623340ba2ee39600a",
+    "observer-result.private.json": "de38b5f859d009c3164d6ae217713124c1098bb98af2bd84a8fa3758069e4227",
+    "observer-detached.private.json": "de55fbd8c5e2f18b19a26d2126cf63186d5699d3840d39a07e08c4a9226deea7"
+  },
+  "root_cause": "NOT_YET_ESTABLISHED",
+  "new_live_probes": 0,
+  "witness_calls": 0
+}

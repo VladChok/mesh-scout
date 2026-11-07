@@ -1,0 +1,13 @@
+{
+  "status": "PASS_INDEPENDENT_COPY_RESULT_AND_ADAPTER_REVIEW",
+  "operationalHelperSHA256": "d7ddea1dc33464664f3f75678f41bdd916cd8a2dc512095bd0e458109b749ec1",
+  "testedHelperSHA256": "2a218a9ac5581db19f14bf101d5bd406f6fdbcd8c17157713625e9a2b36eabcf",
+  "atomicSourceSHA256": "903e2b6aff5811c3139ac5226393117a997927fd5efe6adcdeed17088f56f5ab",
+  "scratchSHA256": "d12b3c14430d5813b2f0a05ebea544f5d2337e62bb980017b81b2712a23da127",
+  "harnessSHA256": "795ef9c9d3f9356614d95c46b023675c217266ed20753e9f0c8984035585e4e2",
+  "auditSnapshotSHA256": "3f415367724cbbedad2b2b390d2b4456677db11118a21e6cff23699b171e19cd",
+  "copy_scope": "Exact11 forward/reverse/collisions on new cached copies;35 copied extension neighbors retained; no production actions.",
+  "adapter_delta": "Reuse existing actual copy report, pinned tested helper and identical atomic source. No second scratch run required.",
+  "live_install_approval": false,
+  "pending": "Actual prepared manifest and owner-Off/cold/private evidence gates."
+}

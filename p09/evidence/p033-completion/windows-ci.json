@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "source_commit": "bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5",
+  "run": 42272125237,
+  "job": 128079059071,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42272125237",
+  "cohort_sha256": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac",
+  "Node": 48,
+  "Python": 26,
+  "primary_mutations": 0,
+  "limitation": "CI covers isolated source/protocol tests, not Autodesk or primary Chrome."
+}

@@ -1,0 +1,114 @@
+{
+  "algorithm": "SHA-256",
+  "public_text": "UTF-8 without BOM, LF normalized; binary bytes unchanged",
+  "reviewed_raw_hashes_verified": true,
+  "entries": [
+    {
+      "path": "p09/tools/p033_native_entry.py",
+      "raw_sha256": "4e31b779e999b7ad2f1895c92805f0b4c37951d3cc185e6ec9af3c548d704323",
+      "published_sha256": "4e31b779e999b7ad2f1895c92805f0b4c37951d3cc185e6ec9af3c548d704323"
+    },
+    {
+      "path": "p09/tools/p033_make_fixture.py",
+      "raw_sha256": "4a050f9509ef4ce85799ee78d49e3bf763332587fda5fedbab0d09631e335bdc",
+      "published_sha256": "4a050f9509ef4ce85799ee78d49e3bf763332587fda5fedbab0d09631e335bdc"
+    },
+    {
+      "path": "p09/tools/p033_verify_fixture.py",
+      "raw_sha256": "10b8d194ece537d6f438cf2f7403d7f20d93fef55f25ef2c325de4a766a816d4",
+      "published_sha256": "10b8d194ece537d6f438cf2f7403d7f20d93fef55f25ef2c325de4a766a816d4"
+    },
+    {
+      "path": "p09/P03_3_NATIVE_READINESS_PROOF.md",
+      "raw_sha256": "6dc9de9bb748dcc1889a3a1962656ab2c33c070a899e679d6a72275bd32e68bb",
+      "published_sha256": "6dc9de9bb748dcc1889a3a1962656ab2c33c070a899e679d6a72275bd32e68bb"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/proof.json",
+      "raw_sha256": "04d6486d903528e7c3caecf2ede588cfde33d9ed58e44d8fdf67c5f0edb6baeb",
+      "published_sha256": "b3806e658b18d634cd7df299d70f8db7fff4ccb513f0775fdca28db4c0e071ba"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/local-proof-manifest.json",
+      "raw_sha256": "2de0603b762f09383a30afc80b10c9dd66ed9a618414e1d41c571fd20a079ae3",
+      "published_sha256": "2de0603b762f09383a30afc80b10c9dd66ed9a618414e1d41c571fd20a079ae3"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/isolated_runner.py",
+      "raw_sha256": "7f5e1bbf7aafa3b3ce7315c6afb28ea91c75c1695e7de254dfe54a9327de6d2c",
+      "published_sha256": "7f5e1bbf7aafa3b3ce7315c6afb28ea91c75c1695e7de254dfe54a9327de6d2c"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/execution.json",
+      "raw_sha256": "64d11922a97afce1f15887fc76a3331fb204c091491652cc73706a5133904d66",
+      "published_sha256": "31f3a86d499fbb7bc06efb15d5c137306e35180441233d004b4f0a33f9822c1c"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/isolated-result.json",
+      "raw_sha256": "23d21e71ae02980ba001270488feca4628f81e74ed136af26196426e33e1e8fb",
+      "published_sha256": "e576e69c8918cb575ca05e9c1f44dfbd010f715297779bf79af19a05a10d3b5c"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/entry-manifest.json",
+      "raw_sha256": "690adb24f47ef8d835cc2180d2c7629889df4e599a6a718a54718c9e286013ab",
+      "published_sha256": "d3dfe8ca8fc97e0042e1f1bae724a0d3572d1a78396d93d37af0ba942ba23ca7"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/isolated-plan-review.json",
+      "raw_sha256": "de0df23affc10ca586679d495f97e4b7def2a5dad652af9e685b901c6fc814cb",
+      "published_sha256": "de0df23affc10ca586679d495f97e4b7def2a5dad652af9e685b901c6fc814cb"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/independent-review.json",
+      "raw_sha256": "5d56030a27d45f1978aa7db30d5e1dd60810114e524e0c7068d22d6750a12d35",
+      "published_sha256": "5d56030a27d45f1978aa7db30d5e1dd60810114e524e0c7068d22d6750a12d35"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/source-manifest.json",
+      "raw_sha256": "ad065f13ac088ef0f691c947bda93931bf5e117dbb0b2b2db77fc293e46568eb",
+      "published_sha256": "7c1220e43a3aefec3f5f628091dd55884e3a350df8bde068c70dd6bd492a927d"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/fixture-check.json",
+      "raw_sha256": "9c474261ddacc6e3596cdba5f17832b870c59cd47554ab30ba766add72bf6103",
+      "published_sha256": "bd07dcc435623ba63bb7648da9da09746eaa85e56da2e6f7c3cf4b12b52e33f6"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/fixture-manifest.json",
+      "raw_sha256": "ca488408b041b623f4306bebf67c51a22a3b003ff23408e8ef7ba20fe5b8644a",
+      "published_sha256": "6abcb82f2f5266840ba5fa7d70f991944c7bd7f6d84eb8ea7f48ecc534799584"
+    },
+    {
+      "path": "p09/demo/p033-first-cube.glb",
+      "raw_sha256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d",
+      "published_sha256": "6010b1ff3ea1a0ceda5fc1dace677db1946c49b57788ef375b15e0751d96836d"
+    },
+    {
+      "path": "p09/demo/p033-first-cube-basecolor.png",
+      "raw_sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218",
+      "published_sha256": "528e722d7bf8c96896b12097b3c41b310dacc0b96a69b6b272212e266eb69218"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/current-primary-pair-readback.json",
+      "raw_sha256": "d915afc5f3b7c69cdb1c846c4b949d9627994e78309370662e616b44ce09574a",
+      "published_sha256": "1b4180252579519d8ad0202810533feb1ee0cd92949c4b9d657b73fedf6621e4"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/current-195916-binding-review.json",
+      "raw_sha256": "14b52f5fe1d17b1fc7c23921da8ab270a8667c3e76dbb8f503af7651e688015e",
+      "published_sha256": "14b52f5fe1d17b1fc7c23921da8ab270a8667c3e76dbb8f503af7651e688015e"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/independent-current-runtime-review.json",
+      "raw_sha256": "beb92f9e7d6d32c7b76431ba81060d1d88ecd16dd6dc07efa868734b5c405dbd",
+      "published_sha256": "beb92f9e7d6d32c7b76431ba81060d1d88ecd16dd6dc07efa868734b5c405dbd"
+    },
+    {
+      "path": "p09/evidence/p033-native-readiness/current-195916-preparation-snapshot.json",
+      "raw_sha256": "072615fa6885280e9063a148c76babc1b18bb454ff4c4a4272785d653536c0fb",
+      "published_sha256": "1ecfee04b524e02608c9a9b55bdd8dd410cc152d99bc034ceeb18dbf2cfe7b2d"
+    }
+  ],
+  "primary_update": "One owner-authorized current195916 read-only pair; source/fixture/isolated evidence reused. Preparation snapshot and binding review precede actual pair; actual readback/runtime review supersede their NOT_RUN status.",
+  "authority": "Later explicit owner chat GO for current Maya and manual native MEL source; no automatic archive, Chrome activation or Send."
+}

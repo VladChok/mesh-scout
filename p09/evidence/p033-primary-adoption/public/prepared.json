@@ -1,0 +1,13 @@
+{
+  "status": "FRESH_PRIVATE_BACKUP15_PASS",
+  "source": "bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5",
+  "backup_files": 14,
+  "candidate_files": 15,
+  "extension_before": 43,
+  "installed_writes": 0,
+  "installed_ACL_setters": 0,
+  "Off_evidence": "OWNER_REPORTED",
+  "Maya_and_17556": "OS_VERIFIED_CLOSED",
+  "manifestSHA256": "ea03cecad3a5923cdc773fba8c379bc8be788f623be4c66a57bd297d07b0b6ed",
+  "helperSHA256": "9ab82c5c69714272f87e071099adb0864940b61945027b32dc6efb928808ab27"
+}

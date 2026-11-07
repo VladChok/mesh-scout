@@ -1,0 +1,16 @@
+{
+  "pid": 180160,
+  "title": "MeshScout provider self-check 6687186704",
+  "monotonic_time": 113729.171,
+  "isVisible": true,
+  "isExposed": true,
+  "isMinimized": false,
+  "isActiveWindow": false,
+  "windowState": "WindowState.WindowNoState",
+  "width": 420,
+  "height": 180,
+  "Qt_version": "6.5.3",
+  "no_input_requested": true,
+  "activate_calls": 0,
+  "Maya_modules_loaded": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_27_EXISTING_TESTS",
+  "scope": "isolated copied source, no primary application calls",
+  "command": "python -B -m unittest discover -s regression/p09/tests -p test_p*.py -v",
+  "tests": {"P09.4_material_identity": 10, "P09.6_clean_and_metadata": 12, "P09.6C_rollback_outcomes": 5},
+  "sourceSHA256": {
+    "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+    "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+    "mesh_scout_clean_maya.py": "a109fcc2288f8d69fe53ba0f6404786f8cf5578ff585c867a6ce1c8336d1a1ea"
+  },
+  "primaryCalls": 0,
+  "installedWrites": 0,
+  "note": "Receiver metadata test binds only a new isolated ephemeral port (port=0); no existing Receiver request. These tests do not prove actual-model DCC fidelity."
+}

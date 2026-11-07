@@ -1,0 +1,93 @@
+{
+  "status": "EDITABLE_IMPORT_WITH_TOPOLOGY_WARNINGS",
+  "original_SHA256": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+  "original_unchanged": true,
+  "original_GLTF_triangles": 18243,
+  "preexisting_converter_exact_duplicate_collapse": 1,
+  "Blender_triangles_before_new_filter": 18242,
+  "exact_zero_area_triangles_removed": 2,
+  "retained_triangles": 18240,
+  "retained_vertices": 28308,
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1",
+    "maya_convert.py": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+    "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+    "mesh_scout_clean_maya.py": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d",
+    "mesh_scout_receiver.py": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7"
+  },
+  "pipeline": {
+    "Blender": "5.2.3 LTS",
+    "Maya_API": 20260300,
+    "native_receipt_clean_status": "CLEAN_PASS",
+    "native_receipt_result": "PARTIAL",
+    "clean_delivered": true,
+    "topology_status": "PARTIAL",
+    "rollback": "NOT_REQUIRED_ON_FINAL_SUCCESS"
+  },
+  "remaining_topology": {
+    "unwelded": true,
+    "connected_components": 4116,
+    "boundary_edges": 30519,
+    "nonmanifold_edges": 9,
+    "reason": "SOURCE_INCONSISTENT_WINDING",
+    "normal_sharing_preserved": false,
+    "normal_assignment_policy": "EXPLICIT_FACE_VERTEX_PARTIAL_UNWELDED",
+    "warning": "Explicit per-face-vertex normals retained; boundaries may be hardened. No guessed vertex welding."
+  },
+  "verified": {
+    "old_native_scene_nodes_preserved": 58,
+    "retained_face_indices": "EXACT",
+    "UV_corner_coordinates": "EXACT_BLENDER_TO_MAYA",
+    "retained_normals": "PASS_ALL_54720_CORNERS",
+    "standardSurface": 1,
+    "BaseColor_PNG_SHA256": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+    "PNG_dimensions": [
+      4096,
+      4096
+    ],
+    "PNG_encoded_bytes": 16049024,
+    "color_space": "sRGB",
+    "world_base_zero": true,
+    "rotate_scale_pivots_zero": true,
+    "TRS_identity": true,
+    "new_cameras_script_expression_unknown_nodes": 0
+  },
+  "UV_count": {
+    "status": "OFFLINE_NATIVE_UV_COUNT_RECONCILED",
+    "native_API_shells": 6943,
+    "receipt_oriented_edge_components": 6985,
+    "same_winding_UV_shared_edges": 47,
+    "face_components_requiring_opposite_winding": 6985,
+    "face_components_preserving_UV_index_sharing_any_winding": 6943,
+    "UV_tables_and_corner_ids_equal_to_verified_target": true,
+    "cause": "Receipt metric excludes same-winding paired edges, while existing UV-index/native shell adjacency preserves them. Known malformed winding, not measured UV corner coordinate loss."
+  },
+  "strict_old_harness_verdict": "HOLD_UV_SHELL_CONTRACT_RETAINED",
+  "strict_verdict_explanation": "Native/index-adjacency shells6943 differ from oriented-edge metric6985 for retained inconsistent winding. The narrow editable contract is separately proven; no full closed/manifold topology PASS.",
+  "export": {
+    "MA_SHA256": "da0762e100950ab909268f9828cab6a1550708bcb4410daff270bfc40934a4e4",
+    "FBX_SHA256": "e671ee3cce62c98c639affb21b2baf151c4553ce4d2acd6ab0a5196d9e2d5f7a",
+    "PNG_SHA256": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+    "MA_fresh_native_reimport": "EDITABLE_MA_NATIVE_REIMPORT_PASS_WITH_LIMITS",
+    "FBX_reimport": "NOT_RUN",
+    "private_only": true,
+    "source_paths_published": false
+  },
+  "safety": {
+    "working_Maya_Chrome_Receiver_calls": 0,
+    "installed_writes": 0,
+    "Send": 0,
+    "original_GLTF_mutations": 0,
+    "source_geometry_published": false,
+    "native_startup_limit": "Standalone Maya attempts its hardcoded CER log; permissions denied outside isolated profile in retained logs."
+  },
+  "limits": [
+    "Unwelded topology and inconsistent winding retained.",
+    "Nine nonmanifold edges retained; this is not a manifold or connected Clean-topology acceptance.",
+    "Full PBR remains PARTIAL; only verified BaseColor is connected.",
+    "MA uses a verified existing absolute private texture path; relocation must preserve or deliberately rebind it.",
+    "No primary Chrome Send or installed-code adoption was executed by this worker."
+  ]
+}

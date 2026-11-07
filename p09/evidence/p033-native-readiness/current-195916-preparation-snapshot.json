@@ -1,0 +1,40 @@
+{
+  "status": "PREPARED_CURRENT_OWNER_APPROVED_NOT_EXECUTED",
+  "captured_unix": 1793981181.5077028,
+  "pid": 195916,
+  "native_creation": "134384541282788520",
+  "same_expected_executable": true,
+  "sole_loopback_17556_owner": 195916,
+  "installed_three_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+    "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+  },
+  "owner_authority": "Later explicit chat GO for current Maya195916; same one read-only pair only",
+  "old_wrong_process_result": "HOLD_BEFORE_RUNPY_AND_MARKER",
+  "old_original_hashes_preserved": {
+    "probe": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "config": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+    "entry": "308175b2a0c0f16463f69e48d060823f3750af788e3f4208cef416d3f145018a"
+  },
+  "new_hashes": {
+    "probe": "5ff3625f3bfaf183476e32c31d1d3daee3d7d43acfc77d73a3018b087a01844a",
+    "config": "1fe0d4e73bfa583353424c70948c77bd58888373f99c8d781fe38a211db96960",
+    "entry": "60bb01f6329899f7424c3805bf611d13f5780823f79c8bac441d1b5fe7e24719"
+  },
+  "changed_probe_source": "Exactly one top-level PID/native-creation assertion literal",
+  "all_function_AST_unchanged": true,
+  "changed_config_keys": [
+    "pid",
+    "probe_SHA256",
+    "process_created_filetime"
+  ],
+  "profile_pins_freshness_threshold_callbacks_checks_unchanged": true,
+  "internal_authority_constant": "Retained probe schema/provenance6686170955; current target authority is later owner chat GO",
+  "new_output_namespace": "primary-195916/private/primary-pair",
+  "short_entry_alias": "MAYA_CHECK_CURRENT.mel",
+  "old_and_new_attempts_absent": true,
+  "scene_and_runtime_guard": "Pending native entry; disk/OS preflight is not current Maya-runtime PASS",
+  "Maya_HTTP_GUI_scene_actions": 0,
+  "archive_Send": "NOT_RUN"
+}

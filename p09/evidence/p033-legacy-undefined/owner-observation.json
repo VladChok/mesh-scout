@@ -1,0 +1,24 @@
+{
+  "status": "OWNER_VISIBLE_TARGET_PAYLOAD_UNDEFINED",
+  "evidence_kind": "Owner-supplied screenshot of installed recovery page after exact3 diagnostic adoption",
+  "screenshot_sha256": "21b65e19b93fb1153eca54cdc12a91e9b66774e16105699d921a9e05898da5b1",
+  "owner_text": "кнопка не активна",
+  "displayed_code": "TARGET_PAYLOAD_UNDEFINED",
+  "button_disabled": true,
+  "diagnostic_source_commit": "3983bc19d15cde7ea1834d1c99bb20430f4d6bc5",
+  "installed_cohort_sha256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+  "proven_checks_at_status_time": [
+    "Bounded reason is emitted after exact owner-context, snapshot, cohort and active signed-history policy checks",
+    "No retirement grant branch was taken; exact target metadata passed the status validator",
+    "Own bytes property exists with JavaScript undefined value"
+  ],
+  "limits": [
+    "Owner-visible observation, not a new independent raw primary-DB export",
+    "No proof of the current complete row hash, declared payload digest, size, code or expiry fields",
+    "No proof of who or when removed the payload; legacy cancel source only establishes a reachable mechanism",
+    "Local idle check occurs later and was not reached by this STATUS branch",
+    "No proof of old import outcome, recent Maya runtime readiness or continuous Receiver quiescence"
+  ],
+  "current_turn_agent_primary_calls": 0,
+  "retirement_and_model_Send": "NOT_RUN"
+}

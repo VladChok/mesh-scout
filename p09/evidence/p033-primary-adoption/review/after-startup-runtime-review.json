@@ -1,0 +1,68 @@
+{
+  "status": "PASS_OWNER_TRIGGERED_AFTER_STARTUP_RUNTIME_WITH_LIMITS",
+  "runType": "OWNER_TRIGGERED_AFTER_STARTUP",
+  "capturedUTC": "2026-11-06T19:36:04.958425+00:00",
+  "rawResultLiteral": "PASS_PRIMARY_AUTOSTART_RUNTIME",
+  "rawResultQualification": "Reused observer literal only; this later owner-triggered pair is not an autostart PASS and does not rewrite the original startup HOLD.",
+  "identity": {
+    "pid": 211528,
+    "nativeCreationFILETIME": "134384662717168196",
+    "soleMayaProcess": true,
+    "sole17556ListenerSameOwner": true
+  },
+  "pair": {
+    "samplePASS": 2,
+    "ticks": [
+      2346,
+      2350
+    ],
+    "agesSeconds": [
+      0.3119999999908032,
+      0.23399999999674037
+    ],
+    "lastTickMonotonic": [
+      131003.906,
+      131005.531
+    ],
+    "rawIntervalSeconds": 1.546262502670288,
+    "generation": 1,
+    "sameReceiverAndCallback": true,
+    "queueUploadsActiveJobsZero": true,
+    "noErrorsOrNewEvents": true,
+    "coarseSceneUnchanged": true
+  },
+  "source": {
+    "all4DiskPinsMatch": true,
+    "loaded3ModuleRootsAndCompiledAnchorsVerified": true,
+    "cleanRuntime": "DISK_PIN_ONLY_LAZY_NOT_IMPORTED",
+    "wrapperSHA256": "63bef5d9160bd2ab28a460005e662306bec6667e92442275cdc36ccc71091536",
+    "observerSHA256": "e52d91efe6d8743f03786af39b0440e3b196e01d129cf9ffcc8dc96193c1d3df",
+    "configSHA256": "3727f6d6f514387610ed287b42d37485c166b398a972251db2ddd8d7e1f7c01c",
+    "MEL_SHA256": "48ae28604acfda6cc74b43b8043fe1cec8807e88513c54e43fe93e84c7b78237"
+  },
+  "cleanup": {
+    "ownTimerStopped": true,
+    "ownTimerDestroyedMarker": true,
+    "newDiagnosticTimersRemaining": 0
+  },
+  "oldStartupHOLD": {
+    "preservedByteExact": true,
+    "resultSHA256": "de38b5f859d009c3164d6ae217713124c1098bb98af2bd84a8fa3758069e4227",
+    "cause": "UNKNOWN; no code-breakage or startup-cause claim"
+  },
+  "evidenceSHA256": {
+    "single-use.private.json": "d64fa820351cac89a7139b0d3b5f5dddac4d5dac6ca2869d78531a774fc265a0",
+    "sample-0.private.json": "70da9da5e957844d84834c5e50350cf69c6f44d04521c316a6cbf0ab5ee7f2eb",
+    "sample-1.private.json": "4d70974221f30561f76515b6aaf3698c160c744105566c5575e16f66d509b648",
+    "observer-result.private.json": "271626fe2999e39a56c23712799985598bb1db32244c5b22dddb01b26c8e7491",
+    "observer-detached.private.json": "de55fbd8c5e2f18b19a26d2126cf63186d5699d3840d39a07e08c4a9226deea7"
+  },
+  "nextGate": "Owner-authorized extension activation and genuine trusted retirement-button confirmation may proceed under current scope, with its own fresh two signed15s idle witnesses/full CAS; no automatic Send or repeated old attempt.",
+  "limits": [
+    "Point-in-time post-startup readiness, not continuous freshness or a Receiver lease",
+    "Scene proof is coarse aggregate equality, not complete scene fidelity/disposability proof",
+    "Clean importer is disk-pinned but remains lazy/unexecuted in this observation",
+    "Historical unknown import outcome remains unknown; actual retirement is not yet verified",
+    "No new Maya probe, Receiver HTTP/witness, GUI, IDB or installed write by reviewer; fresh OS metadata only"
+  ]
+}

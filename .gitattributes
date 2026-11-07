@@ -13,3 +13,9 @@ p09/payload/extension/recovery-ui.js text eol=lf
 p09/payload/extension/recovery.html text eol=lf
 
 p09/payload/extension/recovery-diagnostics.js text eol=lf
+
+p09/payload/extension/recovery-machine.js text eol=lf
+p09/payload/extension/recovery-machine-cohort.json text eol=lf
+p09/payload/maya/mesh_scout_recovery.py text eol=lf
+p09/payload/maya/mesh_scout_receiver.py text eol=lf
+p09/payload/maya/mesh_scout_maya.py text eol=lf

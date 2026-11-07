@@ -1,0 +1,9 @@
+{
+  "exact_face_indices_equal": true,
+  "same_vertex_count": true,
+  "same_corner_count": true,
+  "max_point_component_error_cm": 1.628411284587683e-05,
+  "normal_dot_min": 0.9999998510984689,
+  "normal_mismatch_corners": 0,
+  "max_UV_corner_error": 0.0
+}

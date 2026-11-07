@@ -1,0 +1,34 @@
+{
+  "scope": "REAL_ISOLATED_MAYAPY_MAIN_THREAD_SIGNER_HTTP",
+  "mode": "epoch",
+  "primary_calls": 0,
+  "model_Sends": 0,
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+    "mesh_scout_recovery.py": "ddf0a470f743d15405990b3f6f9f41b80f834dbd63126f2e50fb012506f3defe"
+  },
+  "tests": [
+    "actual_auth_origin_method_closed_schema_fail_closed",
+    "actual_expired_challenge_refused_before_mailbox",
+    "actual_authenticated_other_client_command_changes_signed_epoch_across_two_mainthread_witnesses",
+    "actual_single_use_request_nonce_and_phase_no_reissue"
+  ],
+  "Maya_API": 20260300,
+  "QA_port": 60312,
+  "production17556_exercised": false,
+  "Maya_observation": {
+    "isolated_profile": true,
+    "maya_api": 20260300,
+    "actual_MTimer_ticks": 2,
+    "scene_unchanged": true,
+    "meshes": 0,
+    "HTTP_seen_request_count": 2,
+    "primary_port_used": false,
+    "default_production_port": 17556,
+    "QA_listener_port": 60312,
+    "scene_save_calls": 0,
+    "model_Sends": 0
+  },
+  "status": "PASS"
+}

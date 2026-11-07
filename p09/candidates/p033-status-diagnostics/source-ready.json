@@ -1,0 +1,88 @@
+{
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW",
+  "preparedUTC": "2026-11-06T19:58:44.595566+00:00",
+  "files": {
+    "recovery-ui.js": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+    "review-retirement.js": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a"
+  },
+  "physical_product_JS_changes": 2,
+  "cohort_manifest": "PARENT_OWNED_NOT_GENERATED_HERE",
+  "capability": "P033_RETIRE_STATUS_READONLY",
+  "version": 1,
+  "envelope_keys": [
+    "capability",
+    "version",
+    "ok",
+    "result"
+  ],
+  "result_keys": [
+    "state",
+    "stage",
+    "reason"
+  ],
+  "ready_tuple": {
+    "ok": true,
+    "state": "ready",
+    "stage": "READY",
+    "reason": "READY"
+  },
+  "unit_tests": {
+    "command": "node --test test_status_diagnostics.cjs",
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "test_sha256": "7798f29637fb99009462cbf782ec4f3c2b7a4d5eb0276c07aca9443f78889f99",
+    "cwd": "candidate root",
+    "publication_entry": "test_status_diagnostics.cjs",
+    "final_frozen_JS_bytes_tested": true,
+    "portable_suite_run": "12 PASS / 0 FAIL after relative-path packaging; product JS unchanged"
+  },
+  "authority_test": "Actual createP031Recovery.ownerAuthority with mocked Chrome getContexts; no stub ownerAuthority",
+  "isolated_seams": [
+    "Synthetic state rows",
+    "History classifier and manifest cohort stubs in focused unit tests",
+    "No actual Chrome/DCC or HTTP in unit tests"
+  ],
+  "legacy_reproduction": "Exact accepted controller SHA85cd1d49 cancellation path reproduced with synthetic row and cancellation stub; byte deletion remains HOLD. Actual owner row UNKNOWN.",
+  "operational_preservation": "execute/inspect/rowIdentity and remaining product functions byte-identical to frozen candidate; no eligibility relaxation. Only readStatus plus pure target reason helper and UI bootstrap changed.",
+  "constraints": {
+    "working_DB_read": false,
+    "working_DB_write": false,
+    "primary_system_calls": 0,
+    "installed_writes": 0,
+    "Maya_calls": 0,
+    "HTTP_witness_calls": 0,
+    "replay_calls": 0
+  },
+  "read_boundary": "Existing store.snapshot uses readwrite transaction with no record mutations; not G0 strict readonly-IDB.",
+  "test_dependencies": {
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "accepted-review-retirement.js": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+    "accepted-recovery-ui.js": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399",
+    "legacy-review-controller.js": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343"
+  },
+  "publication_files": [
+    "extension/review-retirement.js",
+    "extension/recovery-ui.js",
+    "test_status_diagnostics.cjs",
+    "test-dependencies.json",
+    "source-ready.json",
+    "test-deps/recovery-codec.js",
+    "test-deps/recovery-core.js",
+    "test-deps/accepted-review-retirement.js",
+    "test-deps/accepted-recovery-ui.js",
+    "test-deps/legacy-review-controller.js"
+  ],
+  "publication_exclusions": [
+    "prepare_candidate.py",
+    "prepare_test_deps.py",
+    "write_ready.py"
+  ],
+  "ci_requirements": [
+    "Node.js with built-in node:test, WebCrypto, structuredClone (Node 20 or newer); no npm dependencies",
+    "Run root-level test_status_diagnostics.cjs, not tests/test_status_diagnostics.cjs",
+    "Preserve exact LF bytes in the test references: legacy controller raw SHA is intentionally pinned",
+    "Publish parent-owned coherent recovery-machine-cohort.json separately with the candidate"
+  ]
+}

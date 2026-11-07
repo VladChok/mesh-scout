@@ -1,0 +1,16 @@
+{
+  "status": "WINDOWS_CI_PASS",
+  "source_commit": "318d1d268e78a8a203db072768d4adb4570c4701",
+  "run_id": 42291396078,
+  "job_id": 128145441376,
+  "url": "https://github.com/VladChok/mesh-scout/actions/runs/42291396078",
+  "tests": {
+    "focused_node": 12,
+    "unchanged_full_bytes_operative": 11,
+    "independent_legacy_composed": 5,
+    "native_pure_wire_phases": 2,
+    "exact3_cohort": "PASS"
+  },
+  "primary_Maya_or_Receiver_test": false,
+  "manual_full_QA_reruns": 0
+}

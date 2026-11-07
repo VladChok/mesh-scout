@@ -1,0 +1,8 @@
+{
+  "status": "NORMAL_EXIT_0",
+  "process_pid": 193792,
+  "child_exit_code": 0,
+  "launcher_exit_code": 0,
+  "launch_count": 1,
+  "source": "Retained exec result from single launch; no new process query"
+}

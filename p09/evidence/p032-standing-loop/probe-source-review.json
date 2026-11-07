@@ -1,0 +1,44 @@
+{
+  "status": "PASS_SOURCE_FOR_ONE_PRIMARY_READONLY_PAIR_WITH_LIMITS",
+  "authority_comment": 6686170955,
+  "method": "Independent static read of final probe and narrow fake-test harness; SHA-256 readback of source and retained results. No reviewer test execution or primary app/API/process queries.",
+  "source_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+  "test_source_SHA256": "c0f452354094b31fbb1feeeaedec2f98a6667bd64fa8189390a2df7b53628d09",
+  "test_result_SHA256": "0f1a75e739c8dc2f4f8b9b827e07ae289f179121954fed3f7243e203d5b95347",
+  "retained_fake_tests": {"passed": 8, "real_Maya_calls": 0, "primary_calls": 0},
+  "approved_identity": {"pid": 116564, "native_creation_filetime": "134384430084648976", "maya_api": 20260300},
+  "approved_source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+    "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+  },
+  "reviewed_boundaries": [
+    "Self-SHA/config, authority, native process creation, existing profile and already-loaded module-root gates precede scheduling; exclusive fsynced attempt marker prevents automatic replay.",
+    "Modified scene causes bootstrap HOLD. Scene reads are coarse aggregate reads; probe performs no scene writes, reset, import or save.",
+    "Only one own single-shot Qt timer is parented to the existing application; callbacks schedule at most two samples. Cleanup stops/disconnects/deletes only this diagnostic timer, including bootstrap failure after creation.",
+    "Raw sample files are persisted before freshness/readiness assertions and before expensive hash/compiled-source/native-listener verification. Stale sample zero still permits the second diagnostic capture.",
+    "Finite under-two-second ages, strictly advancing nonnegative integer ticks, stable nonnegative integer generation, empty queues/uploads/active jobs, same Receiver, live HTTP thread, no pending/busy/error and unchanged unmodified scene aggregates gate the result.",
+    "Existing read-only compiled-code/linetable/physical-source and listener-owner verifier runs after both raw captures. No Bridge lifecycle, MTimer registration/removal, signing, HTTP, IDB/status operation, idle pumping or retry is present."
+  ],
+  "limits_and_required_readback": [
+    "Eight retained tests execute extracted functions with fake Maya/Qt/state/guards; they do not prove actual bootstrap, native APIs, real Qt ownership or primary liveness.",
+    "Actual primary result remains NOT_RUN. Source acceptance does not permit Chrome activation without a verified real pair.",
+    "Before any actual runtime PASS, independently inspect both raw samples and diagnostic consistency: timer_callback_owned, dispatch_enabled, cleanup_pending, diagnostic generation/ticks, source guard and scene equality. Captured consistency fields are not all standalone code predicates.",
+    "Callback exit values are marks before return/completion write, not measured after-return times. File I/O and scheduling intervals are captured without claiming cross-clock precision or uninterrupted idle execution.",
+    "Source paths, raw events and config remain owner-private. No raw primary evidence is authorized for public export by this review.",
+    "Any future entry must use supported main-thread runpy execution with this exact self-SHA-bound config, preserve owner Script Editor contents and execute once only; no blind alternate entry or replay."
+  ],
+  "entry_verdict": {
+    "status": "ENTRY_HOLD",
+    "retained_entry_evidence_SHA256": "8dbd4081f68cb76ee0ebcd5434abcf74d1bdce915ce6cb4ebfbef0425323f12a",
+    "provenance": "Parent-reported supported GUI tool results and owner-private absence readback, not an independent reviewer GUI/process observation.",
+    "observations": [
+      "Latest window state reports minimized; activation reported detected user input and required refreshed state; refreshed state again reported minimized.",
+      "Parent reports no set_value or Execute attempted, attempt marker absent, and only the configured private input exists.",
+      "Reported config SHA-256 is f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5."
+    ],
+    "conclusion": "A reliable supported entry is unavailable. Do not execute through another surface, enable Chrome, repeat the probe or infer Timer health. Primary diagnostic NOT_RUN; original timer cause remains UNKNOWN."
+  },
+  "reviewer_primary_actions": 0,
+  "reviewer_source_edits_or_tests": 0
+}

@@ -1,0 +1,57 @@
+{
+  "status": "GUI_ENTRY_UNAVAILABLE",
+  "next_condition": "OWNER_VISIBLE_CONFIRMED_CAPTURE_HOLD",
+  "authority_comment": 6686797016,
+  "authority_read": "Full GitHub comment read through the approved GitHub connector; standing pair authority remains 6686170955.",
+  "method": "Independent read and hash binding of retained root observations, capability review, workspace readiness and external identity evidence only. No reviewer primary process, GUI, Maya, Receiver or storage queries; no source review or tests repeated.",
+  "evidence_SHA256_raw": {
+    "entry-observations.json": "a2f8601541880cdd81251e588e0e34c8b47b2355fcea2a4779a455caecee08c3",
+    "gui-capability-review.json": "64cbfc6ca7a84bebc6fc7439c092b1a934ce191bf45fb65ba39700ae32ebfecb",
+    "os-identity.json": "6e5adfb30c59913e77480a7380c66d82b8f015995e1f84bab07ac39f4462496d",
+    "probe-readiness.json": "cccfa0053417fc0eb7c0f54da1e77b3f45cc35a9a5fac7ddbba2d56e92584dd7"
+  },
+  "frozen_existing_pair": {
+    "probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "prior_source_review_SHA256": "1f425705a94242fbfd366f1b5684b123133ddfe0e8dc585633341585e9436b53",
+    "configured_SHA256": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5",
+    "source_review_reused": "PASS_WITH_LIMITS; eight retained fake tests are source logic proof, not current primary proof.",
+    "attempt_marker_present": false,
+    "raw_samples_present": false,
+    "attempt": "UNCONSUMED",
+    "runtime_result": "NOT_RUN"
+  },
+  "external_identity_only": {
+    "retained_observation_utc": "2026-11-06T14:14:23.3722447Z",
+    "pid": 116564,
+    "native_creation_filetime": "134384430084648976",
+    "listener17556_same_owner": true,
+    "in_process_scene_or_Timer_readiness_proven": false
+  },
+  "review_findings": [
+    "Fresh supported root window/state reading succeeded without activation. This establishes UI readability, not safe input capability or genuine owner idleness.",
+    "Original nonempty Python editor text was observed and preserved. Root did not replace, type into, or execute it.",
+    "One supported click on the observed Tabs control, intended to obtain a separate empty editor, failed with coordinate input geometry unavailable. Required read-only refresh showed no new tab or menu and unchanged original text/focus. Root stopped input without retry or alternative surface.",
+    "The installed driver review exposes ordinary activation but no explicit restore setter, idle query or user-input override. No unsupported recovery mechanism is justified by the current evidence.",
+    "The owner confirmed Maya was visible and they were not interacting with it. This is an explicit owner statement, not a measured idle duration.",
+    "Root then made one fresh supported same-window list/get and one combined screenshot/accessibility state request. The state request failed with window capture timeout. No further GUI call, activation, text edit or Execute followed; no new user action is requested by this review.",
+    "No new user-input refusal, Escape, desktop lock or permanent Maya Timer failure may be inferred from this attempt."
+  ],
+  "decision": {
+    "safe_entry": "HOLD",
+    "primary_pair": "NOT_RUN_UNCONSUMED",
+    "Maya_runtime_ready": "HOLD",
+    "Chrome": "LAST_CONFIRMED_OFF; no activation in this task",
+    "archive_Send": "NOT_RUN",
+    "next_action": "Stop this bounded recovery and hand off the concrete supported capture/input blocker to FRIDAY. The one owner visibility action has been completed; no additional command, copy/paste, countdown or visibility relay is requested.",
+    "resume_boundary": "The allowed follow-on state capture has failed even after owner visibility confirmation. This review does not authorize another retry, alternate surface, forced focus or replacement of the nonempty editor buffer. The existing pair remains unconsumed, but any future attempt still needs a verified supported entry with exact unchanged identity/config and absent attempt marker; a new tool or scope requires explicit bounded approval."
+  },
+  "preservation_and_proof_limits": [
+    "Retained action reports show zero text replacements, Execute, new diagnostic callbacks, Receiver HTTP, scene mutations, installed changes, Chrome activation or IDB/status actions. These are root-reported action boundaries, not an independently instrumented complete system trace.",
+    "Workspace readiness checks retain frozen source/config and absent attempt/result markers; they do not establish current primary profile, scene safety or Timer liveness.",
+    "Original installed 11+2, scene, forensic state, Native Messaging, pairing, ACL and FORGE have no authorized changes here. Reviewer performed no fresh installation or storage audit.",
+    "Any later real pair requires independent raw age/tick/generation/event/diagnostic/source and scene consistency readback before declaring readiness or enabling Chrome."
+  ],
+  "reviewer_primary_actions": 0,
+  "reviewer_source_edits_or_test_reruns": 0,
+  "public_privacy": "No tokens, raw editor text, owner paths, config contents, nonce or private forensic data included. Evidence digests above refer to retained raw bytes; LF-normalized publication copies need their own publication digests."
+}

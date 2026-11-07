@@ -1,0 +1,39 @@
+name: P03.3 read-only retirement status diagnostics
+on:
+  push:
+    branches: [codex/p03-2-automated-handshake-g1]
+    paths: ['p09/candidates/p033-status-diagnostics/**', '.github/workflows/p033-status-diagnostics.yml']
+  pull_request:
+    paths: ['p09/candidates/p033-status-diagnostics/**', '.github/workflows/p033-status-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  focused-readonly-status:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: p09/candidates/p033-status-diagnostics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Frozen scope and native pins
+        shell: pwsh
+        run: |
+          python -B verify_cohort.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Focused read-only status and UI tests
+        shell: pwsh
+        run: |
+          node --test test_status_diagnostics.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Unchanged retirement safety regressions with new status module
+        shell: pwsh
+        run: |
+          node --require ./tests/legacy_preload.cjs --test ../p033-completion/review/tests/retirement-adversarial.cjs ../p033-completion/review/tests/retirement-composed.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

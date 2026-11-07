@@ -1,0 +1,29 @@
+{
+  "status": "PASS_ONE_OWNER_TRIGGERED_READONLY_PAIR_ENTRY",
+  "wrapperSHA256": "63bef5d9160bd2ab28a460005e662306bec6667e92442275cdc36ccc71091536",
+  "observerSHA256": "e52d91efe6d8743f03786af39b0440e3b196e01d129cf9ffcc8dc96193c1d3df",
+  "configSHA256": "3727f6d6f514387610ed287b42d37485c166b398a972251db2ddd8d7e1f7c01c",
+  "MEL_SHA256": "48ae28604acfda6cc74b43b8043fe1cec8807e88513c54e43fe93e84c7b78237",
+  "pid": 211528,
+  "nativeCreationFILETIME": "134384662717168196",
+  "method": "Read/AST/compile only; decoded MEL Python string and verified wrapper path/hash; unchanged observer/config byte equality and fresh empty output checked. No execution.",
+  "scope": [
+    "One native owner action only; no automatic entry/restart",
+    "Mainthread/exactPID+creation and physical-root/reparse/hash guards before durable single-use marker and Qt scheduling",
+    "Same e52 observer/2second threshold/10second initial delay/1.5second scheduling; no outcome threshold change",
+    "Old startup HOLD evidence and prior outputs remain immutable in separate namespace",
+    "No Bridge lifecycle, Receiver HTTP/witness, scene save/reset/import or Send"
+  ],
+  "limits": [
+    "No current runtime PASS yet",
+    "Actual acceptance needs two raw PASS samples, advancing stable Receiver/timer, source/listener guards and own diagnostic destruction marker",
+    "Any marker/partial/error means consumed; no automatic repeat or cleanup to rearm"
+  ],
+  "reviewerActions": {
+    "Maya": 0,
+    "OSQueries": 0,
+    "GUI": 0,
+    "HTTP": 0,
+    "observerExecution": 0
+  }
+}

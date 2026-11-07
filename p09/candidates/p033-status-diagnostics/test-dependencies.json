@@ -1,0 +1,10 @@
+{
+  "scope": "Test-only exact reference bytes; never install these files.",
+  "files": {
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "accepted-review-retirement.js": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf",
+    "accepted-recovery-ui.js": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399",
+    "legacy-review-controller.js": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343"
+  }
+}

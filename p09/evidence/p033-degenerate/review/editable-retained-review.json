@@ -1,0 +1,48 @@
+{
+  "status": "PASS_EDITABLE_WITH_WARNINGS_OFFLINE_RETAINED_CORNER_REVIEW_PENDING_REOPEN",
+  "method": "Independent read-only arithmetic on retained real Blender/Maya arrays, snapshot comparison, source-bound receipt and exported MA/FBX hashes/text. No DCC or primary execution.",
+  "retainedTriangles": 18240,
+  "corners": 54720,
+  "vertices": 28308,
+  "allOrientedFaceIndicesExact": true,
+  "maxPositionComponentErrorCM": 1.629560795279872e-05,
+  "maxUVCornerError": 0.0,
+  "minNormalDot": 0.9999998650729991,
+  "sourcePNG": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+  "MImage4096Decode": "RECORDED_PASS",
+  "oldSceneNodesExact": 58,
+  "MA_NodeTypes": {
+    "transform": 1,
+    "mesh": 1,
+    "materialInfo": 1,
+    "shadingEngine": 1,
+    "standardSurface": 1,
+    "file": 1,
+    "place2dTexture": 1,
+    "lightLinker": 1
+  },
+  "MA_SHA256": "da0762e100950ab909268f9828cab6a1550708bcb4410daff270bfc40934a4e4",
+  "FBX_SHA256": "e671ee3cce62c98c639affb21b2baf151c4553ce4d2acd6ab0a5196d9e2d5f7a",
+  "UVReconciliation": {
+    "nativeAPIShells": 6943,
+    "oppositeWindingEdgeMetric": 6985,
+    "sameWindingUVSharedEdges": 47,
+    "strictHarnessHOLD": "PRESERVED_NOT_RELABELLED",
+    "scope": "Same retained UV-index tables/corner coordinates, different winding adjacency definition. No measured UV corner data loss."
+  },
+  "quality": "PARTIAL:2exactzero facesremoved; remaining winding/nonmanifold unchanged, normalsharing/hardedges changed explicitly; fullPBRunverified.",
+  "decision": "Owned editable derivative is suitable for the user-requested manual repair delivery once fresh isolated import/reopen confirms export integrity and safe loading. This is separate from the failed stricter closed-oriented UV-shell equality assertion; it is not fully-clean/manifold acceptance.",
+  "evidenceSHA256": {
+    "blender-qa.json": "5cd225814888a227412478ad73636e8d80fb178280fd3ff0f62cbc88f58034b5",
+    "uv-shell-captured.json": "ef3859ea15bd8725eee462716b2861bfb206bea63c1170a9fa33d453511b35ec",
+    "maya-qa.json": "854dee5b3cf05e56b8f04615ade9195a98c0e94ceba6787f548e609469556b43",
+    "maya-capture-before-verify.json": "5843d824b16749c94f89d5320e8f1dc20a711db9edf594b6af77cc37515d6069",
+    "uv-shell-verdict.json": "55735c46b49ebf5d3695b6a44a9aee558d0ee6181179177c3ccc4436f93bb69a"
+  },
+  "limitations": [
+    "Receipt/source checks cover recorded native stage, not a fresh reopen of exported file yet.",
+    "Node/command text scan is bounded static review, not a complete Maya language security proof; fresh isolated reopening remains next verification.",
+    "Original GLB-to-Blender duplicate face collapse and2removed triangles are explicit earlier transformations; no original asset mutation.",
+    "No new actual primary import/Send or installation is implied."
+  ]
+}

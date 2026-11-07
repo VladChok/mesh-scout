@@ -154,7 +154,7 @@ function createP03ReviewController({store,chrome,bridge,recovery=null,now=()=>Da
   }
   async function invalidate(tabId,removed=false){for(const row of await store.all())if(!recovery?.permanent(row.id)&&(row.tabId===tabId||removed&&row.reviewTabId===tabId)&&!['done','cancelled','expired'].includes(row.phase))await cancelRow(row,'REVIEW_DOCUMENT_HOLD');}
   async function busy(){const p=recovery?await recovery.policy():null;return p?.hold|| (p?p.rows:await store.all()).some(r=>!p?.retained.has(r.id)&&blocks(r));}
-  async function standaloneAllowed(){if(bridge.busy()||recovery&&await recovery.maintenance())return false;return !(await store.all()).some(r=>capturePhases.includes(r.phase)||['importing','cancelling'].includes(r.phase)||r.phase==='unconfirmed'&&r.id!=='fc90f416-1e6f-4eb9-a528-48b7774ccc6f');}
+  async function standaloneAllowed(){if(bridge.busy()||recovery&&!(recovery.downloadAllowed?await recovery.downloadAllowed():!await recovery.maintenance()))return false;return !(await store.all()).some(r=>capturePhases.includes(r.phase)||['importing','cancelling'].includes(r.phase)||r.phase==='unconfirmed'&&r.id!=='fc90f416-1e6f-4eb9-a528-48b7774ccc6f');}
   return {handle,invalidate,busy,standaloneAllowed,selection,glb};
 }
 if(typeof module!=='undefined')module.exports={createP03ReviewController};

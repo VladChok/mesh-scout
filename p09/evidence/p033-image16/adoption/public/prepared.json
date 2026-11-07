@@ -1,0 +1,16 @@
+{
+  "status": "FRESH_PRIVATE_BACKUP3_COLD_PASS",
+  "backup_files": 3,
+  "candidate_files": 3,
+  "extension_files": 44,
+  "Maya_files": 511,
+  "installed_writes": 0,
+  "installed_ACL_setters": 0,
+  "Off_evidence": "OWNER_REPORTED",
+  "idle_evidence": "OWNER_REPORTED",
+  "browser_off_verified": false,
+  "Maya_and_17556": "OS_VERIFIED_CLOSED",
+  "Maya_mutations": 0,
+  "manifestSHA256": "86c6bba64788dcfcce243378b9b8e91a596223c95e9b87d66f662f62c7c14a23",
+  "helperSHA256": "215e339f9d06e8e8baa9a9eb296f31c22ddb8ad4ec0981e4fa507dd3396bc006"
+}

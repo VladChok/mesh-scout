@@ -1,0 +1,270 @@
+{
+  "status": "SUPPORTED_OFFICIAL_CAPTURE_FIX_NOT_FOUND_IN_REVIEWED_SOURCES",
+  "checkedUTC": "2026-11-06 15:08:00 UTC",
+  "authority": "FRIDAY PR31 comment6687915527; read-only provider recovery search",
+  "accepted_product_source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+  "accepted_report_head": "31ce5181ec0aabc181b08d8213ab12b696e6776a",
+  "friday_url": "https://github.com/VladChok/mesh-scout/pull/31#issuecomment-6687915527",
+  "friday_created_updated": "2026-11-06T15:01:37Z",
+  "method": "Official topic search then opened official Computer Use and changelog pages; GitHub connector fetched exact FRIDAY and each supplied issue plus all comments. No issue text or raw diagnostic logs reproduced.",
+  "issue_metadata": [
+    {
+      "url": "https://github.com/openai/codex/issues/58553",
+      "number": 58553,
+      "state": "open",
+      "created_at": "2026-10-31T14:25:53Z",
+      "updated_at": "2026-11-03T14:14:20Z",
+      "closed_at": null,
+      "comments_expected": 4,
+      "comments_read": 4,
+      "all_pages_tool": "github_fetch_issue_comments",
+      "issue_author": "EyJustMix",
+      "author_association": null,
+      "comments": [
+        {
+          "url": "https://github.com/openai/codex/issues/58553#issuecomment-6544679840",
+          "author": "github-actions[bot]",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/58553#issuecomment-6554606909",
+          "author": "EricYear",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/58553#issuecomment-6583740582",
+          "author": "Cyber-Creative-Studio",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/58553#issuecomment-6606105347",
+          "author": "becta31",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/50749",
+      "number": 50749,
+      "state": "open",
+      "created_at": "2026-10-04T00:43:09Z",
+      "updated_at": "2026-11-04T13:32:50Z",
+      "closed_at": null,
+      "comments_expected": 12,
+      "comments_read": 12,
+      "all_pages_tool": "github_fetch_issue_comments",
+      "issue_author": "omar7atim-dot",
+      "author_association": null,
+      "comments": [
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-5975101312",
+          "author": "github-actions[bot]",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-5989591929",
+          "author": "ternigsfernir-cmd",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-5992368106",
+          "author": "SergeyPomelov",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6085136761",
+          "author": "RickNeedsMoreCoffee",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6094082201",
+          "author": "SatoshiMu",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6156857768",
+          "author": "TomBombadil75013",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6253288867",
+          "author": "sla9va-afk",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6472340756",
+          "author": "PermissionDog001",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6486882534",
+          "author": "paulosoares-dev",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6489617439",
+          "author": "in-valid-username",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6629150385",
+          "author": "Mr-poppy",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/50749#issuecomment-6631981427",
+          "author": "edusoarese",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/57550",
+      "number": 57550,
+      "state": "open",
+      "created_at": "2026-10-27T19:34:44Z",
+      "updated_at": "2026-10-29T23:31:04Z",
+      "closed_at": null,
+      "comments_expected": 3,
+      "comments_read": 3,
+      "all_pages_tool": "github_fetch_issue_comments",
+      "issue_author": "zuninoriccardo-stack",
+      "author_association": null,
+      "comments": [
+        {
+          "url": "https://github.com/openai/codex/issues/57550#issuecomment-6451706867",
+          "author": "github-actions[bot]",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/57550#issuecomment-6466027086",
+          "author": "GWGWSEUI",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/57550#issuecomment-6510989161",
+          "author": "princessalferova69-dotcom",
+          "created_at": null,
+          "updated_at": null,
+          "author_association": null
+        }
+      ]
+    }
+  ],
+  "metadata_limits": "Issue created/updated dates are returned. Connector comment created_at/updated_at are null and author_association is not exposed. Null does not mean no association or no update; do not infer maintainer status from usernames.",
+  "findings": {
+    "similar_open_reports": "FOUND",
+    "exact_owner_host_internal_root_cause": "NOT_ESTABLISHED",
+    "maintainer_confirmed_fixed_release_or_supported_workaround": "NOT_FOUND",
+    "specific_official_candidate_package_version_SHA_or_download": "NONE",
+    "official_repair_verified_on_owner_host": "NOT_RUN",
+    "scope_of_negative_result": "Bounded to the reviewed issues/comments and current official docs/changelog; not proof that no internal or future fix exists."
+  },
+  "decisive_sources": [
+    {
+      "url": "https://github.com/openai/codex/issues/58553#issuecomment-6606105347",
+      "author": "becta31",
+      "type": "USER_REPRODUCTION_NOT_FIX",
+      "summary": "Reports package 26.1027.3384.0 and Computer Use bundle 26.1027.30824 on Windows 10 build 19045: visible Notepad accessibility succeeds but capture times out; asks for an official fix."
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/58553#issuecomment-6554606909",
+      "author": "EricYear",
+      "type": "USER_REPRODUCTION_NOT_FIX",
+      "summary": "Same package/environment family; reports reboot, driver update and official same-version reinstall did not restore capture. Asks for a signed fix; this is not a support endorsement."
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/50749#issuecomment-6085136761",
+      "author": "RickNeedsMoreCoffee",
+      "type": "COMMUNITY_BINARY_PATCH_EXPLICITLY_UNOFFICIAL",
+      "summary": "Reports local unsigned helper modification and local recovery; explicitly not an official OpenAI release. Not an allowed candidate; no instructions or bytes reused."
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/50749#issuecomment-6629150385",
+      "author": "Mr-poppy",
+      "type": "NEWER_VERSION_FAILURE_REPORT",
+      "summary": "Reports 26.1029.61003/MSIX 26.1029.7803.0/Sky 0.7.17 still failing capture; requests a signed fix. Does not establish the owner's upgrade outcome."
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/50749#issuecomment-6631981427",
+      "author": "edusoarese",
+      "type": "NEWER_VERSION_FAILURE_REPORT",
+      "summary": "Reports Paint/PhotoCraft capture timeout on 26.1029.61003/Sky 0.7.17 despite resets; asks maintainers for a signed fix or diagnostics."
+    },
+    {
+      "url": "https://github.com/openai/codex/issues/57550",
+      "type": "RELATED_OPEN_ISSUE",
+      "summary": "Reports persistence after official package 26.1023.6123.0 update. Restart/update is not established as a remedy."
+    }
+  ],
+  "official_sources": [
+    {
+      "url": "https://learn.chatgpt.com/docs/computer-use",
+      "read": true,
+      "result": "Windows foreground, active desktop and visible app requirements found; no exact Windows 10 FrameArrived/geometry repair or fixed release identified."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "read": true,
+      "search_terms": [
+        "Windows 10",
+        "capture",
+        "FrameArrived",
+        "computer use"
+      ],
+      "result": "Generic Computer Use/readiness, appshot and Windows filesystem/backdrop entries do not identify a fix for this native capture failure; no FrameArrived entry found."
+    }
+  ],
+  "excluded_inferences": [
+    "Similar errors and matching versions do not prove the same internal defect on the owner host.",
+    "Community claims about frame-callback deadlock are not maintainer-confirmed root cause.",
+    "An officially signed newer package is not itself evidence that capture is fixed.",
+    "CLI filesystem, sandbox, appshots, model or UI improvements are not native capture acceptance.",
+    "No author association claim is based solely on an account name; no explicit maintainer release confirmation was found in the reviewed content."
+  ],
+  "next_gate": "No installation or extra-QA candidate can be named. Keep production E2E HOLD_EXTERNAL_TOOL and the frozen one-use pair unconsumed. Await an actual officially supported fix plus owner update GO, or a separately scoped, owner-approved documented Maya-native entry. External provider posting needs separate GO.",
+  "actions": {
+    "external_posts": 0,
+    "GUI_calls": 0,
+    "installed_or_settings_or_ACL_changes": 0,
+    "Maya_Receiver_IDB_calls": 0,
+    "test_reruns": 0,
+    "community_binary_or_helper_changes": 0
+  }
+}

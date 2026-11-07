@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-11-06T14:14:23.3722447Z",
+  "processes": [
+    {
+      "pid": 116564,
+      "creation_filetime": "134384430084648976",
+      "expected_executable": true
+    }
+  ],
+  "listeners": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 17556,
+      "OwningProcess": 116564
+    }
+  ],
+  "HTTP_calls": 0
+}

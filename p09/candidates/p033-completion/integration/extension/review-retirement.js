@@ -1,0 +1,95 @@
+/* Owner-confirmed closure of one pinned unconfirmed Review. Never resend or erase it. */
+'use strict';
+function createP033ReviewRetirement({store,chrome,recovery,machine,fetcher=(...args)=>fetch(...args),clock=()=>Date.now()}){
+  const TARGET='1b1555f2-95d5-4916-b56f-f2b1f83145bd',JOB='f5afdacb-45bb-4ca9-9cc4-ee3aa3bc7235';
+  const AUDIT=TARGET+'~retirement',codec=createP031StateCodec(),canonical=p031RecoveryCanonical;
+  const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
+  const fail=c=>{throw Error(c);},rows=s=>s.stores.find(v=>v.name==='sessions').values;
+  const hashBytes=async b=>hex(await crypto.subtle.digest('SHA-256',b));
+  let running=false,rememberedDrift;
+  async function token(){const v=(await chrome.storage.local.get('bridgeToken')).bridgeToken;if(typeof v!=='string'||!/^[A-Za-z0-9_-]{32,128}$/.test(v))fail('RETIREMENT_PAIRING_HOLD');return v;}
+  async function mac(value,key){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode('mesh-scout-review-retirement/v1\n'+canonical(value))));}
+  async function sign(data,key){const r={id:AUDIT,phase:'recovery_meta',kind:'review_retirement',data};return {...r,mac:await mac(r,key)};}
+  async function valid(r,key){if(r?.id!==AUDIT||r.phase!=='recovery_meta'||r.kind!=='review_retirement'||typeof r.mac!=='string')return false;const {mac:signature,...body}=r;return signature===await mac(body,key);}
+  function project(snapshot,ids){return {...snapshot,stores:snapshot.stores.map(s=>({...s,keys:s.keys.filter((_,i)=>!ids.has(s.name==='sessions'?s.values[i].id:s.values[i].sessionId)),values:s.values.filter(v=>!ids.has(s.name==='sessions'?v.id:v.sessionId))}))};}
+  async function rowIdentity(snapshot){
+    const row=rows(snapshot).find(r=>r.id===TARGET),chunks=snapshot.stores.find(s=>s.name==='chunks').values;
+    if(!row||row.phase!=='unconfirmed'||row.receiverJobId!==JOB||!Array.isArray(row.attempts)||row.attempts.length!==1||row.attempts[0]!=='clean'||!(row.bytes instanceof Uint8Array)||!row.bytes.length||row.bytes.length>32*1024*1024||!/^[a-f0-9]{64}$/.test(row.sha256||'')||chunks.some(c=>c.sessionId===TARGET))fail('RETIREMENT_TARGET_HOLD');
+    if(await hashBytes(row.bytes)!==row.sha256)fail('RETIREMENT_PAYLOAD_HOLD');
+    return {row,rowSHA:await codec.hash(row),payloadSHA:row.sha256};
+  }
+  async function envelope(){const v=await chrome.storage.session.get('directStatus');return {sha:await codec.hash(v),own:Object.hasOwn(v,'directStatus')};}
+  function challenge(d,phase,manifest,ids={requestId:crypto.randomUUID(),nonce:crypto.randomUUID()}){return {format:'mesh-scout-review-retirement-idle-challenge/v1',...ids,attemptId:d.attemptId,operation:d.operation,phase,sessionId:TARGET,jobId:JOB,payloadSHA:d.payloadSHA,rowSHA:d.rowSHA,dbSHA:d.beforeDBSHA,backupSHA:d.rowSHA,preparedDBSHA:d.beforeDBSHA,originalControlSHA:d.machineSHA,candidateSHA:manifest.sha,currentStatusSHA:d.statusSHA,statusOwnProperty:d.statusOwn,receiverPins:manifest.receiverPins,created:d.created,expires:d.created+15000};}
+  function challengeMatches(c,d,phase,manifest){
+    const expected=challenge(d,phase,manifest,{requestId:c?.requestId,nonce:c?.nonce}),keys=Object.keys(expected).sort();
+    if(!c||JSON.stringify(Object.keys(c).sort())!==JSON.stringify(keys)||!['requestId','nonce'].every(n=>/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(c[n]||'')))fail('RETIREMENT_CHALLENGE_HOLD');
+    for(const n of keys)if(canonical(c[n])!==canonical(expected[n]))fail('RETIREMENT_CHALLENGE_HOLD');
+  }
+  // Pure authenticated projection: the original row/bytes stay in IndexedDB forever.
+  async function inspect(snapshot){
+    const grant=rows(snapshot).find(r=>r.id===AUDIT);
+    if(!grant)return {hold:false,snapshot,retained:new Set(),active:false};
+    try{
+      const key=await token(),d=grant.data,identity=await rowIdentity(snapshot),manifest=await machine.cohort();
+      if(!await valid(grant,key)||!d||d.target!==TARGET||d.jobId!==JOB||d.reason!=='OWNER_CLOSED_UNCONFIRMED'||d.ownerConfirmed!==true||d.ownerQuiescenceAcknowledged!==true||d.permanentNoRetry!==true||d.candidateSHA!==manifest.sha||d.rowSHA!==identity.rowSHA||d.payloadSHA!==identity.payloadSHA||typeof d.statusOwn!=='boolean'||!Number.isSafeInteger(d.created)||d.created<0||!['beforeDBSHA','machineSHA','statusSHA'].every(n=>/^[a-f0-9]{64}$/.test(d[n]||''))||!['attemptId','operation'].every(n=>/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(d[n]||'')))throw 0;
+      if(d.state!=='active')return {hold:true,snapshot,retained:new Set(),active:false};
+      if(typeof d.hasWork!=='boolean')throw 0;
+      if(!Number.isSafeInteger(d.completedAt)||d.completedAt<d.created||d.completedAt>d.created+15000||d.initialChallenge?.requestId===d.finalChallenge?.requestId||d.initialChallenge?.nonce===d.finalChallenge?.nonce)throw 0;
+      challengeMatches(d.initialChallenge,d,'initial',manifest);challengeMatches(d.finalChallenge,d,'final',manifest);
+      await machine.verifyWitness(d.initialWitness,d.initialChallenge,key,false);await machine.verifyWitness(d.finalWitness,d.finalChallenge,key,false);
+      machine.sameReceiver(d.initialWitness.payload,d.finalWitness.payload);
+      if(d.finalWitness.payload.observedAt<d.initialWitness.payload.observedAt||d.completedAt<d.finalWitness.payload.observedAt)throw 0;
+      if(!d.hasWork){const live=await envelope();if(live.sha!==d.statusSHA||live.own!==d.statusOwn)return {hold:true,snapshot,retained:new Set(),active:false,observedRetirementDrift:{grantSHA:await codec.hash(grant),statusSHA:live.sha,statusOwn:live.own,observedAt:clock()}};}
+      const retained=new Set([TARGET,AUDIT]);return {hold:false,snapshot:project(snapshot,retained),retained,active:true,grant};
+    }catch{return {hold:true,snapshot,retained:new Set(),active:false};}
+  }
+  async function authority(m,s){await recovery.ownerAuthority(m,s);if(m.type!=='P033_REVIEW_RETIRE_ONCE'||m.gesture!==true||m.confirmed!==true||m.quiescenceAcknowledged!==true)fail('RETIREMENT_OWNER_HOLD');}
+  async function guard(d,key,m,s){await authority(m,s);if(await token()!==key)fail('RETIREMENT_PAIRING_HOLD');const e=await envelope();if(e.sha!==d.statusSHA||e.own!==d.statusOwn)fail('RETIREMENT_STATUS_DRIFT_HOLD');recovery.assertIdle();}
+  async function witness(c,key){let r;try{r=await fetcher('http://127.0.0.1:17556/v1/recovery/idle-witness',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(c),cache:'no-store',signal:AbortSignal.timeout(4000)});}catch{fail('RETIREMENT_RECEIVER_HOLD');}if(!r.ok)fail('RETIREMENT_RECEIVER_HOLD');const v=JSON.parse(await machine.boundedBody(r));await machine.verifyWitness(v,c,key);return v;}
+  async function execute(m,s){
+    await authority(m,s);const key=await token(),manifest=await machine.cohort(),e=await envelope();recovery.assertIdle();
+    let claimed;
+    await store.atomic(async a=>{
+      const snap=a.snapshot;if(rows(snap).some(r=>r.id===AUDIT))fail('RETIREMENT_SINGLE_USE_HOLD');
+      const policy=await recovery.classify(snap);if(policy.hold||policy.control?.data.state!=='active'||rows(snap).some(r=>!policy.retained.has(r.id)&&r.id!==TARGET)||snap.stores.find(s=>s.name==='chunks').values.length)fail('RETIREMENT_STATE_HOLD');
+      const i=await rowIdentity(snap),d={state:'requesting',target:TARGET,jobId:JOB,reason:'OWNER_CLOSED_UNCONFIRMED',permanentNoRetry:true,ownerConfirmed:true,ownerQuiescenceAcknowledged:true,hasWork:false,attemptId:crypto.randomUUID(),operation:crypto.randomUUID(),created:clock(),candidateSHA:manifest.sha,rowSHA:i.rowSHA,payloadSHA:i.payloadSHA,beforeDBSHA:await codec.hash(snap),machineSHA:await codec.hash(policy.control),statusSHA:e.sha,statusOwn:e.own};
+      d.initialChallenge=challenge(d,'initial',manifest);d.finalChallenge=challenge(d,'final',manifest);claimed=await sign(d,key);
+      await guard(d,key,m,s);await a.write(st=>st.add(claimed));
+    });
+    const d=claimed.data,first=await witness(d.initialChallenge,key);await guard(d,key,m,s);let pending;
+    await store.atomic(async a=>{
+      if(await codec.hash(rows(a.snapshot).find(r=>r.id===AUDIT))!==await codec.hash(claimed)||await codec.hash(project(a.snapshot,new Set([AUDIT])))!==d.beforeDBSHA)fail('RETIREMENT_CAS_HOLD');
+      await rowIdentity(a.snapshot);await machine.verifyWitness(first,d.initialChallenge,key);await guard(d,key,m,s);
+      pending=await sign({...d,state:'pending',initialWitness:first},key);await a.write(st=>st.put(pending));
+    });
+    const last=await witness(d.finalChallenge,key);machine.sameReceiver(first.payload,last.payload);await guard(d,key,m,s);
+    await store.atomic(async a=>{
+      if(await codec.hash(rows(a.snapshot).find(r=>r.id===AUDIT))!==await codec.hash(pending)||await codec.hash(project(a.snapshot,new Set([AUDIT])))!==d.beforeDBSHA)fail('RETIREMENT_CAS_HOLD');
+      await rowIdentity(a.snapshot);await machine.verifyWitness(first,d.initialChallenge,key);await machine.verifyWitness(last,d.finalChallenge,key);await guard(d,key,m,s);
+      const active=await sign({...pending.data,state:'active',finalWitness:last,completedAt:clock()},key);
+      const prospective={...a.snapshot,stores:a.snapshot.stores.map(st=>st.name==='sessions'?{...st,values:st.values.map(r=>r.id===AUDIT?active:r)}:st)};
+      if((await recovery.classify(prospective)).hold)fail('RETIREMENT_POSTCHECK_HOLD');
+      await guard(d,key,m,s);await machine.verifyWitness(first,d.initialChallenge,key);await machine.verifyWitness(last,d.finalChallenge,key);
+      await a.write(st=>st.put(active));
+    });
+    return {state:'active',target:TARGET,reason:'OWNER_CLOSED_UNCONFIRMED',originalPreserved:true,noRetry:true,newSends:0};
+  }
+  // Observation only: no grant/row changes, Receiver requests or operational drift latch.
+  async function readStatus(m,s){
+    try{
+      await recovery.ownerAuthority(m,s);if(m.type!=='P033_REVIEW_RETIRE_STATUS')fail('RETIREMENT_OWNER_HOLD');
+      const snapshot=await store.snapshot(),grant=rows(snapshot).find(r=>r.id===AUDIT),policy=await recovery.classify(snapshot);
+      if(grant){const p=await inspect(snapshot);return {ok:true,result:{state:p.active&&!p.hold&&!policy.hold?'active':'hold'}};}
+      if(policy.hold||policy.control?.data.state!=='active'||!rows(snapshot).some(r=>r.id===TARGET)||rows(snapshot).some(r=>!policy.retained.has(r.id)&&r.id!==TARGET)||snapshot.stores.find(s=>s.name==='chunks').values.length)return {ok:true,result:{state:'not_applicable'}};
+      await rowIdentity(snapshot);recovery.assertIdle();return {ok:true,result:{state:'ready'}};
+    }catch{return {ok:false,error:'RETIREMENT_STATUS_HOLD'};}
+  }
+  async function handle(m,s){if(running)return {ok:false,error:'RETIREMENT_SINGLE_USE_HOLD'};running=true;try{return {ok:true,result:await recovery.exclusive(()=>execute(m,s))};}catch(e){return {ok:false,error:/^RETIREMENT_[A-Z_]+_HOLD$/.test(e.message)?e.message:'RETIREMENT_UNCONFIRMED_HOLD',noRetry:true};}finally{running=false;}}
+  async function notice(snapshot){const p=await inspect(snapshot);if(!p.active||p.hold)return {retirementNoticeAllowed:false};const e=await envelope();return {retirementNoticeAllowed:e.sha===p.grant.data.statusSHA&&e.own===p.grant.data.statusOwn,retiredReviewId:TARGET};}
+  function rememberDrift(value){if(!rememberedDrift)rememberedDrift=value;}
+  async function latchObservedDrift(observation){const key=await token();await store.atomic(async a=>{const r=rows(a.snapshot).find(v=>v.id===AUDIT);if(!r||!await valid(r,key)||r.data.state!=='active'||r.data.hasWork||await codec.hash(r)!==observation.grantSHA)fail('RETIREMENT_DRIFT_CAS_HOLD');const next=await sign({...r.data,state:'held_after_active_drift',observedDrift:observation},key);await a.write(s=>s.put(next));});}
+  async function flushObservedDrift(){if(!rememberedDrift)return;const current=rememberedDrift;await latchObservedDrift(current);if(rememberedDrift===current)rememberedDrift=undefined;}
+  async function recordNewWork(access){const p=await inspect(access.snapshot);if(p.observedRetirementDrift)rememberDrift(p.observedRetirementDrift);if(p.hold)fail('RETIREMENT_NEW_WORK_HOLD');if(!p.active||p.grant.data.hasWork)return;const next=await sign({...p.grant.data,hasWork:true},await token());await access.write(s=>s.put(next));}
+  return {inspect,handle,readStatus,notice,recordNewWork,rememberDrift,latchObservedDrift,flushObservedDrift,target:TARGET,auditId:AUDIT,inFlight:()=>running,permanent:id=>id===TARGET||id===AUDIT};
+}
+if(typeof module!=='undefined')module.exports={createP033ReviewRetirement};

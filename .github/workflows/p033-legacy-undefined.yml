@@ -1,0 +1,49 @@
+name: P03.3 preserved legacy undefined payload
+on:
+  push:
+    branches: [codex/p03-2-automated-handshake-g1]
+    paths: ['p09/candidates/p033-legacy-undefined/**', '.github/workflows/p033-legacy-undefined.yml']
+  pull_request:
+    paths: ['p09/candidates/p033-legacy-undefined/**', '.github/workflows/p033-legacy-undefined.yml']
+permissions:
+  contents: read
+jobs:
+  exact-legacy-preservation:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: p09/candidates/p033-legacy-undefined
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Exact three files and unchanged native pins
+        shell: pwsh
+        run: |
+          python -B verify_cohort.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Targeted legacy representation and consent tests
+        shell: pwsh
+        run: |
+          node --test test_legacy_undefined.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Existing operative regressions with actual new module
+        shell: pwsh
+        run: |
+          node --require ./tests/legacy_preload.cjs --test ../p033-completion/review/tests/retirement-adversarial.cjs ../p033-completion/review/tests/retirement-composed.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Independent legacy new-work accounting and durable drift
+        shell: pwsh
+        run: |
+          node --test review/legacy-composed.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Actual generated synthetic challenges and unchanged native validator
+        shell: pwsh
+        run: |
+          python -B chrome/check_native_wire.py --native-source ../p033-completion/integration/maya/mesh_scout_recovery.py --challenges chrome/runtime/synthetic-native-challenges.json --output native-wire-ci.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,77 @@
+{
+  "algorithm": "SHA-256",
+  "public_text": "UTF-8 without BOM, LF normalized",
+  "raw_local_review_files_verified": true,
+  "entries": [
+    {
+      "path": "p09/evidence/p032-driver-incident/capture_fixture.py",
+      "raw_sha256": "9a77e0c19e4786239f3a96032d075d5b785594562d6b982ad10de577406a2f87",
+      "published_sha256": "9a77e0c19e4786239f3a96032d075d5b785594562d6b982ad10de577406a2f87"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/diagnostic-findings.json",
+      "raw_sha256": "afe079830aa086b13cd06e9cfeb2f8c133af0641971f114a9d16dbeb413b576f",
+      "published_sha256": "afe079830aa086b13cd06e9cfeb2f8c133af0641971f114a9d16dbeb413b576f"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-plan.json",
+      "raw_sha256": "05b0f49831046eabb0f9ad2eb7be462341d0199bcfdae650e84a0f0536859a3e",
+      "published_sha256": "05b0f49831046eabb0f9ad2eb7be462341d0199bcfdae650e84a0f0536859a3e"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-source-review.json",
+      "raw_sha256": "97890f5cf7d6d9511d52a0ce5f63a2d396813edc7fbf20907790c2cd54d7e9c1",
+      "published_sha256": "97890f5cf7d6d9511d52a0ce5f63a2d396813edc7fbf20907790c2cd54d7e9c1"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/capture-result.json",
+      "raw_sha256": "252fd458bb1ebabdefb564af56efe0ffcd89dabccf2a2ed56fe69c406944222a",
+      "published_sha256": "252fd458bb1ebabdefb564af56efe0ffcd89dabccf2a2ed56fe69c406944222a"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/independent-review.json",
+      "raw_sha256": "7cb09b73e0e101d5a5455e2c5fa096047bcd1c8c38db587fb9d5c311621a5ebc",
+      "published_sha256": "7cb09b73e0e101d5a5455e2c5fa096047bcd1c8c38db587fb9d5c311621a5ebc"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/provider-repro.md",
+      "raw_sha256": "0d4f1f80bfcb19fc0bd511b97f12925467935451a4b49b5677a5a9b13bd57932",
+      "published_sha256": "0d4f1f80bfcb19fc0bd511b97f12925467935451a4b49b5677a5a9b13bd57932"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-runtime/launch.json",
+      "raw_sha256": "ce0e01af282572ad9fe57e93117723c887676110d2bd8c99b2bea8287b958667",
+      "published_sha256": "375cb6d3cf21e74789a2795d1992be3b30e97eb15726fe67913a3140bbb49fa6"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-runtime/attempt.json",
+      "raw_sha256": "fa0f9dacb3b69fde8d853ed8b12132724b6848b8508868f8402290158a082d47",
+      "published_sha256": "e053fe2a6bb9145f7c9929513c88559c38a135341084d541c5f52e3f82837a15"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-runtime/process.json",
+      "raw_sha256": "f896628addef4a0c78251d963e8cd061b630bad848f0c4b9a9862658af938314",
+      "published_sha256": "d17342c2f0c9b9db6256fb7a79bd01ab0c733e5e9490a43bb14c14705a844077"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-runtime/ready.json",
+      "raw_sha256": "40d6f58a264c1fb79e0b9005bfcfe799ef1ac4d4213c9eac71668d8287aa58fb",
+      "published_sha256": "04e6cf59df81ab7265d72b41b27e70c3b4d099fcf9e1fdb2213ad724cc94b7f4"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-runtime/before-exit.json",
+      "raw_sha256": "598ebb0ffb308f354780d37ced16f8d1b241e8778112df5a827f3bac101ea9e8",
+      "published_sha256": "6a8d91bc141c1c212e154c43944e2b9edc2a5858fb425a8ebc7ea3e845bce330"
+    },
+    {
+      "path": "p09/evidence/p032-driver-incident/selfcheck-runtime/exit.json",
+      "raw_sha256": "efd82b4d089c30ce9cd519646b1a02a79b7bcad5886dc5f24a1d1c31a15eb57e",
+      "published_sha256": "3fa3a90d6194d0eeb712ce86a61bb7094843eedc49bcfc167dead40976198a19"
+    },
+    {
+      "path": "p09/P03_2_GUI_PROVIDER_INCIDENT_REPORT.md",
+      "raw_sha256": "67a41aa944cad6886249c57463543b105967fa0d973c164c7653d8a10fb73805",
+      "published_sha256": "67a41aa944cad6886249c57463543b105967fa0d973c164c7653d8a10fb73805"
+    }
+  ]
+}

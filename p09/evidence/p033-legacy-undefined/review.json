@@ -1,0 +1,83 @@
+{
+  "status": "PASS_EXACT_LEGACY_UNDEFINED_SOURCE_WITH_LIMITS",
+  "scope": "Source-only narrow intentional eligibility addition for exact known own-undefined row; not a live retirement/adoption acceptance",
+  "cohortSHA256": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+  "adoptionManifestSHA256": "3f531de3dedffa4846729aa6f08b5bb2c346c6ff0f543f48f4f7f845b2ccc6a2",
+  "physicalReplacements": 3,
+  "targetPins": {
+    "review-retirement.js": "d7b5aabc467281dd3e624d59b621b13bee66e819ee2fa4f7bf4721ce0c4776e1",
+    "recovery-ui.js": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+    "recovery-machine-cohort.json": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f"
+  },
+  "legacyBranch": [
+    "Only fixed1b/f5, unconfirmed, one clean attempt, lowercase64 declaredSHA, own bytes property with undefined, no chunks",
+    "Additional source-reproduced code REVIEW_IMPORT_UNCONFIRMED, expires MAX_SAFE_INTEGER, integer size1..32MiB required; screenshot alone did not prove those additional fields",
+    "Typed row hash distinguishes own undefined from absent and binds full row/full DB at every transition",
+    "Mandatory signed LEGACY_UNDEFINED/DECLARED_ROW_METADATA/payloadBytesVerified:false/ownerAcknowledgedMissingPayload:true markers; absent payload is never reconstructed",
+    "Owner sees missing GLB and unverified declaredSHA in genuine confirmation; expected mode and own boolean acknowledgement bind fresh intent",
+    "Old verified-bytes flow still recomputes SHA; both extra consent fields truly absent accepted only for freshly verified bytes. Partial/inherited/explicitundefined acknowledgements refuse",
+    "All other missing/null/empty/type/bad bytes/wrong target/job/mode/shape/foreign data remain HOLD",
+    "Single-use durable intent, two fresh15s witnesses/sameReceiver+epoch, full CAS, terminal active write ordering, immutable original+history and permanent oldID retained",
+    "No new native fields or endpoint; native idle witness signs opaque declared metadata, never attests absent model bytes or import outcome"
+  ],
+  "tests": {
+    "focusedNodeIndependent": {
+      "passed": 12,
+      "failed": 0,
+      "testSHA256": "7eced253f3dca603e7a2d765d37e25b3a20ce9ae1bce95dc212fb87f351bc8df"
+    },
+    "actualComposedReviewerTests": {
+      "passed": 5,
+      "failed": 0,
+      "file": "review/legacy-composed.cjs",
+      "SHA256": "663d9600b622957ca31682c9ffd526055d19c30bdda65c61a2acae20a9ea15f5",
+      "coverage": [
+        "Actual core/machine/new legacy factory with synthetic prepared/HMAC/store seams",
+        "First-work signed accounting preserves old typed target/representation marker",
+        "Pure vs operational durable drift and late accounting race",
+        "SHA/size changes after first witness -> whole-row CAS HOLD/no replay"
+      ]
+    },
+    "legacyControllerFixture": "Generated through actual accepted85cd stage/confirm-failure/cancel code with synthetic data, not owner evidence",
+    "Chrome": {
+      "version": "156.0.8078.80",
+      "checks": 5,
+      "exactCandidatePins": true,
+      "realTrustedUIAndOwnerContext": true,
+      "originalRowAndMachineAndProjectionUnchanged": true,
+      "settingsUnchanged": true,
+      "ownedRestartPersistsWithoutWitness": true,
+      "onlyCaptureGateAdmission": true,
+      "seams": [
+        "Synthetic prepared history",
+        "Synthetic row and declared payload digest",
+        "Two synthetic HMAC idle witnesses; no actual network/Receiver"
+      ]
+    },
+    "nativeCompatibility": {
+      "mode": "Pure exact87cf validator against generated two wire challenges",
+      "receiverPinsUnchanged": true,
+      "TTL_ms": 15000,
+      "markerOnlyInClientGrant": true,
+      "nativeSigningNotRun": true,
+      "MayaRestartRequiredByPatch": false
+    }
+  },
+  "evidenceSHA256": {
+    "chrome/runtime/legacy-chrome-results.json": "3d7526e3e20a0ffc39939795cbfa9501805582590e8964419bb2aba90e8e07c3",
+    "chrome/runtime/native-wire-result.json": "efb82cb1b3c0171244ed1f04c9c9582f7216ea13c3ffb6f76596a443c58c8063",
+    "source-ready.json": "59d82ec083c7b7b3d8286f08efcd3871f11a63cefa4fa256f8cc3b035e0e2bc2",
+    "chrome/run_legacy_chrome.py": "b32220a42c00e5575a9b51c0e2133a71fa68334ba4d84a42ae702da0be4a3489",
+    "chrome/setup-legacy-seam.js": "8afb3b8411734ec93487afd0601071843d869871752a9f92f8b4b2336843aa4c",
+    "chrome/check_native_wire.py": "fbe10ba6fae00942be50b99aa5e9597c18ff2c78c4e1295e71bb82b37b6d46ff"
+  },
+  "findingsRemaining": [],
+  "limits": [
+    "Actual current owner code/expiry/size/full row digest were not read by this source review; UI proved only the narrower typed undefined branch reached earlier",
+    "Old import outcome stays UNKNOWN; no payload bytes were verified/recovered and no cancellation/delivery/rollback proof is fabricated",
+    "Separate synthetic Chrome and pure native schema proof do not equal a real primary retirement or new model Send",
+    "No live primary/IDB/Maya/Receiver/profile/GUI calls or installed writes by reviewer",
+    "Final source publication/WindowsCI binding pending parent; do not claim completed CI from this artifact",
+    "Future exact3 extension update requires fresh owner Off/idle, private3backup/source/ACL/44-neighbor preservation and independent actual after-check; no Maya/native update or restart"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "status": "RETAINED_EVIDENCE_HASHED",
+  "evidence": {
+    "source_preparation": {
+      "SHA256": "ced88bdf45bf1fdf5afe714f79f279d533c19a3ddcbd61ba2b83571935d335e0",
+      "published_content": false
+    },
+    "clean_launch_record": {
+      "SHA256": "d83ddbadf99432eee3e32f0329e5c531d41dd151d3b62444176d7381bacfa116",
+      "published_content": false
+    },
+    "raw_launch_record": {
+      "SHA256": "325ebef7311ddd3593139f26a9506a76ff3e171f94f44d4b89d8118a8aaa2619",
+      "published_content": false
+    },
+    "original_zero_area_analysis": {
+      "SHA256": "93ce687515720854209582f6c2627d3eb5cf617b9d3d40e452f2704314587f5f",
+      "published_content": false
+    },
+    "original_node_types": {
+      "SHA256": "0a519f5308ddf799ec7facf7739396328d1efc6bce193caf1ec7eac85722f7f2",
+      "published_content": false
+    },
+    "private_clean_receipt": {
+      "SHA256": "21aabe08f0ac116cff268d97855bf6fc801b6b68ae91585ab93593eca75fe346",
+      "published_content": false
+    },
+    "private_weld_report": {
+      "SHA256": "020b366038de568c9de463ae77e4903c90d8809bb00bb2a655067f90bca9a881",
+      "published_content": false
+    },
+    "private_blender_log": {
+      "SHA256": "c0fec5a97831f5aa1a65cb08b2eba78c01b3fcbb9bf9f653daf03b3d90826aea",
+      "published_content": false
+    },
+    "private_mayapy_log": {
+      "SHA256": "5d0c405c759463d8d459ae70b12650b11cc90d78acdc2e667364ae02fec9d3d4",
+      "published_content": false
+    },
+    "private_raw_blender_log": {
+      "SHA256": "887492129c6ba5f6b291ac35614728659d6a26a2e536919f8fe8122ddad51b58",
+      "published_content": false
+    },
+    "private_decoded_image_summary": {
+      "SHA256": "006307326506b132e7e539580a8c16cd4e66a2633aea78ec994fd3e790cb47d7",
+      "published_content": false
+    },
+    "clean_harness": {
+      "SHA256": "85dd66eba769c09ea3d3c9f0dee8b41eee54305278d76a6e0b69c7b0154d1c64",
+      "published_content": false
+    },
+    "raw_harness": {
+      "SHA256": "233b1f97c2e41bffff74e769f795a6cac66f6f2e4f22e1fe3dad1b2fae77702d",
+      "published_content": false
+    },
+    "public_result": {
+      "SHA256": "2e39618f66dad8d83cde3f407e124847407214e3e465672fe416c6e4d017e3f4",
+      "published_content": true
+    },
+    "public_report": {
+      "SHA256": "8b2216f69c405caceeef1b100490ec370bbd93bbda22e05cc8ef9031ae333e4f",
+      "published_content": true
+    }
+  },
+  "privacy": "Private evidence aliases intentionally omit locations, paths, geometry and native log contents."
+}

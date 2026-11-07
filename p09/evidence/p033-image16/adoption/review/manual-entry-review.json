@@ -1,0 +1,28 @@
+{
+  "status": "PASS_SINGLE_OWNER_AFTER_STARTUP_ENTRY_SOURCE_ONLY",
+  "pid": 190544,
+  "processCreated": "134384746842869190",
+  "bindingSHA256": {
+    "observer": "cdec03744fa5f13e59ebbc95cb47d9d4da408e23747a3d11d41c789f592b857c",
+    "config": "f9e466fd39dedb841f9f1f0cb6854c1cc14ac0bafb88bac607184e9dcc696b87",
+    "wrapper": "d2e5099ef7443ae6f2533beaa6b243c274ba86861d919704eccf9170c0c496b0",
+    "MEL": "02ba25577e7b2560c91a587f6cdbfecbd91b76f6e89102e63501f24a332c4047"
+  },
+  "method": "Read generated exact observer/config/wrapper/MEL and owner-private ACLs only; decoded MEL python string and compiled both code layers without execution. No new OS identity query, Maya API or live runtime observation.",
+  "guards": [
+    "Same frozen observer bytes and configuration as one primary launch; strict thresholds/intervals/measurements unchanged.",
+    "Wrapper exact mainthread, current process native creation, physical root/no-reparse, observer/config SHA checks before any marker/scheduling.",
+    "Empty private output and exclusive fsync single-use marker before runpy; errors consumed, no retry.",
+    "MEL pins exact wrapper SHA and supplies __file__ to compiled wrapper.",
+    "Owner+SYSTEM-only protected directory and contents checked; no credentials/scene contents exported."
+  ],
+  "entryExecution": "NOT_RUN_BY_REVIEWER",
+  "outputMarkerExists": false,
+  "rawOutputsPresent": false,
+  "authorizedAction": "One owner manual native source of this MEL for an after-startup read-only pair only; no Send, recovery, restart or installed changes.",
+  "limits": [
+    "Original startup pair HOLD remains immutable. Prepared source is not new runtime acceptance.",
+    "Exact PID/creation guards fail closed if process changes; no automatic rebind.",
+    "Normal diagnostic observer owns finite Qt callbacks and writes workspace evidence; no guarantee that arbitrary owner actions remain idle later."
+  ]
+}

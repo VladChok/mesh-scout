@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_READONLY_ZERO_AREA_CONFIRMED",
+  "source_SHA256": "53e18bea948e05c2eac130c0765dbf6a23a5dc5ebc168ba1233839c4a56f614d",
+  "threshold_from_accepted_topology_validator": 1e-28,
+  "original_accessor_counts": {
+    "triangles": 18243,
+    "exact_zero_cross_squared": 2,
+    "cross_squared_at_or_below_1e_28": 2,
+    "repeated_vertex_index": 0
+  },
+  "Blender_source_topology": [
+    {
+      "vertices": 28308,
+      "triangles": 18243,
+      "faces": 18243,
+      "connected_components": 4118,
+      "boundary_edges": 30523,
+      "nonmanifold_edges": 10,
+      "uv_shells": 6989
+    }
+  ],
+  "Blender_snapshot_keys": [
+    "colors",
+    "faces",
+    "materials",
+    "normals",
+    "points",
+    "uvs"
+  ],
+  "geometry_repaired": false,
+  "source_mutations": 0
+}

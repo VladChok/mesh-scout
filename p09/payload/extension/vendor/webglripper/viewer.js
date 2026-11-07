@@ -48,6 +48,11 @@ header { padding: 16px 16px 10px; }
 h1 { margin: 0; font-size: 15px; font-weight: 600; }
 .meta { color: #9aa0a6; font-size: 12px; margin-top: 2px; }
 .tools { display: flex; gap: 6px; padding: 0 16px 10px; }
+.inspect { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: end; padding: 0 16px 10px; }
+.inspect label { display: grid; gap: 4px; color: #bdc7d6; font-size: 12px; }
+.inspect select { width: 100%; font: inherit; font-size: 13px; padding: 7px; border: 1px solid #3c4048; border-radius: 8px; background: #25292f; color: #e8eaed; }
+.inspect button[aria-pressed="true"] { color: #102721; border-color: #76d9bd; background: #76d9bd; }
+.inspect .availability { grid-column: 1 / -1; color: #f2ca80; font-size: 12px; }
 .list { flex: 1; overflow: auto; padding: 0 8px; }
 .item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; cursor: pointer; user-select: none; }
 .item:hover, .item.hover { background: #2a2d33; }
@@ -184,6 +189,9 @@ layout(location = 2) in vec2 uv;
 layout(location = 3) in vec3 vertexColor;
 uniform mat4 viewProjection;
 uniform float flipV;
+uniform bool uvLayout;
+uniform vec2 uvCenter;
+uniform vec2 uvScale;
 out vec3 vNormal;
 out vec2 vUv;
 out vec3 vPosition;
@@ -193,7 +201,9 @@ void main() {
 	vColor = vertexColor;
 	vUv = vec2(uv.x, flipV > 0.5 ? 1.0 - uv.y : uv.y);
 	vPosition = position;
-	gl_Position = viewProjection * vec4(position, 1.0);
+	// Display exported UV0 with V increasing upwards. The texture sampler still uses glTF coordinates.
+	gl_Position = uvLayout ? vec4((vec2(vUv.x, 1.0 - vUv.y) - uvCenter) * uvScale, 0.0, 1.0)
+	                      : viewProjection * vec4(position, 1.0);
 }`;
 
 const FRAGMENT_SHADER = `#version 300 es
@@ -222,6 +232,8 @@ uniform float tintAmount;
 uniform float alpha;
 uniform vec4 idColor;
 uniform float idPass;
+uniform int displayChannel;
+uniform bool hasUV;
 out vec4 outColor;
 
 // A soft studio around the model: light from above, a dark floor and two soft boxes, so that metal has something to
@@ -238,6 +250,19 @@ vec3 studio(vec3 d, float rough) {
 void main() {
 	if (idPass > 0.5) {
 		outColor = idColor;
+		return;
+	}
+	if (displayChannel != 0) {
+		vec3 diagnostic = vec3(0.27);
+		if (displayChannel == 1 && hasUV) {
+			vec2 cell = vUv * 16.0;
+			float pattern = mod(floor(cell.x) + floor(cell.y), 2.0);
+			float footprint = max(fwidth(cell.x), fwidth(cell.y));
+			diagnostic = mix(vec3(0.16, 0.28, 0.38), vec3(0.89, 0.94, 0.96), mix(pattern, 0.5, smoothstep(0.4, 1.0, footprint)));
+		} else if (displayChannel == 2 && hasNormals > 0.5) {
+			diagnostic = 0.5 + 0.5 * normalize(vNormal);
+		}
+		outColor = vec4(mix(diagnostic, tint, tintAmount), alpha);
 		return;
 	}
 	vec3 v = normalize(eye - vPosition);
@@ -291,6 +316,10 @@ class View {
 		this.distance = 1;
 		this.target = [0, 0, 0];
 		this.frameScheduled = false;
+		this.mode = 'material';
+		this.wire = false;
+		this.uvCenter = [0.5, 0.5];
+		this.uvSpan = 1.12;
 		this.textures = new Map();   // PNG Blob -> promise of { texture, thumbnail }, shared by the meshes using it
 		this.glTextures = [];
 		this.thumbnails = [];
@@ -314,7 +343,8 @@ class View {
 		}
 		this.uniforms = {};
 		for (const name of ['viewProjection', 'flipV', 'map', 'normalMap', 'roughnessMap', 'metalnessMap', 'useMap', 'useNormalMap',
-			'useRoughnessMap', 'useMetalnessMap', 'roughness', 'metalness', 'useColors', 'hasNormals', 'color', 'eye', 'tint', 'tintAmount', 'alpha', 'idColor', 'idPass'])
+			'useRoughnessMap', 'useMetalnessMap', 'roughness', 'metalness', 'useColors', 'hasNormals', 'color', 'eye', 'tint', 'tintAmount', 'alpha', 'idColor', 'idPass',
+			'uvLayout', 'uvCenter', 'uvScale', 'hasUV', 'displayChannel'])
 			this.uniforms[name] = gl.getUniformLocation(program, name);
 		gl.useProgram(program);
 		MAPS.forEach(([, uniform], unit) => gl.uniform1i(this.uniforms[uniform], unit));
@@ -358,7 +388,7 @@ class View {
 				if (p[i + k] > hi[k]) hi[k] = p[i + k];
 			}
 		}
-		const entry = { index, vao, buffers, count: mesh.triangles.length, texture: null, bitmap: null, lo, hi, source: mesh, loaded: new Map() };
+		const entry = { index, vao, buffers, indices, count: mesh.triangles.length, texture: null, bitmap: null, lo, hi, source: mesh, loaded: new Map() };
 		entry.loading = this.loadMaps(entry);
 		return entry;
 	}
@@ -478,6 +508,22 @@ class View {
 
 	/* Points the camera at the selected meshes (or everything when nothing is selected). */
 	frame(render = true) {
+		if (this.mode === 'uv') {
+			const lo = [0, 0], hi = [1, 1];
+			for (const {source} of this.meshes) {
+				if (!source.selected || !source.uvs) continue;
+				for (let i = 0; i < source.uvs.length; i += 2) {
+					const u = source.uvs[i], v = this.data.flipV ? source.uvs[i + 1] : 1 - source.uvs[i + 1];
+					if (!Number.isFinite(u) || !Number.isFinite(v)) continue;
+					lo[0] = Math.min(lo[0], u); hi[0] = Math.max(hi[0], u);
+					lo[1] = Math.min(lo[1], v); hi[1] = Math.max(hi[1], v);
+				}
+			}
+			this.uvCenter = lo.map((x, i) => (x + hi[i]) / 2);
+			this.uvSpan = Math.max(hi[0] - lo[0], hi[1] - lo[1]) * 1.12;
+			if (render) this.request();
+			return;
+		}
 		const box = this.bounds(true) || this.bounds(false);
 		if (!box)
 			return;
@@ -522,11 +568,13 @@ class View {
 		}
 	}
 
-	drawMesh(mesh, alpha, tintAmount) {
+	drawMesh(mesh, alpha, tintAmount, channel = 0) {
 		const gl = this.gl, u = this.uniforms, source = mesh.source;
 		// Material colors are linear (as in glTF) and textures are sRGB: shown the way a glTF importer shows them
 		const color = source.color || [0.6, 0.6, 0.62, 1];
 		gl.uniform4f(u.color, color[0], color[1], color[2], 1);
+		gl.uniform1i(u.displayChannel, channel);
+		gl.uniform1i(u.hasUV, source.uvs ? 1 : 0);
 		MAPS.forEach(([key, , flag], unit) => {
 			const usable = !!mesh[key] && (key === 'texture' || !!source.uvs);
 			gl.uniform1f(u[flag], usable ? 1 : 0);
@@ -542,6 +590,70 @@ class View {
 		gl.uniform1f(u.tintAmount, tintAmount);
 		gl.bindVertexArray(mesh.vao);
 		gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0);
+	}
+
+	drawEdges(mesh) {
+		const gl = this.gl;
+		// Build only on demand. Bound temporary CPU memory even for large selections.
+		if (!mesh.edges) {
+			const triangles = mesh.source.triangles;
+			const buffer = gl.createBuffer();
+			if (!buffer) return;
+			gl.bindVertexArray(null); // keep the source mesh's triangle index binding intact
+			gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
+			gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, triangles.length * 8, gl.STATIC_DRAW);
+			const chunk = new Uint32Array(Math.min(49152, triangles.length * 2));
+			for (let i = 0; i < triangles.length;) {
+				const offset = i * 8;
+				let n = 0;
+				while (i < triangles.length && n < chunk.length) {
+					const a = triangles[i++], b = triangles[i++], c = triangles[i++];
+					chunk[n++] = a; chunk[n++] = b; chunk[n++] = b;
+					chunk[n++] = c; chunk[n++] = c; chunk[n++] = a;
+				}
+				gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, offset, chunk, 0, n);
+			}
+			mesh.edges = buffer;
+			mesh.buffers.push(buffer);
+		}
+		gl.bindVertexArray(mesh.vao);
+		gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.edges);
+		gl.drawElements(gl.LINES, mesh.count * 2, gl.UNSIGNED_INT, 0);
+		gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indices);
+		gl.bindVertexArray(null);
+	}
+
+	drawUVLayout() {
+		const gl = this.gl, u = this.uniforms;
+		const { width, height } = this.canvas;
+		const scale = 2 * Math.min(width, height) / this.uvSpan;
+		gl.uniform2fv(u.uvCenter, this.uvCenter);
+		gl.uniform2f(u.uvScale, scale / width, scale / height);
+		gl.uniform1i(u.uvLayout, 1);
+		gl.uniform1f(u.idPass, 1);
+		gl.disable(gl.DEPTH_TEST);
+		if (!this.uvTile) {
+			this.uvTile = gl.createVertexArray();
+			this.uvTileBuffer = gl.createBuffer();
+			gl.bindVertexArray(this.uvTile);
+			gl.bindBuffer(gl.ARRAY_BUFFER, this.uvTileBuffer);
+			gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), gl.STATIC_DRAW);
+			gl.enableVertexAttribArray(2);
+			gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
+		}
+		gl.bindVertexArray(this.uvTile);
+		gl.uniform4f(u.idColor, 0.12, 0.15, 0.18, 1);
+		gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
+		gl.uniform4f(u.idColor, 0.46, 0.51, 0.56, 1);
+		gl.drawArrays(gl.LINE_LOOP, 0, 4);
+		gl.bindVertexArray(null);
+		gl.uniform4f(u.idColor, 0.42, 0.90, 0.78, 1);
+		for (const mesh of this.meshes) {
+			if (mesh.source.selected && mesh.source.uvs) this.drawEdges(mesh);
+		}
+		gl.uniform1f(u.idPass, 0);
+		gl.uniform1i(u.uvLayout, 0);
+		gl.enable(gl.DEPTH_TEST);
 	}
 
 	render() {
@@ -565,10 +677,28 @@ class View {
 		gl.disable(gl.CULL_FACE);
 		gl.depthMask(true);
 
+		if (this.mode === 'uv') {
+			this.drawUVLayout();
+			return;
+		}
+		const channel = this.mode === 'checker' ? 1 : this.mode === 'normals' ? 2 : 0;
+		if (this.wire) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1); }
 		for (const mesh of this.meshes) {
 			if (mesh.source.selected)
-				this.drawMesh(mesh, 1, mesh.index === this.hover ? 0.2 : 0); // light enough not to change how the colors look
+				this.drawMesh(mesh, 1, mesh.index === this.hover ? 0.2 : 0, channel);
 		}
+		if (this.wire) {
+			gl.disable(gl.POLYGON_OFFSET_FILL);
+			gl.depthFunc(gl.LEQUAL);
+			gl.depthMask(false);
+			gl.uniform1f(u.idPass, 1);
+			gl.uniform4f(u.idColor, 0.35, 0.94, 0.78, 1);
+			gl.bindVertexArray(null);
+			for (const mesh of this.meshes) if (mesh.source.selected) this.drawEdges(mesh);
+			gl.uniform1f(u.idPass, 0);
+			gl.depthFunc(gl.LESS);
+		}
+		gl.uniform1i(u.displayChannel, 0);
 		gl.enable(gl.BLEND);
 		gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 		gl.depthMask(false);
@@ -728,6 +858,10 @@ class View {
 			return;
 		this.disposePickTarget();
 		this.disposeThumbTarget();
+		if (this.uvTile) {
+			gl.deleteVertexArray(this.uvTile);
+			gl.deleteBuffer(this.uvTileBuffer);
+		}
 		for (const mesh of this.meshes) {
 			gl.deleteVertexArray(mesh.vao);
 			for (const buffer of mesh.buffers)
@@ -835,8 +969,9 @@ function open(data) {
 		const stage = element('div', 'stage');
 		const canvas = element('canvas');
 		canvas.tabIndex = 0;
-		append(stage, canvas, element('div', 'brand', t('WebGL Ripper · Preview')),
-			element('div', 'help', t('Drag to orbit · right-drag or Shift-drag to pan · wheel to zoom · click a mesh to include or exclude it · double-click to frame')));
+		const orbitHelp = t('Drag to orbit · right-drag or Shift-drag to pan · wheel to zoom · click a mesh to include or exclude it · double-click to frame');
+		const help = element('div', 'help', orbitHelp);
+		append(stage, canvas, element('div', 'brand', t('WebGL Ripper · Preview')), help);
 		const aside = element('aside');
 		const header = element('header');
 		const title = element('h1', '', t('{meshes} from {page}', { meshes: plural(data.meshes.length, 'mesh|meshes'), page: data.title }));
@@ -850,6 +985,20 @@ function open(data) {
 		const videoButton = element('button', '', t('Video'));
 		videoButton.title = t('Record a 360° turntable of the selected meshes as a WebM video (V)');
 		append(tools, allButton, noneButton, invertButton, frameButton, videoButton);
+		const inspect = element('div', 'inspect');
+		const modeLabel = element('label', '', 'Вид модели');
+		const modeSelect = element('select');
+		for (const [value, label] of [['material', 'Материал'], ['checker', 'UV-шахматка'], ['uv', 'UV-развёртка (2D)'], ['normals', 'Нормали']]) {
+			const option = element('option', '', label);
+			option.value = value;
+			append(modeSelect, option);
+		}
+		append(modeLabel, modeSelect);
+		const wireButton = element('button', '', 'Рёбра');
+		wireButton.title = 'Показать рёбра захваченных треугольников';
+		const availability = element('div', 'availability');
+		availability.setAttribute('role', 'status');
+		append(inspect, modeLabel, wireButton, availability);
 		const list = element('div', 'list');
 		const formatLabel = element('div', 'section', t('Format'));
 		const formats = element('div', 'format');
@@ -883,7 +1032,7 @@ function open(data) {
 			formatLabel.hidden = formats.hidden = compactLabel.hidden = true;
 			compactBox.checked = false;
 		}
-		append(aside, header, tools, list);
+		append(aside, header, tools, inspect, list);
 		if (!review) append(aside, formatLabel, formats, compactLabel);
 		else append(aside, element('div', 'meta', 'Подготовка без импорта. Затем подтвердите отправку в окне расширения.'));
 		append(aside, actions);
@@ -895,14 +1044,25 @@ function open(data) {
 			append(stage, element('div', 'fallback', t('3D preview is not available in this browser. The list still works.')));
 		let format = review ? 'glb' : data.format;
 		const items = [];
+		let recording = false;
 
 		const refresh = () => {
 			const selected = data.meshes.filter(mesh => mesh.selected);
+			const uvView = view.mode === 'uv';
+			wireButton.setAttribute('aria-pressed', String(uvView || view.wire));
+			wireButton.disabled = !view.gl || uvView || recording;
+			modeSelect.disabled = !view.gl || recording;
+			videoButton.disabled = !view.gl || uvView || recording;
+			const field = uvView || view.mode === 'checker' ? 'uvs' : view.mode === 'normals' ? 'normals' : null;
+			const missing = field ? selected.filter(mesh => !mesh[field]?.length).length : 0;
+			availability.textContent = missing ? `${field === 'uvs' ? 'Без UV' : 'Без нормалей'}: ${missing} из ${selected.length}`
+				: uvView && !selected.length ? 'Выбери меш для просмотра UV' : '';
+			availability.hidden = !availability.textContent;
 			const triangles = selected.reduce((sum, mesh) => sum + mesh.triangleCount, 0);
 			meta.textContent = t('{selected} selected · {triangles}', { selected: selected.length, triangles: plural(triangles, 'triangle|triangles') });
 			downloadButton.textContent = selected.length ? t('Download {n}', { n: selected.length }) : t('Download');
-			downloadButton.disabled = !selected.length;
-			mayaButton.disabled = !selected.length;
+			downloadButton.disabled = recording || !selected.length;
+			mayaButton.disabled = recording || !selected.length;
 			if (review) {
 				downloadButton.textContent = 'Скачать GLB';
 				meta.textContent += ' · ' + selected.filter(m => m.texture).length + '/' + selected.length + ' BaseColor';
@@ -1008,13 +1168,19 @@ function open(data) {
 		noneButton.addEventListener('click', () => { data.meshes.forEach(m => { m.selected = false; }); refresh(); });
 		invertButton.addEventListener('click', () => { data.meshes.forEach(m => { m.selected = !m.selected; }); refresh(); });
 		frameButton.addEventListener('click', () => view.frame());
-		let recording = false;
+		modeSelect.addEventListener('change', () => {
+			view.mode = modeSelect.value;
+			if (view.mode === 'uv') view.frame(false);
+			help.textContent = view.mode === 'uv' ? 'UV0 · U →   V ↑ · Рамка 0–1 · Перетащи для сдвига · Колесо для масштаба' : orbitHelp;
+			refresh();
+		});
+		wireButton.addEventListener('click', () => { view.wire = !view.wire; refresh(); });
 		const record = async () => {
-			if (recording || !view.gl || typeof canvas.captureStream !== 'function' || typeof window.MediaRecorder !== 'function' ||
+			if (recording || view.mode === 'uv' || !view.gl || typeof canvas.captureStream !== 'function' || typeof window.MediaRecorder !== 'function' ||
 				!data.meshes.some(mesh => mesh.selected))
 				return;
 			recording = true;
-			for (const button of [allButton, noneButton, invertButton, frameButton, videoButton, downloadButton, mayaButton])
+			for (const button of [allButton, noneButton, invertButton, frameButton, videoButton, downloadButton, mayaButton, modeSelect, wireButton])
 				button.disabled = true;
 			try {
 				const blob = await recordTurntable(view, canvas, (left) => { videoButton.textContent = t('● {left} s', { left }); });
@@ -1050,9 +1216,10 @@ function open(data) {
 		});
 		canvas.addEventListener('pointermove', (event) => {
 			if (!drag) {
-				if (!hoverTimer) {
+				if (!hoverTimer && view.mode !== 'uv') {
 					hoverTimer = native.setTimeout(() => {
 						hoverTimer = 0;
+						if (view.mode === 'uv') return;
 						const rect = canvas.getBoundingClientRect();
 						setHover(view.pick(event.clientX - rect.left, event.clientY - rect.top));
 					}, 60);
@@ -1064,7 +1231,11 @@ function open(data) {
 				drag.moved = true;
 			drag.x = event.clientX;
 			drag.y = event.clientY;
-			if (drag.pan) {
+			if (view.mode === 'uv') {
+				const speed = view.uvSpan / Math.max(1, Math.min(canvas.clientWidth, canvas.clientHeight));
+				view.uvCenter[0] -= dx * speed;
+				view.uvCenter[1] += dy * speed;
+			} else if (drag.pan) {
 				const { view: matrix } = view.camera();
 				const speed = view.distance * 0.0016;
 				for (let k = 0; k < 3; k++)
@@ -1077,7 +1248,7 @@ function open(data) {
 		});
 		canvas.addEventListener('pointerup', (event) => {
 			canvas.classList.remove('dragging');
-			if (drag && !drag.moved && event.button === 0) {
+			if (drag && !drag.moved && event.button === 0 && view.mode !== 'uv') {
 				const rect = canvas.getBoundingClientRect();
 				toggle(view.pick(event.clientX - rect.left, event.clientY - rect.top));
 			}
@@ -1086,7 +1257,9 @@ function open(data) {
 		canvas.addEventListener('dblclick', () => view.frame());
 		canvas.addEventListener('wheel', (event) => {
 			event.preventDefault();
-			view.distance *= Math.exp(Math.max(Math.min(event.deltaY, 200), -200) * 0.0015);
+			const factor = Math.exp(Math.max(Math.min(event.deltaY, 200), -200) * 0.0015);
+			if (view.mode === 'uv') view.uvSpan = Math.max(1e-5, Math.min(1e12, view.uvSpan * factor));
+			else view.distance *= factor;
 			view.request();
 		}, { passive: false });
 		canvas.addEventListener('contextmenu', (event) => event.preventDefault());

@@ -1,0 +1,53 @@
+{
+  "scope": "P03.3 recovery generation compatibility; source-only synthetic Node tests",
+  "status": "SOURCE_REVIEW_PASS_WITH_LIMITS",
+  "candidate": {
+    "file": "recovery-machine.js",
+    "baseSHA256": "6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980",
+    "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+    "historicalManifestSHA256": "330c0d9968f0bd24f6522d65f14f064598c3c9a1736b4a2c64c6bfd3386090ad",
+    "currentRequiredFileCount": 13,
+    "historicalManifestOriginalFileCount": 9,
+    "productFilesChangedByThisWorker": 1
+  },
+  "tests": {
+    "command": "node --test work/p033-completion/compat/test_generation_compat.cjs",
+    "exitCode": 0,
+    "passed": 11,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "testSourceSHA256": "fae68af78d76a89a845c278abb7c24c16cd181ba54b9fe0b448b370b2af970cf",
+    "coverage": [
+      "Known old330 signed active history accepted without record mutation",
+      "Same-generation active history preserved",
+      "Six non-active or unknown states and unknown generation rejected",
+      "Current nine-file downgrade, missing/extra files and malformed receiver pins rejected",
+      "Hash drift rejected independently for all thirteen current required files",
+      "Twenty challenge mutations rejected independently for initial and final phases even with synthetic valid HMAC",
+      "M HMAC, witness HMAC, prepared digest, forensic digest and permanent tombstone checks preserved",
+      "Status drift remains pure HOLD observation",
+      "Ordinary tracked unconfirmed row remains blocked by existing controller",
+      "Untracked foreign row remains HOLD",
+      "Fourteen joint signed M/challenge invalid type cases match the old native schema rejection"
+    ],
+    "limits": "In-memory synthetic prepared verifier seam; unchanged production prepared verifier and owner private state were not re-exercised. No real Chrome/Maya, source-wide regression or CI rerun claimed. Parent must test the final composition and freeze its exact13 cohort."
+  },
+  "safety": {
+    "primaryWrites": 0,
+    "primaryIndexedDBAccess": 0,
+    "mayaOrReceiverCalls": 0,
+    "GUIActions": 0,
+    "witnessNetworkRequests": 0,
+    "archiveActions": 0,
+    "automaticSends": 0,
+    "historicalRecordMigration": false,
+    "workingSessionResolution": "NOT_PERFORMED; parent-owned separate review"
+  },
+  "independentReview": {
+    "status": "PASS_SOURCE_WITH_LIMITS",
+    "path": "work/p033-completion/review/compat-independent-review.json",
+    "sha256": "ae14dcce9df707ef3ce584a40573c3a901823e42e6716a5ca0f4f9f9bfdf0bdb",
+    "liveAdoptionApproval": false
+  }
+}

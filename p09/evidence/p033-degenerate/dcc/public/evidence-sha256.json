@@ -1,0 +1,73 @@
+{
+  "status": "RETAINED_NATIVE_EVIDENCE",
+  "entries": {
+    "final_native_receipt": {
+      "SHA256": "d450373745879ca85d9171aa4a736c0c27c2957c1196bb652aff648863733d50",
+      "private": true
+    },
+    "final_native_geometry_capture": {
+      "SHA256": "ef3859ea15bd8725eee462716b2861bfb206bea63c1170a9fa33d453511b35ec",
+      "private": true
+    },
+    "final_native_qa": {
+      "SHA256": "854dee5b3cf05e56b8f04615ade9195a98c0e94ceba6787f548e609469556b43",
+      "private": true
+    },
+    "strict_uv_verdict": {
+      "SHA256": "55735c46b49ebf5d3695b6a44a9aee558d0ee6181179177c3ccc4436f93bb69a",
+      "private": true
+    },
+    "exact_failure_capture": {
+      "SHA256": "beacd19b6a551a077947b06a20475241b02b4253e346db43db12c807b2d532ba",
+      "private": true
+    },
+    "retained_Blender_snapshot": {
+      "SHA256": "5cd225814888a227412478ad73636e8d80fb178280fd3ff0f62cbc88f58034b5",
+      "private": true
+    },
+    "reimport_raw": {
+      "SHA256": "99418dd71fa5766cd4b55e8fa82bb120eac089f0b6b638a58b937714735c8c84",
+      "private": true
+    },
+    "Blender-to-FBX-readback.json": {
+      "SHA256": "07e035d1acee3909530ab77ae3c8db252c6c0dc8dca297afcdc9cecac3bde77c",
+      "private": false
+    },
+    "diagnostic-cause.json": {
+      "SHA256": "01b8b0c225a886b621f307df09b5cbc1c2fb733e5fc1e60c79563d994e173d8b",
+      "private": false
+    },
+    "editable-corner-proof.json": {
+      "SHA256": "94aea388e78457d4503d7484c60c867ae2a97561aaa9f64a844e530e43900cbe",
+      "private": false
+    },
+    "native-reimport-launch.json": {
+      "SHA256": "e9d81523c435d9e793bac4b4840ae09c97be8f39df6f1ce4361af8bb64cd5a47",
+      "private": false
+    },
+    "native-reimport.json": {
+      "SHA256": "795f87f9b5451687f7ba7e14eca7721fd7e0c178c10905358228a53a7d41b74b",
+      "private": false
+    },
+    "normal-mismatch-summary.json": {
+      "SHA256": "0165a252d15174f98dd77d5fbc1e49e8a38ebe79b376c2c7e24d5a6659b2648a",
+      "private": false
+    },
+    "report.md": {
+      "SHA256": "9138f24761dcbce37d779a47c14d31055307fb09907dd198a9bbc0d8d7308b5a",
+      "private": false
+    },
+    "result-attempt-1.json": {
+      "SHA256": "4100c20aa0513e9d61cfa73c799b6c1b7d86cf7abf8eb6f5766e3daa46cec6cd",
+      "private": false
+    },
+    "result.json": {
+      "SHA256": "90dab3cf86fd9a2e155aff055d300d5b0f2cd9616d6a7343f4d9eb07548ec3a2",
+      "private": false
+    },
+    "uv-count-reconciliation.json": {
+      "SHA256": "e0d6ae06c09643d2d9794ae122fbfaede54c59bfba092972fe7536ce69e35e85",
+      "private": false
+    }
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "status": "PASS_ISOLATED_TIMER_MECHANISM",
+  "source": "2c1ca225cfcb4041444cc827578c14eb86602b79",
+  "pid": 149004,
+  "maya_api": 20260300,
+  "isolated_profile": true,
+  "QA_port": 59961,
+  "primary_port_used": false,
+  "HTTP_requests": 0,
+  "source_files_unchanged": true,
+  "scene_unchanged": true,
+  "timer_period_seconds": 0.4,
+  "freshness_threshold_seconds": 2,
+  "capture_before_verify": true,
+  "elapsed_seconds": 12.686999999990803,
+  "samples": [
+    {
+      "sample_id": "healthy0.entry",
+      "monotonic_time": 108179.765,
+      "wall_time": 1793970834.2666368,
+      "capture_end_monotonic": 108179.765,
+      "tick_count": 3,
+      "last_tick_monotonic": 108179.75,
+      "last_tick_age": 0.014999999999417923,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "QTimer callback entry; before identity/source work",
+        "pump_counts": {
+          "qt": 78,
+          "maya_idle": 78
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "healthy0.postguard",
+      "monotonic_time": 108179.796,
+      "wall_time": 1793970834.2898755,
+      "capture_end_monotonic": 108179.796,
+      "tick_count": 3,
+      "last_tick_monotonic": 108179.75,
+      "last_tick_age": 0.046000000002095476,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "QTimer callback after source guard; no pumping inside callback",
+        "pump_counts": {
+          "qt": 78,
+          "maya_idle": 78
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "healthy1.entry",
+      "monotonic_time": 108181.312,
+      "wall_time": 1793970835.8141553,
+      "capture_end_monotonic": 108181.312,
+      "tick_count": 6,
+      "last_tick_monotonic": 108180.968,
+      "last_tick_age": 0.34400000001187436,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "QTimer callback entry; before identity/source work",
+        "pump_counts": {
+          "qt": 175,
+          "maya_idle": 175
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "healthy1.postguard",
+      "monotonic_time": 108181.343,
+      "wall_time": 1793970835.8356726,
+      "capture_end_monotonic": 108181.343,
+      "tick_count": 6,
+      "last_tick_monotonic": 108180.968,
+      "last_tick_age": 0.375,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "QTimer callback after source guard; no pumping inside callback",
+        "pump_counts": {
+          "qt": 175,
+          "maya_idle": 175
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "block.before",
+      "monotonic_time": 108181.359,
+      "wall_time": 1793970835.8555133,
+      "capture_end_monotonic": 108181.359,
+      "tick_count": 6,
+      "last_tick_monotonic": 108180.968,
+      "last_tick_age": 0.39100000000325963,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "QTimer callback before deliberate QA main-thread sleep",
+        "pump_counts": {
+          "qt": 176,
+          "maya_idle": 176
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "block.after",
+      "monotonic_time": 108183.765,
+      "wall_time": 1793970838.2590237,
+      "capture_end_monotonic": 108183.765,
+      "tick_count": 6,
+      "last_tick_monotonic": 108180.968,
+      "last_tick_age": 2.797000000005937,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "same QTimer callback after deliberate 2.4s sleep, no idle pumping yet",
+        "pump_counts": {
+          "qt": 176,
+          "maya_idle": 176
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "block.resumed",
+      "monotonic_time": 108185.093,
+      "wall_time": 1793970839.5901663,
+      "capture_end_monotonic": 108185.093,
+      "tick_count": 11,
+      "last_tick_monotonic": 108185.046,
+      "last_tick_age": 0.046999999991385266,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "active Qt and Maya idle pumping after block",
+        "pump_counts": {
+          "qt": 261,
+          "maya_idle": 261
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "qt_only.before",
+      "monotonic_time": 108185.093,
+      "wall_time": 1793970839.593172,
+      "capture_end_monotonic": 108185.093,
+      "tick_count": 11,
+      "last_tick_monotonic": 108185.046,
+      "last_tick_age": 0.046999999991385266,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "before Qt-only pump control",
+        "pump_counts": {
+          "qt": 261,
+          "maya_idle": 261
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "qt_only.after",
+      "monotonic_time": 108187.5,
+      "wall_time": 1793970841.9926639,
+      "capture_end_monotonic": 108187.5,
+      "tick_count": 16,
+      "last_tick_monotonic": 108187.109,
+      "last_tick_age": 0.39100000000325963,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "Qt events pumped; explicit Maya idle pump omitted",
+        "pump_counts": {
+          "qt": 414,
+          "maya_idle": 261
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "removed.before",
+      "monotonic_time": 108188.812,
+      "wall_time": 1793970843.3105283,
+      "capture_end_monotonic": 108188.812,
+      "tick_count": 20,
+      "last_tick_monotonic": 108188.703,
+      "last_tick_age": 0.10900000001129229,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": false
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "before QA removes only its own MTimer callback",
+        "pump_counts": {
+          "qt": 498,
+          "maya_idle": 345
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    },
+    {
+      "sample_id": "removed.after",
+      "monotonic_time": 108191.218,
+      "wall_time": 1793970845.7178824,
+      "capture_end_monotonic": 108191.218,
+      "tick_count": 20,
+      "last_tick_monotonic": 108188.703,
+      "last_tick_age": 2.514999999999418,
+      "timer_enabled": true,
+      "callback_state": {
+        "handle_present": true,
+        "owned_field_present": true,
+        "callable": true,
+        "removed_by_QA_control": true
+      },
+      "main_thread_state": {
+        "is_main_thread": true,
+        "harness_phase": "actively pumping both loops; QA callback registration removed",
+        "pump_counts": {
+          "qt": 651,
+          "maya_idle": 498
+        }
+      },
+      "last_error": null,
+      "events": [
+        {
+          "phase": "started",
+          "at": 108178.531
+        }
+      ],
+      "generation": 1,
+      "receiver_thread_alive": true,
+      "queues": {
+        "queue": 0,
+        "ready": 0,
+        "uploads": 0,
+        "jobs": 0
+      }
+    }
+  ],
+  "phase_timings": [
+    {
+      "phase": "healthy0",
+      "identity_and_fsync_seconds": 0.01600000000325963,
+      "guard_and_owner_seconds": 0.014999999999417923,
+      "pre_guard_to_post_guard_seconds": 0.031000000002677552
+    },
+    {
+      "phase": "healthy1",
+      "identity_and_fsync_seconds": 0.015999999988707714,
+      "guard_and_owner_seconds": 0.014999999999417923,
+      "pre_guard_to_post_guard_seconds": 0.030999999988125637
+    },
+    {
+      "phase": "healthy_schedule",
+      "requested_delay_seconds": 1.5,
+      "actual_entry_delay_seconds": 1.5160000000032596
+    },
+    {
+      "phase": "controlled_block",
+      "requested_sleep_seconds": 2.4,
+      "actual_seconds": 2.4060000000026776
+    }
+  ],
+  "outcomes": {
+    "normal_pumped_timer": true,
+    "controlled_block_stale_same_tick": true,
+    "controlled_block_recovers_after_pump": true,
+    "qt_only_observation": {
+      "tick_delta": 5,
+      "fresh": true,
+      "idle_pump_delta": 0
+    },
+    "removed_callback_stale_despite_pumping": true
+  },
+  "limits": [
+    "Standalone explicitly pumps Maya idle events; this is not a reproduction of the primary GUI startup schedule.",
+    "Injected 2.4s block and callback removal are labelled QA controls, not observed primary causes.",
+    "Same thresholds and exact source bytes; QA in-memory port override selects ephemeral socket only."
+  ]
+}

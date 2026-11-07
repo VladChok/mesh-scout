@@ -1,0 +1,32 @@
+{
+  "status": "PASS_SOURCE_PREPARE_COPY_REHEARSAL_ONLY_PENDING_FROZEN_MANIFEST",
+  "helperSHA256": "215e339f9d06e8e8baa9a9eb296f31c22ddb8ad4ec0981e4fa507dd3396bc006",
+  "proposalSHA256": "50748a59b33e1e7a1be5f77ecdb8e8db2c9b80c34054ff7769be59085b85be40",
+  "scope": {
+    "replacements": 3,
+    "creates": 0,
+    "extension": 2,
+    "Maya_USER_receiver": 1,
+    "extension_total": 44,
+    "extension_unchanged_neighbors": 42
+  },
+  "method": "Static source/AST and retained-source comparison only. Helper was not imported or executed, no primary file, OS or application query by reviewer.",
+  "verified_source_guards": [
+    "Fixed exact3 before/candidate pins and proposal hash; installed target paths allowlisted and existing-only replacement wrapper.",
+    "Cold owner normal-close + Off/idle evidence hash-bound; Off explicitly OWNER_REPORTED, and fail-closed actual zero Maya/zero17556 listener query repeated at gates. No Chrome profile read path invoked by this helper.",
+    "Accepted prior44 snapshots+FileIDs and prior root/nested directory identities/ACLs bound; full fresh USER inventory freezes caches and all other neighbors without later exceptions.",
+    "Protected15 initially equals accepted prior proof. During replacement exactly Receiver protected snapshot/FileID evolves to recorded candidate; other14, native registry/files and retained forensic binding remain exact.",
+    "Owner+SYSTEM-only protected private evidence, sealed three old backups and candidates, immutable manifest re-read equality, all helper dependency/source hashes reviewed/frozen before apply.",
+    "Atomic AST exactly equals accepted15 helper; same-parent natural-ACL stage, snapshot/FileID check, existing-only ReplaceFileW, postcondition SHA/security/attributes/creation+stageID and stage absence. No installed ACL setter.",
+    "Durable fsync/readback INTENT precedes OS call; after staging, repeat independent approval/cold/full inventories/source/backup/native before swap. Single journal; any failure HOLD, no automatic retry or rollback.",
+    "Copy rehearsal applies3 candidates then reverses3 original bytes/metadata/security on own copies with per-root ACL templates and untouched copy neighbors. Original FileID restoration explicitly not claimed."
+  ],
+  "remaining_gates": [
+    "Fresh genuine owner Off/idle/normal-close evidence and actual cold OS must exist; source review is not proof these facts hold.",
+    "Run prepare and one copy-only rehearsal; inspect their private/public outputs, complete dependency pins and actual old-file/source/backups before issuing frozen apply approval.",
+    "Frozen apply approval and independent actual readback remain NOT_GRANTED/NOT_RUN by this artifact.",
+    "Receiver cap acceptance does not promise Clean success: supplied dense model isolated Clean independently held on ZERO_AREA_FACE. Raw qualification separate.",
+    "No primary IDB grant migration, archive, Send or volatile-status repair is authorized. Preserve existing active-history and status-drift policy."
+  ],
+  "authorship_note": "Reviewer authored historical-active compatibility; parent/other-agent reviewed that code separately. This artifact independently reviews worker-authored deployment helper and native one-line cap, not a self-approval of compatibility."
+}

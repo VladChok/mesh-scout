@@ -1,0 +1,29 @@
+{
+  "status": "HOLD_MACHINE_RUNTIME_SOURCE",
+  "actual_primary_PID": 166652,
+  "actual_process_creation_FILETIME": "134384386849080818",
+  "real_Maya_API_check_reached_and_passed": 20260300,
+  "passed_before_error": [
+    "primary_USER_script_and_app_profile",
+    "LOCALAPPDATA_profile",
+    "three_modules_loaded_from_active_USER_root",
+    "three_disk_SHA_pins",
+    "receiver_present",
+    "PID_creation_matches_launch"
+  ],
+  "failed_call": "mesh_scout_recovery._verify_loaded_code",
+  "exception": "ValueError: MACHINE_RUNTIME_SOURCE_HOLD",
+  "source_location": "mesh_scout_recovery.py:71",
+  "raw_private_error_SHA256": "2d1c85246bd69b619f745ecd226ad065a19add20ad449b3927c7c415b2d8c00a",
+  "first_failing_runtime_anchor": "NOT_CAPTURED",
+  "completed_readonly_samples": 0,
+  "second_diagnostic_timer_scheduled": false,
+  "owned_timer_thread_idle_checks_after_failure": "NOT_REACHED",
+  "scene_sample_checks_after_failure": "NOT_REACHED",
+  "OS_listener_check": "PASS_127.0.0.1_17556_OWNED_BY_166652",
+  "independent_cache_comparison": "14 source-code and line-table matches; raw filenames differ but all refer to same Windows files",
+  "cache_proof_is_live_function_capture": false,
+  "automatic_restart_or_retry": false,
+  "archive_or_witness_HTTP": 0,
+  "new_model_Send": 0
+}

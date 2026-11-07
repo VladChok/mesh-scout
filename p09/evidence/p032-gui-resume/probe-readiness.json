@@ -1,0 +1,49 @@
+{
+  "status": "READY_FOR_PARENT_FRESH_SUPPORTED_ENTRY_GATE",
+  "resume_authority_comment": 6686797016,
+  "probe_authority_comment": 6686170955,
+  "SHA256": {
+    "probe": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+    "review": "1f425705a94242fbfd366f1b5684b123133ddfe0e8dc585633341585e9436b53",
+    "config": "f7c4eb07fcc30abb3536031c5afdff8068b55ddbb330844c9d9eab1bca85f3a5"
+  },
+  "checks": {
+    "exact_frozen_SHA": true,
+    "source_review_PASS": true,
+    "self_SHA_binding": true,
+    "original_authority_unchanged": true,
+    "configured_identity_matches_retained": true,
+    "source_pins_match_review_and_retained": true,
+    "profile_strings_match_retained_without_live_stat": true,
+    "only_config_present": true,
+    "attempt_and_raw_and_outcomes_absent": true,
+    "retained_fake_results_bound_no_rerun": true
+  },
+  "configured_identity": {
+    "pid": 116564,
+    "native_creation_filetime": "134384430084648976",
+    "maya_api": 20260300
+  },
+  "source_pins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+    "mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+  },
+  "marker_present": {
+    "attempt-started.private.json": false,
+    "scene-before.private.json": false,
+    "sample-0.raw.private.json": false,
+    "sample-1.raw.private.json": false,
+    "result.private.json": false,
+    "bootstrap-hold.private.json": false,
+    "stopped-on-error.private.json": false
+  },
+  "private_entry_count": 1,
+  "scope": "Retained workspace artifacts only; current Maya/Receiver/GUI/process state is not observed by this worker. Root owns fresh supported entry gate.",
+  "primary_queries": 0,
+  "Maya_GUI_Receiver_OS_calls": 0,
+  "source_changes": 0,
+  "test_reruns": 0,
+  "primary_execution_attempts": 0,
+  "raw_private_paths_or_secrets_exported": false
+}

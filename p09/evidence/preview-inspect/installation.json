@@ -1,0 +1,9 @@
+{
+  "status": "INSTALLED_AND_READ_BACK",
+  "target": "vendor/webglripper/viewer.js",
+  "before_sha256": "78d415c66a3ac4b7412b3b209d2537b143be2fdf0214f1e9322a8eb839b25611",
+  "after_sha256": "6b2392ee7bf84418b1449abbb592ccde38f65bc9583cac69dfbd3899f1cc4242",
+  "private_backup_matches_original": true,
+  "acl_preserved": true,
+  "unchanged_neighbors": 43
+}

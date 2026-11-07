@@ -1,0 +1,51 @@
+{
+  "source_commit": "9ecdb5c71a3c08e103f9c9c1010d6c4f867bf8a5",
+  "change": "adoption evidence only; product bytes unchanged",
+  "private_runtime_and_backup_contents_published": false,
+  "files": [
+    {
+      "path": "p09/evidence/p033-image16/adoption/public/prepared.json",
+      "sha256": "23dc50885b5b6792e47d90aa5f05caaadc19b210c13d8c3b901929237d923e2d"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/public/scratch.json",
+      "sha256": "d3b0147a75033f3159befe9825f19bfe0b31ca014231459b87335ad6b1af9638"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/public/installed.json",
+      "sha256": "a7a579fc91874342121322f6ee8a994f81e4578648a50b6d8f21115216f0f332"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/approval.json",
+      "sha256": "301255c0f35c15184b8be512e428ea14879fbb7d2c588dcd8cebc7e85d1593fe"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/frozen-review.json",
+      "sha256": "861ade3550401e5ef4a214c0f3bd4439d6143f692efac404cfc7082282192001"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/actual-postcheck.json",
+      "sha256": "f2effe1e9b30f0c9fe18fd05940b6b17c1da855f80cbb9f29ef8367c50a11c3e"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/startup-approval.json",
+      "sha256": "a78f782fc3350df99b45671ff9fad4248e9b31caa2565b54ebe3cdb70ce90619"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/runtime-result.json",
+      "sha256": "5513f46de3ad1c68c8797b3f12694cf8580f69537c49095c925950d23c376889"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/manual-entry-review.json",
+      "sha256": "f63b03ff8989b7312abc96014d85e2aa897debaf15929c2d812332fde410bd38"
+    },
+    {
+      "path": "p09/evidence/p033-image16/adoption/review/after-startup-runtime-review.json",
+      "sha256": "b681108efa8dfd07bc0f8e0a6951ab18f120001bf44afa06fc34aa14232429f7"
+    },
+    {
+      "path": "p09/P03_3_IMAGE16_IMPORT_REPORT.md",
+      "sha256": "ebb63e4c84a37076822ca1f86b66caa27f7acbf70b6e2d5b61d788790a5e7710"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_ONLY_PLAN_REQUIRES_REVIEW_ROOT_EXECUTION_ONLY",
+  "authority_comment": 6687186704,
+  "worker_launches": 0,
+  "worker_GUI_or_OS_queries": 0,
+  "supported_provider": "@oai/sky window2 via node_repl",
+  "supported_docs_read": ["computer-use/SKILL.md", "docs/guidance.md", "docs/api.md", "docs/confirmations.md"],
+  "finding": "get_window_state accepts a returned Window without activation. launch_app has only app and no no-activate flag. No provider repair/reset API is documented.",
+  "fixture": {
+    "source": "capture_fixture.py",
+    "interpreter": "Existing Maya 2026 mayapy.exe, used only as installed Python/PySide6 runtime; no maya imports or SDK calls",
+    "arguments": ["-I", "-B", "<workspace>/work/p032-driver-incident/capture_fixture.py"],
+    "process_creation": "Root may launch once with subprocess CREATE_NO_WINDOW to hide only its console; fixture explicitly shows a normal static Qt widget without activation.",
+    "environment": "P032_CAPTURE_SELFTEST_ROOT=selfcheck-runtime; LOCALAPPDATA/APPDATA/TEMP/TMP/MAYA_APP_DIR point to distinct child directories there; MAYA_SKIP_USERSETUP_PY=1; MAYA_DISABLE_CIP=1. Root creates only this disposable workspace tree.",
+    "title": "MeshScout provider self-check 6687186704",
+    "content": "Known synthetic static text and colored rectangle only; no model, path, token or user content",
+    "input_controls": 0,
+    "requested_nonactivation": ["Qt.WA_ShowWithoutActivating", "Qt.WindowDoesNotAcceptFocus", "Qt.NoFocus"],
+    "lifetime_seconds": 60,
+    "one_run_marker": "selfcheck-runtime/attempt.json (exclusive create)",
+    "pre_capture_file": "selfcheck-runtime/ready.json",
+    "pre_capture_required": "First paint complete, isVisible=true, isExposed=true, isMinimized=false, isActiveWindow=false, dimensions420x180; no unexpected-active.json. If false/missing, stop without a capture retry or another launch.",
+    "teardown": "Own single-shot Qt timer closes its own window and quits normally. No forced process termination or external window focus. If the fixture becomes active at the first paint check, it exits and reports HOLD."
+  },
+  "one_supported_tool_selfcheck": [
+    "Root initializes the documented sky client only, without helper reset/replacement or protocol inspection.",
+    "Root reads ready.json; this is fixture-own state, not primary Maya state.",
+    "Call sky.list_windows once and select exactly one returned window by the unique fixture title; preserve its returned app/id. No guessed handle. If missing/ambiguous, stop.",
+    "Call sky.get_window_state({window:returnedWindow,include_screenshot:true,include_text:true}) ONCE. Do not activate, click, set_value, type, press keys or use coordinates. Root inspects the tool's automatically displayed synthetic screenshot; no alternative capture or image-payload decoding.",
+    "Retain sanitized success/error and fixture readiness/normal-exit metadata. Let fixture auto-exit; no screenshot polling or repeat capture."
+  ],
+  "classification_limits": {
+    "fixture_not_ready_or_not_returned": "UNRESOLVED_PROVIDER_CAPABILITY: control eligibility not demonstrated; do not call it a generic capture failure.",
+    "ready_fixture_same_capture_timeout": "Supports DRIVER_SESSION_OR_CAPTURE_FAILURE extending beyond the Maya window, without proving the underlying session/graphics cause.",
+    "ready_fixture_capture_success": "Shows supported capture works for this one static Qt control. It does not prove primary Maya geometry cause, restore input, or authorize another primary capture. Root must retain the primary entry HOLD unless a provider-supported next step is evidenced.",
+    "comparison_limit": "Same Qt toolkit is a deliberately small control, not coverage of every app class, monitor, DPI, renderer or window state. No input capability is tested."
+  },
+  "forbidden": ["primary Maya/Chrome queries or actions", "installed file/settings/ACL changes", "AHK", "Win32 focus or input", "commandPort", "process injection", "alternative capture", "new service", "provider/helper executable or protocol client", "automatic retry/relaunch", "product patches", "probe436ca8 edits or execution"],
+  "official_Qt_refs": ["https://doc.qt.io/qt-6/qt.html#WidgetAttribute-enum", "https://doc.qt.io/qt-6/qt.html#WindowType-enum"],
+  "known_provider_fix": "No documented repair action established by this source plan. A result is diagnostic evidence only; installed tooling, permission, host/session repair or primary restart still needs specific authority.",
+  "actual_selfcheck_result": "NOT_RUN"
+}

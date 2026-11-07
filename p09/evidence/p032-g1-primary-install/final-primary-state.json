@@ -1,0 +1,30 @@
+{
+  "status": "INSTALL_PASS_RUNTIME_SOURCE_HOLD",
+  "capturedUnix": 1793965374.3536391,
+  "installed43_still_exact": true,
+  "protected14_matches_after_install": true,
+  "APP6_native_pairing_userSetup_unchanged": true,
+  "USER_source_files_unchanged_after_startup": true,
+  "normal_startup_cache_changes": [
+    "__pycache__/mesh_scout_maya.cpython-311.pyc",
+    "__pycache__/mesh_scout_receiver.cpython-311.pyc"
+  ],
+  "normal_startup_cache_additions": [
+    "__pycache__/mesh_scout_recovery.cpython-311.pyc"
+  ],
+  "other_USER_file_drift": false,
+  "maya_pid": 166652,
+  "listener_owned_by_Maya": true,
+  "Chrome_owner_reported_Off": true,
+  "Chrome_persisted_disable_reasons": [
+    1
+  ],
+  "persisted_record_not_runtime_proof": true,
+  "startup_guard": "MACHINE_RUNTIME_SOURCE_HOLD",
+  "startup_completed_samples": 0,
+  "diagnostic_second_sample_scheduled": false,
+  "archive": "NOT_RUN",
+  "new_Send": "NOT_RUN",
+  "working_IDB_calls": 0,
+  "auto_retry": false
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "NARROW_ACTIVATION_CAS_REAL_ISOLATED_CHROME",
+  "source_git_head": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+  "primary_calls": 0,
+  "signed_receiver": "TEST_STUB",
+  "tests": [
+    "prepared_controller_download_lane_admitted_while_Maya_native_Send_gate_remains_HOLD",
+    "actual_browser_restart_after_finalizing_commit_keeps_durable_HOLD_no_resume",
+    "foreign_IDB_writer_after_initial_witness_full_projection_CAS_HOLD_no_tomb",
+    "observed_post_active_status_drift_durably_HOLDs_even_after_volatile_status_clears_on_restart",
+    "forged_drift_audit_HMAC_rejected_held_state_not_reactivated",
+    "missing_drift_audit_HOLD_without_repair_or_retry",
+    "healthy_active_archive_allows_one_new_distinct_tracked_Review_without_native_Send"
+  ],
+  "post_active_observed_drift": {
+    "before_restart": {
+      "row": "active",
+      "hold": true,
+      "requests": [
+        "initial",
+        "final"
+      ],
+      "own": true,
+      "target": "archived_unresolved"
+    },
+    "after_restart": {
+      "row": "held_after_active_drift",
+      "hold": true,
+      "requests": [],
+      "own": false,
+      "target": "archived_unresolved"
+    }
+  },
+  "status": "PASS"
+}

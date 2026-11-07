@@ -1,0 +1,34 @@
+{
+  "status": "AUTHORED_MINIMAL_COMPAT_CANDIDATE_FOR_INDEPENDENT_PARENT_REVIEW",
+  "candidateSHA256": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+  "testSHA256": "8ae14db6f28ad6bb8d8ee06c0266f8efae4822f90b3da06103d01fc9414487b5",
+  "test_command": "node --test work/p033-image16/review/test_active_cohort.cjs",
+  "passed": 7,
+  "failed": 0,
+  "historical_exact_cohort": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+  "historical_raw_manifest_bytes": 1598,
+  "changes": [
+    "Embed exact accepted manifest bytes with immutable SHA.",
+    "Always validate current runtime cohort first, then only active exact historical grants may validate their own old challenges/receiverPins against the retained manifest.",
+    "No HMAC resigning, migration, rewrite, pending resumption or historical send."
+  ],
+  "unchanged_functions": "execute/challenge/guard/witness/status/accounting all asserted byte-exact from accepted d7b5; all other metadata, typed-row, marker, witness, status and CAS guards retain behavior.",
+  "test_seams": [
+    "Accepted legacy-controller fixture with synthetic GLB and HMAC key, real typed codec and witness verifier.",
+    "In-memory store; machine.cohort service substituted so exact production current13 verifier remains source-reviewed, not independently exercised here.",
+    "Historical hasWork=true test accounts a normal row in the retirement overlay; full prior machine composition remains the parent integration test responsibility."
+  ],
+  "adoption_scope": "Expected three physical files: Receiver one 8->16 encoded image cap, review-retirement compatibility, regenerated cohort with current13 hashes and new Receiver SHA. No Maya recovery helper change needed.",
+  "cold_window": [
+    "Owner-reported extension Off/idle, no browser-profile scraping.",
+    "Normal owner close Maya; zero Maya/listener before USER Receiver swap.",
+    "Fresh SHA/ACL/FileID/full-neighbor/private-backup guards, copy-only forward/reverse proof and single durable journal; no blind retry.",
+    "Fresh actual readback before activation; no automatic archive or Send."
+  ],
+  "limits": [
+    "Actual live owner grant/witness/row hashes remain unexported; source candidate supports only validated active exact8f37 history, not assumed state.",
+    "Existing active hasWork=false directStatus binding persists. Off/reload may clear volatile status; do not waive comparison or automatically restore status.",
+    "This author cannot independently approve this own code; parent/other reviewer must review before integration.",
+    "No primary files/state, installation, GUI, DCC or network calls performed."
+  ]
+}

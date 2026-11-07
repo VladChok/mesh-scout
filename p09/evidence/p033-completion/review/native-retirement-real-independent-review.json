@@ -1,0 +1,42 @@
+{
+  "status": "PASS_REAL_ISOLATED_NATIVE_RETIREMENT_WITNESSES_WITH_LIMITS",
+  "method": "Read retained reviewed source/launcher/results and independently recomputed both synthetic-key HMACs; no process launched or primary query",
+  "sourcePins": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+  },
+  "actual": {
+    "pid": 205680,
+    "MayaAPI": 20260300,
+    "port": 57999,
+    "MTimerTicks": [
+      1,
+      3
+    ],
+    "HTTPWitnesses": 2,
+    "HMACVerified": 2,
+    "observationsMilliseconds": [
+      420,
+      826
+    ],
+    "TTLMilliseconds": 15000,
+    "oldLedgerUnchanged": true,
+    "sceneCoarseUnchanged": true,
+    "exit": 0
+  },
+  "evidenceSHA256": {
+    "runtime/result.json": "9792ca58bb13228d422f31dd7abaa8e1d51c8d7744b4f1c31cb6f6d23af2bdae",
+    "launch.json": "6f61e18d40061f7fc6a95ef267f9ce5562c6b055427e12b1fbf948189e2621a8",
+    "runtime/witnesses.synthetic.private.json": "5fb85d53c8826077fcf7d2817bbece97d6b10606c271e74a831a01e2d1011bae",
+    "retirement_signer.py": "0c30e24a523115ee3c45f15b403e391e9b64edaad97b253bc3df9c7265b4ea7a",
+    "launch_native.py": "aa0aaa6b1ca2ea750fbf0ce70960984e2a0264cb1f0707899f3beb2c8b954a3a"
+  },
+  "limits": [
+    "Synthetic challenge metadata; this does not establish the actual owner row bytes or old import outcome",
+    "Standalone Qt/Maya idle pumping is explicit; not primary GUI Timer proof",
+    "Chrome trusted UI uses separate synthetic witness seam; this is not an end-to-end Chrome-to-Maya retirement roundtrip",
+    "Scene witness covers coarse own-node identity/settings only; no scene import/save/reset",
+    "No deployment or owner live retirement approval"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "format": "mesh-scout-p032-g1-deployment-proposal/v1",
+  "source_candidate": "e3eaaf3bd46627e088bd20ab9345d19f8e05cfbd",
+  "source_runtime_cohort_SHA256": "8f4146da6ce211201fef9d712bd0e36190045d7bcd356065a4e78ae88c6d6a3d",
+  "scope": "PROPOSAL_ONLY_NOT_APPROVED_OR_INSTALLED",
+  "files": [
+    {
+      "root_alias": "EXTENSION",
+      "file": "background.js",
+      "source_path": "p09/payload/extension/background.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "1f135e2189235c42249bef8a1b95ae553ee30af5bf6421cf9502d886b217ba5d",
+      "accepted_cached_before_SHA256": "7c7619416099428880400d41328fbd5a045bfb489f000c2967141418dd580430",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-core.js",
+      "source_path": "p09/payload/extension/recovery-core.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "b95cbaa3009b297cdd06e78d2f8e9af0a6c3f560db96a004b0d29ba786429579",
+      "accepted_cached_before_SHA256": "49933e77bcc2a703aa5b17a95294523cc54484c04188939a5a0e88c45abfc2ab",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-diagnostics.js",
+      "source_path": "p09/payload/extension/recovery-diagnostics.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+      "accepted_cached_before_SHA256": "59b82a098b234055e07fa506be5e2df7859c47b5f6c0f08890ff63c36fb28724",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-machine.js",
+      "source_path": "p09/payload/extension/recovery-machine.js",
+      "action": "ADD_ONLY_IF_ABSENT",
+      "candidate_SHA256": "6fa682edbd2b6e22a737c765ac36241b2b3cf0c96aee24fc0c2c3499d6793980",
+      "accepted_cached_before_SHA256": null,
+      "before_evidence": "New source name; actual absence MUST be checked at future authorized cold cutover"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-machine-cohort.json",
+      "source_path": "p09/payload/extension/recovery-machine-cohort.json",
+      "action": "ADD_ONLY_IF_ABSENT",
+      "candidate_SHA256": "8f4146da6ce211201fef9d712bd0e36190045d7bcd356065a4e78ae88c6d6a3d",
+      "accepted_cached_before_SHA256": null,
+      "before_evidence": "New source name; actual absence MUST be checked at future authorized cold cutover"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery-ui.js",
+      "source_path": "p09/payload/extension/recovery-ui.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "fb4e33e109791c1ef8b4ae301b43578b26220b80e74124a37c23c8602fc1688e",
+      "accepted_cached_before_SHA256": "a4d2ebd504ccd0defbbd030ef89afb54022a80ea2b692b5898eaf3cbbd30d6b9",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "recovery.html",
+      "source_path": "p09/payload/extension/recovery.html",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "c060e0a886dac06fb600572a33cef46c681ecb978532853e8d09eadd24f2d645",
+      "accepted_cached_before_SHA256": "3cda04ef51bd870e0376af624f95ce3dcf209874a1447bcbf349f43928d81342",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "EXTENSION",
+      "file": "review-controller.js",
+      "source_path": "p09/payload/extension/review-controller.js",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343",
+      "accepted_cached_before_SHA256": "ab9711a4841fd9994e693fc825dc5fdb0d988380ac8e3d5272ac4f38f87ed25e",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "ACTIVE_MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_maya.py",
+      "source_path": "p09/payload/maya/mesh_scout_maya.py",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "accepted_cached_before_SHA256": "a10c890bcd16e86a413050597484c4227dbeddbb10c2416ce353bbc0f9723061",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "ACTIVE_MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_receiver.py",
+      "source_path": "p09/payload/maya/mesh_scout_receiver.py",
+      "action": "REPLACE_EXISTING",
+      "candidate_SHA256": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+      "accepted_cached_before_SHA256": "05aed510f68a191a603a9f7962193b463ede5c0e97f9f94eb127ee268062d4db",
+      "before_evidence": "Retained G0B accepted snapshot, not fresh primary preflight"
+    },
+    {
+      "root_alias": "ACTIVE_MAYA_USER_SCRIPTS",
+      "file": "mesh_scout_recovery.py",
+      "source_path": "p09/payload/maya/mesh_scout_recovery.py",
+      "action": "ADD_ONLY_IF_ABSENT",
+      "candidate_SHA256": "ddf0a470f743d15405990b3f6f9f41b80f834dbd63126f2e50fb012506f3defe",
+      "accepted_cached_before_SHA256": null,
+      "before_evidence": "New source name; actual absence MUST be checked at future authorized cold cutover"
+    }
+  ],
+  "counts": {
+    "extension_replace": 6,
+    "extension_create": 2,
+    "extension_before": 41,
+    "extension_after": 43,
+    "extension_untouched_neighbors": 35,
+    "active_Maya_USER_replace": 2,
+    "active_Maya_USER_create": 1,
+    "total_targets": 11
+  },
+  "preserved": [
+    "APP mirror six scripts",
+    "Maya other USER scripts",
+    "userSetup.py",
+    "pairing",
+    "Native Messaging host/manifest/registration",
+    "FORGE",
+    "working prepared DB and forensic evidence"
+  ],
+  "fresh_preflight_required": true,
+  "runtime_fixture_not_exact_primary_DB": true
+}

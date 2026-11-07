@@ -1,0 +1,104 @@
+{
+  "status": "BOUNDED_PROVIDER_TRIAGE_COMPLETE",
+  "classification_from_this_evidence": "UNRESOLVED_PROVIDER_CAPABILITY",
+  "authority_comment": 6687186704,
+  "date": "2026-11-06",
+  "scope": "Retained sanitized entry evidence, installed official documentation, targeted computer-use configuration and host/app/plugin version metadata. No live GUI retry or current Maya/Chrome state query.",
+  "facts": {
+    "host_version_metadata": {
+      "source": "Windows CurrentVersion registry, read-only selected fields",
+      "ProductName": "Windows 10 Pro",
+      "DisplayVersion": "22H2",
+      "CurrentBuild": "19045",
+      "UBR": 4957
+    },
+    "desktop_app": {
+      "source": "Current-user Appx package metadata via Windows PowerShell",
+      "name": "OpenAI.Codex",
+      "version": "26.1027.3384.0",
+      "native_helper_binary_version": "NOT_INSPECTED; no executable search"
+    },
+    "computer_use_plugin": {
+      "source": "Existing installed plugin.json name/version fields only",
+      "name": "computer-use",
+      "version": "26.1027.30824",
+      "documented_client": "sky Window2ComputerUseClient via @oai/sky",
+      "documented_activation": true,
+      "documented_restore_window_API": false,
+      "documented_owner_idle_query_API": false,
+      "documented_input_override_API": false
+    },
+    "targeted_config": {
+      "source": "User config.toml parsed read-only; only computer_use and computer/cua/browser feature names inspected",
+      "computer_use_table_present": false,
+      "computer_use_windows_table_present": false,
+      "relevant_explicit_feature_overrides": {},
+      "effective_app_approval_or_policy_state": "NOT_ESTABLISHED",
+      "interpretation": "Absence of these user overrides is not evidence of disabled capability, denial, permission failure or the effective managed policy."
+    },
+    "retained_entry_errors": [
+      "coordinate input geometry is unavailable",
+      "window capture timed out: timed out waiting on channel"
+    ],
+    "earlier_distinct_guard_or_capture_errors": [
+      "user input was detected in this window; call get_window_state before continuing",
+      "FrameArrived timed out"
+    ],
+    "owner_visibility_action": "Already completed before the latest single capture failure; must not ask for the same action again.",
+    "successful_surface": "Retained evidence shows accessibility-only enumeration of the existing editor succeeded; this did not establish usable input geometry or screenshot capture.",
+    "latest_failed_capture_after_owner_visible": true,
+    "probe_text_insertions_or_executions": 0,
+    "primary_pair_attempt": "UNCONSUMED"
+  },
+  "existing_logs_check": {
+    "method": "Bounded directory/file metadata survey of known Codex log and app-data log locations only; no broad home scan.",
+    "codex_log_directory": "Only an older login log was listed; its content was excluded as unrelated.",
+    "relevant_application_log_resolved": false,
+    "exact_GUI_error_lines_from_application_log": 0,
+    "retained_tool_error_evidence_used_instead": true,
+    "limits": "No claim that all provider logs are absent. No session transcripts, archived chats, raw editor text or credential files were read. Official troubleshooting lists macOS application logs and session locations, but did not establish a Windows-specific provider log path."
+  },
+  "hypotheses_not_findings": [
+    "A provider capture/session issue may explain screenshot timeout.",
+    "A window-specific geometry/capture incompatibility may explain accessible text but unavailable input geometry.",
+    "Neither generic provider failure nor Maya-specific failure is isolated by the retained observations and metadata alone."
+  ],
+  "not_established": [
+    "Exact cause or repair for coordinate input geometry is unavailable or window capture timed out",
+    "Maya Timer stopped or Mesh Scout code is faulty",
+    "A locked desktop, Escape event or permission denial caused the capture failure",
+    "Windows version incompatibility caused this failure",
+    "A config edit, reinstall, restart, increased timeout or permission escalation would fix it"
+  ],
+  "supported_next_step": {
+    "specific_documented_fix_for_exact_errors": "NOT_FOUND in the bounded official documentation lookup",
+    "provider_route": "Prepare a sanitized bug report for the provider's feedback or issue channel; official troubleshooting documents feedback and issue reporting. This worker did not submit anything externally.",
+    "production_E2E": "HOLD; no more primary capture/input retries under this incident",
+    "isolated_self_check": "Not performed by this worker. Root may evaluate the single harmless disposable check permitted by FRIDAY; this artifact does not infer its result.",
+    "new_permission": "No additional owner permission was needed for this read-only triage. Any newly proposed installed tool, settings/permissions change, restart or other scope needs specific authorization; no such repair is proposed as proven."
+  },
+  "official_documentation": [
+    {
+      "url": "https://learn.chatgpt.com/docs/reference/troubleshooting",
+      "used_for": "Feedback/issue reporting, review logs before sharing, documented log-location limits. Page fetched and read."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/computer-use",
+      "used_for": "Root's separately verified official source for normal Windows active-desktop/foreground and noninterference conditions; not an exact-error repair contract."
+    }
+  ],
+  "retained_evidence_SHA256": {
+    "p032-gui-resume/entry-observations.json": "a2f8601541880cdd81251e588e0e34c8b47b2355fcea2a4779a455caecee08c3",
+    "p032-gui-resume/gui-capability-review.json": "64cbfc6ca7a84bebc6fc7439c092b1a934ce191bf45fb65ba39700ae32ebfecb"
+  },
+  "worker_actions": {
+    "primary_GUI_calls": 0,
+    "current_Maya_Chrome_Receiver_process_queries": 0,
+    "installed_file_config_permission_ACL_changes": 0,
+    "helper_source_or_executable_searches": 0,
+    "session_transcript_reads": 0,
+    "raw_editor_or_scene_reads": 0,
+    "new_timer_QA_or_research": 0,
+    "external_incident_submissions": 0
+  }
+}

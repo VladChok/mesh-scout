@@ -1,0 +1,372 @@
+{
+  "status": "ISOLATED_STATUS_CHROME_PASS_WITH_LIMITS",
+  "cohortSHA256": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+  "candidateFiles": {
+    "background.js": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+    "direct-bridge.js": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+    "direct-popup.js": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe",
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "recovery-diagnostics.js": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+    "recovery-machine-cohort.json": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e",
+    "recovery-machine.js": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+    "recovery-ui.js": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+    "recovery.html": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+    "review-controller.js": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+    "review-retirement.js": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a",
+    "review-store.js": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+    "review-ui.js": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508"
+  },
+  "changedCandidateFiles": {
+    "review-retirement.js": "d2ef2e28a1a337cceeb7cad650e332a513ea70f949b895f08ebe7c9d53e54f6a",
+    "recovery-ui.js": "638dd87b02f2cd2cc4b14ff1bfc58f29299b8b9b67c01a3a8b1563751b3da3a4",
+    "recovery-machine-cohort.json": "7608c823645b354262a716da094eded852056f6e85c78d98c996b8f3b8ac122e"
+  },
+  "physicalChangeCount": 3,
+  "harnessSHA256": "a6e93be3bf110f6d604819cb39b7e7abb127d3f59a7b784c71bebbf22e11de8c",
+  "setupSHA256": "1479f5cd39959b8ec742a164f383f8d9b55bd9b66e0b5f1c8afb88bb68958908",
+  "syntheticFixtureSHA256": "af7936f772b365e22ea2e00bd108ad95984b70aa79347e5f80c1382342196407",
+  "primaryCalls": 0,
+  "nativeMessagingPermission": false,
+  "hostPermissions": [],
+  "scope": "Actual Chrome extension page, runtime message, unchanged ownerAuthority/getContexts, actual STATUS/UI. No button click.",
+  "seams": [
+    "Exact synthetic old prepared graph verifier; no owner history",
+    "Synthetic target bytes and fault rows, isolated-only capture state",
+    "IDB mutation counters are transparent wrappers after seed"
+  ],
+  "networkGuard": "No host/native permissions; deny all external fetch; dead explicit proxy with loopback bypass removed",
+  "limits": [
+    "Not primary Chrome or owner IndexedDB",
+    "No Receiver/Maya/witness/retirement/Send",
+    "Missing-response/capability page-unit seams belong to separate tests"
+  ],
+  "cases": [
+    {
+      "mode": "ready",
+      "seed": {
+        "seeded": true,
+        "mode": "ready",
+        "historyVerifier": "EXACT_SYNTHETIC_PREPARED_SHA_SEAM",
+        "statusStubbed": false,
+        "ownerAuthorityStubbed": false,
+        "getContextsStubbed": false
+      },
+      "before": {
+        "dbSHA": "d61ca484483e126adc51cb0b77b8effc73ce0bb5151aeb9a4a1c8ea5fa133641",
+        "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": []
+      },
+      "status": "PASS",
+      "answer": {
+        "capability": "P033_RETIRE_STATUS_READONLY",
+        "version": 1,
+        "ok": true,
+        "result": {
+          "state": "ready",
+          "stage": "READY",
+          "reason": "READY"
+        }
+      },
+      "buttonDisabled": false,
+      "text": "",
+      "after": {
+        "dbSHA": "d61ca484483e126adc51cb0b77b8effc73ce0bb5151aeb9a4a1c8ea5fa133641",
+        "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": [
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 133672897
+          },
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 133672897
+          }
+        ]
+      },
+      "actualTopLevelOwnerContexts": 1,
+      "screenshot": "ready.png"
+    },
+    {
+      "mode": "missing_bytes",
+      "seed": {
+        "seeded": true,
+        "mode": "missing_bytes",
+        "historyVerifier": "EXACT_SYNTHETIC_PREPARED_SHA_SEAM",
+        "statusStubbed": false,
+        "ownerAuthorityStubbed": false,
+        "getContextsStubbed": false
+      },
+      "before": {
+        "dbSHA": "3d589ea06bc007ab40b2732b84dac6cec40282557d2fb50948a5a3d1c4b4ae59",
+        "rowSHA": "910669d264d6c602893b531a7aeeb7d770484f878941103666d537c6950759ec",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": []
+      },
+      "status": "PASS",
+      "answer": {
+        "capability": "P033_RETIRE_STATUS_READONLY",
+        "version": 1,
+        "ok": true,
+        "result": {
+          "state": "hold",
+          "stage": "TARGET",
+          "reason": "TARGET_PAYLOAD_ABSENT"
+        }
+      },
+      "buttonDisabled": true,
+      "text": "HOLD: В старой попытке отсутствует поле данных модели. Код: TARGET_PAYLOAD_ABSENT",
+      "after": {
+        "dbSHA": "3d589ea06bc007ab40b2732b84dac6cec40282557d2fb50948a5a3d1c4b4ae59",
+        "rowSHA": "910669d264d6c602893b531a7aeeb7d770484f878941103666d537c6950759ec",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": [
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 984665466
+          },
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 984665466
+          }
+        ]
+      },
+      "actualTopLevelOwnerContexts": 1,
+      "screenshot": "missing_bytes.png"
+    },
+    {
+      "mode": "bad_payload_sha",
+      "seed": {
+        "seeded": true,
+        "mode": "bad_payload_sha",
+        "historyVerifier": "EXACT_SYNTHETIC_PREPARED_SHA_SEAM",
+        "statusStubbed": false,
+        "ownerAuthorityStubbed": false,
+        "getContextsStubbed": false
+      },
+      "before": {
+        "dbSHA": "99df86dcec84b127ef28463ebc620df537c1341f1cfee4555c1e04683c82d584",
+        "rowSHA": "3b7e18b88619e266429ead5146559251049802863306635bd2321af4f25a6c06",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": []
+      },
+      "status": "PASS",
+      "answer": {
+        "capability": "P033_RETIRE_STATUS_READONLY",
+        "version": 1,
+        "ok": false,
+        "result": {
+          "state": "hold",
+          "stage": "TARGET",
+          "reason": "TARGET_PAYLOAD_SHA"
+        }
+      },
+      "buttonDisabled": true,
+      "text": "HOLD: SHA сохранённой модели не совпал. Код: TARGET_PAYLOAD_SHA",
+      "after": {
+        "dbSHA": "99df86dcec84b127ef28463ebc620df537c1341f1cfee4555c1e04683c82d584",
+        "rowSHA": "3b7e18b88619e266429ead5146559251049802863306635bd2321af4f25a6c06",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": [
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 1532502170
+          },
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 1532502170
+          }
+        ]
+      },
+      "actualTopLevelOwnerContexts": 1,
+      "screenshot": "bad_payload_sha.png"
+    },
+    {
+      "mode": "local_busy",
+      "seed": {
+        "seeded": true,
+        "mode": "local_busy",
+        "historyVerifier": "EXACT_SYNTHETIC_PREPARED_SHA_SEAM",
+        "statusStubbed": false,
+        "ownerAuthorityStubbed": false,
+        "getContextsStubbed": false
+      },
+      "before": {
+        "dbSHA": "d61ca484483e126adc51cb0b77b8effc73ce0bb5151aeb9a4a1c8ea5fa133641",
+        "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": []
+      },
+      "status": "PASS",
+      "answer": {
+        "capability": "P033_RETIRE_STATUS_READONLY",
+        "version": 1,
+        "ok": false,
+        "result": {
+          "state": "hold",
+          "stage": "LOCAL_IDLE",
+          "reason": "LOCAL_BUSY"
+        }
+      },
+      "buttonDisabled": true,
+      "text": "HOLD: В расширении есть незавершённая отправка или захват. Код: LOCAL_BUSY",
+      "after": {
+        "dbSHA": "d61ca484483e126adc51cb0b77b8effc73ce0bb5151aeb9a4a1c8ea5fa133641",
+        "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": [
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 594098622
+          },
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 594098622
+          }
+        ]
+      },
+      "actualTopLevelOwnerContexts": 1,
+      "screenshot": "local_busy.png"
+    },
+    {
+      "mode": "unsupported_grant",
+      "seed": {
+        "seeded": true,
+        "mode": "unsupported_grant",
+        "historyVerifier": "EXACT_SYNTHETIC_PREPARED_SHA_SEAM",
+        "statusStubbed": false,
+        "ownerAuthorityStubbed": false,
+        "getContextsStubbed": false
+      },
+      "before": {
+        "dbSHA": "dd24e872857ed5a8fda263f398416354f0aeb98fcb257d4d901d19816772ac2d",
+        "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": []
+      },
+      "status": "PASS",
+      "answer": {
+        "capability": "P033_RETIRE_STATUS_READONLY",
+        "version": 1,
+        "ok": true,
+        "result": {
+          "state": "hold",
+          "stage": "GRANT",
+          "reason": "EXISTING_GRANT_HELD"
+        }
+      },
+      "buttonDisabled": true,
+      "text": "HOLD: Сохранённая запись завершения требует проверки. Повтор заблокирован. Код: EXISTING_GRANT_HELD",
+      "after": {
+        "dbSHA": "dd24e872857ed5a8fda263f398416354f0aeb98fcb257d4d901d19816772ac2d",
+        "rowSHA": "6f9219b53dc0601a4a216cf4875fd11feee8c934c64e2a2c3e974511f7cea0c2",
+        "localSettingsSHA": "7ed90e459c338d66486d129c182919bb67d54e396bc7d9d9a9a191336f407909",
+        "sessionSettingsSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+        "ownerFunctionSHA": "f4687eb577a0365d2b57667e261c478fd9ba178edae12dfceb27e1a4e8651867",
+        "statusFunctionSHA": "8c0793125aeb3b489fbb19d8bc598b49b62681fd89529a5b4dead19c93485316",
+        "networkAttempts": 0,
+        "witnessAttempts": 0,
+        "idbWrites": 0,
+        "messages": [
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 979092050
+          },
+          {
+            "type": "P033_REVIEW_RETIRE_STATUS",
+            "ownerIdMatches": true,
+            "ownerURLMatches": true,
+            "hasDocumentId": true,
+            "ownerTabId": 979092050
+          }
+        ]
+      },
+      "actualTopLevelOwnerContexts": 1,
+      "screenshot": "unsupported_grant.png"
+    }
+  ],
+  "chromeVersion": "156.0.8078.80"
+}

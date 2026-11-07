@@ -1,0 +1,17 @@
+{
+  "glb_bytes": 4868852,
+  "source_sha256": "6c1d291ede6ac5299e32f0533df46f80b060b0d20a34b96f838d77ee3fab1168",
+  "chrome_version": "156.0.8078.80",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "edges_changed_pixels": 67173,
+  "checker_changed_pixels": 75892,
+  "normals_changed_pixels": 77358,
+  "uv_layout_changed_pixels": 454050,
+  "uv_zoom_changed_pixels": 360915,
+  "triangles": 11783,
+  "geometry_and_attributes_identical": true,
+  "maya_and_download_selection_verified": true,
+  "missing_UV_and_normals_labelled": true,
+  "empty_selection_checked": true,
+  "gl_errors": 0
+}

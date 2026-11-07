@@ -1,0 +1,93 @@
+{
+  "status": "RUNTIME_PAIR_HOLD_SECOND_SAMPLE_PASS",
+  "rootCause": "UNKNOWN",
+  "capturedUTC": "2026-11-06T19:22:28.629487+00:00",
+  "identity": {
+    "pid": 211528,
+    "nativeCreationFILETIME": "134384662717168196",
+    "freshOSMayaCount": 1,
+    "freshOS17556Listeners": 1,
+    "freshOSListenerOwnedBySamePID": true
+  },
+  "samples": [
+    {
+      "index": 0,
+      "localTime": "2026-11-07T02:18:09.883564+07:00",
+      "ticks": 5,
+      "lastTickAgeSeconds": 7.73399999999674,
+      "lastTickMonotonic": 130027.656,
+      "verdict": "HOLD_TIMER_NOT_RECENT"
+    },
+    {
+      "index": 1,
+      "localTime": "2026-11-07T02:18:11.443792+07:00",
+      "ticks": 7,
+      "lastTickAgeSeconds": 0.26600000000325963,
+      "lastTickMonotonic": 130036.671,
+      "verdict": "PASS_SAMPLE"
+    }
+  ],
+  "rawIntervalSeconds": 1.5602283477783203,
+  "stableReceiverGenerationCallback": true,
+  "all4DiskPinsAnd3LoadedRootsMatch": true,
+  "sample1ActualCompiledAnchorsAndListenerVerified": true,
+  "sample0AnchorChecks": "Precede Timer assertion in reviewed source; no two-sample PASS claimed",
+  "cleanRuntimeProof": "DISK_PIN_ONLY_LAZY_NOT_IMPORTED",
+  "idleQueuesAndNoErrorsBothSamples": true,
+  "coarseSceneUnchanged": true,
+  "ownObserverDestroyed": true,
+  "log": {
+    "bytes": 7993,
+    "SHA256": "9921777baea9f0836c9dca808486ed5456027071291dfe274f81842c9e8dc456",
+    "sanitizedVrayTimedCategories": [
+      {
+        "localClock": [
+          "02:18:26"
+        ],
+        "category": "plugin_loading"
+      },
+      {
+        "localClock": [
+          "02:18:26"
+        ],
+        "category": "plugin_loading"
+      },
+      {
+        "localClock": [
+          "02:18:26"
+        ],
+        "category": "finished_loading"
+      }
+    ],
+    "interpretation": "Startup activity is compatible with main-thread/idle starvation, but asynchronous log timestamps do not prove cause. Observer/disk/idle scheduling durations are not measured."
+  },
+  "decision": {
+    "fileInstallation": "PASS as independently recorded before startup",
+    "ChromeOnForNoSendNoRetirementUIOnly": "ALLOWED_WITHIN_EXISTING_OWNER_SCOPE",
+    "runtimeAcceptance": "HOLD; strict two-success-sample predicate unchanged",
+    "ownerRetirementAndSend": "HOLD_PENDING_RESOLVED_READINESS_GATE",
+    "nextGate": "Do not consume the single-use retirement intent as a diagnostic probe; no repeated startup/probe, threshold weakening, restart or Receiver witness request in this review."
+  },
+  "evidenceSHA256": {
+    "sample-0.private.json": "8d75ce46fd2e3b5543b81db1f987dbe3507fa55651f6d04aa50a12c86dfaf3f8",
+    "sample-1.private.json": "bafd09c131c10307a1a9f0f444f0d17a87013db5623fa5b623340ba2ee39600a",
+    "observer-result.private.json": "de38b5f859d009c3164d6ae217713124c1098bb98af2bd84a8fa3758069e4227",
+    "observer-detached.private.json": "de55fbd8c5e2f18b19a26d2126cf63186d5699d3840d39a07e08c4a9226deea7",
+    "primary_startup_observer.py": "e52d91efe6d8743f03786af39b0440e3b196e01d129cf9ffcc8dc96193c1d3df",
+    "launch_primary.py": "937d24684c8c9f3dbff237bc24de146ea9c1228c54a8f52f6254de189572bc64"
+  },
+  "reviewerActions": {
+    "newMayaProbe": 0,
+    "ReceiverHTTPOrWitness": 0,
+    "GUI": 0,
+    "IDB": 0,
+    "processMutation": 0,
+    "installedWrites": 0,
+    "OSMetadataQueryOnly": true
+  },
+  "limits": [
+    "Last healthy sample is point-in-time evidence, not continuous freshness or a future lease",
+    "Scene witness is only coarse aggregate equality, not a full scene audit",
+    "No inference that new code caused or broke Timer; no two-PASS readiness claim"
+  ]
+}

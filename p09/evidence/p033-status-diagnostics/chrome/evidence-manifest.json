@@ -1,0 +1,17 @@
+{
+  "scope": "Owned isolated Chrome evidence only",
+  "files": {
+    "run_status_chrome.py": "a6e93be3bf110f6d604819cb39b7e7abb127d3f59a7b784c71bebbf22e11de8c",
+    "run_status_chrome_first_attempt.py": "6d9c0eba187614252955653e1bab193e7283d9a2b327e728c5eea69bad7666b6",
+    "setup-status-seam.js": "1479f5cd39959b8ec742a164f383f8d9b55bd9b66e0b5f1c8afb88bb68958908",
+    "status-chrome-results.json": "34a124101440481ed844b870faa1857cd1942ee28cfa0a3fc297df0d8a2d4d9b",
+    "execution.json": "74bb5116a640bca7cb5262c900671837406ed0b0adef1aa02a93b1ab3943299c",
+    "CHROME_STATUS_QA_REPORT.md": "110c4dfa89b527ff45885f0b3e9257fb43634204e871e5de4c6fb3280a2094f2",
+    "matrix-v2/status-chrome-results.json": "b8215cbadf9ddfbf73379259cc76852fe9d8982272880ce57ee0b63edcfaa273",
+    "matrix-v2/ready.png": "0fe56349ad5489361c88b01193191753bfe5bda1ab36bc227a04a550d63e9280",
+    "matrix-v2/missing_bytes.png": "f2f93d147815ca7ed9475a15c4b29f60b1ea0150a6748f6b49fff6202b672119",
+    "matrix-v2/bad_payload_sha.png": "1617aadc281b7d5da94ea759b1f3c90f30e3c649725dedf84b595ad210f662d4",
+    "matrix-v2/local_busy.png": "4c1ec668dbe1441f7586f0bdaa0ee2c4b222983b5e297698632f87abd02b2e15",
+    "matrix-v2/unsupported_grant.png": "87b04d94d1874871a6baf12db21f4de0c833b731fba9130ae36fadd9a5b4e855"
+  }
+}

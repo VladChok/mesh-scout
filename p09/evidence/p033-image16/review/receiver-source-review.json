@@ -1,0 +1,24 @@
+{
+  "status": "PASS_INDEPENDENT_RECEIVER_ENCODED_IMAGE16_SOURCE_WITH_LIMITS",
+  "testsPassed": 6,
+  "failures": 0,
+  "errors": 0,
+  "sourceSHA256": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+  "baseSHA256": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+  "testSHA256": "1a49689cec28c80ff093bad50583cf244238b6ec9d2cc0a9c7cf8273522f732a",
+  "scope": "Exact single embedded-image encoded byte cap8->16MiB, unchanged total32MiB, axes4096, conservative perimage/aggregate64MiB decoded header budgets, chunk256KiB and typed rejection mapping.",
+  "limits": [
+    "Pure extracted validators and synthetic temporary GLBs; no full Receiver instance, commit/upload protocol, Blender/Maya import or actual image decode in this independent run.",
+    "PNG synthetic encoded boundary includes valid ancillary padding. Real dense model/image decode proof is separate pending worker evidence.",
+    "Header budget is not a complete decompression/CRC/format validation or peak process memory guarantee; downstream conversion still validates/decode.",
+    "This accepts source delta only, not cold installation or primary model success.",
+    "Active historical grant compatibility was authored by this reviewer and requires separate parent/other-agent review."
+  ],
+  "actions": {
+    "primaryCalls": 0,
+    "ReceiverInstances": 0,
+    "installedWrites": 0,
+    "HTTP": 0,
+    "DCC": 0
+  }
+}

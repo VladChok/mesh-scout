@@ -1,0 +1,40 @@
+{
+  "status": "ACTUAL_TARGET_IMAGE_VALIDATION_REJECTION_WITH_BINDING_LIMITS",
+  "method": "Independent read/hash of retained one-use native inspector output and accepted source validation branch only. No second inspector, Maya/GUI/process/HTTP/IDB call, Send or test rerun.",
+  "raw_snapshot_SHA256": "7c657339a7482f67b9ea5d14d05da1cbd5b5027e19a356ff55c03765f0556562",
+  "attempt_marker_SHA256": "a7c9c41e2f1d80dd5af13eea74b3552cd68c41b6547d07e85dd82e54bb923f5b",
+  "inspector_source_SHA256": "3fddd42ac4855e8ec35a072e1c65a47f01a38d042f2e8d277a6fb0d1a512a14e",
+  "observed": {
+    "pid": 195916,
+    "native_creation_filetime": "134384541282788520",
+    "target_job_key": "f5afdacb-45bb-4ca9-9cc4-ee3aa3bc7235",
+    "target_job_present": true,
+    "target_status": "error",
+    "target_error": "Image dimension/memory limit",
+    "review_provenance": null,
+    "rollback": null,
+    "target_upload_present": false,
+    "upload_count": 0,
+    "queue_ready": [0, 0],
+    "busy_pending": [false, false],
+    "job_counts": {"done": 1, "error": 1},
+    "diagnostic_result": "SAVED_READONLY; not model-delivery success"
+  },
+  "cause_assessment": [
+    "Exact error and minimal error-only job shape match the Receiver commit validate_payload/validate_image rejection branch before preserve and queue insertion. This supplies concrete source-validation rejection evidence for the assigned job; browser timeout remains a general possible UNKNOWN path, not the observed primary explanation here.",
+    "Existing validator rejects zero/unknown dimensions, any side above4096, or estimated RGBA decoded bytes above16MiB per image. Total decoded-image budget is separately64MiB; encoded embedded-image cap8MiB and payload cap32MiB are other guards.",
+    "4096x4096 RGBA is64MiB and fails the existing16MiB single-image cap; 2048x2048 is16MiB. Actual Tripo image dimensions/format/encoded bytes were not retained and must remain UNKNOWN. Do not assert that this particular image was4K or that the error proves a decoder memory allocation failure.",
+    "The inspector expected_session_id is a configured expectation, not recovered session provenance. The old error record lacks payload SHA, returned job_id and review session binding. Do not fabricate those fields or rollback PASS."
+  ],
+  "minimal_source_recommendation": [
+    "Future known image-validation rejection should emit a closed terminal PREQUEUE_REJECTED contract only after actual payload digest verification and receiving/owned-upload checks, strictly before preserve/queue/import. Bind exact job, computed payload SHA, stored sanitized review provenance/mode and job-scoped import-not-started evidence.",
+    "Future client may map only that fully verified contract to an existing safe held UI with explicit image-limit explanation and disabled Clean/Raw retry. No new import phase, automatic Raw fallback or fake successful rollback is needed.",
+    "Do not apply new proof semantics retroactively to current protected browser row1b1555f2-95d5-4916-b56f-f2b1f83145bd. Preserve it until a separately reviewed evidence-bound reconciliation; old fc90 archive is unrelated.",
+    "Optional one-square4K capacity support is a separate source-only feature change: per-image64MiB with aggregate64MiB, side4096 and existing encoded/payload caps retained. Focused validator boundary tests are justified; no claim it fixes this unknown-dimension source or proves real DCC memory/fidelity behavior.",
+    "Future deployment must address signed historical machine cohort compatibility because review-controller and Receiver pins participate in the generation binding. Never rewrite signed existing M/witness/baseline to force acceptance; source tests alone do not authorize a cold copy into this live state."
+  ],
+  "custody_clarification": "Private output here means local nonpublished owner/Codex workspace evidence with its existing inherited access. No exclusive-owner ACL guarantee is claimed or newly required; no permission/ACL repair is warranted. Raw paths and any future bounded error strings stay local.",
+  "remaining_live_state": "Current browser record remains protected UNKNOWN even though assigned Receiver job has a concrete rejection. No scene import or model arrival success is claimed for this Tripo attempt; previous novel direct-GLB success is separate.",
+  "reviewer_live_actions": 0,
+  "reviewer_source_mutations_or_test_reruns": 0
+}

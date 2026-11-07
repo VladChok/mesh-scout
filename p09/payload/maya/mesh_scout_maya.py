@@ -454,6 +454,9 @@ def _tick(_elapsed, _last, _data=None):
     receiver = _STATE['receiver']
     if not receiver:
         return
+    from mesh_scout_recovery import collect_machine_witness
+    if receiver.service_recovery_witness(lambda challenge:collect_machine_witness(challenge,_STATE,receiver)):
+        return
     receiver.expire()
     try:
         jid, fbx, meta, error = _STATE['ready'].get_nowait()

@@ -1,0 +1,267 @@
+{
+  "status": "P03_3_SOURCE_QA_PASS_WITH_LIMITS_NOT_INSTALLED",
+  "exact_bytes": "UTF8 raw line endings preserved in Git blobs",
+  "source_commit": "bb82d4c4472ab8ca00a1eeb3316e8493e1b0dbd5",
+  "files": [
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/background.js",
+      "sha256": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/direct-bridge.js",
+      "sha256": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/direct-popup.js",
+      "sha256": "ce042c6e27f78fee6eeba2cbd361feb87b068c054c91a531024ae8d79d01dbbe"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery-codec.js",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery-core.js",
+      "sha256": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery-diagnostics.js",
+      "sha256": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery-machine-cohort.json",
+      "sha256": "79a874b3b52b3b011ba14fcec2eca1c0477dcfefaa9a8a480603ec2894451dac"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery-machine.js",
+      "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery-ui.js",
+      "sha256": "a25426a2312a2e4b6f24ca070a56567beef103dbe91dc36e319c62d86306c399"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/recovery.html",
+      "sha256": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/review-controller.js",
+      "sha256": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/review-retirement.js",
+      "sha256": "5e4f869fd4b4613255c3c7974922f548aa56604b2b65a3d8bec06698c1161bbf"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/review-store.js",
+      "sha256": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/review-ui.js",
+      "sha256": "56aec8985ef5e3ed8065195e2d36a065362cfd9196cb0e97e6b1adc962881508"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/sha256.js",
+      "sha256": "b680e081c91b249418b1e7bb4e56e75328a7d335c5a5dde07f9c135a1724ea17"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/test_p03_review_regression.cjs",
+      "sha256": "53594d38dd5e13c779196dd098a6b61efe048dcea5de1ec2bb8d2b4cdc95b568"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/test_prequeue_client.cjs",
+      "sha256": "b3ca35ab98fa7043a0fb5a67074a3af648383a1b8fa7417185b44ffd6bd05411"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/extension/test_status_render.cjs",
+      "sha256": "ad7c23ebe123a041ca06d51bd6a1aadd5dc0493e7c3408370ead90344619b832"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/mesh_scout_receiver.py",
+      "sha256": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/mesh_scout_recovery.py",
+      "sha256": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/mesh_scout_clean_maya.py",
+      "sha256": "5cd5da01cc62114eb852ebfdd4bba869dd5a185a7d7e26b3301c650931f581a9"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/mesh_scout_clean_topology.py",
+      "sha256": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/test_prequeue_rejection.py",
+      "sha256": "80aab3e86b3680073681c37d011788b672d193e48db7683cde048aca9fda0baf"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/test_uv_point_split.py",
+      "sha256": "04c9618e066a826fec3e9c571bfea546f81c0cb465631dd91fac245f43fe5a5e"
+    },
+    {
+      "path": "p09/candidates/p033-completion/integration/maya/uv-fixture.json",
+      "sha256": "703e20eea250a8bfb9d8e649564ca96c98bbe8495200c769865e96f3144a7ebf"
+    },
+    {
+      "path": "p09/candidates/p033-completion/compat/recovery-machine.js",
+      "sha256": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a"
+    },
+    {
+      "path": "p09/candidates/p033-completion/compat/test_generation_compat.cjs",
+      "sha256": "fae68af78d76a89a845c278abb7c24c16cd181ba54b9fe0b448b370b2af970cf"
+    },
+    {
+      "path": "p09/candidates/p033-completion/compat/historical-cohort.fixture.json",
+      "sha256": "330c0d9968f0bd24f6522d65f14f064598c3c9a1736b4a2c64c6bfd3386090ad"
+    },
+    {
+      "path": "p09/candidates/p033-completion/compat/deps/recovery-core.js",
+      "sha256": "b95cbaa3009b297cdd06e78d2f8e9af0a6c3f560db96a004b0d29ba786429579"
+    },
+    {
+      "path": "p09/candidates/p033-completion/compat/deps/recovery-codec.js",
+      "sha256": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f"
+    },
+    {
+      "path": "p09/candidates/p033-completion/compat/deps/review-controller.js",
+      "sha256": "85cd1d494723657b7c17e60dc8d1174bcf83e32a9a23448359f6e0a647e32343"
+    },
+    {
+      "path": "p09/candidates/p033-completion/native-retirement/mesh_scout_receiver.py",
+      "sha256": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48"
+    },
+    {
+      "path": "p09/candidates/p033-completion/native-retirement/mesh_scout_recovery.py",
+      "sha256": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+    },
+    {
+      "path": "p09/candidates/p033-completion/native-retirement/test_native_retirement.py",
+      "sha256": "120050c88ec1eee6d666fb410cad6c52d25ff29394b87d329d78130b9731e4a3"
+    },
+    {
+      "path": "p09/candidates/p033-completion/native-retirement/deps/mesh_scout_maya.py",
+      "sha256": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c"
+    },
+    {
+      "path": "p09/candidates/p033-completion/native-retirement/base/mesh_scout_recovery.py",
+      "sha256": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+    },
+    {
+      "path": "p09/candidates/p033-completion/native-retirement/base/mesh_scout_receiver.py",
+      "sha256": "5a8baef21cee5823d21775cfbec9eb5bb0e9a20d4890cf0e14d7d2a7abdcb9c7"
+    },
+    {
+      "path": "p09/candidates/p033-completion/review/tests/retirement-adversarial.cjs",
+      "sha256": "441ffa74e6521ba0823751d95303f450ca51c2fdf906efe27d38c173ddd0625d"
+    },
+    {
+      "path": "p09/candidates/p033-completion/review/tests/retirement-composed.cjs",
+      "sha256": "1194206c27064bdc8c01f7558a266bda3538ec6fd713c38383da683bfc946e9e"
+    },
+    {
+      "path": "p09/candidates/p033-completion/review/tests/compat-fixture.cjs",
+      "sha256": "ae72ac34f3f80575d7249eda1c7b43f3dcad31d51dda36de7e3506fb4463d059"
+    },
+    {
+      "path": "p09/candidates/p033-completion/adoption-manifest.json",
+      "sha256": "1780ea446093d0933afbc0842fabd161f994d65f78aae1e058b32f6cf466b31b"
+    },
+    {
+      "path": "p09/candidates/p033-completion/verify_cohort.py",
+      "sha256": "d3746029f7bb74a92a473aceb0940aad04b9250b5aef7a592f70942728589218"
+    },
+    {
+      "path": "p09/candidates/p033-completion/.gitattributes",
+      "sha256": "48747480eddba024928d03be9bf83dc579e5515768647507a767e8187a85c9ab"
+    },
+    {
+      "path": "p09/evidence/p033-completion/capacity/capacity-result.json",
+      "sha256": "ccde2176e7a4f0a0c059437c0b2fce0724adf74663ce52b48926db8ee65f150c"
+    },
+    {
+      "path": "p09/evidence/p033-completion/capacity/CAPACITY_QA_REPORT.md",
+      "sha256": "e6eb28e4fad8d0fffdc35b979559ab9e25806b8131b369368a7e41ba8ee54e0d"
+    },
+    {
+      "path": "p09/evidence/p033-completion/capacity/source-fix/root-cause.json",
+      "sha256": "14505616d609b0d1f3ea75e4d31067cf1dce8f9ca8655d160a3ad5560f697934"
+    },
+    {
+      "path": "p09/evidence/p033-completion/compat/qa-results.json",
+      "sha256": "731357de6fd090e5b60a888caacae76321949eb7231266f969bdb5f4d71721e7"
+    },
+    {
+      "path": "p09/evidence/p033-completion/native-retirement/qa-results.json",
+      "sha256": "a4b1eb41bfd0a90c243cd75f9af70d8aca393fc42c96eaf1689d18910a964180"
+    },
+    {
+      "path": "p09/evidence/p033-completion/copy-rollback-results.json",
+      "sha256": "bb2baedc823e6c2343b0f043fcd3da18f51ade403c2586263fb799d305bcd3ca"
+    },
+    {
+      "path": "p09/evidence/p033-completion/windows-ci.json",
+      "sha256": "8f635be2ac2b17bf27a15db350fcea47bf21fbe01b99314d95edac46f96aac61"
+    },
+    {
+      "path": "p09/evidence/p033-completion/native-retirement-real/NATIVE_QA_REPORT.md",
+      "sha256": "17c3f09de948ae728991866b9b269798db3ecca94ba8c9e133179ebcae800684"
+    },
+    {
+      "path": "p09/evidence/p033-completion/native-retirement-real/runtime/result.json",
+      "sha256": "9792ca58bb13228d422f31dd7abaa8e1d51c8d7744b4f1c31cb6f6d23af2bdae"
+    },
+    {
+      "path": "p09/evidence/p033-completion/native-retirement-real/evidence-manifest.json",
+      "sha256": "a0081030e9574bc6ca05f7541aee0bc808472fdff0b88fe0f7a455285dd936da"
+    },
+    {
+      "path": "p09/evidence/p033-completion/chrome/ui-reload-run/chrome-results.json",
+      "sha256": "d479462a05a6ab040e5327be0ff9e2f4b85cbba0347dfded0c81655d0b87054f"
+    },
+    {
+      "path": "p09/evidence/p033-completion/chrome/ui-reload/qa-results.json",
+      "sha256": "4bd288b4582cc325386d59e15a199fdb81eee7f7c5b2035ba5abfcb2d78299e6"
+    },
+    {
+      "path": "p09/P03_3_TRIPO_COMPLETION_QA_REPORT.md",
+      "sha256": "78ac6295c33c09a4e2052fb2223b2755a58e6cc5c6e2122225f3618c1d879927"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/capacity-fixed-independent-review.json",
+      "sha256": "846479f1312f8078fe5ed961c10e3079b9474e92dbd739ed7cd0b154084d44d8"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/capacity-prerun-review.json",
+      "sha256": "decf37c2ac6b1cb2fb6cad598e849f9dce332ac32844ee199923dc598dd16d8b"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/compat-independent-review.json",
+      "sha256": "ae14dcce9df707ef3ce584a40573c3a901823e42e6716a5ca0f4f9f9bfdf0bdb"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/integration-source-progress-review.json",
+      "sha256": "671b821d0cea3e304a897910a2cef8411e661c2056ab1c271acd04a230e52401"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/native-retirement-independent-review.json",
+      "sha256": "4c75b8bbe895e9e57ca37f4ff66d3d49f70cbfc952698df99722dfd4be22c203"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/native-retirement-real-independent-review.json",
+      "sha256": "ec889f2c86a7216843e025ae628bb8899318d9e1337e639db45ca71328818637"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/P033_COMPLETION_FINAL_INDEPENDENT_REVIEW.json",
+      "sha256": "61b4dd3cef4e49a599e288617ebebba7da1252dc6168cb42f9849c8c37c95b17"
+    },
+    {
+      "path": "p09/evidence/p033-completion/review/uv-fix-prerun-review.json",
+      "sha256": "1833e3bfd9044b06f9dc19db19b6746eb94e4057e7634878acad50deb32dcaaf"
+    },
+    {
+      "path": ".github/workflows/p033-completion.yml",
+      "sha256": "c2355a2278e54f9c1ca7594966d4b765e143a00198a98663d76f01ec8a42fb74"
+    }
+  ]
+}

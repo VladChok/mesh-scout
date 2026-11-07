@@ -1,0 +1,41 @@
+{
+  "status": "PASS_NARROW_SOURCE_FAKE_TESTS",
+  "probe_SHA256": "436ca8af580628a04c8634cf02a01c6da3152dd4f10af1af654b15c7900def31",
+  "cases": [
+    {
+      "case": "healthy",
+      "status": "PASS"
+    },
+    {
+      "case": "stale0",
+      "status": "PASS"
+    },
+    {
+      "case": "generation",
+      "status": "PASS"
+    },
+    {
+      "case": "last_error",
+      "status": "PASS"
+    },
+    {
+      "case": "events",
+      "status": "PASS"
+    },
+    {
+      "case": "diagfail",
+      "status": "PASS"
+    },
+    {
+      "case": "guardfail",
+      "status": "PASS"
+    },
+    {
+      "case": "capturefail",
+      "status": "PASS"
+    }
+  ],
+  "real_Maya_calls": 0,
+  "primary_calls": 0,
+  "test_scope": "new probe capture-before-verify, no repeated timer matrix or product QA"
+}

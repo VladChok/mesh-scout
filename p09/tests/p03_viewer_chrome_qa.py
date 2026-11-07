@@ -29,7 +29,7 @@ for(const name of ['meshscout:ripper-review','meshscout:review-data','meshscout:
 document.addEventListener('webglripper:ext',e=>{const d=JSON.parse(e.detail);if(d.type==='state')p03States.push({state:d.state,text:d.text});});
 '''
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def main(out,chrome):
+def main(out,chrome,headless=False):
  out.mkdir(parents=True,exist_ok=False);scratch=out/'private-disposable';scratch.mkdir()
  report={'scope':'SOURCE ISOLATED QA; real Chrome/GPU/viewer; mock SW artifact sink; NO DCC receipt','cases':{},'source_sha256':{}}
  with server.server() as http:
@@ -44,7 +44,7 @@ def main(out,chrome):
       {'matches':[origin+'/*'],'js':names[2:],'run_at':'document_start','world':'ISOLATED'}]}
   (ext/'manifest.json').write_text(json.dumps(manifest),encoding='utf8');(ext/'qa-sw.js').write_text(SW,encoding='utf8')
   with sync_playwright() as pw:
-   ctx=pw.chromium.launch_persistent_context(str(scratch/'profile'),executable_path=chrome,headless=False,
+   ctx=pw.chromium.launch_persistent_context(str(scratch/'profile'),executable_path=chrome,headless=headless,
     ignore_default_args=['--disable-extensions'],accept_downloads=True,viewport={'width':1280,'height':850},
     args=['--enable-unsafe-extension-debugging','--disable-background-networking','--disable-sync','--no-first-run','--disable-background-timer-throttling','--disable-backgrounding-occluded-windows'])
    try:
@@ -66,6 +66,10 @@ def main(out,chrome):
      assert sw.evaluate('async p=>chrome.tabs.sendMessage(p.tab,{type:"P03_REVIEW_CAPTURE",sessionId:p.sid,wireRid:p.rid},{frameId:0})',{'tab':tab,'sid':sid,'rid':rid})['ok']
      oracle.wait_for(lambda:site.evaluate('!!window.__p03Root?.querySelector("button[data-action=maya]")'),site)
      assert not sw.evaluate('qa.chunks.length');assert not downloads
+     # Inspect the capture in 3D and UV space, then export the selected meshes through the normal UI.
+     site.evaluate("""() => {const root=__p03Root; const select=root.querySelector('.inspect select');
+         root.querySelector('.inspect button').click();
+         for(const mode of ['checker','normals','uv']) {select.value=mode;select.dispatchEvent(new Event('change'));}}""")
      return baseline,tab,sid,rid
     def cancel(tab,sid):sw.evaluate('async p=>chrome.tabs.sendMessage(p.tab,{type:"MESH_P03_REVIEW_CANCEL",sessionId:p.sid},{frameId:0})',{'tab':tab,'sid':sid})
     for scene,select in [('cube',None),('two-parts',1)]:
@@ -105,4 +109,4 @@ def main(out,chrome):
   http.shutdown()
  (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8');print(json.dumps({'status':'PASS','report':str(out/'report.json'),'cases':list(report['cases'])}),flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);a=p.parse_args();main(a.out,a.chrome)
+ p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--chrome',required=True);p.add_argument('--headless',action='store_true');a=p.parse_args();main(a.out,a.chrome,a.headless)

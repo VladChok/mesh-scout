@@ -1,0 +1,50 @@
+{
+  "status": "PASS_SOURCE_BACKED_OWNER_UI_ARCHIVE_GATE_WITH_LIMITS",
+  "method": "Independent visual inspection of the supplied owner screenshot using view_image only, compared with the already reviewed accepted recovery UI, diagnostics and machine-classifier source. No browser, GUI control, primary process, Receiver/HTTP, IDB or secret-file query; no test rerun.",
+  "screenshot_alias": "owner-archive-result-4ffb4fe2",
+  "image_SHA256": "NOT_COMPUTED_IN_VIEW_IMAGE_ONLY_REVIEW",
+  "observed_UI": {
+    "machine_result": "Готово: старая попытка архивирована, новых отправок не было",
+    "archive_button_disabled": true,
+    "diagnostics": {
+      "capability": "READONLY_DIAGNOSTICS",
+      "state": "active",
+      "integrity": "VERIFIED",
+      "code": "DIAGNOSTIC_MACHINE_SNAPSHOT",
+      "hasNewWork": false,
+      "historical_generation": "Historical 858d cohort displayed; not a new current runtime-cohort pin",
+      "reconciliation": "HOLD",
+      "sessionRows": 5,
+      "chunkRows": 0,
+      "transactionMode": "readonly",
+      "pointInTime": true,
+      "noStateLease": true,
+      "crossApiAtomic": false,
+      "liveAcceptance": false
+    }
+  },
+  "interpretation": [
+    "Visible success text plus active/VERIFIED/DIAGNOSTIC_MACHINE_SNAPSHOT/hasNewWork=false matches the accepted automatic machine archive terminal result and read-only classifier. It is sufficient source-backed owner-UI evidence for this narrow archive gate.",
+    "reconciliation=HOLD is expected for active: diagnostics assigns PREPARED_SNAPSHOT_VERIFIED only to prepared state. It does not contradict verified machine active. liveAcceptance=false is a fixed diagnostic label, not an import result.",
+    "Five sessions and zero chunks match the expected original control/evidence, historical tombstone, archive audit and machine row before new work; counts alone are not the cryptographic proof.",
+    "Under the accepted source, active integrity verification checks signed historical target/payload/row/backup pins, archived_unresolved tombstone and permanent no-retry, linked archive audit, preserved original control/evidence against prepared graph, forensic hash, stored witness signatures/same Receiver and current cohort/status bindings.",
+    "Historical UUID, payload, tombstone phase, audit rows, forensic SHA and witness contents are not directly exposed by this summary. Their acceptance here is source-backed internal verification, not an independently decoded raw-IDB/HMAC audit.",
+    "The old outcome remains unresolved; archive success is not old import success, cancellation or permission to replay it."
+  ],
+  "next_gate": {
+    "one_NEW_unique_GLB": "Archive prerequisite met with source-backed UI limits, under the existing explicit owner continuation authority and subject to fresh scene/idle/selection safeguards before one new transfer.",
+    "new_model": "Use the prepared novel owned fixture/job; never the historical payload/session. A new Send and actual Maya result are still NOT_RUN in this evidence.",
+    "before_transfer": "Ensure current Maya identity/source and a safe unmodified/disposable scene, no competing clients or capture/import, correct new model/target and accepted import mode. This diagnostic is point-in-time and grants no Receiver lease.",
+    "after_transfer": "Collect the distinct new job receipt and actual Maya scene/material/geometry evidence; owner acceptance or source/isolated tests alone do not establish real GLB-to-Maya PASS.",
+    "no_retry_or_reset": "Do not rerun archive, restore/abort historical state, clear IDB/status or replay the old upload. Any new HOLD stops for reconciliation rather than blind retry."
+  },
+  "limits": [
+    "A supplied screenshot is owner-reported UI evidence. The reviewer did not independently inspect the live page URL/document identity, source bytes, underlying IDB, token/MAC, actual native confirmation gesture or browser event trace.",
+    "No fresh installation, Chrome-settings, scene or process audit was performed. Previously accepted source/runtime binding and owner workflow remain the provenance assumptions.",
+    "No claim of independent raw audit, cross-API atomic snapshot, future liveness or a model import follows. If such additional raw evidence is required, only the existing trusted explicit private export may supply it; no hidden Console, profile scrape or policy bypass.",
+    "The screenshot shows no tokens, raw model data or local owner paths. Publish this sanitized review and the approved screenshot only; private exports/configs remain local."
+  ],
+  "reviewer_live_actions": 0,
+  "reviewer_test_or_probe_reruns": 0,
+  "reviewer_primary_mutations": 0
+}

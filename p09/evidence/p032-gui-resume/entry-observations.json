@@ -1,0 +1,42 @@
+{
+  "authority_comment": 6686797016,
+  "date": "2026-11-06",
+  "status": "GUI_ENTRY_UNAVAILABLE_OWNER_VISIBLE_CONFIRMED_CAPTURE_HOLD",
+  "os_identity_evidence": "os-identity.json",
+  "same_PID": 116564,
+  "native_creation_filetime": "134384430084648976",
+  "listener17556_owner": 116564,
+  "tool_provenance": "Root's direct supported sky tool responses; no inferred screenshot or in-process Timer result.",
+  "observations": [
+    "Fresh list_windows returned exactly the previously known Maya window9900816.",
+    "Fresh get_window and accessibility-only get_window_state succeeded without activate_window.",
+    "Script Editor showed a pre-existing nonempty Python command. Search field was focused. No owner text was replaced or executed.",
+    "One click on the observed Script Editor Tabs menu809, intended to find a separate blank tab, returned coordinate input geometry is unavailable.",
+    "Required read-only refresh succeeded: no Tabs submenu/new tab was evidenced, original editor value and search-field focus were unchanged.",
+    "No retry or alternate input followed. One nontechnical owner action requested: make Maya/Script Editor visible and leave it untouched.",
+    "Owner replied that Maya was visible and they were not interacting with it.",
+    "One fresh supported list_windows again returned the same window9900816; get_window rehydrated it.",
+    "The single fresh combined screenshot/accessibility observation failed: window capture timed out: timed out waiting on channel.",
+    "No further GUI call, activation, text edit or Execute followed that failure."
+  ],
+  "actions": {
+    "normal_activation_calls": 0,
+    "Tabs_menu_click_attempts": 1,
+    "post_owner_state_capture_attempts": 1,
+    "text_replacements": 0,
+    "text_typing": 0,
+    "Execute_or_Send_actions": 0,
+    "new_primary_probe_attempts": 0,
+    "new_diagnostic_callbacks": 0,
+    "Receiver_HTTP_queries": 0,
+    "scene_mutations": 0,
+    "installed_file_or_ACL_changes": 0,
+    "Chrome_activation_or_IDB_actions": 0
+  },
+  "limits": [
+    "UI readability is not proof that supported input works.",
+    "No user-input-detected refusal was emitted in this new attempt; owner visibility/noninteraction is an owner statement, not a measured idle duration.",
+    "No protected scene safety or Timer readiness is proven by the window title.",
+    "Pair remains unconsumed; original Timer root cause remains UNKNOWN."
+  ]
+}

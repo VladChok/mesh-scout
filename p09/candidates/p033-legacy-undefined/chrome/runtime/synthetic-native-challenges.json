@@ -1,0 +1,54 @@
+[
+  {
+    "format": "mesh-scout-review-retirement-idle-challenge/v1",
+    "requestId": "22d8f255-684b-43ed-bd2e-b7fefe59bfca",
+    "nonce": "9d7126d4-5ea9-46f2-a7cb-8b5a4e424c05",
+    "attemptId": "b0831a85-a52b-4545-8a8d-c7c6091bba60",
+    "operation": "f541bd06-2c28-45d8-90ed-8b53186b6b0e",
+    "phase": "initial",
+    "sessionId": "1b1555f2-95d5-4916-b56f-f2b1f83145bd",
+    "jobId": "f5afdacb-45bb-4ca9-9cc4-ee3aa3bc7235",
+    "payloadSHA": "9894bab6046443e450ebf9e0af556a268fc160228f95b6e039f6015e078b3680",
+    "rowSHA": "c7582dc7c5e95076f4d50a0ac4fc94d98cff99dac2815c0a5a09fb9f1036dff9",
+    "dbSHA": "8539b3698c1d1b005e3abafe141b6bb9ac72a76dd149dec62d785b433947dcc6",
+    "backupSHA": "c7582dc7c5e95076f4d50a0ac4fc94d98cff99dac2815c0a5a09fb9f1036dff9",
+    "preparedDBSHA": "8539b3698c1d1b005e3abafe141b6bb9ac72a76dd149dec62d785b433947dcc6",
+    "originalControlSHA": "4efe00eaaa4afc6350a76ab4d5a30b72be60bd2d4ba3781bc8b87d319328a352",
+    "candidateSHA": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+    "currentStatusSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "statusOwnProperty": false,
+    "receiverPins": {
+      "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+      "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+    },
+    "created": 1793997891827,
+    "expires": 1793997906827
+  },
+  {
+    "format": "mesh-scout-review-retirement-idle-challenge/v1",
+    "requestId": "35916b1e-ff4b-462d-931a-386b5c32fc72",
+    "nonce": "3851b2c5-1ab4-4fb7-b0e1-85f6b8991804",
+    "attemptId": "b0831a85-a52b-4545-8a8d-c7c6091bba60",
+    "operation": "f541bd06-2c28-45d8-90ed-8b53186b6b0e",
+    "phase": "final",
+    "sessionId": "1b1555f2-95d5-4916-b56f-f2b1f83145bd",
+    "jobId": "f5afdacb-45bb-4ca9-9cc4-ee3aa3bc7235",
+    "payloadSHA": "9894bab6046443e450ebf9e0af556a268fc160228f95b6e039f6015e078b3680",
+    "rowSHA": "c7582dc7c5e95076f4d50a0ac4fc94d98cff99dac2815c0a5a09fb9f1036dff9",
+    "dbSHA": "8539b3698c1d1b005e3abafe141b6bb9ac72a76dd149dec62d785b433947dcc6",
+    "backupSHA": "c7582dc7c5e95076f4d50a0ac4fc94d98cff99dac2815c0a5a09fb9f1036dff9",
+    "preparedDBSHA": "8539b3698c1d1b005e3abafe141b6bb9ac72a76dd149dec62d785b433947dcc6",
+    "originalControlSHA": "4efe00eaaa4afc6350a76ab4d5a30b72be60bd2d4ba3781bc8b87d319328a352",
+    "candidateSHA": "8f37a8ff6851a9491eedb8f495d22718bfaaa53ab7a75d004d5041e019ffb72f",
+    "currentStatusSHA": "f3f80722292bb4644c5934759b5c5d732cec771b57178b2bd2809163984fdb32",
+    "statusOwnProperty": false,
+    "receiverPins": {
+      "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "mesh_scout_receiver.py": "fa16f50998ffbef6545ecb405ab6b6f059ef8c2d15abbb72ffe9e1d35ce05b48",
+      "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+    },
+    "created": 1793997891827,
+    "expires": 1793997906827
+  }
+]

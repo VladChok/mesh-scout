@@ -1,0 +1,22 @@
+{
+  "status": "PASS_EXACT3_COLD_NOT_ACTIVATED",
+  "replaced": 3,
+  "created": 0,
+  "extension_files": 44,
+  "extension_replaced": 2,
+  "extension_untouched": 42,
+  "Maya_replaced": 1,
+  "Maya_untouched": 510,
+  "protected14_and_expected_receiver_preserved": true,
+  "native_unchanged": true,
+  "installed_ACL_setters": 0,
+  "Maya_mutations": 0,
+  "Chrome_profile_or_DB_reads": 0,
+  "Chrome_activation": false,
+  "archive": "NOT_RUN",
+  "Send": "NOT_RUN",
+  "Off_evidence": "OWNER_REPORTED",
+  "idle_evidence": "OWNER_REPORTED",
+  "browser_off_verified": false,
+  "Maya_and_17556": "OS_VERIFIED_CLOSED"
+}
