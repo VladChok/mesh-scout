@@ -14,7 +14,8 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install isolated rendering dependencies
-        run: python -m pip install --only-binary=:all: -r p06/requirements-preview.txt playwright==1.62.0
+        run: |
+          python -m pip install --only-binary=:all: -r p06/requirements-preview.txt playwright==1.62.0
       - name: Verify the P05 release
         run: python -B -c "from p06 import accepted_p05_pin; print(accepted_p05_pin())"
       - name: Verify the P06 release inventory
