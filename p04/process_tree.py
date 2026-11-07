@@ -12,7 +12,9 @@ from adapter import require
 
 
 class Tree:
-    def __init__(self, child):
+    def __init__(self, child, *, memory_limit=4 * 1024**3, process_limit=8):
+        require(type(memory_limit) is int and 128 * 1024**2 <= memory_limit <= 16 * 1024**3
+                and type(process_limit) is int and 1 <= process_limit <= 32, 'HOLD_PROCESS_LIMITS')
         self.child, self.handle = child, None
         if os.name != 'nt':
             return
@@ -44,8 +46,8 @@ class Tree:
         require(bool(self.handle), 'HOLD_PROCESS_CONTAINMENT')
         limits = Extended()
         limits.Basic.Flags = 0x2000 | 0x200 | 0x8  # KILL_ON_JOB_CLOSE | JOB_MEMORY | ACTIVE_PROCESS
-        limits.Basic.ActiveProcessLimit = 8
-        limits.JobMemory = 4 * 1024**3
+        limits.Basic.ActiveProcessLimit = process_limit
+        limits.JobMemory = memory_limit
         try:
             require(k.SetInformationJobObject(self.handle, 9, ctypes.byref(limits), ctypes.sizeof(limits))
                     and k.AssignProcessToJobObject(self.handle, int(child._handle)), 'HOLD_PROCESS_CONTAINMENT')
@@ -82,14 +84,14 @@ class Tree:
                 pass
 
 
-def execute(argv, *, cwd, env, cancel, timeout=1020):
+def execute(argv, *, cwd, env, cancel, timeout=1020, memory_limit=4 * 1024**3, process_limit=8):
     require(not cancel.is_set(), 'HOLD_CANCELLED')
     flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
     child = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                              stderr=subprocess.DEVNULL, creationflags=flags, start_new_session=os.name != 'nt')
     tree = None
     try:
-        tree = Tree(child)
+        tree = Tree(child, memory_limit=memory_limit, process_limit=process_limit)
         # Worker cannot import FORGE or spawn children until this exact token.
         child.stdin.write(b'P04_GO\n'); child.stdin.flush(); child.stdin.close(); child.stdin = None
         deadline = time.monotonic() + timeout

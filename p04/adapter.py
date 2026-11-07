@@ -268,5 +268,13 @@ def attach(receiver, runner, *, port=17557):
 
     receiver.write_receipt = types.MethodType(write_receipt, receiver)
     receiver._p04_companion = service
-    service.restore = lambda: setattr(receiver, 'write_receipt', original)
+    def restore():
+        # Detach only this observer. A later local owner may have replaced the
+        # callback or marker; closing our service must not overwrite that work.
+        current = receiver.write_receipt
+        if getattr(current, '__func__', None) is write_receipt and getattr(current, '__self__', None) is receiver:
+            receiver.write_receipt = original
+        if getattr(receiver, '_p04_companion', None) is service:
+            del receiver._p04_companion
+    service.restore = restore
     return service

@@ -23,6 +23,17 @@ def build(destination):
     shutil.copytree(BASE, destination)
     for source in (ROOT / 'extension').glob('*.js'):
         shutil.copyfile(source, destination / source.name)
+    # New capture only: retain inert provenance where RC02 already supports it.
+    # No geometry/BIN changes and no rewrite of any staged or imported GLB.
+    vendor = destination / 'vendor/webglripper/webglripper.js'
+    content = vendor.read_text(encoding='utf8')
+    old_asset = "asset: { version: '2.0', generator: `WebGL Ripper ${engineVersion}`, extras },"
+    old_scene = "scenes: [{ name: 'WebGL Ripper', nodes: [] }],"
+    if content.count(old_asset) != 1 or content.count(old_scene) != 1:
+        raise ValueError('HOLD_PRODUCER_LAYOUT')
+    content = content.replace(old_asset, "asset: { version: '2.0', generator: `WebGL Ripper ${engineVersion}` },")
+    content = content.replace(old_scene, "scenes: [{ name: 'WebGL Ripper', nodes: [], extras }],")
+    vendor.write_text(content, encoding='utf8', newline='\n')
     background = destination / 'background.js'
     text = background.read_text(encoding='utf8')
     anchor = "  if (sender.id!==chrome.runtime.id) return false;"
@@ -38,8 +49,10 @@ def build(destination):
 <button id="forge-inspect" class="secondary full" disabled>Проверить в FORGE</button>
 <button id="forge-cancel" class="quiet" disabled>Отменить проверку FORGE</button>
 <p id="forge-status" role="status" aria-live="polite">HOLD · Ожидание подтверждённого локального receipt</p>
-<pre id="forge-binding" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
-<pre id="forge-report" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-label="Диагностический отчёт FORGE"></pre>
+<pre id="forge-report" style="font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere" aria-label="Диагностический отчёт FORGE"></pre>
+<details id="forge-details"><summary>Технические сведения и контрольные суммы</summary>
+<pre id="forge-binding" style="font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<pre id="forge-proof" style="font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
 <p id="forge-scope">Только диагностика. Приёмка ассета и топологии: NOT_VERIFIED.</p></section>'''
     if text.count('<footer>') != 1 or text.count('</body>') != 1:
         raise ValueError('HOLD_SOURCE_LAYOUT')
@@ -48,6 +61,7 @@ def build(destination):
     if inventory(BASE) != before:
         raise ValueError('HOLD_BASE_CHANGED')
     record = dict(schema='mesh-scout-p04-overlay/v1', base_commit=BASE_COMMIT, source_only=True,
+                  producer_metadata_profile='p04-scene-provenance/v1',
                   original_files=before, overlay_files=inventory(destination),
                   original_product_changes=[], production_install='NOT_AUTHORIZED')
     (destination / 'P04_Overlay.json').write_text(json.dumps(record, indent=2), encoding='utf8')

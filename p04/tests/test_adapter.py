@@ -280,10 +280,14 @@ print('RC02_REAL_INTAKE_PASS_NO_DCC')'''
             record = build(out)
             self.assertEqual(record['original_product_changes'], [])
             for name, sha in before.items():
-                if name not in ('review.html', 'background.js'):
+                if name not in ('review.html', 'background.js', 'vendor/webglripper/webglripper.js'):
                     self.assertEqual(digest((out/name).read_bytes()), sha, name)
             self.assertIn('Проверить в FORGE', (out/'review.html').read_text(encoding='utf8'))
             self.assertIn('P04Forge.handle(message,sender)', (out/'background.js').read_text(encoding='utf8'))
+            probe = subprocess.run(['node',str(Path(__file__).with_name('producer_compat_probe.js')),
+                str(BASE/'vendor/webglripper/webglripper.js'), str(out/'vendor/webglripper/webglripper.js')],
+                capture_output=True,text=True,timeout=20)
+            self.assertEqual(probe.returncode,0,probe.stderr)
             with self.assertRaisesRegex(ValueError,'HOLD_OUTPUT_DIRECTORY'):
                 build(out)
         self.assertEqual(inventory(BASE), before)

@@ -12,7 +12,8 @@ test('FORGE UI shows actual report metrics and all report SHA bindings as inert 
   const text=elements.get('forge-report').textContent;
   assert.match(text,/Вершины: 24/);assert.match(text,/Треугольники: 12/);assert.match(text,/Текстуры: 1/);
   assert.match(text,/UV: VERIFIED_CORNERS/);assert.match(text,/0.000016/);assert.match(text,/Замечания сканирования: 0/);
-  for(const n of ['1','2','3'])assert.ok(text.includes(n.repeat(64)));
+  for(const n of ['1','2','3'])assert.ok(elements.get('forge-proof').textContent.includes(n.repeat(64)));
+  assert.ok(!text.includes('1'.repeat(64)));
   assert.match(elements.get('forge-scope').textContent,/Raw \/ editable PARTIAL/);
 });
 test('FORGE UI omits unknown metrics and displays unknown scan honestly',async()=>{
