@@ -1,0 +1,60 @@
+"""Build an unpacked source QA overlay in a NEW directory. Never installs it."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+ROOT = Path(__file__).resolve().parent
+BASE = ROOT.parent / 'p09' / 'payload' / 'extension'
+BASE_COMMIT = '05b11c68058aa7dd78a948417041cc1b5f502fda'
+
+
+def inventory(root):
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(root.rglob('*')) if p.is_file()}
+
+
+def build(destination):
+    destination = Path(destination).absolute()
+    if destination.exists() or destination == BASE or destination.is_relative_to(BASE) or BASE.is_relative_to(destination):
+        raise ValueError('HOLD_OUTPUT_DIRECTORY')
+    before = inventory(BASE)
+    shutil.copytree(BASE, destination)
+    for source in (ROOT / 'extension').glob('*.js'):
+        shutil.copyfile(source, destination / source.name)
+    background = destination / 'background.js'
+    text = background.read_text(encoding='utf8')
+    anchor = "  if (sender.id!==chrome.runtime.id) return false;"
+    if text.count(anchor) != 1:
+        raise ValueError('HOLD_SOURCE_LAYOUT')
+    text = text.replace(anchor, anchor + "\n  if(String(message?.type).startsWith('P04_FORGE_')){void P04Forge.handle(message,sender).then(sendResponse);return true;}")
+    text += "\nimportScripts('forge-controller.js','forge-background.js');\n"
+    background.write_text(text, encoding='utf8', newline='\n')
+    html = destination / 'review.html'
+    text = html.read_text(encoding='utf8')
+    section = '''<section class="quick-flow" aria-labelledby="forge-heading"><h2 id="forge-heading">Проверка в FORGE</h2>
+<p>После завершённого Clean или Raw можно отдельно проверить тот же исходный GLB.</p>
+<button id="forge-inspect" class="secondary full" disabled>Проверить в FORGE</button>
+<button id="forge-cancel" class="quiet" disabled>Отменить проверку FORGE</button>
+<p id="forge-status" role="status" aria-live="polite">HOLD · Ожидание подтверждённого локального receipt</p>
+<pre id="forge-binding" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<pre id="forge-report" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-label="Диагностический отчёт FORGE"></pre>
+<p id="forge-scope">Только диагностика. Приёмка ассета и топологии: NOT_VERIFIED.</p></section>'''
+    if text.count('<footer>') != 1 or text.count('</body>') != 1:
+        raise ValueError('HOLD_SOURCE_LAYOUT')
+    text = text.replace('<footer>', section + '<footer>').replace('</body>', '<script src="forge-ui.js"></script></body>')
+    html.write_text(text, encoding='utf8', newline='\n')
+    if inventory(BASE) != before:
+        raise ValueError('HOLD_BASE_CHANGED')
+    record = dict(schema='mesh-scout-p04-overlay/v1', base_commit=BASE_COMMIT, source_only=True,
+                  original_files=before, overlay_files=inventory(destination),
+                  original_product_changes=[], production_install='NOT_AUTHORIZED')
+    (destination / 'P04_Overlay.json').write_text(json.dumps(record, indent=2), encoding='utf8')
+    return record
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('new_directory', type=Path)
+    build(parser.parse_args().new_directory)
