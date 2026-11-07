@@ -1,0 +1,95 @@
+{
+  "actual_source_scene_guide_hashes_matched": true,
+  "cameras": {
+    "frontShape": {
+      "minimum_guide_hull_margin_fraction": 0.15999999999999992,
+      "orthographic": true,
+      "renderable": false,
+      "tested_aspect_ratios": [
+        "1:1",
+        "4:3",
+        "16:9"
+      ]
+    },
+    "perspShape": {
+      "minimum_guide_hull_margin_fraction": 0.1600006799999999,
+      "orthographic": false,
+      "renderable": true,
+      "tested_aspect_ratios": [
+        "1:1",
+        "4:3",
+        "16:9"
+      ]
+    }
+  },
+  "curves": [
+    {
+      "approved_faces": 74,
+      "continuous_curve_to_approved_surface_upper_mm": 0.31949433062727034,
+      "id": "eye_a",
+      "independent_interleaved_evaluations": 6144,
+      "max_witness_barycentric_residual_m": 1.2432050435751766e-16,
+      "maximum_independent_nearest_surface_mm": 0.3041644192525259,
+      "maximum_sampled_front_standoff_mm": 0.3134849720864141,
+      "minimum_sampled_front_standoff_mm": -0.3150293534987525,
+      "native_evaluations": 4097,
+      "native_vs_deboor_max_m": 4.451720917549152e-16,
+      "periodic_cubic_spans": 16,
+      "producer_continuous_upper_mm": 0.3565424345290701,
+      "sampled_front_faces": 39,
+      "stored_source_witness_samples_checked": 2048,
+      "winding": 1.0
+    },
+    {
+      "approved_faces": 72,
+      "continuous_curve_to_approved_surface_upper_mm": 0.39378886856058704,
+      "id": "eye_b",
+      "independent_interleaved_evaluations": 7680,
+      "max_witness_barycentric_residual_m": 1.249000902703301e-16,
+      "maximum_independent_nearest_surface_mm": 0.3813267932205013,
+      "maximum_sampled_front_standoff_mm": 0.39202572143018366,
+      "minimum_sampled_front_standoff_mm": -0.3949048059600224,
+      "native_evaluations": 5121,
+      "native_vs_deboor_max_m": 4.449557262054371e-16,
+      "periodic_cubic_spans": 20,
+      "producer_continuous_upper_mm": 0.4322910319803074,
+      "sampled_front_faces": 40,
+      "stored_source_witness_samples_checked": 2560,
+      "winding": 1.0
+    },
+    {
+      "approved_faces": 159,
+      "continuous_curve_to_approved_surface_upper_mm": 0.38207316058284396,
+      "id": "mouth",
+      "independent_interleaved_evaluations": 15360,
+      "max_witness_barycentric_residual_m": 1.2417518519112547e-16,
+      "maximum_independent_nearest_surface_mm": 0.363390528877173,
+      "maximum_sampled_front_standoff_mm": 0.378891047120411,
+      "minimum_sampled_front_standoff_mm": -0.39051495073352815,
+      "native_evaluations": 10241,
+      "native_vs_deboor_max_m": 4.441027621704298e-16,
+      "periodic_cubic_spans": 40,
+      "producer_continuous_upper_mm": 0.44537461513255555,
+      "sampled_front_faces": 64,
+      "stored_source_witness_samples_checked": 5120,
+      "winding": 1.0
+    }
+  ],
+  "distinct_native_processes": true,
+  "embedded_and_relocated_texture_bytes_identical": true,
+  "native_api": 20260300,
+  "saved_mesh": {
+    "max_uv_error": 7.022883292985017e-09,
+    "max_world_position_error_m": 1.571149164980989e-08,
+    "maximum_scene_y_cm": 99.95117188,
+    "minimum_scene_y_cm": 1.5711338008372877e-06,
+    "source_triangles": 11783,
+    "source_vertices": 10400
+  },
+  "schema": "facial-guides-independent-native-audit/v1",
+  "scope": "saved Maya ASCII independently parsed; interleaved dense cubic, true point-triangle distances and front visibility. Private asset hashes and coordinates omitted.",
+  "texture_dimensions_px": [
+    2048,
+    2048
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "existing_independently_rerun": {
+    "errors": 0,
+    "executed_methods": 20,
+    "failed": 0,
+    "files": {
+      "test_handoff.py": "3354dff59cc2316606f818eb2f8883d234a11e8c64b9244cfc05d2f1479090c1",
+      "test_maya_scene_input.py": "2864bca2668f497fae703348d99b003cd3bca94f80029c1a16561f7adfa5c4cf",
+      "test_surface.py": "0eaa2642875364d23f148434130118f2ad95b0352fca065a75c90ca6656fa023"
+    },
+    "separate_producer_native_methods": [
+      "test_two_process_mouth_only",
+      "test_two_process_moved_scene"
+    ]
+  },
+  "native_aggregate_sha256": "238f894a5b3e1014a45871a1db3213e2ea4e0f9e88d0a501521ecbb641a9a52b",
+  "native_audit_script_sha256": "13746e80900e47a43b3970fcd1f2ed3a3df197678c4af71f35a52604d1ce94a8",
+  "numpy": "2.5.2",
+  "open_source_findings": 0,
+  "platform": "Windows",
+  "prerequisites": {
+    "p05_module": "7ecae54ec85f816adbbfac08371afeb2574e7d96cf40bb7804286345340a9e95",
+    "p06_module": "89c1f8692c499b06e373f0e4488b0508052a5fd55f1bd2e0e06d16615bf28fdd"
+  },
+  "primary_maya_edited": false,
+  "python": "3.13.15",
+  "release_manifest_sha256": "fa8fbfc228f09850f0f22d9b4d49ef5cd86e35b1cb9ae626ddf3a8495fe093e3",
+  "reviewer_authored": {
+    "errors": 0,
+    "executed_methods": 17,
+    "failed": 0,
+    "files": {
+      "test_independent.py": "8f2db074cf7ea9e88ee3a411b1364012500ff8cb1ddd1607dc44aa7b14decc47"
+    },
+    "separate_producer_native_methods": []
+  },
+  "runtime_file_count": 8,
+  "schema": "facial-guides-independent-source-review/v1",
+  "scipy": "1.18.1",
+  "timestamp_utc": "2026-11-07T21:42:26+00:00",
+  "verdict": "ACCEPT_WITH_LIMITS"
+}
