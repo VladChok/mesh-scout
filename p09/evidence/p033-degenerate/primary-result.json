@@ -49,11 +49,85 @@
     "active_jobs_at_last_sample": 0,
     "observer_detached": true
   },
-  "new_primary_e2e": "AWAITING_OWNER_SEND",
-  "new_receipts": [],
+  "new_primary_e2e": "PASS_WITH_LIMITS",
+  "new_receipts": [
+    {
+      "job": "f07aa7f9-22a1-46a5-a44b-cc83e9feff7c",
+      "receipt_sha256": "974cdf80a641c2d0f58f84c56c93a5941d1649faf13bdcca83120605fda14693",
+      "status": "done",
+      "result": "PARTIAL",
+      "clean_status": "CLEAN_PASS",
+      "reason": "CLEAN_OK",
+      "delivered": true,
+      "rollback": "NOT_REQUIRED",
+      "source_glb_sha256": "9525b7a657c75320b4a57295c9086aa8a949abaef6fb2b52bfcc2dc836f011bb",
+      "source_bound": true,
+      "review_engine": "webglripper-1.3.2",
+      "review_schema": "mesh-scout-review/v1",
+      "selected_count": 1,
+      "topology_status": "PARTIAL",
+      "converter_report_matches": true,
+      "filter_algorithm_present": true,
+      "removed_zero_area_triangles": 2,
+      "preserved_without_weld": true,
+      "meshes": 1,
+      "triangles": 18240,
+      "uv_coordinates": 31312,
+      "uv_layers": 1,
+      "linked_images": 1,
+      "materials": 1,
+      "maps": [
+        {
+          "sha256": "51dfeea4fc7a3a14d2afbeb8c6631335800ad461d7ddf172d9eb500bafc413bd",
+          "on_disk_matches": true,
+          "matches_embedded_source": true,
+          "color_space": "sRGB",
+          "dimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "normal_assignment_policies": [
+        "EXPLICIT_FACE_VERTEX_PARTIAL_UNWELDED"
+      ],
+      "base_centered": true,
+      "pivots": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "trs": {
+        "translate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "old_uuid_matrix_preserved": true,
+      "owned_cleanup": true
+    }
+  ],
   "source_commit": "789e0b21095fddb14cc230ac1fb5ceb370b588c6",
   "source_windows_ci": 42303310951,
   "owner_closed_primary_normally": true,
   "automatic_sends": 0,
-  "checked_utc": "2026-11-07T07:30:39.965376+00:00"
+  "checked_utc": "2026-11-07T07:33:04.704660+00:00"
 }

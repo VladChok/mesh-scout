@@ -16,8 +16,8 @@ Primary Maya started normally in the existing profile. Both startup samples veri
 
 ## Primary button test
 
-AWAITING_OWNER_SEND
+PASS_WITH_LIMITS
 
-Installation and startup are verified. A new Preview → Maya → Clean send awaits an owner click. The earlier manual import of the ready MA was confirmed by the owner.
+The new WebGL Ripper selection produced a terminal Clean receipt with verified source and texture bytes. Maya delivered 1 mesh(es) with 18240 triangles. The new filter omitted 2 exact zero-area triangle(s). The converter and Maya agree on topology status `PARTIAL`. Geometry, UV counts, BaseColor, normalization and original-node preservation are recorded in the accompanying receipt summary.
 
 Source and isolated native verification are documented in the [editable import report](P03_3_EDITABLE_IMPORT_REPORT.md). Source commit [Windows CI](https://github.com/VladChok/mesh-scout/actions/runs/42303310951) passed. The converter may preserve unwelded or nonmanifold geometry with a warning so the model remains editable. Independent data for this deployment are in [primary-result.json](evidence/p033-degenerate/primary-result.json).
