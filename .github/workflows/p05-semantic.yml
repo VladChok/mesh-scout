@@ -1,0 +1,29 @@
+name: P05 read-only structural analysis
+on:
+  pull_request:
+    paths: ['p05/**', '.github/workflows/p05-semantic.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact source package
+        run: python -B p05/tools/pin.py
+      - name: Analyze owned snapshots and review artist decisions
+        shell: pwsh
+        run: |
+          python -c "import pathlib,tempfile; p=pathlib.Path(tempfile.gettempdir()); print('Default temp canonical:',p==p.resolve(),'short spelling:', '~' in str(p))"
+          $qaFixtures = Join-Path (Get-Location).Path '.p05-ci-fixtures'
+          New-Item -ItemType Directory -Path $qaFixtures -ErrorAction Stop | Out-Null
+          $env:TMPDIR = $qaFixtures
+          $env:TEMP = $qaFixtures
+          $env:TMP = $qaFixtures
+          python -B -m unittest discover -s p05/tests -v
+      - name: Check the offline atlas script
+        run: node --check p05/viewer.js

@@ -1,0 +1,18 @@
+{
+  "schema": "p05-sanitized-windows-qa/v1",
+  "status": "P05_SOURCE_ACCEPT_WITH_LIMITS",
+  "module_manifest_sha256": "7ecae54ec85f816adbbfac08371afeb2574e7d96cf40bb7804286345340a9e95",
+  "host": "Windows, Python 3.13.15",
+  "unique_tests_passed": 79,
+  "unique_tests_skipped": 0,
+  "by_suite": {"geometry_input":9,"indexed_geometry":17,"surface_support":6,"forge_handoff":3,"independent":44},
+  "json_schema": {"valid_document_types":4,"invalid_controls_rejected":2},
+  "independent_review": "PASS_WITH_LIMITS",
+  "chrome": {"version":"156.0.8078.80","profile":"temporary isolated headless, offline","synthetic_case":{"region_decisions":3,"pair_decisions":1,"plan_verified":true},"actual_atlas":{"drawn_triangles":11783,"region_count":236,"selection_isolation_and_edges":true,"Z_overlay":true,"external_page_requests":0,"page_errors":0}},
+  "actual_saved_p04_job": {"six_original_files_sha_and_write_times_unchanged":true,"glb_primitive_instances":1,"source_vertices":10400,"source_triangles":11783,"valid_regions_by_index":236,"possible_uv_split_position_groups":876,"degenerate_triangles":0,"valid_surface_distinct_positions":6109,"surface_plane_axis":"Z","surface_plane_offset_m":0.0,"tolerance_m":0.0012906730993881654,"matched_off_plane_positions":5382,"off_plane_positions":5926,"strict_directed_local_face_matches_on_z":1396,"whole_indexed_region_pairs":0,"source_anatomy_hints":0,"uv_overlap":"NOT_VERIFIED","upstream_issue":"RESOURCE_LIMIT"},
+  "artist_approval_for_actual_asset":"NOT_GIVEN",
+  "primary_runtime_mutations":0,
+  "geometry_mutations":0,
+  "anatomical_or_topology_acceptance":"NOT_VERIFIED",
+  "retopology":"NOT_RUN"
+}
