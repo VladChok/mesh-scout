@@ -3,7 +3,7 @@ import json, os, subprocess, sys, time
 from pathlib import Path
 
 base = Path(__file__).resolve().parent
-assert sys.argv[1] in ("exercise","cold","cold-direct")
+assert sys.argv[1] in ("exercise","cold","cold-direct","survivor")
 run = (base/"runs"/sys.argv[2]).resolve()
 assert run.parent == (base/"runs").resolve()
 assert not (run/(sys.argv[1]+"-result.json")).exists(), "use a fresh case/profile"
@@ -19,7 +19,7 @@ env.update(MAYA_APP_DIR=str(run/"app"), MAYA_SKIP_USERSETUP_PY="1", PYTHONNOUSER
            P04_SHELF_QA_ROOT=str(run), P04_SHELF_QA_CASE=sys.argv[1])
 bundle = Path(sys.argv[3]).resolve() if len(sys.argv)>3 else base.parents[1]/"tools"/"shelf_repair"
 env["P04_SHELF_QA_BUNDLE"]=str(bundle)
-casefile="exercise" if sys.argv[1].startswith("cold") else sys.argv[1]
+casefile="exercise" if sys.argv[1].startswith("cold") or sys.argv[1]=="survivor" else sys.argv[1]
 if sys.argv[1]=="cold-direct":
     # Isolated fixture only: replay the exact bytes the repair wrote (before Maya resaved).
     path=run/"app"/"2026"/"prefs"/"shelves"/"shelf_MeshScout_FORGE.mel"

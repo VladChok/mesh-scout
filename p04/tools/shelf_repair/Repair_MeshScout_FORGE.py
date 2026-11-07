@@ -55,6 +55,13 @@ def split_native(raw):
     return raw.decode("utf-8").replace("\r\n", "\n").split("    shelfButton\n")
 
 
+def disconnect_only(original):
+    # Exact native save of the original shelf after FORGE disappeared. No MEL is evaluated.
+    header, _, disconnect = split_native(original)
+    result = (header + "    shelfButton\n" + disconnect).encode("utf-8")
+    return result.replace(b"\n", b"\r\n") if b"\r\n" in original else result
+
+
 def fixed(raw, bundle):
     parts = split_native(raw)
     require(len(parts) == 3, "SHELF_FORMAT")
@@ -178,7 +185,7 @@ class Repair:
             original = raw
         require(sha(original) == self.shelf_pin, "ORIGINAL_SHA")
         incoming = fixed(original, self.bundle)
-        require(raw in (original, incoming) or recognized_native(raw, original, self.bundle), "SHELF_SHA")
+        require(raw in (original, disconnect_only(original), incoming) or recognized_native(raw, original, self.bundle), "SHELF_SHA")
         # Verify both callbacks in the trusted MEL before adopting even an empty untagged layout.
         blocks = split_native(original)
         for i,(label,(fn, _, _, _)) in enumerate(BUTTONS.items(), 1):
@@ -207,7 +214,9 @@ class Repair:
                     and not q("doubleClickCommand") and not q("visibleChangeCommand"), "FOREIGN_COMMAND")
             state = {k:q(k) for k in ("image1","flexibleWidthType","flexibleWidthValue","width","visible","manage","enable")}
             found[label] = (ch,state)
-        require(list(found)==list(BUTTONS)[:len(found)],"UNEXPECTED_ORDER")
+        # Either one of the two verified controls can survive a partial native load.
+        if len(found) == len(BUTTONS):
+            require(list(found) == list(BUTTONS), "UNEXPECTED_ORDER")
         return p, found, raw, original, incoming
 
     def desired(self, label):
@@ -226,8 +235,10 @@ class Repair:
             return (ptr and identity(ch)==ptr and c.shelfButton(ch,q=True,docTag=True)==self.tag and
                     c.shelfButton(ch,q=True,label=True)==label and
                     c.shelfButton(ch,q=True,command=True)==action(self.entry,self.entry_pin,BUTTONS[label][0]))
-        if before == original:
-            backup_once(self.backup,original)
+        needs_write = before in (original, disconnect_only(original))
+        prior = self.bundle / ("before-" + sha(before) + ".mel.bak")
+        if needs_write:
+            backup_once(prior,before)
         try:
             for label,(fn, _, _, note) in BUTTONS.items():
                 wanted = self.desired(label)
@@ -244,12 +255,16 @@ class Repair:
                         command=action(self.entry,self.entry_pin,fn),annotation=note,**wanted)
                     full=p+"|"+ctrl.split("|")[-1]
                     made.append((full,identity(full),label))
+                    if label == "FORGE" and "Disconnect" in found:
+                        # Same native command as Maya's Shelf Editor. Move our new button only.
+                        c.shelfLayout(p, edit=True, position=(ctrl.split("|")[-1], 1))
             _, children, now, _, _ = self.scan()
             require(now == before and list(children) == list(BUTTONS), "UI_READBACK")
             for label,(_, attrs) in children.items():
                 require(all(attrs[k]==v for k,v in self.desired(label).items()),"UI_READBACK")
-            if before == original:
+            if needs_write:
                 require(local(self.backup, True).read_bytes() == original, "BACKUP_SHA")
+                require(local(prior, True).read_bytes() == before, "BACKUP_SHA")
                 disk_attempted = True
                 replace_checked(self.file,before,incoming)
                 disk_written = True

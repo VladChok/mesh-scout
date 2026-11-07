@@ -88,6 +88,87 @@ def hold(fn, why):
         assert why in str(ex), str(ex)
     else: raise AssertionError("missing HOLD: "+why)
 
+
+def test_surviving_disconnect(top, path, obj, original, disk):
+    # Reproduce the actual primary readback: only the authenticated Disconnect survived.
+    c.deleteUI(handles(path)[0], control=True)
+    survivor=handles(path)[0]
+    survivor_id=int(mui.MQtUtil.findControl(survivor))
+    assert c.shelfButton(survivor,q=True,label=True)=="Disconnect"
+    # During an ordinary Maya exit the sole remaining native child is saved to disk, too.
+    R.backup_once(obj.backup,original)
+    c.saveShelf(path,(disk.parent/R.STEM).as_posix())
+    partial=disk.read_bytes()
+    assert partial==R.disconnect_only(original)
+    disk.write_bytes(partial+b"// unrelated change")
+    hold(obj.apply,"SHELF_SHA")
+    assert handles(path)==[survivor]
+    disk.write_bytes(partial)
+    out["before"]=readback(path)
+    snapshot=exclusions(top)
+    shelf_id=int(mui.MQtUtil.findLayout(path))
+
+    class RejectMove:
+        def __getattr__(self,name):
+            return getattr(c,name)
+        def shelfLayout(self,*args,**kwargs):
+            result=c.shelfLayout(*args,**kwargs)
+            if "position" in kwargs:
+                raise RuntimeError("TEST_MOVE_DENIED")
+            return result
+    obj.c=RejectMove()
+    try:
+        hold(obj.apply,"TEST_MOVE_DENIED")
+        assert handles(path)==[survivor] and disk.read_bytes()==partial
+    finally:
+        obj.c=c
+    out["move_failure_restored_single_survivor"]=True
+    publish=R.replace_checked
+    def after_commit(f,a,b):
+        publish(f,a,b)
+        if b!=partial:raise OSError("TEST_AFTER_PUBLISH")
+    R.replace_checked=after_commit
+    try:
+        try:obj.apply()
+        except OSError as err:assert str(err)=="TEST_AFTER_PUBLISH"
+        else:raise AssertionError("missing write failure")
+        assert disk.read_bytes()==partial and handles(path)==[survivor]
+    finally:R.replace_checked=publish
+    out["exact_singleton_rollback"]=True
+    # A hidden but owned shelf is a valid starting point. No other tab should become selected.
+    neighbor=next(n for n in c.shelfTabLayout(top,q=True,childArray=True) if n.split("|")[-1]!=R.NAME)
+    c.shelfTabLayout(top,e=True,selectTab=neighbor)
+    qw.QApplication.processEvents()
+    inactive=exclusions(top)
+    out["inactive_before"]=readback(path)
+    out["applied"]=obj.apply()
+    assert exclusions(top)==inactive and out["applied"]["created"]==1
+    out["inactive_tab_preserved"]=True
+    assert int(mui.MQtUtil.findControl(handles(path)[1]))==survivor_id
+    assert obj.backup.read_bytes()==original
+    assert (bundle/("before-"+R.sha(partial)+".mel.bak")).read_bytes()==partial
+    out["both_exact_backups"]=True
+    c.shelfTabLayout(top,e=True,selectTab=R.NAME)
+    def after():
+        assert int(mui.MQtUtil.findLayout(path))==shelf_id
+        rows=readback(path,"survivor.png")
+        assert [r["label"] for r in rows]==["FORGE","Disconnect"]
+        assert all(r["visible"] and r["enabled"] and r["actual_width"]>=80 for r in rows)
+        out["visible_readback"]=rows
+        out["repeat"]=obj.apply()
+        assert out["repeat"]["created"]==out["repeat"]["restyled"]==0 and not out["repeat"]["file_written"]
+        assert scene()==snapshot[0] and int(mui.MQtUtil.findControl(handles(path)[1]))==survivor_id
+        for ctrl in handles(path):QtTest.QTest.mouseClick(widget(ctrl),qc.Qt.MouseButton.LeftButton)
+        assert (root/"clicks").read_text().splitlines()==list(R.BUTTONS)
+        out["same_disconnect_scene_and_two_clicks"]=True
+        (root/"direct.mel.bin").write_bytes(disk.read_bytes())
+        c.saveShelf(path,(disk.parent/R.STEM).as_posix())
+        assert R.recognized_native(disk.read_bytes(),original,bundle)
+        out["saved_native_recognized"]=True
+        c.savePrefs(general=True)
+        finish()
+    later(550,after)
+
 def start():
     main=wrapInstance(int(mui.MQtUtil.mainWindow()),qw.QWidget)
     main.setAttribute(qc.Qt.WidgetAttribute.WA_ShowWithoutActivating,True)
@@ -150,6 +231,9 @@ def start():
     out["blank_native_readback"]=readback(path,"before.png")
     assert len(out["blank_native_readback"])==2 and all(not v["image"] and v["actual_width"]<=10 for v in out["blank_native_readback"])
     obj.scan()
+    if stage=="survivor":
+        test_surviving_disconnect(top,path,obj,original,disk)
+        return
     # Foreign controls are not repaired/deleted. A forged command with the right tag/label is rejected.
     extra=c.shelfButton(parent=path,label="Neighbor",command="pass")
     hold(obj.apply,"FOREIGN_OR_DUPLICATE")

@@ -10,10 +10,13 @@ import sys
 def main(bundle, shelf, launcher):
     d=runpy.run_path(str(bundle/'Repair_MeshScout_FORGE.py'))
     sha=d['sha']; data=shelf.read_bytes(); code=launcher.read_bytes()
-    assert sha(data)==d['SHELF_PIN'] and sha(code)==d['ENTRY_PIN']
-    blocks=d['split_native'](data)
+    assert sha(code)==d['ENTRY_PIN']
+    original=data if sha(data)==d['SHELF_PIN'] else (bundle/("before-"+d['SHELF_PIN']+".mel.bak")).read_bytes()
+    assert sha(original)==d['SHELF_PIN']
+    assert data in (original,d['disconnect_only'](original)) or d['recognized_native'](data,original,bundle)
+    blocks=d['split_native'](original)
     assert len(blocks)==3
-    new=d['fixed'](data,bundle); assert d['recognized_native'](new,data,bundle)
+    new=d['fixed'](original,bundle); assert d['recognized_native'](new,original,bundle)
     pins={}; commands={}
     def cb(block):
         return json.loads(re.search(r'(?m)^        -command (".*") *$',block)[1])
@@ -27,7 +30,7 @@ def main(bundle, shelf, launcher):
     for bad in [new+b"\nprint 1;",new.replace(b"-flat 1",b"-flat 0",1),
                 new.replace(b"forge-label.png",b"alien-label.png",1),
                 new.replace(b"scope['show']",b"scope['open']",1)]:
-        assert bad!=new and not d['recognized_native'](bad,data,bundle)
+        assert bad!=new and not d['recognized_native'](bad,original,bundle)
     return dict(shelf_sha=sha(data),shelf_bytes=len(data),entry_sha=sha(code),
         prepared_file_sha=sha(new),repair_sha=sha((bundle/'Repair_MeshScout_FORGE.py').read_bytes()),
         image_sha=pins,unchanged_commands_sha=commands,primary_writes=0,
