@@ -1,0 +1,16 @@
+{
+  "files": {
+    "__init__.py": "75d752674a35a7f06ba87afbe0aceed2454490e25c24720bc3201fab723b5cbf",
+    "__main__.py": "2eb76eb2ae52847be74501a2377e0daf70a440fedfd1c3e75af2f433b326d85b",
+    "bake.py": "648f54ff48b5e10f753474f0495b713ef711f60849495d6c39ced5731dafb51a",
+    "job.py": "8d8e7d58a304967bb1234d3269c6046f8594b9165c2325bc1009bcbe405854a9",
+    "maya_patch.py": "34b256e733913f258202776cf6485a554963e027bc11a7b81299e4cfdad6a8bb",
+    "requirements.txt": "f90a54ab960df73978320a27864c4073ffebb5d15ee82ac01220fb601534297b",
+    "strip.py": "73ee9877706f03fba87b4a07c9bf8f2237eef203615659bfdf69b7af8dbbb8d8",
+    "views.py": "dcadcfb1f497a52bb49776ad6ac27fc56476c202fc1578aee19531160bc2bf20"
+  },
+  "inputs": "Mesh Scout P05, P06 and P06B",
+  "schema": "semantic-eyelid-quad-release/v1",
+  "scope": "one independent image-left eyelid mesh",
+  "version": "0.1.0"
+}

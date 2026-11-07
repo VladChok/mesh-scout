@@ -1,0 +1,41 @@
+{
+  "open_source_findings": 0,
+  "other_independently_rerun": {
+    "errors": 0,
+    "executed_methods": 14,
+    "failures": 0,
+    "producer_native_methods": [
+      "test_real_native_quad_package_and_relocation"
+    ],
+    "test_file_sha256": {
+      "test_maya_patch.py": "7f7deecbefe41da7b3e1d67d00fdee08c5a4e1958b336bc2954f7786022ce914",
+      "test_strip.py": "941297397943964cf84a0087e5b0a87fa3a407a48ac07132164544a55c5c71fc",
+      "test_views_and_job.py": "da10dc3403cf5cdf24e66ec14e0687ebc17a5ade5e0e4a4d995791a9c231996d"
+    }
+  },
+  "p05": "7ecae54ec85f816adbbfac08371afeb2574e7d96cf40bb7804286345340a9e95",
+  "p06": "89c1f8692c499b06e373f0e4488b0508052a5fd55f1bd2e0e06d16615bf28fdd",
+  "p06b": "fa8fbfc228f09850f0f22d9b4d49ef5cd86e35b1cb9ae626ddf3a8495fe093e3",
+  "platform": "Windows",
+  "primary_maya_used": false,
+  "python": "3.13.15",
+  "reviewer_authored": {
+    "errors": 0,
+    "executed_methods": 11,
+    "failures": 0,
+    "producer_native_methods": [],
+    "test_file_sha256": {
+      "test_independent.py": "18b8d57afc99aeae7e6b26851106c5aab9a0b2cf28f0464888b0c66119100913"
+    }
+  },
+  "runtime_files": 8,
+  "schema": "independent-eyelid-source-review/v1",
+  "source_readback_oracles": {
+    "audit_copy.py": "0226ded50b533c0dee24ad57db7ec44efa22141535f982674fd67f9d9802bb74",
+    "native-audit.json": "f106832a8b8a6b9f11b87e7f9027c7c2271e8427fa93fed02daad2cbda9cf581",
+    "oracle.py": "16bcf828d1e79cb6b0da9d4fc6b587b0d732920a45961f14418a51581c5784b1"
+  },
+  "source_release_sha256": "58727cfa85c43bf77050f548878203619145ba2bd8934dc52f679d3064be0b49",
+  "timestamp_utc": "2026-11-07T23:07:08+00:00",
+  "verdict": "ACCEPT_WITH_LIMITS_ARTIST_REVIEW_PENDING"
+}
