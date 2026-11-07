@@ -1,0 +1,101 @@
+{
+  "schema": "p04-independent-native-artifact-audit/v1",
+  "attempt": "native-final-report",
+  "report_sha256": "5c73d28129f4883e2f9aec9c4170bf239fda4f7046accbb555ed07cb8b45e0e1",
+  "cases": [
+    {
+      "case": "supported-clean",
+      "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+      "receipt_sha256": "2d7b51c4e3900c2a32477b8a6a9ec597d7abb0e1661dc1914b2d43c8f2c8aa82",
+      "import_status": "CLEAN_PASS",
+      "import_result": "PARTIAL",
+      "status": "PASS",
+      "images": 31,
+      "manifest_sha256": "30641916a1a1351fff08e1d115d94cc6d2d7559dbf61644a5d9b28c57562779d",
+      "inspection_sha256": "a5f93fe82da06ff486fc3d39b23c71fc6bc4a435ad1e94a54e5869e5aa107dd3",
+      "diagnostic_sha256": "7f4b3d166d9f3304b5c34ec25ba9f13e65a5b70ca73d36fa196f261d4dea6f93",
+      "all_state_pins_verified": true,
+      "all_pngs_decoded": true,
+      "independent_native_reader": true,
+      "stale_hold_reason": null,
+      "summary": {
+        "schema": "mesh-scout-forge-summary/v1",
+        "source": {
+          "vertices": 24,
+          "triangles": 12,
+          "texture_count": 1
+        },
+        "comparison": {
+          "world_corner_error_cm": 1.6292069290102518e-05,
+          "max_uv_error": 1.1175870895385742e-08,
+          "min_normal_dot": 1.0,
+          "uv": "VERIFIED_CORNERS"
+        },
+        "issues": {
+          "count": 0,
+          "codes": [],
+          "codes_complete": true
+        }
+      },
+      "summary_matches_actual_bound_report": true
+    },
+    {
+      "case": "supported-raw",
+      "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+      "receipt_sha256": "442d33233b27202b99c2dddfe5c5a87cdcc77cc67b45dff5130dce872ab87027",
+      "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "status": "PASS",
+      "images": 31,
+      "manifest_sha256": "77dfbdb30dd6fbf984e4cb5d3f34da0693fdff215c711b0fcae7fc36852e52f3",
+      "inspection_sha256": "6cbfee49f97533243da87f804e32ba70a3b3f16127048f0340a1cdbd7c1aa137",
+      "diagnostic_sha256": "47112ec5c658cfd4b9b59de5c157fd87ab4813d80d37a142a31a05ff317d21a1",
+      "all_state_pins_verified": true,
+      "all_pngs_decoded": true,
+      "independent_native_reader": true,
+      "stale_hold_reason": null,
+      "summary": {
+        "schema": "mesh-scout-forge-summary/v1",
+        "source": {
+          "vertices": 24,
+          "triangles": 12,
+          "texture_count": 1
+        },
+        "comparison": {
+          "world_corner_error_cm": 1.6292069290102518e-05,
+          "max_uv_error": 1.1175870895385742e-08,
+          "min_normal_dot": 1.0,
+          "uv": "VERIFIED_CORNERS"
+        },
+        "issues": {
+          "count": 0,
+          "codes": [],
+          "codes_complete": true
+        }
+      },
+      "summary_matches_actual_bound_report": true
+    },
+    {
+      "case": "unsupported-multi-raw",
+      "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+      "receipt_sha256": "692753f72f6c3054ac009616a79b727296026ef580657f5005bd17e66627f15a",
+      "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "status": "HOLD",
+      "reason": "HOLD_UNSUPPORTED_FIELDS"
+    },
+    {
+      "case": "missing-image-raw",
+      "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+      "receipt_sha256": "6bdb3de8b705dc1ef86cb71cde86ebfd50495f6d753e075ae9e59701310e9ec2",
+      "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "status": "HOLD",
+      "reason": "HOLD_UNSUPPORTED_FIELDS"
+    }
+  ],
+  "browser_e2e": "NOT_RUN",
+  "production": "NOT_TOUCHED",
+  "scene_preservation": "HARNESS_ASSERTION_NOT_INDEPENDENTLY_REOBSERVED",
+  "native_runs_by_reviewer": 0
+}

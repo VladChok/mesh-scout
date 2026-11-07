@@ -1,0 +1,62 @@
+{
+  "schema": "p04-independent-checks/v1",
+  "utc": "2026-11-07T12:25:06.738976+00:00",
+  "runs": [
+    {
+      "name": "independent-python",
+      "tests": 26,
+      "authorship": "reviewer-owned",
+      "exit_code": 0,
+      "log": "independent-python.log",
+      "sha256": "4b03718a3c4ba1524e94e9956e5f1b9ce52187d45ffb268c8c73625d4285d14f",
+      "raw_log_sha256": "4b03718a3c4ba1524e94e9956e5f1b9ce52187d45ffb268c8c73625d4285d14f",
+      "publication": "LOCAL_PATHS_SANITIZED_RAW_NOT_SAVED"
+    },
+    {
+      "name": "independent-node",
+      "tests": 7,
+      "authorship": "reviewer-owned",
+      "exit_code": 0,
+      "log": "independent-node.log",
+      "sha256": "994eb85415703ac48a20ae96a3c2155cac855d3d45472489caf531400a9bc1cb",
+      "raw_log_sha256": "994eb85415703ac48a20ae96a3c2155cac855d3d45472489caf531400a9bc1cb",
+      "publication": "LOCAL_PATHS_SANITIZED_RAW_NOT_SAVED"
+    },
+    {
+      "name": "pinned-project-regression",
+      "tests": 6,
+      "authorship": "pinned-RC02-existing",
+      "exit_code": 0,
+      "log": "pinned-project-regression.log",
+      "sha256": "fef3ded0d64d7eae52a95e871fb0e4c2b3d1de5039fc81a4f9e9aba564cb509a",
+      "raw_log_sha256": "35231b2b9b2670fdac23654b2ed0c05c8c1965cb997230e61048d0970c8f2e19",
+      "publication": "LOCAL_PATHS_SANITIZED_RAW_NOT_SAVED"
+    }
+  ],
+  "reviewer_owned_tests": 33,
+  "independently_executed_existing_RC02_tests": 6,
+  "all_pass": true,
+  "tracked_p09_diff": [],
+  "source_sha256": {
+    "p04/adapter.py": "7f75d6a1288b2332242453a1853d21898fbc5c4708591e97ee9ad78197f0a003",
+    "p04/build_overlay.py": "95aebdbfef0194c97a25d8857e7a058d948878cc604c0e229b8724590dbebecc",
+    "p04/extension/forge-background.js": "762e06fda9b20a297f126ece923e3c03b35234a95fc0399b1415eb3191580708",
+    "p04/extension/forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "p04/extension/forge-ui.js": "90827a7d04bd52b618a134d4b21d98ae24396ae76f4f6f8e434a381ce329ff1f",
+    "p04/FORGE_SEMANTIC_RETOPO_ARCHITECTURE.md": "9c54fcd645836f55fb141a798412950803658926f3d3c75cfb7598e220f33317",
+    "p04/pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "p04/process_tree.py": "1df51f0843194a7391e786502404efcf9e48fe6c231ec6b3b3b4edc6a4991e00",
+    "p04/qa/fixture.cjs": "fb42ee9ef83c690086525bd93d9e46219501c664e01ccfbcc170841c24e6abf0",
+    "p04/qa/native_driver.py": "35d1409e1a23b5f212d180262e9bfeee3bbfa78534cba09edf8d8aad957e42d2",
+    "p04/qa/native_handoff.py": "d307f306dbf722aa14ff36a1f0eb6fbfbd4c1fcdc8d69c7844e25b8446756f83",
+    "p04/README.md": "0e8d935110c87f583f4b525edd11dbcf540a6238132961cdbadd8cd139641db2",
+    "p04/runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "p04/server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "p04/summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "p04/tests/forge-controller.test.cjs": "eb1e3604442f2d0f4f8bbb77ceeaadcd020ac78257872e31b47ce8007c2640d7",
+    "p04/tests/forge-ui.test.cjs": "caa6206d5389a86f008aebaf191905fcd3798a4c4c39ea2eb423e7b82528499f",
+    "p04/tests/test_adapter.py": "5995f0b909cd118bf0aaaddd2d0a88c36f41004fd8126c2c99605507b5f57bcc",
+    "p04/tests/test_summary.py": "2799b8758b3342b66eb78499ea4e709d1e9dbb60a5b1b20e294a81fd1d190dc1",
+    "p04/worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946"
+  }
+}

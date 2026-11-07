@@ -1,0 +1,347 @@
+{
+  "schema": "mesh-scout-p04-native-handoff/v1",
+  "maya_api": 20260300,
+  "scope": "OWNED_FIXTURE_NEW_STANDALONE_NO_BROWSER_NO_LISTENER",
+  "cases": [
+    {
+      "case": "supported-clean",
+      "receiver_job_uuid": "d74bdf53-3891-42a8-90cb-0f80bf980262",
+      "session_id": "ac5fb1b5-7d7d-4a35-83e7-dcc353090800",
+      "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+      "receipt_sha256": "2d7b51c4e3900c2a32477b8a6a9ec597d7abb0e1661dc1914b2d43c8f2c8aa82",
+      "actual_import_status": "CLEAN_PASS",
+      "import_result": "PARTIAL",
+      "forge": {
+        "status": "PASS",
+        "session_id": "ac5fb1b5-7d7d-4a35-83e7-dcc353090800",
+        "job_uuid": "d74bdf53-3891-42a8-90cb-0f80bf980262",
+        "source_glb_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+        "receipt_sha256": "2d7b51c4e3900c2a32477b8a6a9ec597d7abb0e1661dc1914b2d43c8f2c8aa82",
+        "selected": {
+          "schema": "mesh-scout-review/v1",
+          "session_id": "ac5fb1b5-7d7d-4a35-83e7-dcc353090800",
+          "engine": "webglripper-1.3.2",
+          "selected_indices": [
+            0
+          ],
+          "selected_names": [
+            "P04OwnedPart0"
+          ],
+          "selected_count": 1,
+          "triangles": 12,
+          "texture_count": 1
+        },
+        "maya_mode": "clean",
+        "import_status": "CLEAN_PASS",
+        "topology_acceptance": "NOT_VERIFIED",
+        "import_result": "PARTIAL",
+        "diagnostic_status": "DIAGNOSTIC_VERIFIED",
+        "scope": "READ_ONLY_DIAGNOSTIC_ONLY",
+        "asset_acceptance": "NOT_VERIFIED",
+        "artistic_acceptance": "NOT_VERIFIED",
+        "forge_job_id": "c3dbe7b7dfb7470e85531e7445cb64ee",
+        "images": 31,
+        "summary": {
+          "comparison": {
+            "max_uv_error": 1.1175870895385742e-08,
+            "min_normal_dot": 1.0,
+            "uv": "VERIFIED_CORNERS",
+            "world_corner_error_cm": 1.6292069290102518e-05
+          },
+          "issues": {
+            "codes": [],
+            "codes_complete": true,
+            "count": 0
+          },
+          "schema": "mesh-scout-forge-summary/v1",
+          "source": {
+            "texture_count": 1,
+            "triangles": 12,
+            "vertices": 24
+          }
+        },
+        "unavailable_domains": [],
+        "inspection_sha256": "a5f93fe82da06ff486fc3d39b23c71fc6bc4a435ad1e94a54e5869e5aa107dd3",
+        "diagnostic_sha256": "7f4b3d166d9f3304b5c34ec25ba9f13e65a5b70ca73d36fa196f261d4dea6f93",
+        "manifest_sha256": "30641916a1a1351fff08e1d115d94cc6d2d7559dbf61644a5d9b28c57562779d"
+      },
+      "originals_unchanged": true,
+      "receipt_unchanged": true,
+      "parent_scene_unchanged_by_inspection": true,
+      "predispatch_negative_controls": [
+        {
+          "case": "substituted-source-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-job",
+          "result": "HOLD_NO_LOCAL_LEDGER"
+        },
+        {
+          "case": "substituted-session",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-receipt-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "exact-receipt-byte-tamper",
+          "result": "HOLD_CHANGED_RECEIPT"
+        },
+        {
+          "case": "preserved-original-byte-tamper",
+          "result": "HOLD_ORIGINAL_SHA"
+        }
+      ]
+    },
+    {
+      "case": "supported-raw",
+      "receiver_job_uuid": "844f2900-f295-45dd-8aa5-a3ec9eadb04e",
+      "session_id": "160e8c8a-4529-42b0-aa6f-0ecaf84af181",
+      "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+      "receipt_sha256": "442d33233b27202b99c2dddfe5c5a87cdcc77cc67b45dff5130dce872ab87027",
+      "actual_import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "forge": {
+        "status": "PASS",
+        "session_id": "160e8c8a-4529-42b0-aa6f-0ecaf84af181",
+        "job_uuid": "844f2900-f295-45dd-8aa5-a3ec9eadb04e",
+        "source_glb_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+        "receipt_sha256": "442d33233b27202b99c2dddfe5c5a87cdcc77cc67b45dff5130dce872ab87027",
+        "selected": {
+          "schema": "mesh-scout-review/v1",
+          "session_id": "160e8c8a-4529-42b0-aa6f-0ecaf84af181",
+          "engine": "webglripper-1.3.2",
+          "selected_indices": [
+            0
+          ],
+          "selected_names": [
+            "P04OwnedPart0"
+          ],
+          "selected_count": 1,
+          "triangles": 12,
+          "texture_count": 1
+        },
+        "maya_mode": "raw_preserve",
+        "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "topology_acceptance": "NOT_VERIFIED",
+        "import_result": "PARTIAL",
+        "diagnostic_status": "DIAGNOSTIC_VERIFIED",
+        "scope": "READ_ONLY_DIAGNOSTIC_ONLY",
+        "asset_acceptance": "NOT_VERIFIED",
+        "artistic_acceptance": "NOT_VERIFIED",
+        "forge_job_id": "5744aab6174d4d25a9cb80eedf787fc5",
+        "images": 31,
+        "summary": {
+          "comparison": {
+            "max_uv_error": 1.1175870895385742e-08,
+            "min_normal_dot": 1.0,
+            "uv": "VERIFIED_CORNERS",
+            "world_corner_error_cm": 1.6292069290102518e-05
+          },
+          "issues": {
+            "codes": [],
+            "codes_complete": true,
+            "count": 0
+          },
+          "schema": "mesh-scout-forge-summary/v1",
+          "source": {
+            "texture_count": 1,
+            "triangles": 12,
+            "vertices": 24
+          }
+        },
+        "unavailable_domains": [],
+        "inspection_sha256": "6cbfee49f97533243da87f804e32ba70a3b3f16127048f0340a1cdbd7c1aa137",
+        "diagnostic_sha256": "47112ec5c658cfd4b9b59de5c157fd87ab4813d80d37a142a31a05ff317d21a1",
+        "manifest_sha256": "77dfbdb30dd6fbf984e4cb5d3f34da0693fdff215c711b0fcae7fc36852e52f3"
+      },
+      "originals_unchanged": true,
+      "receipt_unchanged": true,
+      "parent_scene_unchanged_by_inspection": true,
+      "predispatch_negative_controls": [
+        {
+          "case": "substituted-source-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-job",
+          "result": "HOLD_NO_LOCAL_LEDGER"
+        },
+        {
+          "case": "substituted-session",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-receipt-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "exact-receipt-byte-tamper",
+          "result": "HOLD_CHANGED_RECEIPT"
+        },
+        {
+          "case": "preserved-original-byte-tamper",
+          "result": "HOLD_ORIGINAL_SHA"
+        }
+      ]
+    },
+    {
+      "case": "unsupported-multi-raw",
+      "receiver_job_uuid": "88f71f9a-7b46-426e-90ff-1781c3b5623d",
+      "session_id": "b1c2b23f-9f22-4779-a2b5-20cc3ce52847",
+      "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+      "receipt_sha256": "692753f72f6c3054ac009616a79b727296026ef580657f5005bd17e66627f15a",
+      "actual_import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "forge": {
+        "status": "HOLD",
+        "reason": "HOLD_UNSUPPORTED_FIELDS",
+        "session_id": "b1c2b23f-9f22-4779-a2b5-20cc3ce52847",
+        "job_uuid": "88f71f9a-7b46-426e-90ff-1781c3b5623d",
+        "source_glb_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+        "receipt_sha256": "692753f72f6c3054ac009616a79b727296026ef580657f5005bd17e66627f15a",
+        "selected": {
+          "schema": "mesh-scout-review/v1",
+          "session_id": "b1c2b23f-9f22-4779-a2b5-20cc3ce52847",
+          "engine": "webglripper-1.3.2",
+          "selected_indices": [
+            0,
+            1
+          ],
+          "selected_names": [
+            "P04OwnedPart0",
+            "P04OwnedPart1"
+          ],
+          "selected_count": 2,
+          "triangles": 24,
+          "texture_count": 2
+        },
+        "maya_mode": "raw_preserve",
+        "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "topology_acceptance": "NOT_VERIFIED",
+        "import_result": "PARTIAL"
+      },
+      "originals_unchanged": true,
+      "receipt_unchanged": true,
+      "parent_scene_unchanged_by_inspection": true,
+      "predispatch_negative_controls": [
+        {
+          "case": "substituted-source-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-job",
+          "result": "HOLD_NO_LOCAL_LEDGER"
+        },
+        {
+          "case": "substituted-session",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-receipt-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "exact-receipt-byte-tamper",
+          "result": "HOLD_CHANGED_RECEIPT"
+        },
+        {
+          "case": "preserved-original-byte-tamper",
+          "result": "HOLD_ORIGINAL_SHA"
+        }
+      ]
+    },
+    {
+      "case": "missing-image-raw",
+      "receiver_job_uuid": "b8310715-1fe1-4021-8290-7bab08f8d5cd",
+      "session_id": "17559bcc-a78c-4137-97c2-f71f115b858f",
+      "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+      "receipt_sha256": "6bdb3de8b705dc1ef86cb71cde86ebfd50495f6d753e075ae9e59701310e9ec2",
+      "actual_import_status": "RAW_IMPORTED_WITH_WARNINGS",
+      "import_result": "PARTIAL",
+      "forge": {
+        "status": "HOLD",
+        "reason": "HOLD_UNSUPPORTED_FIELDS",
+        "session_id": "17559bcc-a78c-4137-97c2-f71f115b858f",
+        "job_uuid": "b8310715-1fe1-4021-8290-7bab08f8d5cd",
+        "source_glb_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+        "receipt_sha256": "6bdb3de8b705dc1ef86cb71cde86ebfd50495f6d753e075ae9e59701310e9ec2",
+        "selected": {
+          "schema": "mesh-scout-review/v1",
+          "session_id": "17559bcc-a78c-4137-97c2-f71f115b858f",
+          "engine": "webglripper-1.3.2",
+          "selected_indices": [
+            0
+          ],
+          "selected_names": [
+            "P04OwnedPart0"
+          ],
+          "selected_count": 1,
+          "triangles": 12,
+          "texture_count": 0
+        },
+        "maya_mode": "raw_preserve",
+        "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "topology_acceptance": "NOT_VERIFIED",
+        "import_result": "PARTIAL"
+      },
+      "originals_unchanged": true,
+      "receipt_unchanged": true,
+      "parent_scene_unchanged_by_inspection": true,
+      "predispatch_negative_controls": [
+        {
+          "case": "substituted-source-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-job",
+          "result": "HOLD_NO_LOCAL_LEDGER"
+        },
+        {
+          "case": "substituted-session",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "substituted-receipt-sha",
+          "result": "HOLD_IDENTITY"
+        },
+        {
+          "case": "exact-receipt-byte-tamper",
+          "result": "HOLD_CHANGED_RECEIPT"
+        },
+        {
+          "case": "preserved-original-byte-tamper",
+          "result": "HOLD_ORIGINAL_SHA"
+        }
+      ]
+    }
+  ],
+  "primary_applications_modified": false,
+  "user_assets_used": false,
+  "source_cohort": {
+    "p04/adapter.py": "7f75d6a1288b2332242453a1853d21898fbc5c4708591e97ee9ad78197f0a003",
+    "p04/build_overlay.py": "95aebdbfef0194c97a25d8857e7a058d948878cc604c0e229b8724590dbebecc",
+    "p04/extension/forge-background.js": "762e06fda9b20a297f126ece923e3c03b35234a95fc0399b1415eb3191580708",
+    "p04/extension/forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "p04/extension/forge-ui.js": "90827a7d04bd52b618a134d4b21d98ae24396ae76f4f6f8e434a381ce329ff1f",
+    "p04/pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "p04/process_tree.py": "1df51f0843194a7391e786502404efcf9e48fe6c231ec6b3b3b4edc6a4991e00",
+    "p04/qa/fixture.cjs": "fb42ee9ef83c690086525bd93d9e46219501c664e01ccfbcc170841c24e6abf0",
+    "p04/qa/native_driver.py": "35d1409e1a23b5f212d180262e9bfeee3bbfa78534cba09edf8d8aad957e42d2",
+    "p04/qa/native_handoff.py": "d307f306dbf722aa14ff36a1f0eb6fbfbd4c1fcdc8d69c7844e25b8446756f83",
+    "p04/runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "p04/server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "p04/summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "p04/worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946",
+    "p09/payload/maya/maya_convert.py": "3ff479869180ae2406b5a51a9a72f97061c8a401563e060642f3cda85a90651b",
+    "p09/payload/maya/mesh_scout_clean_blender.py": "e487caeb117bb283065de059494d8aeb98b3371298bd5410772c5540b186c19c",
+    "p09/payload/maya/mesh_scout_clean_maya.py": "c108eb3c920270e770c1f0cbf57ce8ae6cc007f6e3bc3a1e8fbdc323b164cb59",
+    "p09/payload/maya/mesh_scout_clean_topology.py": "dc1c5cdabb15eb3ed8b68962d6a1b9dd09c130d43ba3d2e4f20a4c43ba345358",
+    "p09/payload/maya/mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "p09/payload/maya/mesh_scout_receiver.py": "1b9be5f3ba9490ed54bd5b670e4e53967bdce4293b79c1c93b1a558e5064cbda",
+    "p09/payload/maya/mesh_scout_recovery.py": "200c1858a62f205c519ea3f11f56cc7dce860e952ff23e727526cae2e87c5809"
+  },
+  "asset_acceptance": "NOT_VERIFIED"
+}

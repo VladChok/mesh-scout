@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "tests-python",
+    "exit_code": 0,
+    "summary": [
+      "test_changed_report_bytes_or_source_association_hold (test_summary.SummaryTests.test_changed_report_bytes_or_source_association_hold) ... ok",
+      "test_missing_malicious_unknown_or_nonfinite_summary_rejected (test_summary.SummaryTests.test_missing_malicious_unknown_or_nonfinite_summary_rejected) ... ok",
+      "test_missing_metrics_remain_absent_not_invented_zero (test_summary.SummaryTests.test_missing_metrics_remain_absent_not_invented_zero) ... ok",
+      "test_only_bounded_safe_issue_codes_forwarded_count_remains_actual (test_summary.SummaryTests.test_only_bounded_safe_issue_codes_forwarded_count_remains_actual) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 25 tests in 4.134s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "suite": "tests-node",
+    "exit_code": 0,
+    "summary": [
+      "\u2714 FORGE UI omits unknown metrics and displays unknown scan honestly (0.9143ms)",
+      "\u2139 tests 8",
+      "\u2139 suites 0",
+      "\u2139 pass 8",
+      "\u2139 fail 0",
+      "\u2139 cancelled 0",
+      "\u2139 skipped 0",
+      "\u2139 todo 0",
+      "\u2139 duration_ms 70.5409"
+    ]
+  },
+  {
+    "suite": "review-python",
+    "exit_code": 0,
+    "summary": [
+      "test_malicious_or_nonfinite_summary_is_closed (test_independent_summary.Summary.test_malicious_or_nonfinite_summary_is_closed) ... ok",
+      "test_missing_metrics_and_scan_stay_unknown (test_independent_summary.Summary.test_missing_metrics_and_scan_stay_unknown) ... ok",
+      "test_unknown_scan_is_distinct_from_measured_empty_scan (test_independent_summary.Summary.test_unknown_scan_is_distinct_from_measured_empty_scan) ... ok",
+      "test_unsafe_issue_text_is_never_projected_as_code (test_independent_summary.Summary.test_unsafe_issue_text_is_never_projected_as_code) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 26 tests in 10.186s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "suite": "review-node",
+    "exit_code": 0,
+    "summary": [
+      "\u2714 UI presents actual numerical report values and measured zero issue count as text (0.7657ms)",
+      "\u2139 tests 7",
+      "\u2139 suites 0",
+      "\u2139 pass 7",
+      "\u2139 fail 0",
+      "\u2139 cancelled 0",
+      "\u2139 skipped 0",
+      "\u2139 todo 0",
+      "\u2139 duration_ms 68.3182"
+    ]
+  }
+]

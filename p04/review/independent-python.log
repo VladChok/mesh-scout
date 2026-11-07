@@ -1,0 +1,31 @@
+test_active_cancel_remains_possible_after_receipt_expiry (test_independent_boundary.Boundaries.test_active_cancel_remains_possible_after_receipt_expiry) ... ok
+test_ambiguous_duplicate_session_revokes_first (test_independent_boundary.Boundaries.test_ambiguous_duplicate_session_revokes_first) ... ok
+test_browser_cannot_choose_path_command_or_substitute_identity (test_independent_boundary.Boundaries.test_browser_cannot_choose_path_command_or_substitute_identity) ... ok
+test_disk_receipt_does_not_grant_authority (test_independent_boundary.Boundaries.test_disk_receipt_does_not_grant_authority) ... ok
+test_exact_receipt_byte_pin (test_independent_boundary.Boundaries.test_exact_receipt_byte_pin) ... ok
+test_expiry_not_refreshed_by_repeated_terminal_callback (test_independent_boundary.Boundaries.test_expiry_not_refreshed_by_repeated_terminal_callback) ... ok
+test_missing_structured_report_cannot_become_pass (test_independent_boundary.Boundaries.test_missing_structured_report_cannot_become_pass) ... ok
+test_queued_unknown_hold_and_unconfirmed_rollback (test_independent_boundary.Boundaries.test_queued_unknown_hold_and_unconfirmed_rollback) ... ok
+test_raw_never_becomes_clean (test_independent_boundary.Boundaries.test_raw_never_becomes_clean) ... ok
+test_singleflight_cancel_and_no_hidden_retry (test_independent_boundary.Boundaries.test_singleflight_cancel_and_no_hidden_retry) ... ok
+test_substituted_original_and_mutated_selection (test_independent_boundary.Boundaries.test_substituted_original_and_mutated_selection) ... ok
+test_terminal_clean_partial_is_not_topology_acceptance (test_independent_boundary.Boundaries.test_terminal_clean_partial_is_not_topology_acceptance) ... ok
+test_verified_mapping_never_retains_hold_reason (test_independent_boundary.Boundaries.test_verified_mapping_never_retains_hold_reason) ... ok
+test_wrong_registered_root_and_missing_original (test_independent_boundary.Boundaries.test_wrong_registered_root_and_missing_original) ... ok
+test_exact_host_origin_bearer_and_closed_routes (test_independent_http.HTTPBoundary.test_exact_host_origin_bearer_and_closed_routes) ... ok
+test_cancel_kills_actual_descendant (test_independent_runtime.Runtime.test_cancel_kills_actual_descendant) ... ok
+test_real_junction_is_rejected_before_read (test_independent_runtime.Runtime.test_real_junction_is_rejected_before_read) ... ok
+test_release_inventory_and_actual_code (test_independent_runtime.Runtime.test_release_inventory_and_actual_code) ... ok
+test_timeout_kills_actual_descendant (test_independent_runtime.Runtime.test_timeout_kills_actual_descendant) ... ok
+test_actual_final_artifact_projection (test_independent_summary.Summary.test_actual_final_artifact_projection) ... ok
+test_changed_report_bytes_fail_even_when_json_equal (test_independent_summary.Summary.test_changed_report_bytes_fail_even_when_json_equal) ... ok
+test_foreign_source_or_manifest_never_relabels (test_independent_summary.Summary.test_foreign_source_or_manifest_never_relabels) ... ok
+test_malicious_or_nonfinite_summary_is_closed (test_independent_summary.Summary.test_malicious_or_nonfinite_summary_is_closed) ... ok
+test_missing_metrics_and_scan_stay_unknown (test_independent_summary.Summary.test_missing_metrics_and_scan_stay_unknown) ... ok
+test_unknown_scan_is_distinct_from_measured_empty_scan (test_independent_summary.Summary.test_unknown_scan_is_distinct_from_measured_empty_scan) ... ok
+test_unsafe_issue_text_is_never_projected_as_code (test_independent_summary.Summary.test_unsafe_issue_text_is_never_projected_as_code) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 10.356s
+
+OK

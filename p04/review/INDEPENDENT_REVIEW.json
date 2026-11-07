@@ -1,0 +1,183 @@
+{
+  "schema": "mesh-scout-p04-independent-review/v1",
+  "utc": "2026-11-07T12:26:04.049013+00:00",
+  "verdict": "P04_SOURCE_QA_ACCEPT_WITH_LIMITS",
+  "reviewer_role": "INDEPENDENT_OF_IMPLEMENTING_WORKER",
+  "source_base": "05b11c68058aa7dd78a948417041cc1b5f502fda",
+  "open_findings": [],
+  "fixed_findings": [
+    {
+      "id": "P04-REV-01",
+      "priority": "P2",
+      "problem": "Active inspect could not be cancelled after receipt expiry",
+      "reproduction": "Observe at1 ttl20; start at20; advance to22; cancel returned HOLD_EXPIRED_RECEIPT without setting event",
+      "verification": "test_active_cancel_remains_possible_after_receipt_expiry PASS; only active exact-binding status/cancel bypass expiry; new inspect/final PASS remain ledger-gated"
+    },
+    {
+      "id": "P04-REV-02",
+      "priority": "P2",
+      "problem": "Successful PASS retained stale HOLD_FORGE_UNCONFIRMED reason and UI displayed both",
+      "reproduction": "Observed native-attempt-03 supported Clean/Raw JSON; reproduced test_verified_mapping_never_retains_hold_reason",
+      "verification": "Focused regression PASS; final native Clean/Raw reason absent"
+    }
+  ],
+  "tests": {
+    "reviewer_owned": 33,
+    "reviewer_python": 26,
+    "reviewer_node": 7,
+    "independently_executed_existing_RC02": 6,
+    "total_executed_by_reviewer": 39,
+    "all_pass": true
+  },
+  "checks_sha256": "9ffc80e430372bc3505478801525115d8b56371d29ce8e061c9a8971739134d2",
+  "source_sha256": {
+    "p04/adapter.py": "7f75d6a1288b2332242453a1853d21898fbc5c4708591e97ee9ad78197f0a003",
+    "p04/build_overlay.py": "95aebdbfef0194c97a25d8857e7a058d948878cc604c0e229b8724590dbebecc",
+    "p04/extension/forge-background.js": "762e06fda9b20a297f126ece923e3c03b35234a95fc0399b1415eb3191580708",
+    "p04/extension/forge-controller.js": "83032a1f00ac728877990be2578aa50a556b2e5ffb90d8c090aa98df462bf685",
+    "p04/extension/forge-ui.js": "90827a7d04bd52b618a134d4b21d98ae24396ae76f4f6f8e434a381ce329ff1f",
+    "p04/FORGE_SEMANTIC_RETOPO_ARCHITECTURE.md": "9c54fcd645836f55fb141a798412950803658926f3d3c75cfb7598e220f33317",
+    "p04/pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "p04/process_tree.py": "1df51f0843194a7391e786502404efcf9e48fe6c231ec6b3b3b4edc6a4991e00",
+    "p04/qa/fixture.cjs": "fb42ee9ef83c690086525bd93d9e46219501c664e01ccfbcc170841c24e6abf0",
+    "p04/qa/native_driver.py": "35d1409e1a23b5f212d180262e9bfeee3bbfa78534cba09edf8d8aad957e42d2",
+    "p04/qa/native_handoff.py": "d307f306dbf722aa14ff36a1f0eb6fbfbd4c1fcdc8d69c7844e25b8446756f83",
+    "p04/README.md": "0e8d935110c87f583f4b525edd11dbcf540a6238132961cdbadd8cd139641db2",
+    "p04/runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "p04/server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "p04/summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "p04/tests/forge-controller.test.cjs": "eb1e3604442f2d0f4f8bbb77ceeaadcd020ac78257872e31b47ce8007c2640d7",
+    "p04/tests/forge-ui.test.cjs": "caa6206d5389a86f008aebaf191905fcd3798a4c4c39ea2eb423e7b82528499f",
+    "p04/tests/test_adapter.py": "5995f0b909cd118bf0aaaddd2d0a88c36f41004fd8126c2c99605507b5f57bcc",
+    "p04/tests/test_summary.py": "2799b8758b3342b66eb78499ea4e709d1e9dbb60a5b1b20e294a81fd1d190dc1",
+    "p04/worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946"
+  },
+  "native_final_source_cohort_sha256": "c5f53278f4f1978e88b74e8fc8c84eacd4ae60d381047ee11a5c5ad25c4bd8a8",
+  "native_final_cohort_matches_reviewed_source": true,
+  "native_audit_sha256": "04c95109e6a8faeb28c87f1101625e3fc158fd57261871c74a3e836c2c596d47",
+  "native_audit": {
+    "schema": "p04-independent-native-artifact-audit/v1",
+    "attempt": "native-final-report",
+    "report_sha256": "5c73d28129f4883e2f9aec9c4170bf239fda4f7046accbb555ed07cb8b45e0e1",
+    "cases": [
+      {
+        "case": "supported-clean",
+        "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+        "receipt_sha256": "2d7b51c4e3900c2a32477b8a6a9ec597d7abb0e1661dc1914b2d43c8f2c8aa82",
+        "import_status": "CLEAN_PASS",
+        "import_result": "PARTIAL",
+        "status": "PASS",
+        "images": 31,
+        "manifest_sha256": "30641916a1a1351fff08e1d115d94cc6d2d7559dbf61644a5d9b28c57562779d",
+        "inspection_sha256": "a5f93fe82da06ff486fc3d39b23c71fc6bc4a435ad1e94a54e5869e5aa107dd3",
+        "diagnostic_sha256": "7f4b3d166d9f3304b5c34ec25ba9f13e65a5b70ca73d36fa196f261d4dea6f93",
+        "all_state_pins_verified": true,
+        "all_pngs_decoded": true,
+        "independent_native_reader": true,
+        "stale_hold_reason": null,
+        "summary": {
+          "schema": "mesh-scout-forge-summary/v1",
+          "source": {
+            "vertices": 24,
+            "triangles": 12,
+            "texture_count": 1
+          },
+          "comparison": {
+            "world_corner_error_cm": 1.6292069290102518e-05,
+            "max_uv_error": 1.1175870895385742e-08,
+            "min_normal_dot": 1.0,
+            "uv": "VERIFIED_CORNERS"
+          },
+          "issues": {
+            "count": 0,
+            "codes": [],
+            "codes_complete": true
+          }
+        },
+        "summary_matches_actual_bound_report": true
+      },
+      {
+        "case": "supported-raw",
+        "source_sha256": "7f7c10d411627ef95f25f36b1ed7699ea6e0cdc6d95591792d9b58d7eba5c7ca",
+        "receipt_sha256": "442d33233b27202b99c2dddfe5c5a87cdcc77cc67b45dff5130dce872ab87027",
+        "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "import_result": "PARTIAL",
+        "status": "PASS",
+        "images": 31,
+        "manifest_sha256": "77dfbdb30dd6fbf984e4cb5d3f34da0693fdff215c711b0fcae7fc36852e52f3",
+        "inspection_sha256": "6cbfee49f97533243da87f804e32ba70a3b3f16127048f0340a1cdbd7c1aa137",
+        "diagnostic_sha256": "47112ec5c658cfd4b9b59de5c157fd87ab4813d80d37a142a31a05ff317d21a1",
+        "all_state_pins_verified": true,
+        "all_pngs_decoded": true,
+        "independent_native_reader": true,
+        "stale_hold_reason": null,
+        "summary": {
+          "schema": "mesh-scout-forge-summary/v1",
+          "source": {
+            "vertices": 24,
+            "triangles": 12,
+            "texture_count": 1
+          },
+          "comparison": {
+            "world_corner_error_cm": 1.6292069290102518e-05,
+            "max_uv_error": 1.1175870895385742e-08,
+            "min_normal_dot": 1.0,
+            "uv": "VERIFIED_CORNERS"
+          },
+          "issues": {
+            "count": 0,
+            "codes": [],
+            "codes_complete": true
+          }
+        },
+        "summary_matches_actual_bound_report": true
+      },
+      {
+        "case": "unsupported-multi-raw",
+        "source_sha256": "79e2650be27da5e07bb6f8b61458e3a7b1eb4fb17a47ebb7a14cfe23651de465",
+        "receipt_sha256": "692753f72f6c3054ac009616a79b727296026ef580657f5005bd17e66627f15a",
+        "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "import_result": "PARTIAL",
+        "status": "HOLD",
+        "reason": "HOLD_UNSUPPORTED_FIELDS"
+      },
+      {
+        "case": "missing-image-raw",
+        "source_sha256": "7f80bb47874cdf240a82b5cacfe0b6609f112610874823e66244385dafda6bca",
+        "receipt_sha256": "6bdb3de8b705dc1ef86cb71cde86ebfd50495f6d753e075ae9e59701310e9ec2",
+        "import_status": "RAW_IMPORTED_WITH_WARNINGS",
+        "import_result": "PARTIAL",
+        "status": "HOLD",
+        "reason": "HOLD_UNSUPPORTED_FIELDS"
+      }
+    ],
+    "browser_e2e": "NOT_RUN",
+    "production": "NOT_TOUCHED",
+    "scene_preservation": "HARNESS_ASSERTION_NOT_INDEPENDENTLY_REOBSERVED",
+    "native_runs_by_reviewer": 0
+  },
+  "authority_review": {
+    "local_live_receiver_ledger": true,
+    "sha_is_not_authentication": true,
+    "extension_owned_explicit_action": true,
+    "closed_wire": true,
+    "original_and_exact_receipt_bytes": true,
+    "selected_metadata_declarative": true,
+    "terminal_clean_raw_partial_distinct": true,
+    "read_only_diagnose_only": true,
+    "repair_export_routes": false,
+    "rc02_unmodified_and_exact_inventory_verified": true,
+    "summary_bound_to_actual_report_bytes": true,
+    "unknown_metrics_not_zero": true,
+    "published_logs_sanitized": true
+  },
+  "limits": [
+    "No actual Chrome/browser button E2E run or primary installation: NOT_RUN/BLOCKED for browser E2E acceptance.",
+    "Native runs were performed by parent harness; reviewer independently read and verified actual persisted artifacts, never launched Maya/Blender.",
+    "Scene preservation and primary applications untouched are harness assertions plus inspected isolation code; reviewer did not independently snapshot Maya scene state.",
+    "Missing-image native fixture HOLD_UNSUPPORTED_FIELDS proves fail-closed for that fixture, not a separately isolated missing-texture diagnostic.",
+    "Clean and Raw both retain import_result PARTIAL; diagnostic PASS is not asset/topology/artistic acceptance.",
+    "Synthetic receipt/runner fixtures test gates and mapping only; they are not native success evidence.",
+    "No production authorization, deployment, install, merge/release or repair/export is granted by this review."
+  ]
+}

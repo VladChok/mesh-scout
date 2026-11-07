@@ -1,0 +1,26 @@
+{
+  "schema": "mesh-scout-p04-evidence-manifest/v1",
+  "verdict": "P04_SOURCE_QA_ACCEPT_WITH_LIMITS",
+  "source_commit": "4f4eb37e1ef9c6421c15a385cac71f045b794f1a",
+  "accepted_p03_base": "05b11c68058aa7dd78a948417041cc1b5f502fda",
+  "independent_review_sha256": "6eebd9313fa379e12130a30b368bf00ee063071c302e2e834658cb52962960ae",
+  "independent_review_markdown_sha256": "9b8eb942b9914f74e68df087289ce164327519cc35de46be3a40515247f0c4fc",
+  "independent_checks_sha256": "9ffc80e430372bc3505478801525115d8b56371d29ce8e061c9a8971739134d2",
+  "qa_report_sha256": "cfe7f716b100a6323bf59519a6d86fa3565c840093859c03ad9921c9b8347162",
+  "future_architecture_sha256": "9c54fcd645836f55fb141a798412950803658926f3d3c75cfb7598e220f33317",
+  "files": {
+    "native-handoff.json": "5c73d28129f4883e2f9aec9c4170bf239fda4f7046accbb555ed07cb8b45e0e1",
+    "native-host-pins.json": "403d622e326b10ee294bd5f12136f500aef837f87ac784bab1de5f5661b030c4",
+    "native-source-cohort.json": "c5f53278f4f1978e88b74e8fc8c84eacd4ae60d381047ee11a5c5ad25c4bd8a8",
+    "native-terminal-receipts.json": "45fa8e7ed7491c72984fe9edf049ecf9742a330779a12f6f75ec18b280435d93",
+    "p03-regressions.json": "8498b2a2be1091c38c54a51004ac7682d627e1561825a6ad1e3b5b1c8c1ee6c6",
+    "p04-source-tests.json": "335ccdd302d2c81dec5e8d41ad66f785ac81d3a255587ea6f50973719fa19dc6",
+    "rc02-regressions.json": "57413e79cdb2e8cdba9020ad68ffbdf6fce89791b55d89787f6ec5f38c423f07",
+    "rc02-verification.json": "3ec413be1c3221260a6d4a6625236dc57433e9cf0c93e1baa81f06925a0ca1bf"
+  },
+  "primary_e2e": "NOT_RUN",
+  "native_browser_e2e": "NOT_RUN",
+  "production_install": "NOT_DONE",
+  "semantic_analyzer": "ARCHITECTURE_ONLY",
+  "retopo_engine": "ARCHITECTURE_ONLY"
+}
