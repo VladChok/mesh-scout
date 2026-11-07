@@ -1,0 +1,43 @@
+{
+  "schema": "p04-independent-primary-file-audit/v1",
+  "phase": "post",
+  "deployment_manifest_sha256": "fdebf1b18ac21a43d7bb1dfb67177d1915abde790e32951116cf9368c06b19fb",
+  "published_commit": "a96c63a3ce6e3607e8116820e4697cc466a5fd90",
+  "all19_reviewed_source_pins_match_commit_and_workspace": true,
+  "protected": {
+    "p03_receiver_files": {
+      "maya_convert.py": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+      "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+      "mesh_scout_clean_maya.py": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d",
+      "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+      "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+      "mesh_scout_receiver.py": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+      "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+    },
+    "existing_pair_sha256": "b8377eec89dc8237ae4f88ffc38b52728d8ff239b965b09092686177f9c8e168",
+    "user_setup_named_candidates": {
+      "profile_scripts/userSetup.py": "4fbc6b84191d778b797e290ba40ad339049d14619b9ab29459b28c1b25369500",
+      "profile_scripts/userSetup.mel": "3026c4fbce516a2df47d4f9099ed3718d461dd9d0b97d7828784e1b1c4a278af",
+      "shared_maya_scripts/userSetup.py": null,
+      "shared_maya_scripts/userSetup.mel": null
+    }
+  },
+  "owner_group_dacl_descriptor_sha256": {
+    "background.js": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+    "review.html": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+    "vendor/webglripper/webglripper.js": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9"
+  },
+  "reviewer_primary_writes": false,
+  "reviewer_apps_reloaded": false,
+  "reviewer_scene_operations": false,
+  "sacl_read_or_privilege_enabled": false,
+  "status": "INSTALLED_FILES_ONLY_VERIFIED",
+  "installed_files": 193,
+  "extension_unchanged_neighbors": 41,
+  "original_backup_restore_pairs": 3,
+  "installed_journal_complete": true,
+  "existing_target_owner_group_dacl_unchanged": true,
+  "p03_pair_named_user_setup_unchanged": true,
+  "live_primary_activation": "NOT_OBSERVED_BY_THIS_FILE_AUDIT",
+  "live_primary_inspect": "NOT_OBSERVED_BY_THIS_FILE_AUDIT"
+}

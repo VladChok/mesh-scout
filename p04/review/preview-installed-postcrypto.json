@@ -1,0 +1,26 @@
+{
+  "schema": "p04-independent-installed-preview-crypto/v1",
+  "status": "PASS",
+  "tests": 8,
+  "distinct_new_tests": false,
+  "source": "ACTUAL_INSTALLED_FACTORIES_AND_FILE_BACKED_EXTENSION_FETCH",
+  "cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "all13current_raw_hashes_match": true,
+  "completed330c_and8f37_real_hmac_fixtures": true,
+  "legacy_undefined_preserved": true,
+  "prepared_backup_verifier": "EXPLICIT_SYNTHETIC_SEAM_ASSERTING_GRAPH_KEY_STATUS",
+  "tampered_unknown_and_pending_hold": true,
+  "owner_db_read": false,
+  "owner_db_integrity": "NOT_VERIFIED",
+  "chrome_or_browser_used": false,
+  "http_requests": 0,
+  "primary_files_written": false,
+  "loaded_chrome_runtime": "NOT_OBSERVED",
+  "actual_owner_preview_recovery": "NOT_OBSERVED",
+  "log_sha256": "2e6dd1e8f62204fb97b5f868bfbcc77880284bbd393329f289cbd484d9271326",
+  "raw_log_sha256": "2e6dd1e8f62204fb97b5f868bfbcc77880284bbd393329f289cbd484d9271326",
+  "test_source_sha256": {
+    "recovery_history_fixture.js": "9bdd6a9621416f3acba6e6e5f346191f110acb58facafab276b51540336dbce8",
+    "test_independent_recovery_cohort.cjs": "150d4f987af2fb7d908e258d6d95ccc7cce188915230557666d09bb900313a27"
+  }
+}

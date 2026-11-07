@@ -1,0 +1,17 @@
+{
+  "schema": "p04-independent-primary-activation-attempt/v1",
+  "attempt": "primary-activation-v1",
+  "status": "HOLD",
+  "reason": "HOLD_ACTIVATION_FOREIGN_SHELF",
+  "maya_pid": 195076,
+  "activation_source_sha256": "a25e7b3b22990a1a2c22a72016b08e6562b75a1cd17f8124abe6de69a86443d0",
+  "activation_report_sha256": "4304ff4d6d8dce9239b7aef459fc12ed99c069dd7a9e9a24ef47b55904ac157e",
+  "review_method": "STATIC_SOURCE_AND_RECORDED_RESULT_ONLY",
+  "source_type_and_exact_two_button_gate_present": true,
+  "empty_ledger_must_be_true_for_later_acceptance": true,
+  "primary_activation_verified": false,
+  "primary_inspect": "NOT_RUN",
+  "reviewer_app_control": false,
+  "reviewer_primary_writes": false,
+  "scene_operations_by_reviewer": false
+}

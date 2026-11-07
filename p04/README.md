@@ -1,5 +1,7 @@
 # P04 receipt-bound FORGE companion
 
+Current installed-file update: [Preview compatibility correction](PREVIEW_COMPAT_FIX.md). The first P04 owner-profile installation exposed a stale recovery-cohort pin that empty-history QA missed. The current IMAGE16 builder seals the folded P04 code inside the unchanged thirteen-file schema; five installed files are corrected. Chrome reload and owner-profile Preview remain a separate observation, not an inferred PASS from files alone.
+
 Source-only candidate for [Mesh Scout #23](https://github.com/VladChok/mesh-scout/issues/23). All accepted `p09/` product files stay unchanged. Importing the companion does not install an extension, start Maya, change a primary profile, adopt old jobs or modify FORGE. The explicitly invoked `qa/native_driver.py` launches new isolated Blender and standalone Maya processes for owned fixtures.
 
 ## Components and authority

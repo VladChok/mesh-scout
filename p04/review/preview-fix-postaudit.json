@@ -1,0 +1,44 @@
+{
+  "schema": "p04-independent-preview-fix-file-audit/v1",
+  "phase": "post",
+  "status": "INSTALLED_FILES_ONLY_VERIFIED",
+  "manifest_sha256": "a5441552562c32f33177f3c1b8bb9cba67783b2563ca332ee1677333446b54c4",
+  "changed_files": [
+    "background.js",
+    "direct-popup.js",
+    "recovery-machine-cohort.json",
+    "review-ui.js",
+    "review.html"
+  ],
+  "replacements": 5,
+  "new_files": 0,
+  "deletions": 0,
+  "installed_inventory_files": 47,
+  "untouched_neighbors": 42,
+  "backup_restore_pairs": 5,
+  "all_stage_hashes_verified": true,
+  "current_destination_hashes_verified": true,
+  "closed13_cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "all_closed13_output_hashes_verified": true,
+  "core_machine_retirement_and_legacy_cohort_unchanged": true,
+  "inert_addon_hashes_unchanged": true,
+  "maya_runtime14_p03_pair_and_named_user_setup_unchanged": true,
+  "owner_group_dacl_sha256": {
+    "background.js": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+    "direct-popup.js": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+    "recovery-machine-cohort.json": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+    "review-ui.js": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9",
+    "review.html": "e8cae2217985d298b5115f71971183bd574207a06b90bd8eb94ab35772417ab9"
+  },
+  "sacl_scope": "NOT_AUDITED",
+  "owner_db_read": false,
+  "owner_db_integrity": "NOT_VERIFIED",
+  "browser_used": false,
+  "live_services_touched": false,
+  "reviewer_primary_writes": false,
+  "reviewed_source_sha256": {
+    "p04/build_overlay.py": "5d0bc64d2bb0b7735c0b3a7aaba597bb7926d536628303608a9fcc4cf95f7eb3",
+    "p04/qa/preview_compat.py": "181458273c3054cdfc5881674a72217cf64cdbd9a66834ef4acc902e59ce579f",
+    "p04/operator_host/deploy.py": "fbe511d654df41180e6678137dc6610a1286e89b755c7e9dc84263bf0426ff9d"
+  }
+}

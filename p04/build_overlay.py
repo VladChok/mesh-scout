@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import shutil
 
+try:
+    from .qa.preview_compat import rebuild as rebuild_preview_compat, IMAGE16_COHORT_SHA, LEGACY_COHORT_SHA
+except ImportError:
+    from qa.preview_compat import rebuild as rebuild_preview_compat, IMAGE16_COHORT_SHA, LEGACY_COHORT_SHA
+
 ROOT = Path(__file__).resolve().parent
 BASE = ROOT.parent / 'p09' / 'payload' / 'extension'
 BASE_COMMIT = '05b11c68058aa7dd78a948417041cc1b5f502fda'
@@ -76,12 +81,27 @@ def build(destination, *, source_root=None, source_inventory=None, source_label=
         raise ValueError('HOLD_SOURCE_LAYOUT')
     text = text.replace('<footer>', section + '<footer>').replace('</body>', '<script src="forge-ui.js"></script></body>')
     html.write_text(text, encoding='utf8', newline='\n')
+    recovery_profile='LEGACY_QA_ONLY_NOT_OPERATOR_HISTORY_SUPPORT'
+    recovery_proof=None
+    cohort_path=base/'recovery-machine-cohort.json'
+    if cohort_path.is_file():
+        original_cohort=json.loads(cohort_path.read_bytes())
+        if len(original_cohort.get('extensionFiles',{}))==13:
+            if hashlib.sha256(cohort_path.read_bytes()).hexdigest()!=IMAGE16_COHORT_SHA:
+                raise ValueError('HOLD_PREVIEW_UNKNOWN_COHORT')
+            recovery_proof=rebuild_preview_compat(destination)
+            recovery_profile='IMAGE16_CLOSED13_P04'
+        elif len(original_cohort.get('extensionFiles',{}))!=9 or hashlib.sha256(cohort_path.read_bytes()).hexdigest()!=LEGACY_COHORT_SHA:
+            raise ValueError('HOLD_PREVIEW_UNKNOWN_COHORT')
     if inventory(base) != before:
         raise ValueError('HOLD_BASE_CHANGED')
     record = dict(schema='mesh-scout-p04-overlay/v1', base_commit=None if external else BASE_COMMIT, source_only=True,
                   producer_metadata_profile='p04-scene-provenance/v1',
                   original_files=before, overlay_files=inventory(destination),
                   original_product_changes=[], production_install='NOT_AUTHORIZED')
+    record['recovery_compatibility']=recovery_profile
+    record['historySupport']='VERIFIED_IMAGE16_COMPLETED_HISTORY' if recovery_proof else 'ISOLATED_EMPTY_HISTORY_ONLY'
+    if recovery_proof is not None:record['recovery_proof']=recovery_proof
     if external:
         record['observed_source_profile'] = source_label
     (destination / 'P04_Overlay.json').write_text(json.dumps(record, indent=2), encoding='utf8')

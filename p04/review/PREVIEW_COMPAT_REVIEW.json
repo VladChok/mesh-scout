@@ -1,0 +1,89 @@
+{
+  "schema": "p04-independent-preview-compat-review/v1",
+  "verdict": "ACCEPT_SOURCE_AND_INSTALLED_FILE_FIX_WITH_LIMITS",
+  "blocking_findings": [],
+  "manifest_sha256": "a5441552562c32f33177f3c1b8bb9cba67783b2563ca332ee1677333446b54c4",
+  "candidate_closed13_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "patch_status_at_independent_precheck": "PREPARED_NOT_APPLIED",
+  "replacements": 5,
+  "new_files": 0,
+  "deletions": 0,
+  "unchanged_installed_neighbors": 42,
+  "installed_inventory": 47,
+  "independent_unique_checks": 11,
+  "check_breakdown": {
+    "real_crypto_and_cohort_node": 8,
+    "closed_build_python": 3
+  },
+  "reviewed_source_sha256": {
+    "p04/build_overlay.py": "5d0bc64d2bb0b7735c0b3a7aaba597bb7926d536628303608a9fcc4cf95f7eb3",
+    "p04/qa/preview_compat.py": "181458273c3054cdfc5881674a72217cf64cdbd9a66834ef4acc902e59ce579f",
+    "p04/operator_host/deploy.py": "fbe511d654df41180e6678137dc6610a1286e89b755c7e9dc84263bf0426ff9d"
+  },
+  "test_fixture_source_sha256": {
+    "p04/build_overlay.py": "5d0bc64d2bb0b7735c0b3a7aaba597bb7926d536628303608a9fcc4cf95f7eb3",
+    "p04/qa/preview_compat.py": "181458273c3054cdfc5881674a72217cf64cdbd9a66834ef4acc902e59ce579f",
+    "p04/review/recovery_history_fixture.js": "9bdd6a9621416f3acba6e6e5f346191f110acb58facafab276b51540336dbce8",
+    "p04/review/test_independent_recovery_cohort.cjs": "150d4f987af2fb7d908e258d6d95ccc7cce188915230557666d09bb900313a27",
+    "p04/review/test_independent_preview_build.py": "241662aae36c4361fb582fab3bc570ba58dab55c55924f3f16304fe4600f7c90"
+  },
+  "evidence_sha256": {
+    "preview-fix-preaudit.json": "8a54eecfc9e5be6141dc70d918cb3df50c405c303d8918f72a8f950f996f2072",
+    "preview-fix-checks.json": "b085a787824cc9b09d38993d085e54e87d7406be56d85d85798a294b47a433c6",
+    "recovery-installed-checks.json": "c888ca927ebd767dc8106c3bb4df66bd62890e21c08e3610a3fee0b7710fa048",
+    "recovery-installed-checks.log": "e825ef902fa474a525845a58d9225268f07e11bc6b8d0f7b686aa75ef3a08478",
+    "preview-candidate-crypto.log": "8d8e0e10018b1a7712b6aaeebf2fc9226b4eee3ebca9a4fef72a2c9bf85ebb18",
+    "preview-independent-build.log": "5492c7d66e41f57bfb6a5bbff1338c61de87a060ebb23795c2a68df06b5b0729",
+    "preview-fix-postaudit.json": "e7c3fba7d4d04b448bfd49d02554e4ba9a8c0c9f859375fe0611a61b64311042",
+    "preview-installed-postcrypto.json": "3c6157ac01b4bf974dbdbdf831d208f8ad96aeac3e5f81ede67d46a68a1969f7",
+    "preview-installed-postcrypto.log": "2e6dd1e8f62204fb97b5f868bfbcc77880284bbd393329f289cbd484d9271326"
+  },
+  "root_cause": {
+    "measured_required_files": 13,
+    "only_mismatch": "background.js",
+    "expected": "d4b159871a80dd51ed1414b6ffbb15512dfb297c3276b90443cb4651a74e08b0",
+    "actual": "7d51c474e41620d2c1c57f64003bab516fa2b95fe76759bca9541ded212703e3",
+    "actual_installed_cohort_call": "MACHINE_COHORT_HOLD",
+    "owner_db_read": false,
+    "owner_db_integrity": "NOT_VERIFIED"
+  },
+  "verified_boundaries": [
+    "Exact accepted 6da thirteen-file baseline and all 12 unaffectedrequiredsource pins; inverseP04background transformation must recover exact approvedd4b original.",
+    "Exact approved three P04 addon source pins before folding; arbitrary self-consistently hashed replacements rejected.",
+    "P04controller/background folded byte-exact into attestedbackground; P04UI byte-exact into attestedreview-ui.",
+    "Standaloneaddon files left byte-identical but importScripts/reviewHTML entryreferences removed.",
+    "Currentmachine13cohort pins exactly the resulting rawrequired13 files.",
+    "Core,machine,retirement verifiers and legacyrecovery-cohort.json byte-identical; no history re-signing/migration or auth/DB change.",
+    "Synthetic completed330c machine and8f37 retirement proofs validate with real HMAC/SHA and unchanged original records, including typedundefined payload representation.",
+    "Each 13runtimefiletamper; each 13inputtamper despite matching callerinventory; unknowncandidate/challenge/signature/payload/unknowncohort failclosed.",
+    "Pending/requesting/finalizing historical states cannot pass newwork gate or gain resume authority.",
+    "Actualfive old destination baselines/stageSHA plus5 backup/rehearsal pairs,42 neighbors and runtime 14/P03/pair/nameduserSetup verified read-only."
+  ],
+  "limits": [
+    "Only source and in-memory synthetic state were tested. No ownerChrome profile/IndexedDB/browserUI/CDP or actualHTTP was accessed.",
+    "Original prepared-backup verification is an explicit asserted synthetic seam; this does not verify owner historical DB integrity or the sole cause of their observed Preview failure.",
+    "File/cohort verification does not prove currently loaded Chrome service-worker/UI code or Preview recovery. Normal user extension reload and actual next Preview remain separate.",
+    "Closed13 repair covers the accepted IMAGE16 path. Legacy9 QA path is explicitly not operator-history compatibility.",
+    "Owner/Group/DACL comparison remains mandatory at apply with no ACL setter/fallback; SACL is outside this claim.",
+    "No working Maya/Bridge lifecycle, scene, import, repair, export, pairing, authentication or authority change is introduced.",
+    "Reviewer made no primary writes and did not operate working applications."
+  ],
+  "patch_status_after_independent_readback": "INSTALLED_FILES_ONLY_VERIFIED",
+  "postapply_actual_installed_crypto_repeat": {
+    "tests": 8,
+    "adds_distinct_test_count": false,
+    "status": "PASS",
+    "cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367"
+  },
+  "postapply_existing_five_owner_group_dacl_unchanged": true,
+  "consolidated_root_checks_observed": {
+    "total": 148,
+    "source_python": 67,
+    "source_node": 12,
+    "reviewer_python": 54,
+    "reviewer_node": 15,
+    "all_pass": true,
+    "record_sha256": "afe8bca875f18c92ec56876d9160c2378f446aaa79cbd75013acc0849968e9d6",
+    "reviewer_reran_full_suite": false
+  }
+}
