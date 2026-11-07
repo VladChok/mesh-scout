@@ -1,0 +1,57 @@
+{
+  "existing_tests_independently_rerun": {
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "test_geometry",
+      "test_geometry_input",
+      "test_handoff",
+      "test_surface_symmetry"
+    ],
+    "skipped": 0,
+    "source_sha256": {
+      "test_geometry.py": "93847874ea13ccd90d1f777c7d361447bb7cb1b27daf28c7bc2307105dc5c30a",
+      "test_geometry_input.py": "597eddd34d3c0c66c26b9682e3ff3bbac5ff3a7978a8ef27aeda2a357e4909b7",
+      "test_handoff.py": "1d70597429edfa7de56730d4057a87fd7f2aabc2ac1ec2be704e866973ebfcd4",
+      "test_surface_symmetry.py": "67beba16562dd0eaf96e100f61b942e1614739a8fa8f1bbcf93683858cd9562d"
+    },
+    "test_methods": 35
+  },
+  "fixture_mode": "owned synthetic GLB and synthetic P04 record bytes",
+  "independent_tests": {
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "test_independent"
+    ],
+    "skipped": 0,
+    "source_sha256": {
+      "test_independent.py": "315ac8ba60d7b5bdb56eb7ed11e9aa0960785d040c7b3562874e402aefd121a7"
+    },
+    "test_methods": 44
+  },
+  "json_schema_validation": {
+    "engine": "PowerShell Test-Json 7.6.9",
+    "negative_controls": [
+      "plan claims execution",
+      "decisions contain an unknown authority field"
+    ],
+    "positive_types": [
+      "semantic-analysis/v1",
+      "semantic-maps/v1",
+      "semantic-decisions/v1",
+      "semantic-plan/v1"
+    ],
+    "schema_sha256": "364e4b8c0013a2eb591b0ba794f9adebb21f42e6d3f99f00f201c2145d599e91"
+  },
+  "module_manifest_sha256": "7ecae54ec85f816adbbfac08371afeb2574e7d96cf40bb7804286345340a9e95",
+  "new_source_findings_open": 0,
+  "platform": "Windows",
+  "primary_maya_or_chrome_touched": false,
+  "python": "3.13.15",
+  "runtime_files_verified": 13,
+  "schema": "p05-independent-source-review/v1",
+  "source_and_receipt_unchanged": true,
+  "timestamp_utc": "2026-11-07T20:16:13+00:00",
+  "verdict": "ACCEPT_WITH_LIMITS"
+}

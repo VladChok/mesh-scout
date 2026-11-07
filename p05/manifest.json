@@ -1,0 +1,19 @@
+{
+  "files": {
+    "__init__.py": "e4942763dcfdd12701931f4f4ca3d7bbd21ed59c628ac55b2bc3d69230f6da24",
+    "__main__.py": "6dfd2724ae001577b0f688024ae91256d27a086f6f12933c8e234b6d8b33a0ee",
+    "atlas.py": "84057847f7f8775b029942d5eccc4ed4fcd1af75d1363433516ef9c03f1933ca",
+    "contract.json": "c5a73d9924483988503da08abdee61368d4de4bc713cbfff7792d897e7d7f885",
+    "forge_handoff.py": "a0f2ade1dd66ef70a0a6f5aae68bdde27ccc3ecff51e6d696fa715af98a576d0",
+    "geometry.py": "05c780eb25a35bcd2b45d82cdc0dc59f172b8a771d6b14ff7307f3676644b835",
+    "geometry_input.py": "9071117b8dbebecbca271775e0e95f804b347691bfb8c9c033db500c64289a91",
+    "pipeline.py": "526800c3af9e1c32ff68122b93d1b2a7587678e2884393f9432fb6f03626b14e",
+    "schemas.json": "364e4b8c0013a2eb591b0ba794f9adebb21f42e6d3f99f00f201c2145d599e91",
+    "seal.py": "17a1f3d29bd6618e9860cee740765c89b8f76e756fac4efe4c4823e485581582",
+    "semantics.py": "2ccb1d42c712e4c2b38eb0fab79b1e65eb7a74b4b1fcac400a965da9e04e0869",
+    "surface_symmetry.py": "84fb6ae969873d63f61b318ec704a306e91461715e486000281560e113b2519d",
+    "viewer.js": "98d887211b81b1fdea37eb16d3a443f0c3fa675c639f75d288c5fca08cc0ba69"
+  },
+  "schema": "semantic-module/v1",
+  "version": "0.1.0"
+}

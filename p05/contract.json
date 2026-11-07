@@ -1,0 +1,15 @@
+{
+  "schema": "semantic-profile/v1",
+  "version": "0.1.0",
+  "analysis_schema": "semantic-analysis/v1",
+  "maps_schema": "semantic-maps/v1",
+  "decision_schema": "semantic-decisions/v1",
+  "plan_schema": "semantic-plan/v1",
+  "labels": ["UNKNOWN", "FACE", "EYE", "MOUTH", "HAND", "JOINT", "CLOTHING", "ACCESSORY", "BODY", "HAIR"],
+  "loop_labels": {"eye_loop":"EYE", "mouth_loop":"MOUTH", "finger_loop":"HAND", "joint_loop":"JOINT"},
+  "source_indices": "glTF node, mesh, primitive, source accessor vertex and part-local triangle ordinal in the captured GLB",
+  "coordinates": "glTF world / meters / Y up",
+  "default_constraints": ["keep all input geometry including unmatched details", "keep UV corners, seams, normals and material assignments", "no mirroring without artist review", "no deformation or original quad inference"],
+  "limits": {"bytes":33554432, "expanded_vertices":100000, "triangles":150000, "parts":512, "seconds":45},
+  "plan_authorizes_mesh_edits": false
+}
