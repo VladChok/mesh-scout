@@ -1,0 +1,15 @@
+{
+  "files": {
+    "__init__.py": "dfb055ccacd0b7fe4026cda514bf1f7459c5403dcb6cc66a5c3d3dda227a03ce",
+    "__main__.py": "b4e3fa2bafea9475f9f120f9b3216f974323bddde926357221aae132c03324cd",
+    "fit.py": "55ff7f8e364a6c134ce828a43deadfe15f5a88859c1b1e6bc87b1b07f9d5e5c9",
+    "job.py": "e20efcd04a586e5df31b50934a30ab196f82efefc891bf6d75a6ab4a48b748ed",
+    "maya_scene.py": "9119124b227d40eb4e37574777b0aba08567e62bce521f124a7ed107681e27f0",
+    "path.py": "c923a7eb9c0d28f82e20b552bca46f02362ee76c085daffec5aa46e74f42de34",
+    "requirements.txt": "f90a54ab960df73978320a27864c4073ffebb5d15ee82ac01220fb601534297b",
+    "surface.py": "4e0d3643bebbc986cda0baa4a3ddc1b8875a698d6575e63ef0c83cf97f5e601a"
+  },
+  "schema": "facial-guide-release/v1",
+  "source_profile": "sealed Mesh Scout P05/P06, visible approved triangles",
+  "version": "0.1.0"
+}
