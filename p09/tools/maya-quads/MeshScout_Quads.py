@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Drag into Maya's viewport to make a static quad copy of selected polygon meshes."""
-from collections import defaultdict
+"""Remove triangulation diagonals on static Maya copies; never subdivide."""
+from collections import Counter, defaultdict
 from math import cos, isfinite, radians
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -100,7 +100,7 @@ def _new_shape(transform, points, faces):
     return om.MFnMesh(om.MDagPath.getAPathTo(mesh))
 
 
-def _exportable_pairs(source, eligible):
+def _exportable_pairs(source, eligible, known=False):
     """Check Maya's initial/file-load split before it chooses between neighbors."""
     if not eligible:
         return {}
@@ -117,10 +117,10 @@ def _exportable_pairs(source, eligible):
         ring = [source.points[i] for i in loop]
         directions = [ring[(j + 1) % 4] - ring[j] for j in range(4)]
         lengths = [d.length() for d in directions]
-        if min(lengths) == 0 or max(lengths) > 10 * min(lengths):
+        if min(lengths) == 0 or (not known and max(lengths) > 10 * min(lengths)):
             continue
         normal = (ring[2] - ring[0]) ^ (ring[3] - ring[1])
-        if any((directions[j - 1] ^ d) * normal <= 0 or
+        if not known and any((directions[j - 1] ^ d) * normal <= 0 or
                abs(directions[j - 1] * d) > _CORNER_LIMIT * lengths[j - 1] * lengths[j]
                for j, d in enumerate(directions)):
             continue
@@ -181,6 +181,93 @@ def _pairs(source, angle, capture_normals):
                 result[a] = (loops[key], (a, b))
                 result[b] = None
     return result
+
+
+def _history_pairs(source):
+    """Only the immediate polyTriangulate input is evidence of pre-split faces."""
+    plug = cmds.connectionInfo(source.path.fullPathName() + ".inMesh", sourceFromDestination=True)
+    if not plug:
+        return None
+    node, attr = plug.split(".", 1)
+    if cmds.nodeType(node) != "polyTriangulate" or attr not in ("output", "out"):
+        return None
+    sel = om.MSelectionList()
+    sel.add(node)
+    dep = om.MFnDependencyNode(sel.getDependNode(0))
+    data = dep.findPlug("inputPolymesh", False).asMObject()
+    mismatch = "Не удалось точно сопоставить грани до и после Triangulate. Копия не создана."
+    if data.isNull():
+        raise ValueError(mismatch)
+    original = om.MFnMesh(data)
+    if original.numVertices != len(source.points) or original.getHoles():
+        raise ValueError(mismatch)
+    outlines = _rows(*original.getVertices())
+    # Never match across positions, across objects, or merely by a plausible
+    # angle. Each current face has to belong to one specific input polygon.
+    memberships = defaultdict(set)
+    for i, loop in enumerate(outlines):
+        if len(loop) < 3 or len(set(loop)) != len(loop):
+            raise ValueError(mismatch)
+        for v in loop:
+            memberships[v].add(i)
+    groups = defaultdict(list)
+    for f, loop in enumerate(source.faces):
+        candidates = set.intersection(*(memberships[v] for v in loop))
+        if len(candidates) != 1:
+            raise ValueError(mismatch)
+        groups[candidates.pop()].append(f)
+    candidates, removable = {}, 0
+    for i, outline in enumerate(outlines):
+        owners = groups[i]
+        if len(owners) == 1 and _oriented(source.faces[owners[0]]) == _oriented(outline):
+            continue  # Includes genuine, adjacent original triangles.
+        pieces = [source.faces[f] for f in owners]
+        if len(pieces) != len(outline) - 2 or any(len(p) != 3 or len(set(p)) != 3 for p in pieces):
+            raise ValueError(mismatch)
+        directed = Counter((u, loop[(j+1) % len(loop)]) for loop in pieces for j, u in enumerate(loop))
+        boundary = set(zip(outline, outline[1:] + outline[:1]))
+        if any(n != 1 for n in directed.values()) or {
+                (u, v) for u, v in directed if (v, u) not in directed} != boundary:
+            raise ValueError(mismatch)
+        if len(outline) != 4:
+            continue  # Do not reinterpret the internal diagonals of n-gons as quads.
+        a, b = owners
+        shared = set(source.faces[a]).intersection(source.faces[b])
+        if len(shared) != 2:
+            raise ValueError(mismatch)
+        key = _edge(*shared)
+        removable += 1
+        if (set(source.edges[key][1]) == {a, b}
+                and source.joinable(key, True, (a, b), False)):
+            candidates[key] = (a, b)
+    picked = {}
+    for key, loop in _exportable_pairs(source, candidates, known=True).items():
+        a, b = sorted(candidates[key])
+        picked[a], picked[b] = (loop, (a, b)), None
+    return picked, removable
+
+
+def _choose(source, angle, capture_normals, approximate):
+    evidence = _history_pairs(source)
+    if evidence is not None:
+        return evidence[0], "history", evidence[1]
+    if any(len(f) != 3 for f in source.faces):
+        return {}, "existing", 0
+    if not approximate:
+        raise ValueError("В меше только треугольники, истории Triangulate нет. "
+                         "Нужен исходный OBJ/FBX с гранями или кнопка «Подобрать пары для захвата».")
+    return _pairs(source, angle, capture_normals), "estimated", None
+
+
+def _check_edges(source, target, rows):
+    joined = [ids for _, ids in rows if len(ids) == 2]
+    removed = {_edge(*set(source.faces[a]).intersection(source.faces[b])) for a, b in joined}
+    actual = {_edge(*target.getEdgeVertices(i)) for i in range(target.numEdges)}
+    if (target.numVertices != len(source.points) or target.numPolygons != len(source.faces) - len(joined)
+            or len(removed) != len(joined) or actual != source.edges.keys() - removed
+            or any(a != b for a, b in zip(source.points, target.getPoints()))):
+        raise ValueError("Проверка рёбер и вершин не прошла. Копия не создана.")
+    return len(removed)
 
 
 def _plan(source, pairs):
@@ -293,127 +380,6 @@ def _transfer(source, target, rows):
             cmds.sets(members, edit=True, forceElement=sg)
 
 
-def _linear_quads(dst, source):
-    """Linear face division on the original surface, with face-local interpolation."""
-    if all(len(f) == 4 for f in source.faces):
-        rows = [(face, (i,)) for i, face in enumerate(source.faces)]
-        target, rows = _build_surface(dst, source, rows)
-        _transfer(source, target, rows)
-        return target.numPolygons
-    rows = [(tri, (i,)) for i, tris in enumerate(source.tess) for tri in tris]
-    parents = {frozenset(tri): owners[0] for tri, owners in rows}
-    if len(parents) != len(rows):
-        raise ValueError("В модели есть наложенные треугольники с одинаковыми вершинами.")
-    target = _new_shape(dst, source.points, [tri for tri, _ in rows])
-    _transfer(source, target, rows)
-    name = target.fullPathName()
-    cmds.polySubdivideFacet(name, divisions=1, mode=0, constructionHistory=False)
-    cmds.delete(name, constructionHistory=True)
-    target = om.MFnMesh(_path(name))
-    counts, verts = target.getVertices()
-    faces = _rows(counts, verts)
-    if len(faces) != 3 * len(rows) or any(n != 4 for n in counts):
-        raise ValueError("Maya не построила четыре угла у каждой грани.")
-    n_old = len(source.points)
-    endpoints = defaultdict(set)
-    for i in range(target.numEdges):
-        a, b = target.getEdgeVertices(i)
-        if (a < n_old) != (b < n_old):
-            endpoints[max(a, b)].add(min(a, b))
-
-    desired_normals = []
-    uv_in = {n: source.fn.getUVs(n) for n in source.uv}
-    uv_out = {n: (list(u), list(v), {}, [], []) for n, (u, v) in uv_in.items()}
-    color_in = {n: source.fn.getColors(n) for n in source.colors}
-    color_out = {n: target.getColors(n) for n in source.colors}
-    color_values = {n: {} for n in source.colors}
-    out_shaders, out_ids = target.getConnectedShaders(0)
-    points = target.getPoints()
-    for i, face in enumerate(faces):
-        old = [v for v in face if v < n_old]
-        triangle = frozenset(v for mid in face for v in endpoints.get(mid, ()))
-        if len(old) != 1 or triangle not in parents:
-            raise ValueError("Не найдена исходная грань после деления.")
-        parent = parents[triangle]
-        for n, table in source.uv.items():
-            uv_out[n][3].append(4 if table[parent] else 0)
-        src_slot, out_slot = source.shader_ids[parent], out_ids[i]
-        if ((src_slot < 0) != (out_slot < 0) or
-                (src_slot >= 0 and source.shaders[src_slot] != out_shaders[out_slot])):
-            raise ValueError("Изменилось назначение материала.")
-        for local, vertex in enumerate(face):
-            contributors = (vertex,) if vertex < n_old else sorted(endpoints.get(vertex) or triangle)
-            ids = [source.faces[parent].index(v) for v in contributors]
-            w = 1.0 / len(ids)
-            pos = om.MVector()
-            normal = om.MVector()
-            for v, j in zip(contributors, ids):
-                pos += om.MVector(source.points[v]) * w
-                normal += om.MVector(source.normals[source.normal_ids[parent][j]]) * w
-            # Add Divisions may use a weighted face center. Use the same
-            # barycentric weights for geometry, texture coordinates and shading.
-            points[vertex] = om.MPoint(pos)
-            desired_normals.append(normal.normal() if normal.length() > 1e-8 else None)
-            for n, (out_u, out_v, new_ids, _, assignments) in uv_out.items():
-                src_uv = source.uv[n][parent]
-                if not src_uv:
-                    continue
-                old_ids = tuple(src_uv[j] for j in ids)
-                if len(old_ids) == 1:
-                    assignments.append(old_ids[0])
-                    continue
-                # Equal coordinates on two UV islands still have different IDs.
-                # Share a midpoint only when both endpoint assignments agree.
-                key = (vertex, old_ids)
-                if key not in new_ids:
-                    new_ids[key] = len(out_u)
-                    for output, original in zip((out_u, out_v), uv_in[n]):
-                        output.append(sum(original[k] * w for k in old_ids))
-                assignments.append(new_ids[key])
-            for n, table in source.colors.items():
-                old_ids = [table[parent][j] for j in ids]
-                if min(old_ids) >= 0:
-                    k = target.getColorIndex(i, local, n)
-                    value = tuple(sum(color_in[n][k0][axis] * w for k0 in old_ids) for axis in range(4))
-                    previous = color_values[n].setdefault(k, value)
-                    if k < 0 or any(abs(a-b) > 1e-6 for a,b in zip(value, previous)):
-                        raise ValueError("Maya объединила разные цвета вершин " + n)
-    target.setPoints(points)
-    target.updateSurface()
-    for n, (u, v, _, counts, assignments) in uv_out.items():
-        target.clearUVs(n)
-        target.syncObject()
-        if n not in target.getUVSetNames():
-            target.createUVSet(n)
-        try:
-            target.setUVs(u, v, n)
-        except RuntimeError as exc:
-            raise ValueError(f"UV {name} {n}: current {target.numUVs(n)}, new {len(u)}") from exc
-        target.assignUVs(counts, assignments, n)
-        if target.getUvShellsIds(n)[0] != source.fn.getUvShellsIds(n)[0]:
-            raise ValueError("Изменилось число UV-островов в наборе " + n)
-    for n, palette in color_out.items():
-        for index, value in color_values[n].items():
-            palette[index] = om.MColor(value)
-        target.setColors(palette, n, source.fn.getColorRepresentation(n))
-    normals = target.getNormals()
-    _, normal_ids = target.getNormalIds()
-    vectors, face_ids, vertex_ids = [], [], []
-    for corner, desired in enumerate(desired_normals):
-        if desired is not None and (desired - om.MVector(normals[normal_ids[corner]])).length() > 1e-5:
-            vectors.append(desired)
-            face_ids.append(corner // 4)
-            vertex_ids.append(verts[corner])
-    if vectors:
-        target.setFaceVertexNormals(vectors, face_ids, vertex_ids)
-    actual_normals = target.getNormals()
-    _, actual_ids = target.getNormalIds()
-    if any(wanted is not None and (om.MVector(actual_normals[index]) - wanted).length() > 1.5e-5
-           for index, wanted in zip(actual_ids, desired_normals)):
-        raise ValueError("Не удалось сохранить нормали при делении.")
-    return len(faces)
-
-
 def _mesh_selection(nodes):
     shapes = []
     for node in nodes:
@@ -430,8 +396,10 @@ def _mesh_selection(nodes):
     return shapes
 
 
-def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, all_quads=False):
-    """Create independent static meshes at the selected objects' world transforms."""
+def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, all_quads=False, *, approximate=False):
+    """Restore evidenced quads; guessed pairs on triangle-only meshes require opt-in."""
+    if all_quads:
+        raise ValueError("Деление граней отключено. Эта версия только убирает диагонали.")
     angle = float(angle)
     if not isfinite(angle) or not 0 <= angle <= 180:
         raise ValueError("Угол должен быть от 0 до 180 градусов.")
@@ -442,8 +410,9 @@ def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, 
     try:
         for name in shapes:
             src = _Source(name)
+            pairs, mode, known = _choose(src, angle, capture_normals, approximate)
             parent = cmds.listRelatives(name, parent=True, fullPath=True)[0]
-            label = parent.rsplit("|", 1)[-1].rsplit(":", 1)[-1] + ("_AllQuads" if all_quads else "_Quads")
+            label = parent.rsplit("|", 1)[-1].rsplit(":", 1)[-1] + "_Quads"
             dst = cmds.createNode("transform", name=":" + label)
             dst = cmds.ls(dst, long=True)[0]
             made.append(dst)
@@ -451,15 +420,12 @@ def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, 
             for pivot in ("rotatePivot", "scalePivot"):
                 value = cmds.xform(parent, query=True, worldSpace=True, **{pivot: True})
                 cmds.xform(dst, worldSpace=True, preserve=True, **{pivot: value})
-            if all_quads:
-                reports.append({"mesh": dst, "joined": 0, "quads": _linear_quads(dst, src), "triangles": 0})
-            else:
-                pairs = _pairs(src, angle, capture_normals)
-                target, rows = _build_surface(dst, src, _plan(src, pairs))
-                _transfer(src, target, rows)
-                reports.append({"mesh": dst, "joined": sum(len(ids) == 2 for _, ids in rows),
-                                "quads": sum(len(face) == 4 for face, _ in rows),
-                                "triangles": sum(len(face) == 3 for face, _ in rows)})
+            target, rows = _build_surface(dst, src, _plan(src, pairs))
+            _transfer(src, target, rows)
+            removed = _check_edges(src, target, rows)
+            reports.append({"mesh": dst, "mode": mode, "joined": removed, "known_candidates": known,
+                            "quads": sum(len(face) == 4 for face, _ in rows),
+                            "triangles": sum(len(face) == 3 for face, _ in rows)})
         if hide_source:
             for name in shapes:
                 plug = name + ".visibility"
@@ -530,36 +496,40 @@ def show():
     window = "MeshScoutQuadTool"
     if cmds.window(window, exists=True):
         cmds.deleteUI(window)
-    cmds.window(window, title="Mesh Scout · Квады", sizeable=True, widthHeight=(370, 205))
+    cmds.window(window, title="Mesh Scout · Убрать диагонали", sizeable=True, widthHeight=(415, 295))
     cmds.columnLayout(adjustableColumn=True, rowSpacing=6, columnAttach=("both", 10))
-    def change_mode(mode):
-        lite = mode == 1
-        cmds.floatSliderGrp(angle, edit=True, enable=lite)
-        cmds.checkBox(capture, edit=True, enable=lite)
-        cmds.text(status, edit=True, label="Выдели модель или группу." if lite else
-                  "Каждый исходный треугольник даст 3 квада.")
-    mode = cmds.radioButtonGrp(numberOfRadioButtons=2, labelArray2=["Объединить пары", "100% квадов"],
-                               select=1, columnWidth2=(165, 160),
-                               changeCommand=lambda *_: change_mode(cmds.radioButtonGrp(mode, query=True, select=True)))
-    angle = cmds.floatSliderGrp(label="Угол сгиба", field=True, value=30, minValue=0, maxValue=90,
-                                fieldMaxValue=180, precision=0, columnWidth3=(80, 40, 190))
+    cmds.text(label="По истории Maya можно убрать именно диагонали исходных квадов. "
+                    "Исходные треугольники останутся.", align="left", wordWrap=True)
+    cmds.button(label="Восстановить грани по истории", height=32, command=lambda *_: build(False))
+    cmds.separator(style="in")
+    cmds.text(label="В WebGL-захвате могут остаться только треугольники. Подбор создаёт "
+                    "приблизительную копию на тех же вершинах.", align="left", wordWrap=True)
+    angle = cmds.floatSliderGrp(label="Угол для подбора", field=True, value=30, minValue=0, maxValue=90,
+                                fieldMaxValue=180, precision=0, columnWidth3=(105, 40, 190))
     capture = cmds.checkBox(label="Учитывать явные нормали захвата", value=True)
+    cmds.button(label="Подобрать пары для захвата", height=30, command=lambda *_: build(True))
+    cmds.separator(style="in")
     hide = cmds.checkBox(label="Скрыть исходник после создания копии", value=True)
     status = cmds.text(label="Выдели модель или группу.", align="left", wordWrap=True)
     result_uuids = []
 
-    def build(*_):
+    def build(approximate):
         result_uuids.clear()
         cmds.button(save, edit=True, enable=False)
         try:
             rows = build_copies(angle=cmds.floatSliderGrp(angle, q=True, value=True),
                                 capture_normals=cmds.checkBox(capture, q=True, value=True),
                                 hide_source=cmds.checkBox(hide, q=True, value=True),
-                                all_quads=cmds.radioButtonGrp(mode, q=True, select=True) == 2)
+                                approximate=approximate)
             result_uuids[:] = [cmds.ls(row["mesh"], uuid=True)[0] for row in rows]
             cmds.button(save, edit=True, enable=True)
-            message = "Квадов: {}. Треугольников: {}.".format(
-                sum(row["quads"] for row in rows), sum(row["triangles"] for row in rows))
+            message = "Убрано рёбер: {}. Квадов: {}. Треугольников: {}.".format(
+                sum(r["joined"] for r in rows), sum(r["quads"] for r in rows), sum(r["triangles"] for r in rows))
+            if any(r["mode"] == "estimated" for r in rows):
+                message += " Для захвата пары подобраны приблизительно."
+            skipped = sum(r["known_candidates"] - r["joined"] for r in rows if r["mode"] == "history")
+            if skipped:
+                message += f" Сохранено диагоналей для защиты поверхности: {skipped}."
         except (ValueError, RuntimeError) as exc:
             message = str(exc)
             cmds.warning(message)
@@ -578,7 +548,6 @@ def show():
             cmds.text(status, edit=True, label=str(exc))
             cmds.warning(str(exc))
 
-    cmds.button(label="Собрать квады на копии", height=34, command=build)
     save = cmds.button(label="Сохранить копию в FBX…", enable=False, command=save_copy)
     cmds.showWindow(window)
     return window
