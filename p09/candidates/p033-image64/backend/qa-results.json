@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "cases": 15,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "candidate_sha256": "f7ba9b90b92a256101312828ae10ef547e4e238610d13d64ed98e7c60595308f",
+  "baseline_sha256": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+  "encoded_image_mib": 64,
+  "glb_mib": 128,
+  "zip_mib": 32,
+  "decoded_raster_estimate_mib": 256,
+  "estimate": "RGBA8 minimum, increased for higher-precision encoded samples and channel counts",
+  "max_axis_px": 8192,
+  "encoded_semantic_image_reference_mib": 128,
+  "free_disk_reserve_mib": 100,
+  "chunk_kib": 256,
+  "receiver_instances": 0,
+  "network_calls": 0,
+  "maya_calls": 0,
+  "installed_writes": 0
+}

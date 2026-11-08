@@ -1,0 +1,23 @@
+{
+  "format": "mesh-scout-machine-recovery-cohort/v1",
+  "extensionFiles": {
+    "background.js": "9593e88fa4496cf7d0cea5f3963073c7f2fe9dd28d061a6193d68461472f2984",
+    "recovery-core.js": "4b391c0bd6a8d2225f7450b06bf81f8ffd31a7c06fa78bd7b71ef683005952cd",
+    "recovery-codec.js": "f01cd797b604e5af9a461c40d7e361523660599e4346fba32e2ed49c7fb1f61f",
+    "recovery-diagnostics.js": "e78213be4ec2de62bfe4cee86b575e943a4b9b18c3a8b6678045fb4b76e7328a",
+    "recovery-machine.js": "187cce5af50c3a9a8e86291018cbd665318726d9b5b231e5f6d4f78e2c8a2901",
+    "recovery-ui.js": "2871dfaca798e552575c64ab0411922b4b5bd2d0bf06069a786ec5b700f7a366",
+    "recovery.html": "21a168ee05a510fb29eb09b26dd7953cdb77978ee494eac3af7618fb4bba7d99",
+    "review-store.js": "b10750a7e4c9e77518099f3c4a29d4c43856bd0b987c98fef9914209f5575a05",
+    "review-controller.js": "ecbcffc61457e71aaaec26e5f47fd839b650dcebdf8dd780ce21d5b04e658f0b",
+    "review-retirement.js": "4b00ccdad5fdace40b6ec59a0aa77a8c191ea358029aa469b29582f430f064b3",
+    "direct-bridge.js": "8a2439dc090bdd178a9464a9ef6e380e691716daa39eefc492e18ff944d6b64b",
+    "review-ui.js": "08861578f6156272c832058effec398f5c38b8912f3a801ad9da9054235535ba",
+    "direct-popup.js": "594b5f9368f5633bfca0f2c2c7b0237156198d937ba0b9c1c5f577789127b603"
+  },
+  "receiverFiles": {
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "f7ba9b90b92a256101312828ae10ef547e4e238610d13d64ed98e7c60595308f",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+  }
+}

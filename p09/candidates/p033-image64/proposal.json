@@ -1,0 +1,65 @@
+{
+  "schema": "image64-source-proposal/v1",
+  "targets": [
+    {
+      "domain": "extension",
+      "file": "direct-bridge.js",
+      "before": "86885bade25479f7c35b46bb1ab375d53fa03954825cd2e4529757689e4eecc2",
+      "after": "8a2439dc090bdd178a9464a9ef6e380e691716daa39eefc492e18ff944d6b64b"
+    },
+    {
+      "domain": "extension",
+      "file": "review-controller.js",
+      "before": "1bca17c3d443d5b49440eff98fe25f7e796b28e37b973d953e09cc4b445a30ea",
+      "after": "ecbcffc61457e71aaaec26e5f47fd839b650dcebdf8dd780ce21d5b04e658f0b"
+    },
+    {
+      "domain": "extension",
+      "file": "p03-review-content.js",
+      "before": "1a3f8a4c934132afb8ea6c7fdcc9dd9e0170b6149936e7f8e9a1d928a3f958cd",
+      "after": "370acdc229c6e7a50c620d7e2ee4f386c4240556dffd692883304af3e06cf502"
+    },
+    {
+      "domain": "extension",
+      "file": "vendor/webglripper/webglripper.js",
+      "before": "d564ae611133fc70e08b8dd708e58cdadbb7a9eb0357b12fba777f2a08a5d527",
+      "after": "53a51821ab4ed74f6277c3d8cecb59042a3bc6bb2784e5ddaec35cd5c867f936"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine.js",
+      "before": "987c8c8a9000a5ca60630c2d08b67eee79a15367781927457543a9dfce87ba7a",
+      "after": "187cce5af50c3a9a8e86291018cbd665318726d9b5b231e5f6d4f78e2c8a2901"
+    },
+    {
+      "domain": "extension",
+      "file": "review-retirement.js",
+      "before": "9d6855a07b1ff2c2eb3e228b26fb2126797059ce76e322a6c6dd8f8937bf90b3",
+      "after": "4b00ccdad5fdace40b6ec59a0aa77a8c191ea358029aa469b29582f430f064b3"
+    },
+    {
+      "domain": "maya",
+      "file": "mesh_scout_receiver.py",
+      "before": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+      "after": "f7ba9b90b92a256101312828ae10ef547e4e238610d13d64ed98e7c60595308f"
+    },
+    {
+      "domain": "extension",
+      "file": "recovery-machine-cohort.json",
+      "before": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+      "after": "f4a44eb8f92fa2ce261ae2eb84f476653dfa27ebeaffbe49d90f3df39c2c101c"
+    }
+  ],
+  "base_cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "candidate_cohort_sha256": "f4a44eb8f92fa2ce261ae2eb84f476653dfa27ebeaffbe49d90f3df39c2c101c",
+  "scope": "MAYA_IMAGE64_GLB128_REVIEW_TRANSPORT128",
+  "limits": {
+    "encoded_image_mib": 64,
+    "glb_mib": 128,
+    "axis_px": 8192,
+    "decoded_estimate_mib": 256,
+    "zip_mib": 32,
+    "chunk_kib": 256
+  },
+  "installed_mutations": 0
+}
