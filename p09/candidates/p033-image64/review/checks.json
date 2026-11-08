@@ -1,0 +1,14 @@
+{
+  "schema": "image64-independent-source-review/v1",
+  "base_cohort_sha256": "e641e15fa186e65830aff9798e8432820e71c528806d469a85e2692c7f1e0367",
+  "candidate_cohort_sha256": "f4a44eb8f92fa2ce261ae2eb84f476653dfa27ebeaffbe49d90f3df39c2c101c",
+  "receiver_sha256": "f7ba9b90b92a256101312828ae10ef547e4e238610d13d64ed98e7c60595308f",
+  "exact_targets_verified": 8,
+  "cohort_members_verified_before_and_after": 16,
+  "independent_checks": {
+    "signed_machine_and_retirement_fixtures": 36,
+    "embedded_png_fixtures": 3
+  },
+  "scope": "SOURCE_ONLY",
+  "live_receiver_or_browser_operations": 0
+}

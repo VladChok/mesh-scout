@@ -1,0 +1,27 @@
+name: P03.3 larger reviewed GLB and embedded images
+on:
+  pull_request:
+    paths: ['p09/candidates/p033-image64/**', '.github/workflows/p033-image64.yml']
+permissions:
+  contents: read
+jobs:
+  limits-and-history:
+    runs-on: windows-latest
+    timeout-minutes: 7
+    defaults:
+      run:
+        working-directory: p09/candidates/p033-image64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Receiver image and upload boundaries
+        run: python -B backend/test_image64.py
+      - name: Independent embedded image cases
+        run: python -B -m unittest discover -s review -p test_embedded.py -v
+      - name: Upload stages and retained signed history
+        run: node --test test_review_transport.cjs test_history.cjs review/signed_history.cjs
