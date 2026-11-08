@@ -122,7 +122,8 @@ class ImageLimits(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='mesh-scout-image64-')
         self.addCleanup(self.tmp.cleanup)
-        self.folder = Path(self.tmp.name)
+        # Match Receiver.__init__, which canonicalizes the import root before preserve().
+        self.folder = Path(self.tmp.name).resolve()
         self.glb = self.folder / 'synthetic.glb'
 
     def typed_rejection(self, code, func, *args):
