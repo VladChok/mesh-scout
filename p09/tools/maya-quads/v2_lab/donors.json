@@ -1,0 +1,40 @@
+{
+  "comparison_baseline": {
+    "repository": "https://github.com/VladChok/mesh-scout",
+    "release_commit": "a22b932794262ed09a2b17ea3bc4ecdc59f36bd4",
+    "MeshScout_Quads.py_sha256": "89f9c78052bb350f44ca2dbdaa60ccbdd36858fc8e45edd645ddded9d2a62ce6",
+    "scene_worker.py_sha256": "a4264c2aa8fc37e022d8fe936a6ab6bfc720a398e20b6279a0ba7f2449256682",
+    "repair_fixture_sha256": "6ae18358247a623f7c41d307539ef383621b89f4ccf78dffadbe79c9a7e54d00"
+  },
+  "artifacts": [
+    {
+      "name": "sbtools_tris_to_quads.py",
+      "url": "https://raw.githubusercontent.com/Amatsukast/Maya-SBTools/6b8795656b7b937e8038fd5a35e9fbe4656d469c/modules/SBTools/scripts/tris_to_quads.py",
+      "sha256": "4ca86dec2eb7aed57f3bf2489bf4d0979b46092ca0ed3015f2aeba1e6d21a801",
+      "license": "GPL-3.0",
+      "use": "run the donor unchanged as a separate benchmark"
+    },
+    {
+      "name": "sbtools_LICENSE",
+      "url": "https://raw.githubusercontent.com/Amatsukast/Maya-SBTools/6b8795656b7b937e8038fd5a35e9fbe4656d469c/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "license": "GPL-3.0",
+      "use": "retain donor license with the standalone source"
+    },
+    {
+      "name": "networkx-3.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl",
+      "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec",
+      "license": "BSD-3-Clause",
+      "use": "optional matching solver in isolated mayapy, imported from wheel with license intact"
+    }
+  ],
+  "references": {
+    "Native Quadrangulate": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-Tech-Docs/CommandsPython/polyQuad.html",
+    "Topology Influence proposal": "https://projects.blender.org/blender/blender/pulls/128610",
+    "Topology Influence upstream commit": "https://github.com/blender/blender/commit/dc57693b0c88b93847ec206f692bf51e0173839c",
+    "Blossom-Quad paper": "https://doi.org/10.1002/nme.3279",
+    "NetworkX release": "https://pypi.org/project/networkx/3.5/",
+    "Maya development environment": "https://help.autodesk.com/cloudhelp/2026/ENU/Maya-DEVHELP/files/Maya_DEVHELP_Open_Source_Components_html.html"
+  }
+}
