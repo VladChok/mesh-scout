@@ -1,0 +1,221 @@
+diff --git a/vendor/webglripper/webglripper.js b/vendor/webglripper/webglripper.js
+--- a/vendor/webglripper/webglripper.js
++++ b/vendor/webglripper/webglripper.js
+@@ -1086,6 +1086,16 @@
+ 	return [inv[0], inv[3], inv[6], inv[1], inv[4], inv[7], inv[2], inv[5], inv[8]];
+ }
+ 
++function reversesHandedness(m) {
++	// The upper 3x3 gives the orientation of an affine transform.
++	if (m[3] !== 0 || m[7] !== 0 || m[11] !== 0 || !(m[15] > 0))
++		return false;
++	const det = m[0] * (m[5] * m[10] - m[6] * m[9])
++		- m[4] * (m[1] * m[10] - m[2] * m[9])
++		+ m[8] * (m[1] * m[6] - m[2] * m[5]);
++	return Number.isFinite(det) && det < 0;
++}
++
+ function transformPositions(positions, m) {
+ 	for (let i = 0; i < positions.length; i += 3) {
+ 		const x = positions[i], y = positions[i + 1], z = positions[i + 2];
+@@ -1161,7 +1171,7 @@
+ 		this.exactKeys = new Map();      // draw signature -> mesh, for skipping repeated draws
+ 		this.drawCount = 0;
+ 		this.stats = { unsupportedMode: 0, noPosition: 0, duplicates: 0, overlays: 0, unreadable: 0, errors: 0,
+-			gizmos: 0, corner: 0, passes: 0 }; // overlays = gizmos (drawn on top) + corner (small viewport) + passes (full screen)
++			gizmos: 0, corner: 0, passes: 0, reflectedDraws: 0 }; // overlays = gizmos (drawn on top) + corner (small viewport) + passes (full screen)
+ 		this.unrecognizedAttributes = new Set();
+ 		this.targets = new Map();        // framebuffer id -> { draws, last }: how many draw calls, and the last one
+ 		this.surfaces = new Map();       // "context:framebuffer" -> { area, depth }: largest viewport, any depth-tested draw
+@@ -1723,6 +1733,8 @@
+ 		const previous = g.getParameter(GL.COPY_READ_BUFFER);
+ 		g.bindBuffer(GL.COPY_READ_BUFFER, buffer);
+ 		try {
++			if (g.getParameter(GL.COPY_READ_BUFFER) !== buffer)
++				return null;
+ 			const size = g.getBufferParameter(GL.COPY_READ_BUFFER, GL.BUFFER_SIZE) || 0;
+ 			if (wholeLimit !== undefined && size > wholeLimit)
+ 				return null;
+@@ -1738,37 +1750,38 @@
+ 	}
+ 
+ 	readBuffer(buffer, start, length) {
+-		start = Math.max(0, Math.floor(start));
+-		length = Math.max(0, Math.floor(length));
++		if (!Number.isSafeInteger(start) || !Number.isSafeInteger(length) ||
++			start < 0 || length < 0 || !Number.isSafeInteger(start + length))
++			return null;
++		const end = start + length;
+ 		if (!this.webgl2) {
+ 			const shadow = bufferShadows.get(buffer);
+-			if (!shadow)
++			if (!shadow || end > shadow.size)
+ 				return null;
+-			const end = Math.min(start + length, shadow.size);
+ 			if (!shadow.bytes)
+-				return new Uint8Array(Math.max(0, end - start));
+-			return shadow.bytes.subarray(Math.min(start, end), end);
++				return new Uint8Array(length);
++			return shadow.bytes.subarray(start, end);
+ 		}
+ 		let cached = this.bufferCache.get(buffer);
+ 		if (!cached) {
+ 			cached = { bytes: this.gpuRead(buffer, 0, Infinity, WHOLE_BUFFER_READ_LIMIT) };
+ 			this.bufferCache.set(buffer, cached);
+ 		}
+-		if (cached.bytes) {
+-			const end = Math.min(start + length, cached.bytes.length);
+-			return cached.bytes.subarray(Math.min(start, end), end);
+-		}
+-		return this.gpuRead(buffer, start, length); // too big to cache, read just the range
++		if (cached.bytes)
++			return end <= cached.bytes.length ? cached.bytes.subarray(start, end) : null;
++		const bytes = this.gpuRead(buffer, start, length); // too big to cache, read just the range
++		return bytes?.length === length ? bytes : null;
+ 	}
+ 
+ 	readIndices(buffer, type, offset, count) {
+ 		const size = INDEX_SIZE[type];
+-		if (!size)
++		if (!size || !Number.isSafeInteger(offset) || offset < 0 || offset % size !== 0 ||
++			!Number.isSafeInteger(count) || count < 0)
+ 			return null;
+ 		const bytes = this.readBuffer(buffer, offset, count * size);
+-		if (!bytes)
++		if (!bytes || bytes.length !== count * size)
+ 			return null;
+-		const n = Math.floor(bytes.length / size);
++		const n = count;
+ 		if (size === 1)
+ 			return Uint32Array.from(bytes);
+ 		const out = new Uint32Array(n);
+@@ -1792,8 +1805,9 @@
+ 		const elementSize = packed ? 4 : componentSize * attr.size;
+ 		const stride = attr.stride || elementSize;
+ 		const start = attr.offset + minVertex * stride;
+-		const bytes = this.readBuffer(attr.buffer, start, (maxVertex - minVertex) * stride + elementSize);
+-		if (!bytes)
++		const length = (maxVertex - minVertex) * stride + elementSize;
++		const bytes = this.readBuffer(attr.buffer, start, length);
++		if (!bytes || bytes.length !== length)
+ 			return null;
+ 		const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+ 		const out = new Float32Array(vertices.length * components);
+@@ -1801,8 +1815,6 @@
+ 		const unpacked = new Float32Array(4);
+ 		for (let i = 0; i < vertices.length; i++) {
+ 			const base = (vertices[i] - minVertex) * stride;
+-			if (base + elementSize > bytes.length)
+-				continue; // out of range: the GPU would have read zeros (or failed the draw)
+ 			if (packed) {
+ 				decodePacked1010102(view.getUint32(base, true), attr.type === GL.INT_2_10_10_10_REV, attr.normalized, unpacked);
+ 				for (let c = 0; c < readable; c++)
+@@ -1812,7 +1824,7 @@
+ 					out[i * components + c] = reader(view, base + c * componentSize);
+ 			}
+ 		}
+-		return out;
++		return out.every(Number.isFinite) ? out : null;
+ 	}
+ 
+ 	/* The textures a draw call samples, by slot. Render-target textures among them also record which framebuffer
+@@ -1853,8 +1865,12 @@
+ 			s.stats.unsupportedMode++;
+ 			return;
+ 		}
+-		if (!(count > 0))
++		if (!Number.isSafeInteger(count) || count < 3 || count > 0x7FFFFFFF)
+ 			return;
++		if (indexType === -1 && (!Number.isSafeInteger(first) || first < 0 || first > 0x7FFFFFFF)) {
++			s.stats.unreadable++;
++			return;
++		}
+ 		const program = g.getParameter(GL.CURRENT_PROGRAM);
+ 		if (!program)
+ 			return;
+@@ -1939,13 +1955,25 @@
+ 		if (!triangles.length)
+ 			return;
+ 		const { remapped, unique, min, max } = compactVertices(triangles);
++		// Even indices removed by triangulation must be in bounds. The browser consumes
++		// the whole requested range, including repeated and incomplete triangles.
++		let lastVertex = indexBuffer ? max : first + count - 1;
++		if (indexBuffer) {
++			for (const index of indices) {
++				if (index !== restart && index > lastVertex)
++					lastVertex = index;
++			}
++		}
++		const positions = this.readAttribute(position, unique, min, lastVertex, 3);
++		const normals = normal ? this.readAttribute(normal, unique, min, lastVertex, 3) : null;
++		const uvs = uv ? this.readAttribute(uv, unique, min, lastVertex, 2) : null;
++		const colors = color ? this.readAttribute(color, unique, min, lastVertex, 3) : null;
++		if (!positions || (normal && !normals) || (uv && !uvs) || (color && !colors)) {
++			s.stats.unreadable++;
++			return;
++		}
+ 		// Skinned and morphed meshes: the pose on the screen, not the one stored in the buffers
+ 		const posed = posing && matrix && matrix.clip ? this.bakePositions(program, unique, min, max, matrix.clip) : null;
+-		const positions = posed || this.readAttribute(position, unique, min, max, 3);
+-		if (!positions) {
+-			s.stats.unreadable++;
+-			return;
+-		}
+ 
+ 		const culling = g.isEnabled(GL.CULL_FACE);
+ 		let insideOut = false;
+@@ -1976,11 +2004,11 @@
+ 			depthWrite: !!g.getParameter(GL.DEPTH_WRITEMASK),
+ 			vertexCount: unique.length,
+ 			triangles: remapped,
+-			positions,
+-			normals: normal && !posed ? this.readAttribute(normal, unique, min, max, 3) : null, // a posed mesh gets new ones
++			positions: posed || positions,
++			normals: posed ? null : normals, // a posed mesh gets new ones
+ 			posed: !!posed,
+-			uvs: uv ? this.readAttribute(uv, unique, min, max, 2) : null,
+-			colors: color ? this.readAttribute(color, unique, min, max, 3) : null,
++			uvs,
++			colors,
+ 			program: {
+ 				position: info.attribs.position.name,
+ 				normal: normal ? info.attribs.normal.name : null,
+@@ -2943,6 +2971,19 @@
+ 		if (m) {
+ 			mesh.transform = placed;
+ 			transformPositions(mesh.positions, m);
++			if (reversesHandedness(m)) {
++				// glTF has no reflection left on the exported node when positions are baked.
++				// Reverse each triangle once to keep its front face and corner normals aligned.
++				const triangles = mesh.triangles;
++				for (let i = 0; i < triangles.length; i += 3) {
++					const second = triangles[i + 1];
++					triangles[i + 1] = triangles[i + 2];
++					triangles[i + 2] = second;
++				}
++				session.stats.reflectedDraws++;
++				if (!mesh.doubleSided)
++					mesh.insideOut = !mesh.insideOut;
++			}
+ 			const n = mesh.normals && normalMatrix(m);
+ 			if (n)
+ 				transformNormals(mesh.normals, n);
+@@ -4285,7 +4326,9 @@
+ 	const prefix = zip ? '' : `webglripper_${stamp}_`;
+ 	const encoder = new native.TextEncoder();
+ 	const output = zip ? new ZipBuilder() : new DownloadOutput();
+-	const extras = { source: location.origin + location.pathname, capturedAt: new Date().toISOString(), offset: shift };
++	const extras = { source: location.origin + location.pathname, capturedAt: new Date().toISOString(), offset: shift,
++		meshScoutGeometry: { drawCalls: capture.drawCount, unreadableDraws: capture.stats.unreadable,
++			reflectedDraws: capture.stats.reflectedDraws } };
+ 
+ 	if (wantOBJ)
+ 		await writeOBJ(meshes, textures, settings, output, prefix, zip, encoder, progress);
+@@ -4820,6 +4863,7 @@
+ 		halfToFloat, invert4, multiply4, normalMatrix, crc32, encodePNG, ZipBuilder, formatNumber, classifyColorUniform,
+ 		classifyFactor, uvTransformUniform, transformUVs,
+ 		isRenderTarget: (texture) => renderTargetTextures.has(texture), dedupeRows,
++		ContextCapture, CaptureSession, finalizeMeshes, buildGLB,
+ 		status: () => status
+ 	};
+ }

@@ -17,7 +17,9 @@ test('session restore requires an explicit Basic engine and preserves valid choi
   const runtime = {id: 'owned-qa', onMessage: {addListener(fn) {onMessage = fn;}}};
   vm.runInNewContext(source, {
     importScripts() {},
-    createP031Recovery:()=>({gate:(_kind,fn)=>fn()}),
+    createP031Recovery:()=>({gate:(_kind,fn)=>fn(),attachMachine(){}}),
+    createP032ReadonlyDiagnostics:()=>({attachMachineVerifier(){}}),
+    createP032MachineRecovery:()=>({diagnostic:()=>{}}),
     createP03ReviewController:()=>({invalidate:async()=>{}}),P03ReviewStore:{},DirectBridge:{},
     chrome: {
       runtime,

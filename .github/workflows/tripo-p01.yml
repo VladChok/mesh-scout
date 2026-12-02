@@ -1,0 +1,31 @@
+name: Mesh Scout Tripo P01
+on:
+  pull_request:
+    paths:
+      - 'p09/tripo-p01/**'
+      - 'p09/payload/maya/mesh_scout_geometry_repair.py'
+      - 'p09/tests/*geometry_repair*'
+      - '.github/workflows/tripo-p01.yml'
+permissions:
+  contents: read
+jobs:
+  portable-regression:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact repair and Clean regressions
+        run: |
+          python -B p09/tests/test_geometry_repair.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s p09/tests -p 'test_p096_clean.py'
+      - name: Advanced WebGL and guarded Review
+        run: node --test p09/tripo-p01/browser/webglripper-geometry.test.cjs p09/tests/test_p02_restored_engine.cjs p09/tests/test_p02_cancel_races.cjs p09/tests/test_p03_review_security.cjs p09/tests/test_p096_clean.cjs
+      - name: Build the installation candidate archive
+        run: python -B p09/tripo-p01/package.py "$env:RUNNER_TEMP/MeshScout-Tripo-P01.zip"
