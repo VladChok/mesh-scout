@@ -5,6 +5,7 @@ on:
       - 'p09/tripo-p01/**'
       - 'p09/tripo-p011/**'
       - 'p09/tripo-p012/**'
+      - 'p09/tripo-p013/**'
       - 'p09/payload/maya/mesh_scout_geometry_repair.py'
       - 'p09/tests/*geometry_repair*'
       - '.github/workflows/tripo-p01.yml'
@@ -38,3 +39,10 @@ jobs:
           python -m zipfile -t "$env:RUNNER_TEMP/MeshScout-P012-Maya-Workbench.zip"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m zipfile -t "$env:RUNNER_TEMP/MeshScout-P012-Maya-Quads.zip"
+      - name: Maya After Import seams and package
+        run: |
+          python -B p09/tripo-p013/test_local_seams.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B p09/tripo-p013/package_after_import.py "$env:RUNNER_TEMP/MeshScout-P013-Maya-AfterImport.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m zipfile -t "$env:RUNNER_TEMP/MeshScout-P013-Maya-AfterImport.zip"
