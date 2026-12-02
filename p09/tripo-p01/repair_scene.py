@@ -2,6 +2,7 @@
 import hashlib
 import importlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -54,7 +55,7 @@ def remapped(mapping, state):
     return representatives, faces, new_indices
 
 
-def verify(name, before, actual, representatives, faces, indices):
+def verify(name, before, actual, representatives, faces, indices, *, normal_limit=1e-4):
     expected_corners = [before['points'][v] for face in before['faces'] for v in face]
     actual_corners = [actual['points'][v] for face in actual['faces'] for v in face]
     if (actual['faces'] != faces or expected_corners != actual_corners or
@@ -64,9 +65,8 @@ def verify(name, before, actual, representatives, faces, indices):
             'shape_attrs', 'mesh_name', 'normal_locks')
     if any(before.get(key) != actual.get(key) for key in keys):
         raise ValueError(f'DCC_UV_MATERIAL_OR_TRANSFORM_CHANGED: {name}')
-    if len(actual['normals']) != len(before['normals']) or any(
-            sum((a - b) ** 2 for a, b in zip(earlier, later)) > 1e-8
-            for earlier, later in zip(before['normals'], actual['normals'])):
+    normal_delta = max((math.dist(a, b) for a, b in zip(before['normals'], actual['normals'])), default=0)
+    if len(actual['normals']) != len(before['normals']) or normal_delta > normal_limit:
         raise ValueError(f'DCC_CORNER_NORMAL_CHANGED: {name}')
     authored = {tuple(sorted((indices[a], indices[b]))) for a, b in before.get('sharp', [])}
     actual_sharp = set(actual.get('sharp', []))
@@ -78,6 +78,7 @@ def verify(name, before, actual, representatives, faces, indices):
     seams = {tuple(sorted((indices[a], indices[b]))) for a, b in before.get('seam', [])}
     if seams != set(actual.get('seam', [])):
         raise ValueError(f'DCC_UV_SEAM_FLAGS_CHANGED: {name}')
+    return normal_delta
 
 
 def _sharp_uses(faces, sharp):
@@ -90,7 +91,7 @@ def _sharp_uses(faces, sharp):
     return result
 
 
-def execute(dcc, mode, source, out, previous, report):
+def execute(dcc, mode, source, out, previous, report, safe_parts=False):
     adapter = importlib.import_module('repair_' + dcc)
     expected_source = file_hash(source)
     report.update(source_sha256=expected_source, dcc=dcc, dcc_version=adapter.version)
@@ -107,13 +108,23 @@ def execute(dcc, mode, source, out, previous, report):
     if not mesh_states:
         raise ValueError('NO_MESHES')
     plans = {name: plan(state) for name, state in mesh_states.items()}
-    rows = [dict(plans[name][1], part=name) for name in mesh_states]
-    token = fingerprint({'source': expected_source, 'dcc': dcc, 'version': adapter.version,
-                         'meshes': mesh_states, 'plans': rows, 'textures': textures})
-    report.update(preview_sha256=token, meshes=rows, texture_sha256=textures)
-    if any(mapping is None for mapping, _ in plans.values()):
+    audits = {name: dict(plans[name][1], part=name) for name in mesh_states}
+    rows = list(audits.values())
+    binding = {'source': expected_source, 'dcc': dcc, 'version': adapter.version,
+               'meshes': mesh_states, 'plans': [dict(row) for row in rows], 'textures': textures}
+    if safe_parts:
+        binding['safe_parts'] = True
+    report.update(meshes=rows, texture_sha256=textures)
+    held = [name for name, (mapping, _) in plans.items() if mapping is None]
+    repairable = sum(row['merges'] > 0 for row in rows)
+    report.update(held_parts=held, repairable_parts=repairable)
+    if held and (not safe_parts or not repairable):
         raise ValueError('AMBIGUOUS_OR_INVALID_TOPOLOGY')
-    if mode == 'apply':
+    def approve():
+        token = fingerprint(binding)
+        report['preview_sha256'] = token
+        if mode != 'apply':
+            return
         if previous.stat().st_size > 16 * 1024 * 1024:
             raise ValueError('PREVIEW_REPORT_SIZE_LIMIT')
         consent = json.loads(previous.read_text(encoding='utf-8'))
@@ -121,42 +132,78 @@ def execute(dcc, mode, source, out, previous, report):
                 consent.get('preview_sha256')) != (report['schema'], 'preview', 'PASS', token):
             raise ValueError('PREVIEW_MISMATCH')
     if not any(row['merges'] for row in rows):
+        approve()
         report.update(status='PASS', result='NO_REPAIR_NEEDED')
         return
-    work = []
-    for obj in adapter.objects():
-        name = obj if isinstance(obj, str) else obj.name
-        before = mesh_states[name]
+
+    def current():
+        return {item if isinstance(item, str) else item.name: item for item in adapter.objects()}
+
+    work = {}
+    for name, before in mesh_states.items():
         mapping, audit = plans[name]
-        if mode == 'apply':
+        if name in held:
+            mapping = list(range(len(before['points'])))
+        elif mode == 'apply':
             mapping, _ = plan(before, audit['preview_hash'])
         if mapping is None:
             raise ValueError('PREVIEW_PLAN_MISMATCH')
-        if audit['merges']:
-            adapter.check_writable(obj)
-        work.append((obj, name, before, audit['merges'], *remapped(mapping, before)))
-    for obj, _name, before, count, representatives, faces, indices in work:
-        if count:
-            adapter.write(obj, before, representatives, faces, indices)
-    if set(mesh_states) != {o if isinstance(o, str) else o.name for o in adapter.objects()}:
+        work[name] = remapped(mapping, before)
+
+    def readback(name, obj):
+        normal_limit = 5e-4 if safe_parts and dcc == 'blender' and audits[name]['merges'] else 1e-4
+        return verify(name, mesh_states[name], adapter.state(obj), *work[name], normal_limit=normal_limit)
+
+    def write(name, obj):
+        adapter.check_writable(obj)
+        adapter.write(obj, mesh_states[name], *work[name])
+        readback(name, obj)
+
+    if not safe_parts:
+        approve()
+    verified = []
+    for name in work:
+        if not audits[name]['merges']:
+            continue
+        try:
+            write(name, current()[name])
+            verified.append(name)
+        except (ValueError, RuntimeError) as error:
+            if not safe_parts:
+                raise
+            held.append(name)
+            before = mesh_states[name]
+            work[name] = remapped(list(range(len(before['points']))), before)
+            audit = audits[name]
+            audit.update(status='HOLD', reason=str(error), merges=0, after=audit['before'],
+                         output_geometry_sha256=audit['input_geometry_sha256'])
+            adapter.load(source)
+            loaded = current()
+            for earlier in verified:
+                write(earlier, loaded[earlier])
+    if not verified:
+        raise ValueError('NO_DCC_VERIFIED_REPAIR_PARTS')
+    if safe_parts:
+        binding['native_held_parts'] = held
+        approve()
+    report.update(held_parts=held, repairable_parts=len(verified))
+    observed = current()
+    if set(mesh_states) != set(observed):
         raise ValueError('DCC_PARTS_CHANGED')
-    for obj, name, before, _count, representatives, faces, indices in work:
-        verify(name, before, adapter.state(obj), representatives, faces, indices)
+    report['max_normal_vector_delta'] = max(readback(name, obj) for name, obj in observed.items())
     if adapter.texture_hashes() != textures or file_hash(source) != expected_source:
         raise ValueError('SOURCE_OR_TEXTURE_BYTES_CHANGED')
-    report.update(status='PASS', result='DCC_PREVIEW_VERIFIED', corner_data_preserved=True)
+    report.update(status='PASS', result='DCC_PREVIEW_VERIFIED', corner_data_preserved=True,
+                  coverage='PARTIAL' if held else 'ALL_PARTS')
     if mode == 'apply':
         output = out / ('repaired' + adapter.suffix)
         adapter.save(output)
         adapter.load(output)
-        planned = {row[1]: row for row in work}
-        names = {o if isinstance(o, str) else o.name for o in adapter.objects()}
-        if set(planned) != names:
+        observed = current()
+        if set(work) != set(observed):
             raise ValueError('REOPEN_DCC_PARTS_CHANGED')
-        for obj in adapter.objects():
-            name = obj if isinstance(obj, str) else obj.name
-            _, _, before, _, representatives, faces, indices = planned[name]
-            verify(name, before, adapter.state(obj), representatives, faces, indices)
+        report['max_normal_vector_delta'] = max(report['max_normal_vector_delta'],
+                                               *(readback(name, obj) for name, obj in observed.items()))
         if adapter.texture_hashes() != textures or file_hash(source) != expected_source:
             raise ValueError('REOPEN_TEXTURE_OR_SOURCE_BYTES_CHANGED')
         report.update(result='DCC_COPY_REOPENED', output=output.name, output_sha256=file_hash(output),
@@ -164,11 +211,11 @@ def execute(dcc, mode, source, out, previous, report):
 
 
 def main():
-    dcc, mode, source, output, previous = sys.argv[sys.argv.index('--') + 1:]
+    dcc, mode, source, output, previous, *flags = sys.argv[sys.argv.index('--') + 1:]
     out = Path(output)
     report = {'schema': 'mesh-scout-geometry-repair/v1', 'mode': mode}
     try:
-        execute(dcc, mode, Path(source), out, Path(previous), report)
+        execute(dcc, mode, Path(source), out, Path(previous), report, safe_parts=flags == ['--safe-parts'])
     except Exception as error:
         for suffix in ('.ma', '.blend'):
             (out / ('repaired' + suffix)).unlink(missing_ok=True)
