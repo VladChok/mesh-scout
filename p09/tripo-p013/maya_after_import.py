@@ -75,7 +75,9 @@ class AfterImport:
         self.say('Жду новый импорт Mesh Scout' if enabled else 'Автообработка выключена')
 
     def close(self):
-        self.toggle(False)
+        self.started = None
+        if not self.process:
+            self.file_timer.stop()
 
     def candidates(self, since):
         if not self.receipts.is_dir():
