@@ -148,6 +148,10 @@ def repair_step(job, target, mode, tools, source, previous=None, tolerance=0.0):
 
 
 def preview(path, expected_sha, target, mode, tolerance, tools, output_root):
+    if target == 'maya' and not tools[target]:
+        raise ValueError('Для этой операции нужна Maya 2026')
+    if target == 'maya' and mode == 'clean' and not tools['blender']:
+        raise ValueError('Для CLEAN не найден внутренний конвертер FBX. Доступны RAW и REPAIR.')
     if (target not in {'blender', 'maya'} or mode not in {'raw', 'clean', 'repair'} or
             not tools[target] or (mode == 'clean' and not tools['blender'])):
         raise ValueError('Не найдены нужные Blender и Maya 2026')

@@ -1,15 +1,18 @@
 param(
   [ValidateSet('Prepare','Scratch','Apply','Rollback')][string]$Phase = 'Prepare',
-  [string]$Transaction = (Join-Path $PSScriptRoot 'P011-prepared'),
+  [ValidateSet('P011','P012')][string]$Release = 'P011',
+  [string]$Transaction,
   [switch]$OwnerApproved
 )
 $ErrorActionPreference = 'Stop'
 $base = Join-Path $env:LOCALAPPDATA 'MeshScout/extension'
 $maya = Join-Path $env:USERPROFILE 'Documents/maya/2026/scripts'
-$stage = Join-Path $PSScriptRoot '../tripo-p01/stage_browser.py'
+$stage = if ($Release -eq 'P012') { Join-Path $PSScriptRoot '../tripo-p012/stage_browser.py' }
+         else { Join-Path $PSScriptRoot '../tripo-p01/stage_browser.py' }
 $replace = @('manifest.json', 'popup.html', 'vendor/webglripper/webglripper.js')
 $add = @('tripo-p01-worker.js', 'tripo-intake-core.js', 'tripo-intake-worker.js',
          'tripo-intake-page.js', 'tripo-intake.html', 'tripo-intake.css')
+if (-not $Transaction) { $Transaction = Join-Path $PSScriptRoot "$Release-prepared" }
 $Transaction = [IO.Path]::GetFullPath($Transaction)
 $installedRoot = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'MeshScout'))
 if ($Transaction -eq $installedRoot -or $Transaction.StartsWith($installedRoot + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) {
@@ -36,8 +39,10 @@ function State([string]$Path) {
 }
 
 function Cold {
-  if (Get-Process -Name chrome,msedge,maya,blender -ErrorAction SilentlyContinue) {
-    throw 'Close Chrome, Edge, Maya and Blender before changing the working profile'
+  $processes = @('chrome', 'msedge', 'maya')
+  if ($Release -eq 'P011') { $processes += 'blender' }
+  if (Get-Process -Name $processes -ErrorAction SilentlyContinue) {
+    throw "Close the active applications before cutover · $($processes -join ', ')"
   }
   if (Get-NetTCPConnection -State Listen | Where-Object LocalPort -in @(17553,17556,17557)) {
     throw 'Mesh Scout receivers must be stopped for cutover'
@@ -84,12 +89,30 @@ function Verify-Manifest($Rows) {
   if ($Rows.Count -ne 9 -or (Compare-Object ($Rows.name | Sort-Object) (($replace + $add) | Sort-Object))) {
     throw 'Unexpected update scope'
   }
+  $null = Plain $Transaction
+  foreach ($root in $backup,$candidate) {
+    $null = Plain $root
+    $null = Plain (Join-Path $root 'vendor')
+    $null = Plain (Join-Path $root 'vendor/webglripper')
+  }
+  if ($Release -eq 'P012') {
+    $matches = @($pins.before.Values | Where-Object {
+      $profile = $_
+      @($Rows | Where-Object { $_.before -cne $profile[$_.name] }).Count -eq 0
+    })
+    if ($matches.Count -ne 1) { throw 'Unexpected P01.2 starting profile' }
+  }
   foreach ($row in $Rows) {
+    if ($Release -eq 'P012' -and $row.after -cne $pins.after[$row.name]) {
+      throw "Unexpected P01.2 candidate digest · $($row.name)"
+    }
     if ((State (Join-Path $candidate $row.name)) -ne $row.after) { throw "Candidate changed · $($row.name)" }
-    if ($row.name -in $replace -and ((State (Join-Path $backup $row.name)) -ne $row.before -or -not $row.sddl)) {
+    if (($row.before -or $row.name -in $replace) -and
+        (-not $row.before -or (State (Join-Path $backup $row.name)) -ne $row.before -or -not $row.sddl)) {
       throw "Backup changed · $($row.name)"
     }
-    if (($row.name -in $add) -and ($null -ne $row.before -or $null -ne $row.sddl)) { throw 'Invalid added file declaration' }
+    if (($Release -eq 'P011' -and $row.name -in $add -and $row.before) -or
+        (-not $row.before -and $null -ne $row.sddl)) { throw 'Invalid added file declaration' }
   }
 }
 
@@ -112,7 +135,7 @@ function Set-Row([string]$Root, $Row, [bool]$ToCandidate) {
   $wanted = if ($ToCandidate) { $Row.after } else { $Row.before }
   $expected = if ($ToCandidate) { $Row.before } else { $Row.after }
   $value = State $dest
-  if ($value -eq $wanted) { return }
+  if ($value -eq $wanted) { return $false }
   if ($value -ne $expected) { throw "Destination changed · $($Row.name)" }
   if (-not $wanted) {
     # Removal is limited to an unchanged file created by the candidate.
@@ -136,6 +159,13 @@ function Set-Row([string]$Root, $Row, [bool]$ToCandidate) {
     }
   }
   if ((State $dest) -ne $wanted) { throw "Readback mismatch · $($Row.name)" }
+  return $true
+}
+
+if ($Release -eq 'P012') {
+  $pins = & py -3 -B $stage --update-pins
+  if ($LASTEXITCODE -ne 0) { throw 'P01.2 release digests are unavailable' }
+  $pins = $pins | ConvertFrom-Json -AsHashtable
 }
 
 if ($Phase -eq 'Prepare') {
@@ -147,7 +177,7 @@ if ($Phase -eq 'Prepare') {
     $source = Join-Path $base $name
     $before = State $source
     $security = $null
-    if ($name -in $replace) {
+    if ($name -in $replace -or ($Release -eq 'P012' -and $before)) {
       if (-not $before) { throw 'Missing installed file' }
       $dest = Join-Path $backup $name
       New-Item -Force -ItemType Directory -Path (Split-Path $dest -Parent) | Out-Null
@@ -163,18 +193,21 @@ if ($Phase -eq 'Prepare') {
   return
 }
 
+$null = Plain $Transaction
+$null = Plain $manifest
 $rows = @(Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json)
 Verify-Manifest $rows
+$existing = @($rows | Where-Object before)
 $scratch = $Phase -eq 'Scratch'
 if ($scratch) {
   $root = Join-Path $Transaction ('rehearsal-' + [Guid]::NewGuid().ToString('N'))
-  foreach ($row in ($rows | Where-Object before)) {
+  foreach ($row in $existing) {
     $copy = Join-Path $root $row.name
     New-Item -Force -ItemType Directory -Path (Split-Path $copy -Parent) | Out-Null
     [IO.File]::Copy((Join-Path $backup $row.name),$copy,$false)
   }
   $scratchACL = @{}
-  foreach ($name in $replace) { $scratchACL[$name] = (Get-Acl -LiteralPath (Join-Path $root $name)).Sddl }
+  foreach ($row in $existing) { $scratchACL[$row.name] = (Get-Acl -LiteralPath (Join-Path $root $row.name)).Sddl }
 } else {
   if (-not $OwnerApproved) { throw 'Owner confirmation is required for the working profile' }
   Cold
@@ -189,14 +222,13 @@ try {
     try {
       foreach ($row in $rows) {
         if (-not $scratch) { Cold }
-        Set-Row $root $row $true
-        $applied.Add($row)
+        if (Set-Row $root $row $true) { $applied.Add($row) }
       }
       Check-Tree $root $rows $scratch
       if (-not $scratch) { Verify-Cohort }
     } catch {
       $applied.Reverse()
-      foreach ($row in $applied) { Set-Row $root $row $false }
+      foreach ($row in $applied) { $null = Set-Row $root $row $false }
       throw
     }
   }
@@ -205,14 +237,14 @@ try {
     [array]::Reverse($reverse)
     foreach ($row in $reverse) {
       if (-not $scratch) { Cold }
-      Set-Row $root $row $false
+      $null = Set-Row $root $row $false
     }
     Check-Tree $root $rows $scratch
     if (-not $scratch) { Verify-Cohort }
   }
   if ($scratch) {
-    foreach ($name in $replace) {
-      if ((Get-Acl -LiteralPath (Join-Path $root $name)).Sddl -ne $scratchACL[$name]) { throw 'Scratch ACL mismatch' }
+    foreach ($row in $existing) {
+      if ((Get-Acl -LiteralPath (Join-Path $root $row.name)).Sddl -ne $scratchACL[$row.name]) { throw 'Scratch ACL mismatch' }
     }
   }
   Write-Output "$($Phase.ToUpperInvariant()) PASS"

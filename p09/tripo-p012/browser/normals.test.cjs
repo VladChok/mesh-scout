@@ -1,9 +1,32 @@
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const vm = require('node:vm');
 const test = require('node:test');
 
-const source = readFileSync(process.env.MESH_SCOUT_P012_ENGINE, 'utf8');
+function engineSource() {
+  if (process.env.MESH_SCOUT_P012_ENGINE) {
+    return fs.readFileSync(process.env.MESH_SCOUT_P012_ENGINE, 'utf8');
+  }
+  const extension = fs.mkdtempSync(path.join(os.tmpdir(), 'mesh-scout-ripper-p012-'));
+  const vendor = path.join('vendor', 'webglripper', 'webglripper.js');
+  const engine = path.join(extension, vendor);
+  try {
+    fs.mkdirSync(path.dirname(engine), { recursive: true });
+    fs.copyFileSync(path.join(__dirname, '../../candidates/p033-image64/extension', vendor), engine);
+    for (const patch of ['../../tripo-p01/browser/webglripper-geometry.patch', 'normals.patch']) {
+      execFileSync('git', ['-c', 'core.autocrlf=false', 'apply', '--no-index', path.resolve(__dirname, patch)],
+        { cwd: extension });
+    }
+    return fs.readFileSync(engine, 'utf8');
+  } finally {
+    fs.rmSync(extension, { recursive: true, force: true });
+  }
+}
+
+const source = engineSource();
 const scope = {};
 vm.createContext(scope);
 vm.runInContext(source.slice(source.indexOf('function useSiblingNormals('), source.indexOf('function transformNormals(')), scope);

@@ -24,9 +24,24 @@ P011_FILES = {
 VENDOR_SHA = '3a488ee05d05322dd8e2293cd26388cb3bf98991696f1e3b13380b57b66f6135'
 
 
+def base_stager():
+    spec = importlib.util.spec_from_file_location('base_stage', BASE)
+    baseline = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(baseline)
+    return baseline
+
+
+def update_pins():
+    baseline = base_stager()
+    p034 = {name: baseline.PINS.get(name) for name in P011_FILES}
+    return {'before': {'P034': p034, 'P011': P011_FILES},
+            'after': {**P011_FILES, baseline.VENDOR: VENDOR_SHA}}
+
+
 def stage_p011(installed, maya_scripts, root, baseline):
     baseline.plain(installed)
-    baseline.verify(installed, {'recovery-machine-cohort.json': baseline.PINS[baseline.COHORT]})
+    baseline.plain(maya_scripts)
+    baseline.verify(installed, {baseline.COHORT: baseline.PINS[baseline.COHORT]})
     cohort = json.loads((installed / baseline.COHORT).read_bytes())
     pins = {**cohort['extensionFiles'], **P011_FILES}
     baseline.verify(installed, pins)
@@ -47,9 +62,7 @@ def stage(installed, maya_scripts, output):
     output = output.resolve()
     if output.exists() or output.is_relative_to(installed.resolve()) or output.is_relative_to(maya_scripts.resolve()):
         raise FileExistsError(output)
-    spec = importlib.util.spec_from_file_location('base_stage', BASE)
-    baseline = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(baseline)
+    baseline = base_stager()
     git = shutil.which('git')
     if not git:
         raise ValueError('Git is required to apply the reviewed browser patch')
@@ -60,16 +73,23 @@ def stage(installed, maya_scripts, output):
         else:
             baseline.stage(installed, maya_scripts, root)
         patch = str(HERE / 'browser/normals.patch')
-        subprocess.run([git, 'apply', '--no-index', '--check', patch], cwd=root, check=True)
-        subprocess.run([git, 'apply', '--no-index', patch], cwd=root, check=True)
-        baseline.verify(root, {baseline.VENDOR: VENDOR_SHA})
+        apply = [git, '-c', 'core.autocrlf=true', 'apply', '--no-index']
+        subprocess.run([*apply, '--check', patch], cwd=root, check=True)
+        subprocess.run([*apply, patch], cwd=root, check=True)
+        baseline.verify(root, update_pins()['after'])
         root.rename(output)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--installed', type=Path, required=True)
-    parser.add_argument('--maya-scripts', type=Path, required=True)
-    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--installed', type=Path)
+    parser.add_argument('--maya-scripts', type=Path)
+    parser.add_argument('--out', type=Path)
+    parser.add_argument('--update-pins', action='store_true')
     args = parser.parse_args()
-    stage(args.installed, args.maya_scripts, args.out.resolve())
+    if args.update_pins:
+        print(json.dumps(update_pins()))
+    elif args.installed and args.maya_scripts and args.out:
+        stage(args.installed, args.maya_scripts, args.out.resolve())
+    else:
+        parser.error('Supply --installed, --maya-scripts and --out')

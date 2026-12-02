@@ -84,7 +84,7 @@ def export(source, output, partial=False, smart=False):
         v_offset = uv_offset = n_offset = 1
         for index, (part, polygons, _marked) in enumerate(prepared, 1):
             pos, uv, normals = (part[key] for key in ('positions', 'uvs', 'normals'))
-            print(f'o Part_{index}', file=stream)
+            print(f'o Part_{index}', f'g Part_{index}', sep='\n', file=stream)
             obj_uv = [(u, 1.0-v) for u,v in uv] if uv is not None else None
             for prefix, values in (('v', pos), ('vt', obj_uv), ('vn', normals)):
                 for value in values or []:
