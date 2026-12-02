@@ -1,0 +1,44 @@
+name: Smart Quads V2
+
+on:
+  pull_request:
+    paths:
+      - 'p09/tools/maya-quads/v2_lab/**'
+      - 'p09/tools/maya-quads/MeshScout_Quads.py'
+      - '.github/workflows/smart-quads-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAB: p09/tools/maya-quads/v2_lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch and verify the pinned matching solver
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request
+          pins = json.loads((pathlib.Path(os.environ['LAB']) / 'donors.json').read_bytes())
+          pin = next(item for item in pins['artifacts'] if item['name'] == 'networkx-3.5-py3-none-any.whl')
+          with urllib.request.urlopen(pin['url'], timeout=30) as response:
+              wheel = response.read()
+          assert hashlib.sha256(wheel).hexdigest() == pin['sha256']
+          path = pathlib.Path(os.environ['RUNNER_TEMP']) / pin['name']
+          path.write_bytes(wheel)
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              print(f'V2_WHEEL={path}', f'PYTHONPATH={path}', sep='\n', file=env)
+          PY
+      - name: Test selection, normal policies, and release packaging
+        run: |
+          python -m compileall -q "$LAB"
+          python -B -m unittest discover -s "$LAB/tests" -v
+          python -B "$LAB/build_lab.py" "$RUNNER_TEMP/Smart-Quads-V2-Artist-RC.zip" --wheel "$V2_WHEEL"
+          python -m zipfile -t "$RUNNER_TEMP/Smart-Quads-V2-Artist-RC.zip"

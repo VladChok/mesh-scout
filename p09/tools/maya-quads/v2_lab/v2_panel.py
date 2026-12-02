@@ -1,7 +1,7 @@
 """Experimental component authoring for the Maya-only Smart Quads V2 stand."""
 
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import importlib
 from importlib.util import module_from_spec, spec_from_file_location
@@ -15,6 +15,8 @@ from maya.api import OpenMaya as om
 
 HERE = Path(__file__).resolve().parent
 from .hybrid_pairing import hybrid_matching
+from . import normal_policy
+from .normal_policy import NormalPolicy
 from .quad_pairing import edge, pair_map
 
 
@@ -163,11 +165,20 @@ def shader_names(source):
 def source_state(mesh):
     return (mesh.faces, mesh.edges, mesh.tess, tuple(tuple(p) for p in mesh.points),
             tuple(tuple(n) for n in mesh.normals), mesh.normal_ids, mesh.locked, mesh.uv, mesh.colors,
-            shader_names(mesh), tuple(mesh.path.inclusiveMatrix()))
+            shader_names(mesh), tuple(mesh.path.inclusiveMatrix()),
+            cmds.getAttr(mesh.fn.fullPathName() + '.vertexNormalMethod'))
 
 
-def verify_copy(source, target, rows):
+def verify_copy(source, target, rows, policy):
     joined = ms._check_edges(source, target.fn, rows)
+    if any(smooth != source.edges[key][0] for key, (smooth, _) in target.edges.items()):
+        raise ValueError('Изменилась жёсткость рёбер копии.')
+    if policy == NormalPolicy.EDITABLE and any(not source.edges[key][0]
+                                               for key in source.edges.keys() - target.edges.keys()):
+        raise ValueError('Editable Smooth: удалилось исходное жёсткое ребро.')
+    if cmds.getAttr(target.fn.fullPathName() + '.vertexNormalMethod') != cmds.getAttr(
+            source.fn.fullPathName() + '.vertexNormalMethod'):
+        raise ValueError('Изменился способ вычисления нормалей.')
     if not matrix_equal(source.path.inclusiveMatrix(), target.path.inclusiveMatrix()):
         raise ValueError('Проверка мировой матрицы не прошла.')
     corners = ms._corner_map(source, rows)
@@ -186,17 +197,16 @@ def verify_copy(source, target, rows):
         if target.tess[face] != tuple(sorted(tri for owner in owners for tri in source.tess[owner])):
             raise ValueError('Изменилась рендер-триангуляция.')
         for corner, (old_face, old_corner) in enumerate(corners[face]):
-            old = source.normals[source.normal_ids[old_face][old_corner]]
-            new = target.normals[target.normal_ids[face][corner]]
-            if not ms._close_normal(old, new):
-                raise ValueError('Изменились нормали поверхности.')
             for old_tables, new_tables in ((source.uv, target.uv), (source.colors, target.colors)):
                 for name, table in old_tables.items():
                     previous = table[old_face]
                     current = new_tables[name][face]
                     if bool(previous) != bool(current) or (previous and previous[old_corner] != current[corner]):
                         raise ValueError('Изменились угловые данные сетки.')
-    return joined
+    current = normal_policy.read_normals(target)
+    change = normal_policy.compare(normal_policy.source_normals(source, corners), current)
+    normal_policy.check_policy(policy, change, sum(locked for _, locked in current))
+    return joined, change
 
 
 def work_scene(path):
@@ -217,6 +227,7 @@ class PlannedCopy:
     region: set | None
     target_keys: set
     result: object
+    policy: NormalPolicy = NormalPolicy.STRICT
 
 
 @dataclass(frozen=True)
@@ -235,7 +246,12 @@ class EdgePreview:
             om.MGlobal.setActiveSelectionList(self.active_selection, om.MGlobal.kReplaceList)
 
 
-def plan_copy(marks, *, region_only=False):
+def eligible_edges(source, policy):
+    return {key: faces for key, (smooth, faces) in source.edges.items()
+            if source.joinable(key, smooth, faces, capture_normals=policy != NormalPolicy.EDITABLE)}
+
+
+def plan_copy(marks, *, region_only=False, policy=NormalPolicy.STRICT):
 
     load_matching_dependency()
     region = None
@@ -245,13 +261,12 @@ def plan_copy(marks, *, region_only=False):
     else:
         path = marks.path()
     source = work_scene(path)
-    eligible = {key: faces for key, (smooth, faces) in source.edges.items()
-                if source.joinable(key, smooth, faces, capture_normals=True)}
+    eligible = eligible_edges(source, policy)
     loops = ms._exportable_pairs(source, eligible)
     target_keys = set(marks.remove_diagonals)
     result = hybrid_matching(source, eligible, loops, keep_edges=marks.keep_edges,
                              remove_diagonals=target_keys, guide_faces=marks.guide_faces, region_faces=region)
-    return PlannedCopy(source, eligible, region, target_keys, result)
+    return PlannedCopy(source, eligible, region, target_keys, result, policy)
 
 
 def highlight_preview(plan):
@@ -277,16 +292,17 @@ def highlight_preview(plan):
     return EdgePreview(plan, before, uid, restore, visible)
 
 
-def build_hybrid_copy(marks, *, region_only=False):
-    return build_plan(plan_copy(marks, region_only=region_only))
+def build_hybrid_copy(marks, *, region_only=False, policy=NormalPolicy.STRICT):
+    return build_plan(plan_copy(marks, region_only=region_only, policy=policy))
 
 
 def build_plan(plan, *, exact_preview=False):
-    source, eligible, region, target_keys, result = (
-        plan.source, plan.eligible, plan.region, plan.target_keys, plan.result)
+    source, eligible, region, target_keys, result, policy = (
+        plan.source, plan.eligible, plan.region, plan.target_keys, plan.result, plan.policy)
     path = source.path
     rejected = Counter(result.rejected)
-    data = dict(output=None, joined=0, rejected=rejected, skipped_components=result.skipped_components)
+    data = dict(output=None, joined=0, rejected=rejected, skipped_components=result.skipped_components,
+                normal_policy=policy)
     if not result.selected:
         return data
 
@@ -300,14 +316,23 @@ def build_plan(plan, *, exact_preview=False):
         cmds.undoInfo(openChunk=True, chunkName='Smart Quads V2 Lab')
     try:
         label = source_parent.rsplit('|', 1)[-1].rsplit(':', 1)[-1]
-        target_node = cmds.createNode('transform', name=f':{label}_SmartQuadsV2#')
+        suffix = {NormalPolicy.STRICT: '', NormalPolicy.LOCK: '_Locked', NormalPolicy.EDITABLE: '_Editable'}[policy]
+        target_node = cmds.createNode('transform', name=f':{label}_SmartQuadsV2{suffix}#')
         cmds.xform(target_node, worldSpace=True, matrix=list(path.inclusiveMatrix()))
         for pivot in ('rotatePivot', 'scalePivot'):
             value = cmds.xform(source_parent, query=True, worldSpace=True, **{pivot: True})
             cmds.xform(target_node, worldSpace=True, preserve=True, **{pivot: value})
         matched = pair_map(result.selected, result.candidates)
         fn, rows = ms._build_surface(target_node, source, ms._plan(source, matched))
-        ms._transfer(source, fn, rows)
+        if policy == NormalPolicy.STRICT:
+            cmds.setAttr(fn.fullPathName() + '.vertexNormalMethod',
+                         cmds.getAttr(source.fn.fullPathName() + '.vertexNormalMethod'))
+            ms._transfer(source, fn, rows)
+        else:
+            corners = ms._corner_map(source, rows)
+            normal_policy.transfer_attributes(source, fn, rows, corners)
+            if policy == NormalPolicy.LOCK:
+                normal_policy.preserve_locked(fn, rows, normal_policy.source_normals(source, corners))
         copy = ms._Source(fn.fullPathName())
         restored = set(source.edges).difference(copy.edges)
         if not target_keys.issubset(restored):
@@ -318,9 +343,9 @@ def build_plan(plan, *, exact_preview=False):
             raise ValueError('Не удалось подтвердить неизменность исходной сетки и выбранных рёбер.')
         if region is not None and any(not set(eligible[key]).issubset(region) for key in restored):
             raise ValueError('Проверка границ выделенной области не прошла.')
-        joined = verify_copy(source, copy, rows)
+        joined, shading = verify_copy(source, copy, rows, policy)
         if joined:
-            data.update(output=target_node, joined=joined)
+            data.update(output=target_node, joined=joined, shading=asdict(shading))
         else:
             cmds.delete(target_node)
         rejected['maya_recheck'] += len(result.selected) - joined
@@ -350,6 +375,10 @@ class Panel:
                                   command=lambda *_: self.action(self.marks.mark_guides))
         self.counts = cmds.text(align='left', label='Рёбра 0   ·   Диагонали 0   ·   Квады 0')
         cmds.separator()
+        self.normal_mode = cmds.optionMenu(label='Нормали', changeCommand=self.change_policy)
+        for policy in NormalPolicy:
+            cmds.menuItem(label=policy.value)
+        self.normal_help = cmds.text(label=normal_policy.DESCRIPTIONS[NormalPolicy.STRICT], align='left', wordWrap=True)
         self.preview_region = cmds.button(label='Preview выделенных граней',
                                           command=lambda *_: self.show_preview(True))
         self.preview_full = cmds.button(label='Preview всей размеченной сетки',
@@ -402,10 +431,18 @@ class Panel:
         self.reset_preview()
         self.message('Preview закрыт.')
 
+    def policy(self):
+        return NormalPolicy(cmds.optionMenu(self.normal_mode, query=True, value=True))
+
+    def change_policy(self, value):
+        self.reset_preview()
+        cmds.text(self.normal_help, edit=True, label=normal_policy.DESCRIPTIONS[NormalPolicy(value)])
+        self.message(f'Выбран режим {value}.')
+
     def show_preview(self, region_only):
         try:
             self.reset_preview()
-            plan = plan_copy(self.marks, region_only=region_only)
+            plan = plan_copy(self.marks, region_only=region_only, policy=self.policy())
             if not plan.result.selected:
                 self.message('HOLD · Нет подтверждённых пар для Preview.')
                 return None
@@ -413,7 +450,7 @@ class Panel:
         except (IndexError, KeyError, ValueError, RuntimeError, TypeError) as error:
             self.message(f'HOLD · {error}')
             return None
-        self.message(f'Preview · Подсвечено диагоналей {len(plan.result.selected)}.')
+        self.message(f'{plan.policy} · Preview диагоналей {len(plan.result.selected)}.')
         return self.preview
 
     def close(self, *_):
@@ -425,9 +462,12 @@ class Panel:
     def apply(self, region_only):
         try:
             preview = self.preview
+            policy = self.policy()
             if preview is None:
-                result = build_hybrid_copy(self.marks, region_only=region_only)
+                result = build_hybrid_copy(self.marks, region_only=region_only, policy=policy)
             else:
+                if policy != preview.plan.policy:
+                    raise ValueError('Режим нормалей изменился. Обновите Preview.')
                 if region_only != (preview.plan.region is not None):
                     raise ValueError('Выберите действие для области, показанной в Preview.')
                 displayed = preview.is_displayed()
@@ -441,14 +481,21 @@ class Panel:
                 if (source.path.isInstanced() or cmds.getAttr(shapes[0] + '.intermediateObject') or
                         source_state(source) != preview.before):
                     raise ValueError('Сетка изменилась после Preview. Обновите подсветку.')
-                plan = PlannedCopy(source, preview.plan.eligible, preview.plan.region,
-                                   preview.plan.target_keys, preview.plan.result)
+                plan = replace(preview.plan, source=source)
                 result = build_plan(plan, exact_preview=True)
         except (IndexError, KeyError, ValueError, RuntimeError, TypeError) as error:
             self.message(f'HOLD · {error}')
             return None
         summary = f'Создана копия {result["output"]} · квадов {result["joined"]}' if result['output'] else (
             'HOLD · Нет подтверждённых пар для копии.')
+        if result['output']:
+            shading = result['shading']
+            summary += f' · {policy}'
+            if policy == NormalPolicy.LOCK:
+                summary += f' · новых блокировок {shading["newly_locked"]}'
+            elif policy == NormalPolicy.EDITABLE:
+                summary += (f' · изменённых углов {shading["different"]}/{shading["corners"]}'
+                            f' · максимум {shading["max_degrees"]:.2f}°')
         held = sum(result['rejected'].values())
         groups = len(result['skipped_components'])
         if held or groups:

@@ -73,6 +73,7 @@ def run():
     assert sys.modules['MeshScout_Quads'] is foreign_module
     assert lab.ms.__file__ == str(LAUNCH.parent / 'deps/MeshScout_Quads.py')
     panel = lab.show()
+    assert panel.policy() == lab.NormalPolicy.STRICT
     ms = lab.ms
     root = fixture(ms)
     mesh = shape(root)
@@ -145,6 +146,22 @@ def run():
     assert lab.source_state(ms._Source(shape(sentinel))) == other
     assert sys.path == original_paths
 
+    for mode in (lab.NormalPolicy.LOCK, lab.NormalPolicy.EDITABLE):
+        cmds.select(components, replace=True)
+        assert panel.show_preview(True)
+        cmds.optionMenu(panel.normal_mode, edit=True, value=mode.value)
+        panel.change_policy(mode.value)
+        assert panel.preview is None and panel.policy() == mode
+        assert om.MGlobal.getActiveSelectionList().getSelectionStrings() == starting_selection
+        assert panel.show_preview(True).plan.policy == mode
+        trial = panel.apply(True)
+        assert trial and trial['joined'] == 1 and trial['normal_policy'] == mode, trial
+        label = cmds.text(panel.status, query=True, label=True)
+        assert mode.value in label and 'Strict Preserve' not in label
+        assert ('изменённых углов' if mode == lab.NormalPolicy.EDITABLE else 'новых блокировок') in label
+        cmds.delete(trial['output'])
+    assert lab.source_state(ms._Source(v1_mesh)) == original_v1
+
     cmds.setAttr(v1['mesh'] + '.visibility', False)
     cmds.select(clear=True)
     capture('v2')
@@ -159,7 +176,8 @@ def run():
     return {'status':'PASS', 'maya_api':cmds.about(apiVersion=True), 'v1':[1, 4], 'v2':[2, 2],
             'preview_edges':1, 'preview_scene_nodes_preserved':True, 'preview_applied_exactly':True,
             'preview_cancel_restored_selection':True, 'stale_preview_held':True,
-            'original_copy_and_unrelated_preserved':True, 'saved_readback':output.name}
+            'original_copy_and_unrelated_preserved':True, 'saved_readback':output.name,
+            'gui_modes':[mode.value for mode in lab.NormalPolicy], 'mode_change_restores_preview_selection':True}
 
 
 def main():
