@@ -53,20 +53,28 @@ def source_materials(doc, binary, folder):
     (folder / 'model.mtl').write_text('\n'.join(lines), encoding='utf-8')
 
 
-def export(source, output, partial=False):
+def export(source, output, partial=False, smart=False):
     if source.stat().st_size > MAX_BYTES:
         raise ValueError('Максимальный размер GLB 32 МиБ')
     raw = source.read_bytes()
     doc, binary = glb_document(raw)
     parts = read_profile(raw, doc, binary)
-    prepared, skipped = [], 0
+    if smart and partial:
+        raise ValueError('Выберите Smart Quads или частичное чтение авторских контуров')
+    from smart_quads import pairs
+    prepared, skipped, smart_count = [], 0, 0
     for part in parts:
         primitive = doc['meshes'][part['mesh_index']]['primitives'][part['primitive_index']]
         marker = primitive.get('extensions', {}).get('FB_ngon_encoding')
-        polys, rejected = authored_polygons(part['triangles'], partial) if marker == {} else (part['triangles'], 0)
+        if smart:
+            polys, count = pairs(part)
+            smart_count += count
+            rejected = 0
+        else:
+            polys, rejected = authored_polygons(part['triangles'], partial) if marker == {} else (part['triangles'], 0)
         skipped += rejected
         prepared.append((part, polys, marker == {}))
-    if not any(marked for _, _, marked in prepared):
+    if not smart and not any(marked for _, _, marked in prepared):
         raise ValueError('В GLB нет маркера исходных полигонов FB_ngon_encoding')
     output.mkdir()
     source_materials(doc, binary, output)
@@ -76,8 +84,9 @@ def export(source, output, partial=False):
         v_offset = uv_offset = n_offset = 1
         for index, (part, polygons, _marked) in enumerate(prepared, 1):
             pos, uv, normals = (part[key] for key in ('positions', 'uvs', 'normals'))
-            print(f'o Part_{index}', file=stream)
-            for prefix, values in (('v', pos), ('vt', uv), ('vn', normals)):
+            print(f'o Part_{index}', f'g Part_{index}', sep='\n', file=stream)
+            obj_uv = [(u, 1.0-v) for u,v in uv] if uv is not None else None
+            for prefix, values in (('v', pos), ('vt', obj_uv), ('vn', normals)):
                 for value in values or []:
                     print(prefix, ' '.join(format(n, '.10g') for n in value), file=stream)
             if part['material'] is not None:
@@ -95,9 +104,10 @@ def export(source, output, partial=False):
             uv_offset += len(uv or [])
             n_offset += len(normals or [])
     report = {'source_sha256': hashlib.sha256(raw).hexdigest(),
-              'mode': 'PARTIAL_AUTHORED_FAN_CONTOURS' if skipped else 'AUTHORED_FAN_CONTOURS',
+              'mode': 'SMART_COMPATIBLE_PAIRS' if smart else 'PARTIAL_AUTHORED_FAN_CONTOURS' if skipped else 'AUTHORED_FAN_CONTOURS',
               'parts': len(prepared), 'triangles': counts[3], 'quads': counts[4],
               'unverified_fan_triangles_preserved': skipped,
+              'smart_pairs': smart_count,
               'other_polygons': sum(count for sides, count in counts.items() if sides > 4),
               'rendered_triangles_in_source': sum(len(p['triangles']) for p, _, _ in prepared),
               'obj_sha256': hashlib.sha256((output / 'model.obj').read_bytes()).hexdigest(),
@@ -114,17 +124,18 @@ def gui():
 
     window = tk.Tk()
     window.withdraw()
-    source = filedialog.askopenfilename(title='Исходный GLB с авторскими полигонами', filetypes=[('GLB', '*.glb')])
+    source = filedialog.askopenfilename(title='Исходный GLB или WebGL-захват', filetypes=[('GLB', '*.glb')])
     if source:
         root = Path(os.environ['LOCALAPPDATA']) / 'MeshScout' / 'p011-quads'
         root.mkdir(parents=True, exist_ok=True)
         output = root / str(uuid4())
+        smart = messagebox.askyesno('Mesh Scout · Квады', 'Подобрать совместимые пары для захвата?\n\n«Нет» читает авторские контуры GLB.')
         try:
-            report = export(Path(source), output)
+            report = export(Path(source), output, smart=smart)
             messagebox.showinfo('Mesh Scout · Квады', f'{report["quads"]} квадов · {report["triangles"]} треугольников\n{output}')
             os.startfile(output)
         except ValueError as error:
-            if not output.exists() and messagebox.askyesno('Mesh Scout · HOLD',
+            if not smart and not output.exists() and messagebox.askyesno('Mesh Scout · HOLD',
                     str(error) + '\n\nЭкспортировать PARTIAL и сохранить сомнительные группы треугольниками?'):
                 try:
                     report = export(Path(source), output, partial=True)
@@ -142,9 +153,10 @@ if __name__ == '__main__':
     parser.add_argument('source', nargs='?', type=Path)
     parser.add_argument('output', nargs='?', type=Path)
     parser.add_argument('--partial', action='store_true')
+    parser.add_argument('--smart', action='store_true')
     args = parser.parse_args()
     if args.source and args.output:
-        print(json.dumps(export(args.source, args.output, args.partial), indent=2))
+        print(json.dumps(export(args.source, args.output, args.partial, args.smart), indent=2))
     elif not (args.source or args.output):
         gui()
     else:

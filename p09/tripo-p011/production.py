@@ -134,12 +134,13 @@ def import_scene(job, target, mode, tools):
     return scene, totals(result['meshes']), result
 
 
-def repair_step(job, target, mode, tools, source, previous=None):
+def repair_step(job, target, mode, tools, source, previous=None, tolerance=0.0):
     out = job / ('repair-' + mode)
     # On Windows the GUI uses pythonw.exe. The saved logs belong to the repair worker.
     python = Path(sys.executable).with_name('python.exe')
     command = [python, '-B', P01 / 'repair.py', mode, '--source', source, '--out', out,
-               '--mayapy' if target == 'maya' else '--blender', tools[target], '--safe-parts']
+               '--mayapy' if target == 'maya' else '--blender', tools[target], '--safe-parts',
+               '--tolerance-percent', str(tolerance)]
     if previous:
         command += ['--preview', previous]
     child(command, job, 'repair-' + mode)
@@ -147,6 +148,10 @@ def repair_step(job, target, mode, tools, source, previous=None):
 
 
 def preview(path, expected_sha, target, mode, tolerance, tools, output_root):
+    if target == 'maya' and not tools[target]:
+        raise ValueError('Для этой операции нужна Maya 2026')
+    if target == 'maya' and mode == 'clean' and not tools['blender']:
+        raise ValueError('Для CLEAN не найден внутренний конвертер FBX. Доступны RAW и REPAIR.')
     if (target not in {'blender', 'maya'} or mode not in {'raw', 'clean', 'repair'} or
             not tools[target] or (mode == 'clean' and not tools['blender'])):
         raise ValueError('Не найдены нужные Blender и Maya 2026')
@@ -176,14 +181,13 @@ def preview(path, expected_sha, target, mode, tolerance, tools, output_root):
         if len(set(primitive_keys)) != len(primitive_keys):
             raise ValueError('REPAIR HOLD: исходные примитивы с одним материалом неразличимы после импорта')
     repair_source, _, raw = import_scene(job, target, 'raw', tools)
-    audit, folder = repair_step(job, target, 'preview', tools, repair_source)
+    audit, folder = repair_step(job, target, 'preview', tools, repair_source, tolerance=tolerance)
     rows = audit.get('meshes', [])
     before = totals([row['before'] for row in rows if row.get('before')]) if rows else source_metrics
     after = totals([row['after'] for row in rows if row.get('after')]) if rows else before
-    from tolerance import estimate
     result = dict(status=audit['status'], before=before, after=after, details=audit, job=job,
                   reason=audit.get('reason'), source=repair_source, plan=folder / 'report.json',
-                  tolerance=estimate(parts, tolerance), scene=None)
+                  tolerance=tolerance, scene=None)
     if audit['result'] == 'NO_REPAIR_NEEDED':
         result['scene'] = repair_source
         result['scene_sha256'] = raw['output_sha256']
@@ -193,7 +197,8 @@ def preview(path, expected_sha, target, mode, tolerance, tools, output_root):
 def apply(result, target, tools):
     if result['status'] != 'PASS' or result['scene'] or not result.get('plan'):
         raise ValueError('Сначала нужен подтверждённый Preview')
-    report, output = repair_step(result['job'], target, 'apply', tools, result['source'], result['plan'])
+    report, output = repair_step(result['job'], target, 'apply', tools, result['source'], result['plan'],
+                                 result['tolerance'])
     if report['status'] != 'PASS' or report['result'] != 'DCC_COPY_REOPENED':
         raise ValueError(report.get('reason') or 'Повторное чтение копии не подтверждено')
     scene = output / ('repaired.ma' if target == 'maya' else 'repaired.blend')

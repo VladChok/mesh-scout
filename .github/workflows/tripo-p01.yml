@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'p09/tripo-p01/**'
+      - 'p09/tripo-p011/**'
+      - 'p09/tripo-p012/**'
       - 'p09/payload/maya/mesh_scout_geometry_repair.py'
       - 'p09/tests/*geometry_repair*'
       - '.github/workflows/tripo-p01.yml'
@@ -26,6 +28,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -m unittest discover -s p09/tests -p 'test_p096_clean.py'
       - name: Advanced WebGL and guarded Review
-        run: node --test p09/tripo-p01/browser/webglripper-geometry.test.cjs p09/tests/test_p02_restored_engine.cjs p09/tests/test_p02_cancel_races.cjs p09/tests/test_p03_review_security.cjs p09/tests/test_p096_clean.cjs
-      - name: Build the installation candidate archive
-        run: python -B p09/tripo-p01/package.py "$env:RUNNER_TEMP/MeshScout-Tripo-P01.zip"
+        run: node --test p09/tripo-p01/browser/webglripper-geometry.test.cjs p09/tripo-p012/browser/normals.test.cjs p09/tests/test_p02_restored_engine.cjs p09/tests/test_p02_cancel_races.cjs p09/tests/test_p03_review_security.cjs p09/tests/test_p096_clean.cjs
+      - name: P01.2 tolerance and Smart Quads
+        run: python -B p09/tripo-p011/test_p012.py
+      - name: Build Maya Workbench and Smart Quads archives
+        run: |
+          python -B p09/tripo-p011/package.py "$env:RUNNER_TEMP" --p012
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m zipfile -t "$env:RUNNER_TEMP/MeshScout-P012-Maya-Workbench.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m zipfile -t "$env:RUNNER_TEMP/MeshScout-P012-Maya-Quads.zip"
