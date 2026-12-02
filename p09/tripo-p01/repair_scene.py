@@ -61,7 +61,7 @@ def verify(name, before, actual, representatives, faces, indices):
             actual['points'] != [before['points'][v] for v in representatives]):
         raise ValueError(f'DCC_TRIANGLE_COVERAGE_CHANGED: {name}')
     keys = ('uvs', 'materials', 'matrix', 'pivots', 'colors', 'slots', 'smooth', 'uv_settings',
-            'shape_attrs', 'mesh_name')
+            'shape_attrs', 'mesh_name', 'normal_locks')
     if any(before.get(key) != actual.get(key) for key in keys):
         raise ValueError(f'DCC_UV_MATERIAL_OR_TRANSFORM_CHANGED: {name}')
     if len(actual['normals']) != len(before['normals']) or any(

@@ -40,6 +40,7 @@ def state(name):
     table = fn.getNormals(om.MSpace.kObject)
     _, ids = fn.getNormalIds()
     result['normals'] = [list(table[index]) for index in ids]
+    result['normal_locks'] = [fn.isNormalLocked(index) for index in ids]
     shaders, slots = fn.getConnectedShaders(0)
     groups = [om.MFnDependencyNode(node).name() for node in shaders]
     result['materials'] = [groups[index] if index >= 0 else None for index in slots]
@@ -62,12 +63,10 @@ def state(name):
 
 def check_writable(name):
     fn = _fn(name)
-    _, ids = fn.getNormalIds()
     if (fn.isInstanced() or fn.getColorSetNames() or cmds.listAttr(name, userDefined=True) or
             cmds.listConnections(name + '.inMesh', source=True, destination=False) or
             cmds.listConnections(name + '.outMesh', source=False, destination=True) or
             cmds.listConnections(name + '.worldMesh', source=False, destination=True) or
-            any(fn.isNormalLocked(index) for index in set(ids)) or
             any(cmds.nodeType(group) != 'shadingEngine' for group in (cmds.listSets(object=name) or [])) or
             cmds.listConnections(name, type='displayLayer') or
             any(cmds.listConnections(f'{name}.{attr}', source=True, destination=False)
@@ -114,6 +113,14 @@ def write(name, before, representatives, faces, remap):
     for normal_id, normal in zip(ids, before['normals']):
         table[normal_id] = om.MFloatVector(*normal)
     fn.setNormals(table, om.MSpace.kObject)
+    locked = [(face, vertex, normal) for face, vertex, normal, is_locked in zip(
+        (i for i, row in enumerate(faces) for _ in row), indices, before['normals'], before['normal_locks'])
+        if is_locked]
+    if locked:
+        lock_faces, lock_vertices, lock_values = zip(*locked)
+        fn.lockFaceVertexNormals(lock_faces, lock_vertices)
+        fn.setFaceVertexNormals([om.MVector(*n) for n in lock_values], lock_faces, lock_vertices,
+                                om.MSpace.kObject)
     by_group = {}
     for face, group in enumerate(before['materials']):
         by_group.setdefault(group, []).append(f'{shape_path}.f[{face}]')
@@ -129,7 +136,21 @@ def texture_hashes():
     from repair_scene import file_hash
 
     result = {}
-    for node in sorted(cmds.ls(type='file') or []):
+    groups = {om.MFnDependencyNode(shader).name() for mesh in objects()
+              for shader in _fn(mesh).getConnectedShaders(0)[0]}
+    upstream = [node for group in groups for plug in ('surfaceShader', 'displacementShader', 'volumeShader')
+                for node in (cmds.listConnections(f'{group}.{plug}', source=True, destination=False) or [])]
+    visited = set()
+    while upstream:
+        node = upstream.pop()
+        if node in visited:
+            continue
+        visited.add(node)
+        if cmds.nodeType(node) != 'file':
+            upstream.extend(cmds.listConnections(node, source=True, destination=False) or [])
+            continue
+        # Raw FBX may leave an unused legacy file node alongside the actual
+        # linked texture. Keep that node as-is and hash the active inputs.
         if cmds.getAttr(node + '.uvTilingMode') or cmds.getAttr(node + '.useFrameExtension'):
             raise ValueError('MAYA_TEXTURE_SEQUENCE_OR_UDIM_HOLD')
         path = Path(cmds.getAttr(node + '.fileTextureName') or '')
