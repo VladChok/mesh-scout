@@ -1,6 +1,9 @@
+import importlib.util
 from pathlib import Path
 import sys
+from types import ModuleType
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'payload/maya'))
 from local_seams import preview_local
@@ -42,6 +45,24 @@ class LocalSeams(unittest.TestCase):
         faces.append([size, size + 1, size + 2])
         with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
             preview_local(points, faces, ['one'] * len(faces), None)
+
+
+class ReceiverIsolation(unittest.TestCase):
+    def test_panel_does_not_publish_bundled_modules_to_maya(self):
+        maya = ModuleType('maya')
+        maya.cmds = ModuleType('maya.cmds')
+        api = ModuleType('maya.api')
+        api.OpenMaya = ModuleType('maya.api.OpenMaya')
+        clean = ModuleType('mesh_scout_clean_maya')
+        clean._fn, clean.mesh_snapshot = object(), object()
+        spec = importlib.util.spec_from_file_location('import_job', Path(__file__).with_name('import_job.py'))
+        module = importlib.util.module_from_spec(spec)
+        with patch.object(sys, 'path', sys.path[:]), patch.dict(sys.modules, {
+                'maya': maya, 'maya.api': api, 'mesh_scout_clean_maya': clean}):
+            path_before = sys.path[:]
+            spec.loader.exec_module(module)
+            self.assertEqual(sys.path, path_before)
+            self.assertIs(module.mesh_snapshot, clean.mesh_snapshot)
 
 
 if __name__ == '__main__':

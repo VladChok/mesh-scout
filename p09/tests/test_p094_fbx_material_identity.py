@@ -11,6 +11,16 @@ import mesh_scout_maya as maya
 
 
 class FBXMaterialIdentityTest(unittest.TestCase):
+    def test_raw_fbx_drops_normal_socket_link_only(self):
+        normal, color = object(), object()
+        links = [color, normal]
+        material = SimpleNamespace(use_nodes=True, node_tree=SimpleNamespace(links=links, nodes=[
+            SimpleNamespace(type='BSDF_PRINCIPLED', inputs={
+                'Normal': SimpleNamespace(links=[normal]), 'Base Color': SimpleNamespace(links=[color])}),
+        ]))
+        maya_convert.omit_fbx_normal_connections([material, SimpleNamespace(use_nodes=False)])
+        self.assertEqual(links, [color])
+
     def test_original_duplicate_labels_are_captured_by_slot_not_name_suffix(self):
         class Addons(list):
             def new(self):
