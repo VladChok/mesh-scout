@@ -1,0 +1,10 @@
+diff --git a/popup.html b/popup.html
+--- a/popup.html
++++ b/popup.html
+@@ -24,5 +24,6 @@
+     <div class="flow-head spaced"><strong>2. Отправить</strong><small>Выбери модель и программу</small></div>
+     <label class="field-label" for="direct-model">Модель</label>
+     <select id="direct-model" class="filter" aria-label="Что отправить"><option value="">Текущая WebGL-сцена</option></select>
++    <a class="text-button" href="tripo-intake.html" target="_blank" rel="noopener">Исходный GLB · Tripo / локальный файл</a>
+     <label class="field-label" for="send-target">Получатель</label>
+     <select id="send-target" class="filter" aria-label="Куда отправить">

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Исходный GLB · Mesh Scout</title>
+  <link rel="stylesheet" href="tripo-intake.css">
+  <script src="tripo-intake-core.js" defer></script>
+  <script src="tripo-intake-page.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Исходный GLB</h1>
+    <p>Скачай оригинальный GLB через Tripo Studio и выбери его на диске. Mesh Scout отправит исходные байты через локальный Bridge.</p>
+    <form id="intake">
+      <label for="model">Файл с вложенными текстурами
+        <input id="model" type="file" accept=".glb,model/gltf-binary" aria-describedby="file-limit" required>
+      </label>
+      <small id="file-limit">GLB 2.0 до 32 МиБ. PNG и JPEG должны быть внутри файла.</small>
+      <label for="target">Получатель
+        <select id="target">
+          <option value="blender">Blender</option>
+          <option value="maya">Maya · Raw Preserve</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="submit" id="send" disabled>Импортировать исходный GLB</button>
+        <button type="button" id="cancel" disabled>Отменить</button>
+        <button type="button" id="check" hidden>Проверить последнее задание</button>
+      </div>
+    </form>
+    <output id="status" role="status" aria-live="polite"></output>
+    <dl id="receipt" hidden>
+      <dt>Получатель</dt><dd id="receipt-target"></dd>
+      <dt>Задание</dt><dd id="job-id"></dd>
+      <dt>SHA-256</dt><dd id="source-hash"></dd>
+    </dl>
+    <p class="note">Для Geometry Repair используй отдельный режим Preview/Apply из комплекта обновления.</p>
+  </main>
+</body>
+</html>
