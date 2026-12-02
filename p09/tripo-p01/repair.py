@@ -12,6 +12,7 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True, help='new output folder')
     parser.add_argument('--preview', type=Path, help='previous preview report.json, required for apply')
+    parser.add_argument('--safe-parts', action='store_true', help='keep ambiguous parts unchanged')
     dcc = parser.add_mutually_exclusive_group(required=True)
     dcc.add_argument('--blender', type=Path)
     dcc.add_argument('--mayapy', type=Path)
@@ -41,6 +42,8 @@ def main():
                BLENDER_USER_CONFIG=str(config), BLENDER_USER_SCRIPTS=str(config),
                BLENDER_USER_EXTENSIONS=str(config))
     argv = ['--', 'blender' if args.blender else 'maya', args.mode, str(source), str(out), str(preview)]
+    if args.safe_parts:
+        argv.append('--safe-parts')
     if args.blender:
         command = [str(app), '--background', '--factory-startup', '--disable-autoexec',
                    '--python-exit-code', '1', '--python', str(script), *argv]
