@@ -121,6 +121,8 @@ def process(folder, report):
             report['quads'] = run_quads(folder, names, textures)
         except (IndexError, KeyError, OSError, RuntimeError, ValueError) as error:
             report['quads'] = {'status': 'HOLD', 'reason': str(error)}
+    report['scene_sha256'] = {name: file_hash(folder / name) for name, ready in (
+        ('Repair.mb', True), ('Smart Quads.mb', report.get('quads', {}).get('status') == 'PASS')) if ready}
 
 
 if __name__ == '__main__':
