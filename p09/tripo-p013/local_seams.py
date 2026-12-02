@@ -1,0 +1,145 @@
+"""Reconstruct exact seam pairs outside an existing defect on one Maya mesh."""
+from collections import defaultdict
+
+from mesh_scout_clean_topology import MAX_CORNERS, MAX_VERTICES, edges, metrics
+from mesh_scout_geometry_repair import _direction, _finite_vector
+
+
+def _bad_edge(rows):
+    return len(rows) > 2 or (len(rows) == 2 and rows[0][1:] != rows[1][1:][::-1])
+
+
+def _union_map(size, pairs, points, protected):
+    parent = list(range(size))
+
+    def find(v):
+        while v != parent[v]:
+            parent[v] = parent[parent[v]]
+            v = parent[v]
+        return v
+
+    count = 0
+    for a, b, c, d in pairs:
+        if points[a] in protected or points[b] in protected:
+            continue
+        for v, w in ((a, d), (b, c)):
+            left, right = find(v), find(w)
+            parent[max(left, right)] = min(left, right)
+        count += 1
+    return [find(i) for i in range(size)], count
+
+
+def _invalid_positions(faces, final_edges, old_defects, merged, points):
+    adjacency = defaultdict(lambda: defaultdict(set))
+    incident = defaultdict(set)
+    invalid = set()
+    for face, vertices in enumerate(faces):
+        for v in set(vertices).intersection(merged):
+            incident[v].add(face)
+
+    for edge, rows in final_edges.items():
+        touched = merged.intersection(edge)
+        if _bad_edge(rows):
+            if tuple(sorted((face, points[a], points[b]) for face, a, b in rows)) not in old_defects:
+                if not touched:
+                    raise ValueError('LOCAL_EDGE_UNATTRIBUTED_DEFECT')
+                invalid.update(points[v] for v in touched)
+        elif len(rows) == 2:
+            a, b = rows[0][0], rows[1][0]
+            for v in touched:
+                adjacency[v][a].add(b)
+                adjacency[v][b].add(a)
+
+    for v, fan in incident.items():
+        queue = [next(iter(fan))]
+        seen = set(queue)
+        for face in queue:
+            additions = adjacency[v][face] - seen
+            seen.update(additions)
+            queue.extend(additions)
+        if seen != fan:
+            invalid.add(points[v])
+    return invalid
+
+
+def preview_local(points, faces, materials, uv):
+    """Exact matches only. Retain original face coverage and every known defect."""
+    if (not points or not faces or len(points) > MAX_VERTICES or len(faces) * 3 > MAX_CORNERS or
+            len(materials) != len(faces) or any(not material for material in materials)):
+        raise ValueError('LOCAL_MESH_PROFILE_HOLD')
+    points = [tuple(point) for point in points]
+    if any(not _finite_vector(point, 3) for point in points):
+        raise ValueError('LOCAL_NONFINITE_POSITION')
+    seen = set()
+    duplicate_positions = set()
+    directions = []
+    for face in faces:
+        if len(face) != 3 or any(type(v) is not int or not 0 <= v < len(points) for v in face):
+            raise ValueError('LOCAL_TRIANGULAR_PROFILE_HOLD')
+        coordinates = tuple(sorted(points[v] for v in face))
+        direction = _direction(points, face)
+        if direction is None or len(set(coordinates)) != 3:
+            raise ValueError('LOCAL_DEGENERATE_FACE')
+        if coordinates in seen:
+            duplicate_positions.update(coordinates)
+        seen.add(coordinates)
+        directions.append(direction)
+
+    original = edges(faces)
+    boundary = defaultdict(list)
+    old_defects = set()
+    protected = duplicate_positions.copy()
+    for (a, b), rows in original.items():
+        if _bad_edge(rows):
+            old_defects.add(tuple(sorted((face, points[v], points[w]) for face, v, w in rows)))
+            for face, _, _ in rows:
+                protected.update(points[v] for v in faces[face])
+        elif len(rows) == 1:
+            boundary[tuple(sorted((points[a], points[b])))].append(rows[0])
+    if not old_defects and not duplicate_positions:
+        raise ValueError('LOCAL_EXISTING_DEFECT_REQUIRED')
+
+    vertex_groups = defaultdict(set)
+    for face, material in zip(faces, materials):
+        for v in face:
+            vertex_groups[v].add(material)
+    pairs = []
+    for coordinates, rows in boundary.items():
+        if len(rows) == 1:
+            continue
+        if len(rows) == 2:
+            (i, a, b), (j, c, d) = rows
+            if (i != j and points[a] == points[d] and points[b] == points[c] and materials[i] == materials[j]
+                    and vertex_groups[a] == vertex_groups[d] and vertex_groups[b] == vertex_groups[c]
+                    and sum(x * y for x, y in zip(directions[i], directions[j])) > -.999999):
+                pairs.append((a, b, c, d))
+                continue
+        protected.update(coordinates)
+
+    for _ in range(20):
+        mapping, count = _union_map(len(points), pairs, points, protected)
+        if not count:
+            raise ValueError('LOCAL_NO_SAFE_PAIRS')
+        repaired = [[mapping[v] for v in face] for face in faces]
+        final = edges(repaired)
+        merged = {v for i, v in enumerate(mapping) if v != i}
+        invalid = _invalid_positions(repaired, final, old_defects, merged, points)
+        if not invalid:
+            resulting_defects = {tuple(sorted((face, points[a], points[b]) for face, a, b in rows))
+                                 for rows in final.values() if _bad_edge(rows)}
+            if resulting_defects != old_defects or any(points[i] != points[v] for i, v in enumerate(mapping)):
+                raise ValueError('LOCAL_MUTATED_DEFECT_OR_POSITION')
+            reps = sorted(set(mapping))
+            indices = {v: i for i, v in enumerate(reps)}
+            after = metrics([points[v] for v in reps], [[indices[v] for v in face] for face in repaired], uv)
+            before = metrics(points, faces, uv)
+            if after['boundary_edges'] != before['boundary_edges'] - 2 * count:
+                raise ValueError('LOCAL_UNVERIFIED_BOUNDARY_CHANGE')
+            return mapping, {'algorithm': 'protected_exact_seams', 'paired_edges': count,
+                             'protected_positions': len(protected), 'protected_defects': len(old_defects),
+                             'duplicate_face_positions': len(duplicate_positions),
+                             'shape_deviation': 0.0, 'before': before, 'after': after}
+        if not invalid - protected:
+            break
+        protected.update(invalid)
+    raise ValueError('LOCAL_SEAM_PLAN_DID_NOT_CONVERGE')
