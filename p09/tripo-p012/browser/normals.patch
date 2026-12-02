@@ -1,0 +1,127 @@
+diff --git a/vendor/webglripper/webglripper.js b/vendor/webglripper/webglripper.js
+--- a/vendor/webglripper/webglripper.js
++++ b/vendor/webglripper/webglripper.js
+@@ -1106,6 +1106,41 @@
+ 		positions[i + 1] = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
+ 		positions[i + 2] = (m[2] * x + m[6] * y + m[10] * z + m[14]) / w;
+ 	}
++}
++
++/* A normal-bearing sibling may supplement an otherwise better material pass. */
++function useSiblingNormals(destination, source) {
++	if (destination.normalSource === 'draw-attribute' || destination.normalSource === 'conflicting-passes' ||
++		!destination.matrix?.m || !source.matrix?.m || destination.posed || source.posed ||
++		destination.matrix.kind !== source.matrix.kind ||
++		!destination.matrix.m.every((v, i) => v === source.matrix.m[i]) ||
++		destination.positions.length !== source.positions.length || destination.triangles.length !== source.triangles.length ||
++		!destination.positions.every((v, i) => v === source.positions[i]) ||
++		!destination.triangles.every((v, i) => v === source.triangles[i]))
++		return;
++	if (source.normalSource === 'conflicting-passes' || (source.normals && destination.normals &&
++		!destination.normals.every((v, i) => Math.abs(v - source.normals[i]) <= 1e-5))) {
++		destination.normals = null;
++		destination.normalSource = 'conflicting-passes';
++	} else if (source.normals && !destination.normals) {
++		destination.normals = source.normals;
++		destination.normalSource = 'matching-pass';
++	}
++}
++
++function validateCaptureNormals(values) {
++	if (!values)
++		return null;
++	for (let i = 0; i < values.length; i += 3) {
++		const magnitude = Math.hypot(values[i], values[i + 1], values[i + 2]);
++		if (!Number.isFinite(magnitude) || magnitude < 1e-8)
++			return null;
++		if (Math.abs(magnitude - 1) > 1e-6) {
++			for (let axis = 0; axis < 3; axis++)
++				values[i + axis] /= magnitude;
++		}
++	}
++	return values;
+ }
+ 
+ function transformNormals(normals, n) {
+@@ -1923,15 +1958,20 @@
+ 		const geometryKey = [this.index, mode, idOf(position.buffer), position.offset, position.stride, position.type,
+ 			position.size, indexBuffer ? `e${idOf(indexBuffer)}:${indexType}:${indexOffset}:${count}` : `a${first}:${count}`].join('|');
+ 		const exactKey = matrix && matrix.m ? `${geometryKey}|${matrix.kind}|${Array.prototype.join.call(matrix.m, ',')}` : geometryKey;
+-		let replaces = null;
++		let replaces = null, normalTarget = null;
+ 		if (s.settings.skipDuplicates) {
+ 			const existing = s.exactKeys.get(exactKey);
+ 			if (existing) {
+ 				if (score <= existing.score) {
+ 					s.stats.duplicates++;
+-					return existing;
++					const canSupplyNormals = normal && matrix?.m && !posing && !existing.posed &&
++						existing.normalSource !== 'draw-attribute' && existing.normalSource !== 'conflicting-passes';
++					if (!canSupplyNormals)
++						return existing;
++					normalTarget = existing;
++				} else {
++					replaces = existing;
+ 				}
+-				replaces = existing;
+ 			}
+ 		}
+ 
+@@ -1982,6 +2022,7 @@
+ 			const cull = g.getParameter(GL.CULL_FACE_MODE), front = g.getParameter(GL.FRONT_FACE);
+ 			insideOut = (cull === GL.BACK && front === GL.CW) || (cull === GL.FRONT && front === GL.CCW);
+ 		}
++		const capturedNormals = normal?.size >= 3 && !posed ? validateCaptureNormals(normals) : null;
+ 		const mesh = {
+ 			context: this,
+ 			draw: s.drawCount,
+@@ -2005,7 +2046,8 @@
+ 			vertexCount: unique.length,
+ 			triangles: remapped,
+ 			positions: posed || positions,
+-			normals: posed ? null : normals, // a posed mesh gets new ones
++			normals: capturedNormals,
++			normalSource: capturedNormals ? 'draw-attribute' : posed ? 'baked-pose' : normal ? 'invalid-attribute' : 'no-attribute',
+ 			posed: !!posed,
+ 			uvs,
+ 			colors,
+@@ -2025,9 +2067,14 @@
+ 				mesh.program.uvTransform = transform.name;
+ 			}
+ 		}
+-		if (replaces)
++		if (normalTarget) {
++			useSiblingNormals(normalTarget, mesh);
++			return normalTarget;
++		}
++		if (replaces) {
++			useSiblingNormals(mesh, replaces);
+ 			s.meshes[s.meshes.indexOf(replaces)] = mesh;
+-		else
++		} else
+ 			s.meshes.push(mesh);
+ 		s.exactKeys.set(exactKey, mesh);
+ 		return mesh;
+@@ -3994,6 +4041,13 @@
+ 		node.mesh = json.meshes.length - 1;
+ 		json.nodes.push(node);
+ 		json.scenes[0].nodes.push(json.nodes.length - 1);
++	}
++	if (meshes.some(mesh => mesh.normalSource)) {
++		const scene = json.scenes[0];
++		scene.extras = { ...scene.extras, meshScoutNormals: meshes.map(mesh => ({
++			source: mesh.normalsComputed ? 'generated' : mesh.normals ? 'captured' : 'absent',
++			reason: mesh.normalSource || 'unknown'
++		})) };
+ 	}
+ 	if (options.quantize) {
+ 		json.extensionsUsed = ['KHR_mesh_quantization'];
+@@ -4862,7 +4916,7 @@
+ 		classifyAttribute, classifyTexture, classifyMatrix, normalizeSettings, triangulate, compactVertices,
+ 		halfToFloat, invert4, multiply4, normalMatrix, crc32, encodePNG, ZipBuilder, formatNumber, classifyColorUniform,
+ 		classifyFactor, uvTransformUniform, transformUVs,
+-		isRenderTarget: (texture) => renderTargetTextures.has(texture), dedupeRows,
++		isRenderTarget: (texture) => renderTargetTextures.has(texture), dedupeRows, useSiblingNormals, validateCaptureNormals,
+ 		ContextCapture, CaptureSession, finalizeMeshes, buildGLB,
+ 		status: () => status
+ 	};

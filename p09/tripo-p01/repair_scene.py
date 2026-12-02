@@ -1,4 +1,5 @@
 """DCC entry point for the isolated Geometry Repair launcher."""
+import argparse
 import hashlib
 import importlib
 import json
@@ -39,9 +40,10 @@ def grouped_uv(state):
     return result
 
 
-def plan(state, preview_hash=None):
+def plan(state, preview_hash=None, tolerance_percent=0.0):
     options = {'face_groups': [value if value is not None else '<unassigned>'
-                               for value in state['materials']], 'corner_uvs': grouped_uv(state)}
+                               for value in state['materials']], 'corner_uvs': grouped_uv(state),
+               'tolerance_percent': tolerance_percent}
     if preview_hash is not None:
         return apply_repair(state['points'], state['faces'], preview_hash=preview_hash, **options)
     return preview_repair(state['points'], state['faces'], **options)
@@ -55,11 +57,14 @@ def remapped(mapping, state):
     return representatives, faces, new_indices
 
 
-def verify(name, before, actual, representatives, faces, indices, *, normal_limit=1e-4):
-    expected_corners = [before['points'][v] for face in before['faces'] for v in face]
+def verify(name, before, actual, representatives, faces, indices, *, normal_limit=1e-4, displacement=0.0):
+    original_corners = [before['points'][v] for face in before['faces'] for v in face]
+    expected_points = [before['points'][v] for v in representatives]
+    expected_corners = [expected_points[v] for face in faces for v in face]
     actual_corners = [actual['points'][v] for face in actual['faces'] for v in face]
     if (actual['faces'] != faces or expected_corners != actual_corners or
-            actual['points'] != [before['points'][v] for v in representatives]):
+            actual['points'] != expected_points or
+            any(math.dist(a, b) > displacement for a, b in zip(original_corners, actual_corners))):
         raise ValueError(f'DCC_TRIANGLE_COVERAGE_CHANGED: {name}')
     keys = ('uvs', 'materials', 'matrix', 'pivots', 'colors', 'slots', 'smooth', 'uv_settings',
             'shape_attrs', 'mesh_name', 'normal_locks')
@@ -91,7 +96,7 @@ def _sharp_uses(faces, sharp):
     return result
 
 
-def execute(dcc, mode, source, out, previous, report, safe_parts=False):
+def execute(dcc, mode, source, out, previous, report, safe_parts=False, tolerance_percent=0.0):
     adapter = importlib.import_module('repair_' + dcc)
     expected_source = file_hash(source)
     report.update(source_sha256=expected_source, dcc=dcc, dcc_version=adapter.version)
@@ -107,13 +112,16 @@ def execute(dcc, mode, source, out, previous, report, safe_parts=False):
             raise ValueError('SOURCE_TO_DCC_TRIANGLE_COUNT_CHANGED')
     if not mesh_states:
         raise ValueError('NO_MESHES')
-    plans = {name: plan(state) for name, state in mesh_states.items()}
+    plans = {name: plan(state, tolerance_percent=tolerance_percent) for name, state in mesh_states.items()}
     audits = {name: dict(plans[name][1], part=name) for name in mesh_states}
     rows = list(audits.values())
     binding = {'source': expected_source, 'dcc': dcc, 'version': adapter.version,
                'meshes': mesh_states, 'plans': [dict(row) for row in rows], 'textures': textures}
     if safe_parts:
         binding['safe_parts'] = True
+    if tolerance_percent:
+        binding['tolerance_percent'] = tolerance_percent
+        report['tolerance_percent'] = tolerance_percent
     report.update(meshes=rows, texture_sha256=textures)
     held = [name for name, (mapping, _) in plans.items() if mapping is None]
     repairable = sum(row['merges'] > 0 for row in rows)
@@ -145,14 +153,16 @@ def execute(dcc, mode, source, out, previous, report, safe_parts=False):
         if name in held:
             mapping = list(range(len(before['points'])))
         elif mode == 'apply':
-            mapping, _ = plan(before, audit['preview_hash'])
+            mapping, _ = plan(before, audit['preview_hash'], tolerance_percent)
         if mapping is None:
             raise ValueError('PREVIEW_PLAN_MISMATCH')
         work[name] = remapped(mapping, before)
 
     def readback(name, obj):
         normal_limit = 5e-4 if safe_parts and dcc == 'blender' and audits[name]['merges'] else 1e-4
-        return verify(name, mesh_states[name], adapter.state(obj), *work[name], normal_limit=normal_limit)
+        deviation = audits[name]['shape_deviation'] if audits[name]['merges'] else 0.0
+        return verify(name, mesh_states[name], adapter.state(obj), *work[name], normal_limit=normal_limit,
+                      displacement=deviation)
 
     def write(name, obj):
         adapter.check_writable(obj)
@@ -176,6 +186,7 @@ def execute(dcc, mode, source, out, previous, report, safe_parts=False):
             work[name] = remapped(list(range(len(before['points']))), before)
             audit = audits[name]
             audit.update(status='HOLD', reason=str(error), merges=0, after=audit['before'],
+                         shape_deviation=0.0,
                          output_geometry_sha256=audit['input_geometry_sha256'])
             adapter.load(source)
             loaded = current()
@@ -186,7 +197,9 @@ def execute(dcc, mode, source, out, previous, report, safe_parts=False):
     if safe_parts:
         binding['native_held_parts'] = held
         approve()
-    report.update(held_parts=held, repairable_parts=len(verified))
+    report.update(held_parts=held, repairable_parts=len(verified),
+                  approximate_paired_edges=sum(audits[name].get('approximate_paired_edges', 0) for name in verified),
+                  max_vertex_displacement_local=max(audits[name]['shape_deviation'] for name in verified))
     observed = current()
     if set(mesh_states) != set(observed):
         raise ValueError('DCC_PARTS_CHANGED')
@@ -212,10 +225,15 @@ def execute(dcc, mode, source, out, previous, report, safe_parts=False):
 
 def main():
     dcc, mode, source, output, previous, *flags = sys.argv[sys.argv.index('--') + 1:]
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--safe-parts', action='store_true')
+    parser.add_argument('--tolerance-percent', type=float, default=0.0)
+    args = parser.parse_args(flags)
     out = Path(output)
     report = {'schema': 'mesh-scout-geometry-repair/v1', 'mode': mode}
     try:
-        execute(dcc, mode, Path(source), out, Path(previous), report, safe_parts=flags == ['--safe-parts'])
+        execute(dcc, mode, Path(source), out, Path(previous), report, safe_parts=args.safe_parts,
+                tolerance_percent=args.tolerance_percent)
     except Exception as error:
         for suffix in ('.ma', '.blend'):
             (out / ('repaired' + suffix)).unlink(missing_ok=True)

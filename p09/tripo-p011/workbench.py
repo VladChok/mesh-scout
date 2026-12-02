@@ -3,6 +3,7 @@ import argparse
 import os
 from pathlib import Path
 from queue import Empty, Queue
+from tempfile import mkdtemp
 import subprocess
 import threading
 import tkinter as tk
@@ -23,7 +24,7 @@ class Workbench:
         self.status = tk.StringVar(value='Готово к работе')
         self.hint = tk.StringVar()
         title = 'Maya 2026' if target == 'maya' else 'Blender'
-        root.title(f'Mesh Scout · {title}')
+        root.title(f'Mesh Scout P01.2 · {title}')
         root.minsize(670, 560)
         root.configure(bg='#182026')
         style = ttk.Style(root)
@@ -49,6 +50,8 @@ class Workbench:
         self.select.pack(side='left')
         self.recent = ttk.Button(row, text='Из недавних захватов…', command=self.pick_recent)
         self.recent.pack(side='left', padx=(8, 0))
+        self.reference = ttk.Button(row, text='Сверить нормали с оригиналом…', command=self.restore_normals)
+        self.reference.pack(side='left', padx=(8, 0))
         ttk.Label(card, textvariable=self.source_text, style='Hint.TLabel', wraplength=600).pack(anchor='w', pady=(6, 12))
         options = ttk.Frame(card)
         options.pack(fill='x')
@@ -57,7 +60,7 @@ class Workbench:
             button = ttk.Radiobutton(options, text=label, value=label.lower(), variable=self.mode, command=self.reset)
             button.pack(side='left', padx=(0, 16))
             self.radios.append(button)
-        ttk.Label(options, text='Допуск Preview, %').pack(side='right', padx=6)
+        ttk.Label(options, text='Допуск сшивки, %').pack(side='right', padx=6)
         self.tol = ttk.Combobox(options, values=('0', '0.001', '0.005', '0.01'), textvariable=self.tolerance,
                                 state='readonly', width=8)
         self.tol.pack(side='right')
@@ -85,6 +88,7 @@ class Workbench:
             widget.configure(state='disabled' if self.busy else 'normal')
         self.tol.configure(state='readonly' if not self.busy and self.mode.get() == 'repair' else 'disabled')
         self.run_button.configure(state='normal' if self.source and not self.busy else 'disabled')
+        self.reference.configure(state='normal' if self.source and not self.busy else 'disabled')
         passed = not self.busy and self.result and self.result['status'] == 'PASS'
         self.apply_button.configure(state='normal' if passed and not self.result.get('scene') else 'disabled')
         self.open_button.configure(state='normal' if passed and self.result.get('scene') else 'disabled')
@@ -94,7 +98,7 @@ class Workbench:
         self.status.set('Готово к работе')
         self.hint.set({'raw': 'Исходный статический GLB · нативный импорт в новую сцену',
                        'clean': 'Штатный Clean · при неоднозначности выводится HOLD',
-                       'repair': 'Точные швы · сначала Preview. Допуск показывает кандидатов и не перемещает вершины.'}[self.mode.get()])
+                       'repair': 'Сначала Preview. Допуск разрешает проверенные стыки внутри части, Apply создаёт копию.'}[self.mode.get()])
         self.metrics({}, {})
         self.sync()
 
@@ -105,9 +109,9 @@ class Workbench:
                            ('Открытые рёбра', 'boundary_edges'), ('UV-острова', 'uv_shells'), ('Неманифолдные рёбра', 'nonmanifold_edges')):
             self.table.insert('', 'end', values=(label, before.get(key, '—'), after.get(key, '—')))
 
-    def choose(self, path, sha=None):
+    def choose(self, path, sha=None, provenance='квитанция'):
         self.source = (path, sha)
-        self.source_text.set(f'{path.name} · {sha[:12]}… (квитанция)' if sha else path.name)
+        self.source_text.set(f'{path.name} · {sha[:12]}… ({provenance})' if sha else path.name)
         self.reset()
 
     def pick(self):
@@ -150,6 +154,26 @@ class Workbench:
         self.metrics({}, {})
         self.start(production.preview, (*self.source, self.target, self.mode.get(), float(self.tolerance.get()), self.tools, self.out))
 
+    def restore_normals(self):
+        if self.busy or not self.source:
+            return
+        reference = filedialog.askopenfilename(title='Официальный GLB той же модели', filetypes=[('GLB', '*.glb')])
+        if not reference:
+            return
+        from reference_normals import restore
+
+        def task():
+            self.out.mkdir(parents=True, exist_ok=True)
+            src, expected = self.source
+            if expected and production.sha(src) != expected:
+                raise ValueError('SHA захвата отличается от квитанции')
+            folder = Path(mkdtemp(prefix='normals-', dir=self.out))
+            output = folder / 'capture-authored-normals.glb'
+            evidence = restore(Path(reference), src, output)
+            return {'fixed_glb': output, 'corners': evidence['normal_corner_pairs']}
+
+        self.start(task, ())
+
     def apply(self):
         if not self.busy and self.result:
             self.start(production.apply, (self.result, self.target, self.tools))
@@ -174,6 +198,10 @@ class Workbench:
             self.root.after(100, self.receive)
             return
         self.busy = False
+        if result and 'fixed_glb' in result:
+            self.choose(result['fixed_glb'], production.sha(result['fixed_glb']), 'сверены нормали')
+            self.status.set(f'Сверено {result["corners"]} угловых нормалей. Выбрана исправленная копия GLB.')
+            return
         self.result = result
         if error:
             self.status.set('HOLD · ' + error)
@@ -184,9 +212,11 @@ class Workbench:
             if result.get('details', {}).get('held_parts') and result['status'] == 'PASS':
                 count = len(result['details']['held_parts'])
                 text += f'\nPARTIAL · частей в HOLD: {count}. Эти части сохранят исходную геометрию.'
-            study = result.get('tolerance')
-            if study and study['percent']:
-                text += f'\nДопуск {study["percent"]}% · {study["candidate_pairs"]} пар · {study["ambiguous_edges"]} неоднозначных рёбер'
+            tolerance = result.get('tolerance')
+            if tolerance:
+                detail = result['details']
+                deviation = detail.get('max_vertex_displacement_local', 0)
+                text += f'\nДопуск {tolerance}% · пар с зазором: {detail.get("approximate_paired_edges", 0)} · сдвиг не более {deviation:.3g} лок. ед.'
             if result.get('details', {}).get('warning'):
                 text += '\n' + result['details']['warning']
             self.status.set(text)
@@ -200,7 +230,6 @@ class Workbench:
                 raise ValueError('Проверенная копия изменилась')
             cmd = ([dcc.with_name('maya.exe'), '-file', scene] if self.target == 'maya'
                    else [dcc, '--factory-startup', '--disable-autoexec', scene])
-            from tempfile import mkdtemp
             profile = Path(mkdtemp(prefix='view-profile-', dir=self.result['job']))
             subprocess.Popen([str(arg) for arg in cmd], cwd=self.result['job'],
                              env=production.isolated_environment(profile))

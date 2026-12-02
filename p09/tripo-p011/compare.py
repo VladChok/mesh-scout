@@ -138,7 +138,7 @@ def compare(official, capture):
             'method': 'Cyclic-order canonicalization and rounding to 6 digits. UVs and normals compare each channel independently.'}
 
 
-def align(original, capture):
+def align(original, capture, *, return_mappings=False):
     """Look for one global signed axis permutation, centering and uniform scale."""
     tolerance = 2e-5
     offsets = tuple(product((-1, 0, 1), repeat=3))
@@ -184,6 +184,8 @@ def align(original, capture):
                            -sum(d for d, _ in observations), axis, sign))
     inliers, _cost, axis, sign = max(frames)
     if not inliers:
+        if return_mappings:
+            raise ValueError('HOLD_NORMAL_REFERENCE_ALIGNMENT')
         return {'status': 'NO_GLOBAL_AXIS_MATCH', 'subsample': len(subsample)}
     corresponding = {p: near(transform(q, axis, sign)) for p, q in sample.items()}
 
@@ -216,7 +218,7 @@ def align(original, capture):
             dot = sum(x * y for x, y in zip(v, u))
             angles.append(math.degrees(math.acos(max(-1.0, min(1.0, dot)))))
     angles.sort()
-    return {'status': 'ALIGNED', 'capture_axis_order': axis, 'capture_axis_sign': sign,
+    report = {'status': 'ALIGNED', 'capture_axis_order': axis, 'capture_axis_sign': sign,
             'official_center': ref_center, 'capture_center': capture_center,
             'capture_to_official_scale': ref_scale / capture_scale,
             'captured_positions_matched': sum(p is not None for _, p in corresponding.values()),
@@ -225,6 +227,9 @@ def align(original, capture):
             'matched_wound_triangles': (a & b).total(), 'normal_corner_pairs': len(angles),
             'max_normal_delta_degrees': angles[-1] if angles else None,
             'p95_normal_delta_degrees': angles[int((len(angles) - 1) * .95)] if angles else None}
+    if return_mappings:
+        return report, ref, {p: x for p, (_gap, x) in corresponding.items()}
+    return report
 
 
 if __name__ == '__main__':
