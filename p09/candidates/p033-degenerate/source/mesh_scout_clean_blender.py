@@ -87,6 +87,12 @@ def snapshot(mesh):
                   for c in mesh.color_attributes if c.data_type in ('FLOAT_COLOR','BYTE_COLOR')}}
 
 
+def matching_corner_normals(actual, expected):
+    # Keep the existing angular threshold, including the corner-count check.
+    return len(actual)==len(expected) and all(
+        sum(a*b for a,b in zip(x,y))>.99999 for x,y in zip(actual,expected))
+
+
 def apply(bpy):
     objects=sorted((o for o in bpy.data.objects if o.type=='MESH'),key=lambda o:o.name)
     if any(o.type=='ARMATURE' for o in bpy.data.objects) or any(
@@ -104,7 +110,8 @@ def apply(bpy):
     reports=[];all_warnings=[]
     for obj,state,mapping,report,warnings in plans:
         all_warnings.extend(warnings)
-        if report['merges'] or report['degenerate_filter']['removed_zero_area_triangles']:
+        removed=report['degenerate_filter']['removed_zero_area_triangles']
+        if report['merges'] or removed:
             old=obj.data
             representatives=sorted(set(mapping)); index={v:i for i,v in enumerate(representatives)}
             faces=[[index[mapping[v]] for v in f] for f in state['faces']]
@@ -124,15 +131,25 @@ def apply(bpy):
                 layer=mesh.color_attributes.new(name=name,type='FLOAT_COLOR',domain='CORNER')
                 for dest,value in zip(layer.data,values):
                     dest.color=value
-            obj.data=mesh
-            if not old.users:
-                bpy.data.meshes.remove(old)
+            current=snapshot(mesh)
+            if not matching_corner_normals(current['normals'],state['normals']) and not removed:
+                bpy.data.meshes.remove(mesh)
+                # The original mesh is still intact. Cancel this weld rather
+                # than accepting drift or rejecting otherwise editable parts.
+                reason='CLEAN_WELD_NORMALS_CHANGED'
+                report.update(merges=0,topology_status='PARTIAL',weld_status='HOLD',
+                              weld_reason=reason,preserved_without_weld=True,
+                              adaptation='PRESERVE_SOURCE_CORNER_NORMALS')
+                all_warnings.append('TOPOLOGY_PRESERVED_UNWELDED: '+reason)
+            else:
+                obj.data=mesh
+                if not old.users:
+                    bpy.data.meshes.remove(old)
         current=snapshot(obj.data)
         assert current['uvs']==state['uvs'] and current['materials']==state['materials'],'Corner data changed'
         assert _corner_colors(current)==_corner_colors(state),'Corner colors changed'
-        assert len(current['normals'])==len(state['normals']),'Corner normal count changed'
-        # Blender may normalize custom normals by roundoff only.
-        assert all(sum(a*b for a,b in zip(x,y))>.99999 for x,y in zip(current['normals'],state['normals']))
+        if not matching_corner_normals(current['normals'],state['normals']):
+            raise RuntimeError('Clean corner normal preservation failed')
         uv=next(iter(current['uvs'].values()),None)
         corners=[]; at=0
         for face in current['faces']:
