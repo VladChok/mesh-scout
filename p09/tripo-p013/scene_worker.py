@@ -40,22 +40,21 @@ def addresses(shape):
 
 
 def run_quads(folder, before, textures):
-    from MeshScout_Quads import _changed_incidence, _edge_incidence, build_copies
+    from quad_guard import build_verified_copies, changed_incidence, edge_incidence
 
-    baseline = [addresses(shape) for shape in before]
-    edges = [_edge_incidence(maya._fn(shape)) for shape in before]
-    rows = build_copies(list(before), hide_source=True, approximate=True, preserve_edge_incidence=True)
+    baseline = {shape: addresses(shape) for shape in before}
+    edges = {shape: edge_incidence(maya._fn(shape)) for shape in before}
+    copies = build_verified_copies(before, edges)
     output = folder / 'smart-quads.pending.mb'
     save(output)
     maya.load(output)
-    if maya.texture_hashes() != textures or len(rows) != len(baseline):
+    if maya.texture_hashes() != textures or copies.keys() != baseline.keys():
         raise ValueError('QUADS_TEXTURE_OR_PARTS_CHANGED')
-    parts = {}
-    for source, old, old_edges, row in zip(before, baseline, edges, rows):
-        [shape] = maya.cmds.listRelatives(row['mesh'], shapes=True, type='mesh', fullPath=True)
-        if _changed_incidence(old_edges, _edge_incidence(maya._fn(shape))):
+    for source, row in copies.items():
+        shape = row['shape']
+        if changed_incidence(edges[source], edge_incidence(maya._fn(shape))):
             raise ValueError('QUADS_EDGE_INCIDENCE_CHANGED_ON_READBACK')
-        parts[source] = shape
+        old = baseline[source]
         new = addresses(shape)
         if old.keys() != new.keys():
             raise ValueError('QUADS_TRIANGLE_UV_OR_MATERIAL_CHANGED')
@@ -67,8 +66,9 @@ def run_quads(folder, before, textures):
     if any(maya.cmds.getAttr(shape + '.visibility') for shape in before):
         raise ValueError('QUADS_SOURCE_VISIBILITY_HOLD')
     output.rename(folder / 'Smart Quads.mb')
-    return {'status': 'PASS', 'quads': sum(row['quads'] for row in rows),
-            'triangles': sum(row['triangles'] for row in rows), 'parts': parts}
+    return {'status': 'PASS', 'quads': sum(row['quads'] for row in copies.values()),
+            'triangles': sum(row['triangles'] for row in copies.values()),
+            'parts': {source: row['shape'] for source, row in copies.items()}}
 
 
 def process(folder, report):
