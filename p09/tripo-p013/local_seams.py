@@ -62,7 +62,7 @@ def _invalid_positions(faces, final_edges, old_defects, merged, points):
     return invalid
 
 
-def preview_local(points, faces, materials, uv):
+def preview_local(points, faces, materials, uv, *, protect_opposing=False):
     """Exact matches only. Retain original face coverage and every known defect."""
     if (not points or not faces or len(points) > MAX_VERTICES or len(faces) * 3 > MAX_CORNERS or
             len(materials) != len(faces) or any(not material for material in materials)):
@@ -96,25 +96,33 @@ def preview_local(points, faces, materials, uv):
                 protected.update(points[v] for v in faces[face])
         elif len(rows) == 1:
             boundary[tuple(sorted((points[a], points[b])))].append(rows[0])
-    if not old_defects and not duplicate_positions:
+    if not old_defects and not duplicate_positions and not protect_opposing:
         raise ValueError('LOCAL_EXISTING_DEFECT_REQUIRED')
+    if protect_opposing and any(len(rows) == 1 for rows in boundary.values()):
+        raise ValueError('LOCAL_UNMATCHED_OPEN_BOUNDARY')
 
     vertex_groups = defaultdict(set)
     for face, material in zip(faces, materials):
         for v in face:
             vertex_groups[v].add(material)
     pairs = []
+    opposing_edges = 0
     for coordinates, rows in boundary.items():
         if len(rows) == 1:
             continue
         if len(rows) == 2:
             (i, a, b), (j, c, d) = rows
             if (i != j and points[a] == points[d] and points[b] == points[c] and materials[i] == materials[j]
-                    and vertex_groups[a] == vertex_groups[d] and vertex_groups[b] == vertex_groups[c]
-                    and sum(x * y for x, y in zip(directions[i], directions[j])) > -.999999):
-                pairs.append((a, b, c, d))
-                continue
+                    and vertex_groups[a] == vertex_groups[d] and vertex_groups[b] == vertex_groups[c]):
+                if sum(x * y for x, y in zip(directions[i], directions[j])) > -.999999:
+                    pairs.append((a, b, c, d))
+                    continue
+                if protect_opposing:
+                    protected.update(points[v] for face in (faces[i], faces[j]) for v in face)
+                    opposing_edges += 1
         protected.update(coordinates)
+    if protect_opposing and not opposing_edges:
+        raise ValueError('LOCAL_OPPOSING_EDGE_EVIDENCE_REQUIRED')
 
     for _ in range(20):
         mapping, count = _union_map(len(points), pairs, points, protected)
@@ -138,6 +146,7 @@ def preview_local(points, faces, materials, uv):
             return mapping, {'algorithm': 'protected_exact_seams', 'paired_edges': count,
                              'protected_positions': len(protected), 'protected_defects': len(old_defects),
                              'duplicate_face_positions': len(duplicate_positions),
+                             'protected_opposing_edges': opposing_edges,
                              'shape_deviation': 0.0, 'before': before, 'after': after}
         if not invalid - protected:
             break

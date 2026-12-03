@@ -279,9 +279,26 @@ def _plan(source, pairs):
     return rows
 
 
-def _build_surface(transform, source, rows):
+def _edge_incidence(mesh):
+    edges = defaultdict(list)
+    it = om.MItMeshEdge(mesh.getPath())
+    while not it.isDone():
+        key = _edge(it.vertexId(0), it.vertexId(1))
+        edges[key].append(it.numConnectedFaces())
+        it.next()
+    return {key: tuple(sorted(uses)) for key, uses in edges.items()}
+
+
+def _changed_incidence(source, target):
+    """Quad recovery may only remove an ordinary two-face diagonal."""
+    return {key for key, uses in target.items() if source.get(key) != uses} | {
+        key for key, uses in source.items() if key not in target and uses != (2,)}
+
+
+def _build_surface(transform, source, rows, preserve_edge_incidence=False):
     """Keep each original render triangle, including the diagonal of a curved quad."""
-    for attempt in range(2):
+    original_edges = _edge_incidence(source.fn) if preserve_edge_incidence else None
+    for attempt in range(4 if preserve_edge_incidence else 2):
         fn = _new_shape(transform, source.points, [face for face, _ in rows])
         initial_tess = _tessellation(fn)
         # Check the file-load split and the split Maya recomputes on editing.
@@ -289,18 +306,23 @@ def _build_surface(transform, source, rows):
         fn.setPoints(source.points)
         fn.updateSurface()
         tess = _tessellation(fn)
+        affected = {v for edge in _changed_incidence(original_edges, _edge_incidence(fn)) for v in edge} if (
+            preserve_edge_incidence) else set()
         fixes = []
         changed = False
         for i, (face, owners) in enumerate(rows):
             wanted = tuple(sorted(tri for owner in owners for tri in source.tess[owner]))
-            if tess[i] == wanted and initial_tess[i] == wanted:
+            if tess[i] == wanted and initial_tess[i] == wanted and not (
+                    len(owners) == 2 and affected.intersection(face)):
                 fixes.append((face, owners))
-            elif len(owners) == 2 and attempt == 0:
+            elif len(owners) == 2 and (attempt == 0 or preserve_edge_incidence):
                 fixes.extend((source.faces[owner], (owner,)) for owner in owners)
                 changed = True
             else:
                 raise ValueError("Maya изменила поверхность исходной грани.")
         if not changed:
+            if affected:
+                raise ValueError('QUADS_EDGE_INCIDENCE_CHANGED')
             return fn, rows
         cmds.delete(fn.fullPathName())
         rows = fixes
@@ -396,7 +418,8 @@ def _mesh_selection(nodes):
     return shapes
 
 
-def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, all_quads=False, *, approximate=False):
+def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, all_quads=False, *,
+                 approximate=False, preserve_edge_incidence=False):
     """Restore evidenced quads; guessed pairs on triangle-only meshes require opt-in."""
     if all_quads:
         raise ValueError("Деление граней отключено. Эта версия только убирает диагонали.")
@@ -420,7 +443,7 @@ def build_copies(nodes=None, angle=30, capture_normals=True, hide_source=False, 
             for pivot in ("rotatePivot", "scalePivot"):
                 value = cmds.xform(parent, query=True, worldSpace=True, **{pivot: True})
                 cmds.xform(dst, worldSpace=True, preserve=True, **{pivot: value})
-            target, rows = _build_surface(dst, src, _plan(src, pairs))
+            target, rows = _build_surface(dst, src, _plan(src, pairs), preserve_edge_incidence)
             _transfer(src, target, rows)
             removed = _check_edges(src, target, rows)
             reports.append({"mesh": dst, "mode": mode, "joined": removed, "known_candidates": known,

@@ -46,6 +46,25 @@ class LocalSeams(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
             preview_local(points, faces, ['one'] * len(faces), None)
 
+    def test_opposing_faces_are_protected_while_distant_seams_are_repaired(self):
+        tetrahedron = [(3, 0, 0), (4, 0, 0), (3, 1, 0), (3, 0, 1)]
+        opposite = [(0, 0, 0), (1, 0, 0), (0, 1, 0)]
+        points = opposite + opposite[::-1]
+        faces = [[0, 1, 2], [3, 4, 5]]
+        for corners in ((0, 2, 1), (0, 1, 3), (1, 2, 3), (2, 0, 3)):
+            start = len(points)
+            points.extend(tetrahedron[i] for i in corners)
+            faces.append([start, start + 1, start + 2])
+        mapping, report = preview_local(points, faces, ['one'] * len(faces), None, protect_opposing=True)
+        self.assertEqual(report['protected_opposing_edges'], 3)
+        self.assertEqual(mapping[:6], list(range(6)))
+        self.assertEqual(report['paired_edges'], 6)
+        self.assertEqual(report['after']['boundary_edges'], 6)
+
+        faces.pop()
+        with self.assertRaisesRegex(ValueError, 'LOCAL_UNMATCHED_OPEN_BOUNDARY'):
+            preview_local(points, faces, ['one'] * len(faces), None, protect_opposing=True)
+
 
 class ReceiverIsolation(unittest.TestCase):
     def test_panel_does_not_publish_bundled_modules_to_maya(self):

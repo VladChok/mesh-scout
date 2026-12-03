@@ -40,17 +40,22 @@ def addresses(shape):
 
 
 def run_quads(folder, before, textures):
-    from MeshScout_Quads import build_copies
+    from MeshScout_Quads import _changed_incidence, _edge_incidence, build_copies
 
     baseline = [addresses(shape) for shape in before]
-    rows = build_copies(list(before), hide_source=True, approximate=True)
+    edges = [_edge_incidence(maya._fn(shape)) for shape in before]
+    rows = build_copies(list(before), hide_source=True, approximate=True, preserve_edge_incidence=True)
     output = folder / 'smart-quads.pending.mb'
     save(output)
     maya.load(output)
     if maya.texture_hashes() != textures or len(rows) != len(baseline):
         raise ValueError('QUADS_TEXTURE_OR_PARTS_CHANGED')
-    for old, row in zip(baseline, rows):
+    parts = {}
+    for source, old, old_edges, row in zip(before, baseline, edges, rows):
         [shape] = maya.cmds.listRelatives(row['mesh'], shapes=True, type='mesh', fullPath=True)
+        if _changed_incidence(old_edges, _edge_incidence(maya._fn(shape))):
+            raise ValueError('QUADS_EDGE_INCIDENCE_CHANGED_ON_READBACK')
+        parts[source] = shape
         new = addresses(shape)
         if old.keys() != new.keys():
             raise ValueError('QUADS_TRIANGLE_UV_OR_MATERIAL_CHANGED')
@@ -63,7 +68,7 @@ def run_quads(folder, before, textures):
         raise ValueError('QUADS_SOURCE_VISIBILITY_HOLD')
     output.rename(folder / 'Smart Quads.mb')
     return {'status': 'PASS', 'quads': sum(row['quads'] for row in rows),
-            'triangles': sum(row['triangles'] for row in rows)}
+            'triangles': sum(row['triangles'] for row in rows), 'parts': parts}
 
 
 def process(folder, report):
@@ -86,17 +91,21 @@ def process(folder, report):
     report['parts'] = rows
     for name, state in before.items():
         mapping, row = plan(state, tolerance_percent=request['tolerance'])
-        if mapping is None and row.get('reason') in {
+        strict_hold = row.get('reason')
+        opposing = strict_hold == 'TOPOLOGY_WELD_HOLD: OPPOSING_COINCIDENT_SURFACES'
+        if mapping is None and (opposing or strict_hold in {
             'TOPOLOGY_WELD_HOLD: SOURCE_NONMANIFOLD_EDGE',
             'TOPOLOGY_WELD_HOLD: SOURCE_INCONSISTENT_WINDING',
             'TOPOLOGY_WELD_HOLD: REPEATED_GEOMETRIC_FACE',
-        }:
+        }):
             try:
-                mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state))
+                mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state),
+                                             protect_opposing=opposing)
             except ValueError as error:
                 row['local_reason'] = str(error)
             else:
                 row['status'] = 'PASS'
+                row['strict_hold_reason'] = strict_hold
         rows[name] = row
         if mapping is None:
             mapping = list(range(len(state['points'])))
