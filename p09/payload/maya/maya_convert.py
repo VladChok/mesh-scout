@@ -95,6 +95,18 @@ def material_maps(mat):
     return mapping
 
 
+def omit_fbx_normal_connections(materials):
+    """RAW retains verified image bytes but does not build a Maya bump graph."""
+    for material in materials:
+        if not material.use_nodes:
+            continue
+        tree = material.node_tree
+        for node in tree.nodes:
+            if node.type == 'BSDF_PRINCIPLED':
+                for link in tuple(node.inputs['Normal'].links):
+                    tree.links.remove(link)
+
+
 def fbx_material_alias(index, source_name):
     """Lossless manifest identity: ASCII-only FBX-safe name for this material slot.
 
@@ -292,6 +304,10 @@ def main():
             'source_has_normals':all('NORMAL' in p.get('attributes',{}) for p in primitives),
             'source_has_uv0':all('TEXCOORD_0' in p.get('attributes',{}) for p in primitives),
             'policy':'PRESERVE_NO_WELD_NO_WORLD_NORMALIZATION'}
+    if raw_mode:
+        # Normal maps have already been extracted and hashed. FBX would turn
+        # these edges into bump2d nodes that RAW intentionally rejects.
+        omit_fbx_normal_connections(bpy.data.materials)
     fbx = output / 'import.fbx'
     bpy.ops.export_scene.fbx(filepath=str(fbx), use_selection=False, path_mode='STRIP',
                              embed_textures=False, add_leaf_bones=False, bake_anim=False,

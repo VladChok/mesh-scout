@@ -11,7 +11,7 @@ sys.path[:0] = [str(HERE.parent / 'tripo-p01'), str(HERE.parent / 'tripo-p01/dep
 import repair_maya as maya
 from repair_scene import file_hash, fingerprint, grouped_uv, plan, remapped, verify
 from mesh_scout_clean_maya import mesh_snapshot
-from local_seams import preview_local
+from local_seams import open_corner_witness, preview_local
 from import_job import shading_proof
 
 
@@ -40,17 +40,21 @@ def addresses(shape):
 
 
 def run_quads(folder, before, textures):
-    from MeshScout_Quads import build_copies
+    from quad_guard import build_verified_copies, changed_incidence, edge_incidence
 
-    baseline = [addresses(shape) for shape in before]
-    rows = build_copies(list(before), hide_source=True, approximate=True)
+    baseline = {shape: addresses(shape) for shape in before}
+    edges = {shape: edge_incidence(maya._fn(shape)) for shape in before}
+    copies = build_verified_copies(before, edges)
     output = folder / 'smart-quads.pending.mb'
     save(output)
     maya.load(output)
-    if maya.texture_hashes() != textures or len(rows) != len(baseline):
+    if maya.texture_hashes() != textures or copies.keys() != baseline.keys():
         raise ValueError('QUADS_TEXTURE_OR_PARTS_CHANGED')
-    for old, row in zip(baseline, rows):
-        [shape] = maya.cmds.listRelatives(row['mesh'], shapes=True, type='mesh', fullPath=True)
+    for source, row in copies.items():
+        shape = row['shape']
+        if changed_incidence(edges[source], edge_incidence(maya._fn(shape))):
+            raise ValueError('QUADS_EDGE_INCIDENCE_CHANGED_ON_READBACK')
+        old = baseline[source]
         new = addresses(shape)
         if old.keys() != new.keys():
             raise ValueError('QUADS_TRIANGLE_UV_OR_MATERIAL_CHANGED')
@@ -62,8 +66,9 @@ def run_quads(folder, before, textures):
     if any(maya.cmds.getAttr(shape + '.visibility') for shape in before):
         raise ValueError('QUADS_SOURCE_VISIBILITY_HOLD')
     output.rename(folder / 'Smart Quads.mb')
-    return {'status': 'PASS', 'quads': sum(row['quads'] for row in rows),
-            'triangles': sum(row['triangles'] for row in rows)}
+    return {'status': 'PASS', 'quads': sum(row['quads'] for row in copies.values()),
+            'triangles': sum(row['triangles'] for row in copies.values()),
+            'parts': {source: row['shape'] for source, row in copies.items()}}
 
 
 def process(folder, report):
@@ -86,17 +91,23 @@ def process(folder, report):
     report['parts'] = rows
     for name, state in before.items():
         mapping, row = plan(state, tolerance_percent=request['tolerance'])
-        if mapping is None and row.get('reason') in {
+        strict_hold = row.get('reason')
+        opposing = strict_hold == 'TOPOLOGY_WELD_HOLD: OPPOSING_COINCIDENT_SURFACES'
+        open_border = strict_hold == 'TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES'
+        if mapping is None and (opposing or open_border or strict_hold in {
             'TOPOLOGY_WELD_HOLD: SOURCE_NONMANIFOLD_EDGE',
             'TOPOLOGY_WELD_HOLD: SOURCE_INCONSISTENT_WINDING',
             'TOPOLOGY_WELD_HOLD: REPEATED_GEOMETRIC_FACE',
-        }:
+        }):
             try:
-                mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state))
+                witness = open_corner_witness(state) if open_border else None
+                mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state),
+                                             protect_opposing=opposing, open_corners=witness)
             except ValueError as error:
                 row['local_reason'] = str(error)
             else:
-                row['status'] = 'PASS'
+                row['status'] = 'PARTIAL' if open_border else 'PASS'
+                row['strict_hold_reason'] = strict_hold
         rows[name] = row
         if mapping is None:
             mapping = list(range(len(state['points'])))
@@ -115,7 +126,8 @@ def process(folder, report):
     output.rename(folder / 'Repair.mb')
     report.update(status='PASS', job=request['job'], repair='Repair.mb', textures=len(textures),
                   vertices_merged=sum(len(before[name]['points']) - len(part[0]) for name, part in mappings.items()),
-                  held_parts=sum(row['status'] == 'HOLD' for row in rows.values()))
+                  held_parts=sum(row['status'] == 'HOLD' for row in rows.values()),
+                  partial_parts=sum(row['status'] == 'PARTIAL' for row in rows.values()))
     if request['quads']:
         try:
             report['quads'] = run_quads(folder, names, textures)

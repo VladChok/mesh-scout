@@ -3,13 +3,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sys
 
 from maya import cmds
 from maya.api import OpenMaya as om
 
-HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / 'tripo-p01/dependencies'), str(HERE.parent / 'payload/maya')]
+# The live panel runs in the Receiver's Maya session. Use its snapshot format
+# without putting the worker's bundled modules ahead of the installed Receiver.
 from mesh_scout_clean_maya import _fn, mesh_snapshot
 
 JOB_ID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z')

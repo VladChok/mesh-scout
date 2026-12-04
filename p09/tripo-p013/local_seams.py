@@ -1,8 +1,11 @@
 """Reconstruct exact seam pairs outside an existing defect on one Maya mesh."""
 from collections import defaultdict
+import math
 
 from mesh_scout_clean_topology import MAX_CORNERS, MAX_VERTICES, edges, metrics
 from mesh_scout_geometry_repair import _direction, _finite_vector
+
+OPEN_NORMAL_COSINE = math.cos(math.radians(15))
 
 
 def _bad_edge(rows):
@@ -62,7 +65,69 @@ def _invalid_positions(faces, final_edges, old_defects, merged, points):
     return invalid
 
 
-def preview_local(points, faces, materials, uv):
+def open_corner_witness(state):
+    """Collect exact UV coordinates in all sets and unit normals in face order."""
+    widths = list(map(len, state['faces']))
+    count = sum(widths)
+    if not state['uvs'] or len(state['normals']) != count:
+        raise ValueError('LOCAL_OPEN_CORNER_DATA_REQUIRED')
+    uv_sets = []
+    for table in state['uvs'].values():
+        u, v, ids = table['u'], table['v'], table['ids']
+        if (table['counts'] != widths or len(ids) != count or len(u) != len(v)
+                or any(type(i) is not int or not 0 <= i < len(u) for i in ids)):
+            raise ValueError('LOCAL_OPEN_COMPLETE_UV_REQUIRED')
+        values = [(u[i], v[i]) for i in ids]
+        if any(not _finite_vector(value, 2) for value in values):
+            raise ValueError('LOCAL_OPEN_COMPLETE_UV_REQUIRED')
+        uv_sets.append(values)
+    normals = []
+    for normal in state['normals']:
+        if not _finite_vector(normal, 3):
+            raise ValueError('LOCAL_OPEN_CORNER_NORMAL_REQUIRED')
+        length = math.hypot(*normal)
+        if not length:
+            raise ValueError('LOCAL_OPEN_CORNER_NORMAL_REQUIRED')
+        normals.append(tuple(v / length for v in normal))
+    corners = list(zip(zip(*uv_sets), normals))
+    start = 0
+    result = []
+    for width in widths:
+        result.append(corners[start:start + width])
+        start += width
+    return result
+
+
+def _face_components(edge_map, face_count):
+    parent = list(range(face_count))
+
+    def find(face):
+        while face != parent[face]:
+            parent[face] = parent[parent[face]]
+            face = parent[face]
+        return face
+
+    for uses in edge_map.values():
+        if len(uses) == 2 and not _bad_edge(uses):
+            a, b = (find(row[0]) for row in uses)
+            parent[max(a, b)] = min(a, b)
+    return [find(face) for face in range(face_count)]
+
+
+def _witnessed_pair(first, second, faces, corners, components):
+    i, a, b = first
+    j, c, d = second
+    if components[i] != components[j]:
+        return False
+    for u, v in ((a, d), (b, c)):
+        left_uv, left_normal = corners[i][faces[i].index(u)]
+        right_uv, right_normal = corners[j][faces[j].index(v)]
+        if left_uv != right_uv or sum(x * y for x, y in zip(left_normal, right_normal)) < OPEN_NORMAL_COSINE:
+            return False
+    return True
+
+
+def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_corners=None):
     """Exact matches only. Retain original face coverage and every known defect."""
     if (not points or not faces or len(points) > MAX_VERTICES or len(faces) * 3 > MAX_CORNERS or
             len(materials) != len(faces) or any(not material for material in materials)):
@@ -96,25 +161,41 @@ def preview_local(points, faces, materials, uv):
                 protected.update(points[v] for v in faces[face])
         elif len(rows) == 1:
             boundary[tuple(sorted((points[a], points[b])))].append(rows[0])
-    if not old_defects and not duplicate_positions:
+    unmatched = [rows[0] for rows in boundary.values() if len(rows) == 1]
+    open_mode = open_corners is not None
+    if not old_defects and not duplicate_positions and not protect_opposing and not open_mode:
         raise ValueError('LOCAL_EXISTING_DEFECT_REQUIRED')
+    if protect_opposing and unmatched:
+        raise ValueError('LOCAL_UNMATCHED_OPEN_BOUNDARY')
+    if open_mode:
+        if not unmatched or len(open_corners) != len(faces) or any(len(row) != 3 for row in open_corners):
+            raise ValueError('LOCAL_OPEN_WITNESS_REQUIRED')
+        components = _face_components(original, len(faces))
+        protected.update(points[v] for _, a, b in unmatched for v in (a, b))
 
     vertex_groups = defaultdict(set)
     for face, material in zip(faces, materials):
         for v in face:
             vertex_groups[v].add(material)
     pairs = []
+    opposing_edges = 0
     for coordinates, rows in boundary.items():
         if len(rows) == 1:
             continue
         if len(rows) == 2:
             (i, a, b), (j, c, d) = rows
             if (i != j and points[a] == points[d] and points[b] == points[c] and materials[i] == materials[j]
-                    and vertex_groups[a] == vertex_groups[d] and vertex_groups[b] == vertex_groups[c]
-                    and sum(x * y for x, y in zip(directions[i], directions[j])) > -.999999):
-                pairs.append((a, b, c, d))
-                continue
+                    and vertex_groups[a] == vertex_groups[d] and vertex_groups[b] == vertex_groups[c]):
+                if sum(x * y for x, y in zip(directions[i], directions[j])) > -.999999:
+                    if not open_mode or _witnessed_pair(rows[0], rows[1], faces, open_corners, components):
+                        pairs.append((a, b, c, d))
+                        continue
+                elif protect_opposing:
+                    protected.update(points[v] for face in (faces[i], faces[j]) for v in face)
+                    opposing_edges += 1
         protected.update(coordinates)
+    if protect_opposing and not opposing_edges:
+        raise ValueError('LOCAL_OPPOSING_EDGE_EVIDENCE_REQUIRED')
 
     for _ in range(20):
         mapping, count = _union_map(len(points), pairs, points, protected)
@@ -129,15 +210,20 @@ def preview_local(points, faces, materials, uv):
                                  for rows in final.values() if _bad_edge(rows)}
             if resulting_defects != old_defects or any(points[i] != points[v] for i, v in enumerate(mapping)):
                 raise ValueError('LOCAL_MUTATED_DEFECT_OR_POSITION')
+            if open_mode and any(final.get(tuple(sorted((a, b)))) != [(face, a, b)] for face, a, b in unmatched):
+                raise ValueError('LOCAL_MUTATED_OPEN_BOUNDARY')
             reps = sorted(set(mapping))
             indices = {v: i for i, v in enumerate(reps)}
             after = metrics([points[v] for v in reps], [[indices[v] for v in face] for face in repaired], uv)
             before = metrics(points, faces, uv)
             if after['boundary_edges'] != before['boundary_edges'] - 2 * count:
                 raise ValueError('LOCAL_UNVERIFIED_BOUNDARY_CHANGE')
-            return mapping, {'algorithm': 'protected_exact_seams', 'paired_edges': count,
+            algorithm = 'open_shell_exact_seams' if open_mode else 'protected_exact_seams'
+            return mapping, {'algorithm': algorithm, 'paired_edges': count,
                              'protected_positions': len(protected), 'protected_defects': len(old_defects),
                              'duplicate_face_positions': len(duplicate_positions),
+                             'protected_opposing_edges': opposing_edges,
+                             'protected_open_edges': len(unmatched) if open_mode else 0,
                              'shape_deviation': 0.0, 'before': before, 'after': after}
         if not invalid - protected:
             break
