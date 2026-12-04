@@ -11,6 +11,8 @@ import sys
 from uuid import uuid4
 import zlib
 
+SPLIT_FACTORS = ('uv', 'normal', 'material', 'draw')
+
 
 def write(path, data):
     with path.open('x', encoding='utf-8') as stream:
@@ -42,16 +44,20 @@ def thumbnail(path):
                      chunk(b'IDAT', zlib.compress(b'\0\xb0\xb0\xb0')) + chunk(b'IEND', b''))
 
 
-def prepare(fbx, out, expected):
+def prepare(fbx, out, expected, factors=SPLIT_FACTORS, *, variants=('tri-indexed', 'tri-split'),
+            quads=True, control=None, split_vertex=None):
     from MeshScout_Quads import _Source
     from import_job import shading_proof, snapshot_hash
     from scene_worker import addresses, maya, save
 
-    if sha(fbx) != expected:
-        raise ValueError('AUTHOR_FBX_SHA_MISMATCH')
     cmds = maya.cmds
-    cmds.loadPlugin('fbxmaya', quiet=True)
-    cmds.file(str(fbx), i=True, type='FBX', preserveReferences=False, namespace='Authored')
+    if control is None:
+        if sha(fbx) != expected:
+            raise ValueError('AUTHOR_FBX_SHA_MISMATCH')
+        cmds.loadPlugin('fbxmaya', quiet=True)
+        cmds.file(str(fbx), i=True, type='FBX', preserveReferences=False, namespace='Authored')
+    else:
+        control(maya)
     missing = {}
     placeholder = out / 'missing-texture-fixture.png'
     for node in cmds.ls(type='file'):
@@ -68,7 +74,7 @@ def prepare(fbx, out, expected):
     if not mesh_names:
         raise ValueError('AUTHOR_NO_MESHES')
     truth = {}
-    for variant in ('tri-indexed', 'tri-split'):
+    for variant in variants:
         maya.load(original)
         job = out / variant
         job.mkdir()
@@ -100,8 +106,14 @@ def prepare(fbx, out, expected):
                     draw = sum(axis_positions[v] for v in tri) >= 3 * cut
                     indices = []
                     for v, c in zip(tri, corners):
-                        signature = (v, draw, state['materials'][face], tuple(state['normals'][c]), tuple(
-                            (uv['u'][uv['ids'][c]], uv['v'][uv['ids'][c]]) for uv in state['uvs'].values()))
+                        values = {
+                            'draw': draw, 'material': state['materials'][face],
+                            'normal': tuple(state['normals'][c]),
+                            'uv': tuple((uv['u'][uv['ids'][c]], uv['v'][uv['ids'][c]])
+                                        for uv in state['uvs'].values()),
+                        }
+                        split = split_vertex is None or split_vertex(path, v)
+                        signature = (v, *(values[factor] for factor in factors)) if split else (v,)
                         if signature not in stream_vertices:
                             stream_vertices[signature] = len(labels)
                             labels.append(v)
@@ -133,8 +145,8 @@ def prepare(fbx, out, expected):
             raise ValueError('FIXTURE_CHANGED_NAMES_OR_HAS_HISTORY')
         write(job / 'request.json', {'job': str(uuid4()), 'source_sha256': sha(scene),
                                      'meshes': sorted(snapshot_hash(n) for n in mesh_names),
-                                     'shading': shading_proof(mesh_names), 'tolerance': 0, 'quads': True})
-    if sha(fbx) != expected:
+                                     'shading': shading_proof(mesh_names), 'tolerance': 0, 'quads': quads})
+    if fbx is not None and sha(fbx) != expected:
         raise ValueError('AUTHOR_FBX_CHANGED')
     write(out / 'truth.json', {'fbx_sha256': expected, 'texture_fixture': missing, 'meshes': truth})
 

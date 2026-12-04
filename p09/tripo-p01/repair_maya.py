@@ -99,12 +99,14 @@ def write(name, before, representatives, faces, remap):
     adjacency = edges(faces)
     sharp = {tuple(sorted((remap[a], remap[b]))) for a, b in before['sharp']}
     iterator = om.MItMeshEdge(shape)
+    smoothing = []
     while not iterator.isDone():
         a, b = iterator.vertexId(0), iterator.vertexId(1)
         key = tuple(sorted((a, b)))
         connected = adjacency[key]
         smooth = key not in sharp and (len(connected) == 1 or all(
             normal_by_face[connected[0][0]][v] == normal_by_face[connected[1][0]][v] for v in (a, b)))
+        smoothing.append((iterator.index(), smooth))
         fn.setEdgeSmoothing(iterator.index(), smooth)
         iterator.next()
     fn.cleanupEdgeSmoothing()
@@ -121,6 +123,11 @@ def write(name, before, representatives, faces, remap):
         fn.lockFaceVertexNormals(lock_faces, lock_vertices)
         fn.setFaceVertexNormals([om.MVector(*n) for n in lock_values], lock_faces, lock_vertices,
                                 om.MSpace.kObject)
+        # Maya can harden shared edges when it stores explicit face-vertex normals.
+        for edge, smooth in smoothing:
+            if fn.isEdgeSmooth(edge) != smooth:
+                fn.setEdgeSmoothing(edge, smooth)
+        fn.cleanupEdgeSmoothing()
     by_group = {}
     for face, group in enumerate(before['materials']):
         by_group.setdefault(group, []).append(f'{shape_path}.f[{face}]')

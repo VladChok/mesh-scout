@@ -11,7 +11,7 @@ sys.path[:0] = [str(HERE.parent / 'tripo-p01'), str(HERE.parent / 'tripo-p01/dep
 import repair_maya as maya
 from repair_scene import file_hash, fingerprint, grouped_uv, plan, remapped, verify
 from mesh_scout_clean_maya import mesh_snapshot
-from local_seams import open_corner_witness, preview_local
+from local_seams import preview_local, validate_corner_data
 from import_job import shading_proof
 
 
@@ -94,19 +94,26 @@ def process(folder, report):
         strict_hold = row.get('reason')
         opposing = strict_hold == 'TOPOLOGY_WELD_HOLD: OPPOSING_COINCIDENT_SURFACES'
         open_border = strict_hold == 'TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES'
-        if mapping is None and (opposing or open_border or strict_hold in {
+        topology_hold = open_border or strict_hold in {
+            'TOPOLOGY_WELD_HOLD: PROTECTED_FACE_GROUP_BOUNDARY',
+            'TOPOLOGY_WELD_HOLD: PROTECTED_VERTEX_GROUP_BOUNDARY',
+            'TOPOLOGY_WELD_HOLD: AMBIGUOUS_BOUNDARY_EDGE',
+            'TOPOLOGY_WELD_HOLD: NON_OPPOSITE_BOUNDARY_EDGE',
+        }
+        if mapping is None and (opposing or topology_hold or strict_hold in {
             'TOPOLOGY_WELD_HOLD: SOURCE_NONMANIFOLD_EDGE',
             'TOPOLOGY_WELD_HOLD: SOURCE_INCONSISTENT_WINDING',
             'TOPOLOGY_WELD_HOLD: REPEATED_GEOMETRIC_FACE',
         }):
             try:
-                witness = open_corner_witness(state) if open_border else None
+                if topology_hold:
+                    validate_corner_data(state)
                 mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state),
-                                             protect_opposing=opposing, open_corners=witness)
+                                             protect_opposing=opposing, topology_witness=topology_hold)
             except ValueError as error:
                 row['local_reason'] = str(error)
             else:
-                row['status'] = 'PARTIAL' if open_border else 'PASS'
+                row['status'] = 'PARTIAL' if topology_hold else 'PASS'
                 row['strict_hold_reason'] = strict_hold
         rows[name] = row
         if mapping is None:
