@@ -8,6 +8,7 @@ on:
       - 'p09/tripo-p013/**'
       - 'p09/tripo-p014/**'
       - 'p09/tripo-p018/**'
+      - 'p09/tripo-p019/**'
       - 'p09/payload/maya/mesh_scout_geometry_repair.py'
       - 'p09/tests/*geometry_repair*'
       - '.github/workflows/tripo-p01.yml'
@@ -52,3 +53,10 @@ jobs:
         run: python -B -m unittest discover -s p09/tripo-p014 -p 'test_*.py'
       - name: Hybrid weld proof and conflict checks
         run: python -B p09/tripo-p018/test_weld_routes.py
+      - name: Build and validate the isolated capture parser
+        run: |
+          python -B p09/tripo-p019/stage_lab.py "$env:RUNNER_TEMP/p019-lab-ripper.js"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check "$env:RUNNER_TEMP/p019-lab-ripper.js"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check p09/tripo-p019/capture.cjs

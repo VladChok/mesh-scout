@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mesh Scout · Indexed draw fixture</title>
+<canvas width="520" height="380"></canvas>
+<script>
+'use strict';
+const gl = document.querySelector('canvas').getContext('webgl2');
+if (!gl) throw new Error('WebGL 2 required');
+const mode = new URLSearchParams(location.search).get('mode');
+const vertexSource = '#version 300 es\nin vec3 position;\nin vec2 uv;\nin vec3 normal;\nuniform mat4 modelMatrix;\nout vec2 texCoord;\nout vec3 shadeNormal;\nvoid main(){texCoord=uv;shadeNormal=normal;gl_Position=modelMatrix*vec4(position,1.0);}';
+const program = gl.createProgram();
+function shader(kind, source) {
+  const object = gl.createShader(kind);
+  gl.shaderSource(object, source);
+  gl.compileShader(object);
+  if (!gl.getShaderParameter(object, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(object));
+  gl.attachShader(program, object);
+}
+shader(gl.VERTEX_SHADER, vertexSource);
+shader(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;\nin vec2 texCoord;\nin vec3 shadeNormal;\nuniform vec4 baseColor;\nout vec4 color;\nvoid main(){color=baseColor*vec4(0.7+0.3*texCoord.x,0.7+0.3*shadeNormal.z,1.0,1.0);}');
+gl.linkProgram(program);
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+const attributes = gl.createBuffer();
+const positions = new Float32Array([
+  -.75,-.5,0, 0,0, 0,0,1,
+      0,-.5,0, .5,0, 0,0,1,
+    .75,-.5,0, 1,0, 0,0,1,
+  -.75, .5,0, 0,1, 0,0,1,
+      0, .5,0, .5,1, 0,0,1,
+    .75, .5,0, 1,1, 0,0,1,
+]);
+gl.bindBuffer(gl.ARRAY_BUFFER, attributes);
+gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+for (const [name, size, offset] of [['position', 3, 0], ['uv', 2, 12], ['normal', 3, 20]]) {
+  const id = gl.getAttribLocation(program, name);
+  gl.enableVertexAttribArray(id);
+  gl.vertexAttribPointer(id, size, gl.FLOAT, false, 32, offset);
+}
+const indexValues = new Uint16Array([0,1,4, 0,4,3, 1,2,5, 1,5,4]);
+function elementBuffer() {
+  const object = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, object);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indexValues, gl.STATIC_DRAW);
+  return object;
+}
+const primary = elementBuffer(), secondary = mode === 'other-index' ? elementBuffer() : primary;
+const model = gl.getUniformLocation(program, 'modelMatrix'), color = gl.getUniformLocation(program, 'baseColor');
+const matrix = new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+function frame() {
+  gl.clearColor(.05,.08,.1,1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  matrix[12] = 0;
+  gl.uniformMatrix4fv(model, false, matrix);
+  gl.uniform4f(color, .35,.83,.65,1);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, primary);
+  gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+  if (mode === 'rewrite') gl.bufferSubData(gl.ARRAY_BUFFER, 0, positions);
+  if (mode === 'shift') {
+    matrix[12] = .15;
+    gl.uniformMatrix4fv(model, false, matrix);
+  }
+  gl.uniform4f(color, .65,.4,.83,1);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, secondary);
+  if (mode === 'instanced') gl.drawElementsInstanced(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 12, 2);
+  else gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 12);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
