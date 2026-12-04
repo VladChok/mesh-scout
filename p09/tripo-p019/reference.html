@@ -1,0 +1,116 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mesh Scout · Static GLB replay</title>
+<script type="module">
+const bytes = await (await fetch('/model.glb')).arrayBuffer();
+const header = new DataView(bytes);
+const jsonLength = header.getUint32(12, true);
+const documentGLB = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 20, jsonLength)));
+const binaryOffset = 28 + jsonLength;
+const canvas = document.createElement('canvas');
+canvas.width = 860;
+canvas.height = 780;
+const gl = canvas.getContext('webgl2');
+if (!gl) throw new Error('WebGL 2 required');
+
+const program = gl.createProgram();
+function shader(kind, source) {
+  const shader = gl.createShader(kind);
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+  gl.attachShader(program, shader);
+}
+shader(gl.VERTEX_SHADER, `#version 300 es
+in vec3 position; in vec2 uv; in vec3 normal;
+uniform mat4 modelMatrix; uniform mat4 projectionMatrix;
+out vec2 texCoord; out vec3 shadeNormal;
+void main(){texCoord=uv;shadeNormal=normal;gl_Position=projectionMatrix*modelMatrix*vec4(position,1.0);}`);
+shader(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float;
+in vec2 texCoord; in vec3 shadeNormal; uniform sampler2D baseColorTexture; out vec4 color;
+void main(){color=vec4(texture(baseColorTexture,texCoord).rgb*(0.65+0.35*abs(shadeNormal.z)),1.0);}`);
+gl.linkProgram(program);
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+
+const views = new Map();
+function viewBytes(index) {
+  const view = documentGLB.bufferViews[index];
+  if (view.buffer !== 0 || view.extensions) throw new Error('Unsupported buffer view');
+  return new Uint8Array(bytes, binaryOffset + (view.byteOffset || 0), view.byteLength);
+}
+function bufferOf(index, target) {
+  if (!views.has(index)) {
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(target, buffer);
+    gl.bufferData(target, viewBytes(index), gl.STATIC_DRAW);
+    views.set(index, buffer);
+  }
+  return views.get(index);
+}
+
+const images = [];
+for (const image of documentGLB.images) {
+  const bitmap = await createImageBitmap(new Blob([viewBytes(image.bufferView)], { type: image.mimeType }));
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  bitmap.close();
+  images.push(texture);
+}
+
+const draws = [];
+const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+for (const node of documentGLB.nodes.filter(node => 'mesh' in node)) {
+  if (node.matrix || node.rotation || node.scale || node.translation || 'skin' in node) throw new Error('Static replay only');
+  for (const p of documentGLB.meshes[node.mesh].primitives) {
+    if (p.targets || (p.mode ?? 4) !== 4) throw new Error('Triangle replay only');
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    for (const [key, name, size] of [['POSITION','position',3], ['NORMAL','normal',3], ['TEXCOORD_0','uv',2]]) {
+      const a = documentGLB.accessors[p.attributes[key]];
+      if (a.componentType !== gl.FLOAT || a.normalized || a.sparse) throw new Error('Float replay only');
+      if (key === 'POSITION') for (let i = 0; i < 3; i++) {
+        lo[i] = Math.min(lo[i], a.min[i]); hi[i] = Math.max(hi[i], a.max[i]);
+      }
+      const location = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufferOf(a.bufferView, gl.ARRAY_BUFFER));
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location, size, gl.FLOAT, false, documentGLB.bufferViews[a.bufferView].byteStride || 0, a.byteOffset || 0);
+    }
+    const index = documentGLB.accessors[p.indices];
+    if (![gl.UNSIGNED_SHORT, gl.UNSIGNED_INT].includes(index.componentType) || index.sparse) throw new Error('Index replay only');
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufferOf(index.bufferView, gl.ELEMENT_ARRAY_BUFFER));
+    const material = documentGLB.materials[p.material].pbrMetallicRoughness;
+    const texture = images[documentGLB.textures[material.baseColorTexture.index].source];
+    draws.push({ vao, index, texture });
+    const a = documentGLB.accessors[p.indices];
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufferOf(a.bufferView, gl.ELEMENT_ARRAY_BUFFER));
+    const slot = documentGLB.materials[p.material].pbrMetallicRoughness.baseColorTexture.index;
+    draws.push({ vao, index: a, texture: images[documentGLB.textures[slot].source] });
+  }
+}
+const scale = 1.7 / Math.max(...lo.map((value, i) => hi[i] - value));
+const center = lo.map((value, i) => (value + hi[i]) / 2);
+const projection = new Float32Array([scale,0,0,0, 0,scale,0,0, 0,0,-scale,0,
+  -center[0]*scale,-center[1]*scale,center[2]*scale,1]);
+gl.uniformMatrix4fv(gl.getUniformLocation(program, 'projectionMatrix'), false, projection);
+gl.uniformMatrix4fv(gl.getUniformLocation(program, 'modelMatrix'), false, new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]));
+gl.uniform1i(gl.getUniformLocation(program, 'baseColorTexture'), 0);
+gl.enable(gl.DEPTH_TEST);
+document.body.append(canvas);
+function frame() {
+  gl.clearColor(.06,.08,.1,1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  for (const draw of draws) {
+    gl.bindVertexArray(draw.vao);
+    gl.bindTexture(gl.TEXTURE_2D, draw.texture);
+    gl.drawElements(gl.TRIANGLES, draw.index.count, draw.index.componentType, draw.index.byteOffset || 0);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
