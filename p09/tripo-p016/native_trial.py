@@ -45,7 +45,7 @@ def thumbnail(path):
 
 
 def prepare(fbx, out, expected, factors=SPLIT_FACTORS, *, variants=('tri-indexed', 'tri-split'),
-            quads=True, control=None, split_vertex=None):
+            quads=True, control=None, split_vertex=None, capture_indices=False):
     from MeshScout_Quads import _Source
     from import_job import shading_proof, snapshot_hash
     from scene_worker import addresses, maya, save
@@ -78,6 +78,7 @@ def prepare(fbx, out, expected, factors=SPLIT_FACTORS, *, variants=('tri-indexed
         maya.load(original)
         job = out / variant
         job.mkdir()
+        capture_maps = {}
         for path in mesh_names:
             src = _Source(path)
             state = maya.state(path)
@@ -102,6 +103,7 @@ def prepare(fbx, out, expected, factors=SPLIT_FACTORS, *, variants=('tri-indexed
                 axis_positions = [p[axis] for p in state['points']]
                 cut = (min(axis_positions) + max(axis_positions)) / 2
                 stream_vertices, labels, new_faces = {}, [], []
+                source_stream, capture_map = {}, []
                 for tri, face, corners in zip(triangles, owners, original_corners):
                     draw = sum(axis_positions[v] for v in tri) >= 3 * cut
                     indices = []
@@ -117,8 +119,13 @@ def prepare(fbx, out, expected, factors=SPLIT_FACTORS, *, variants=('tri-indexed
                         if signature not in stream_vertices:
                             stream_vertices[signature] = len(labels)
                             labels.append(v)
+                            if capture_indices:
+                                source_key = (v, *(values[factor] for factor in factors if factor != 'draw' and split))
+                                capture_map.append(source_stream.setdefault(source_key, len(source_stream)))
                         indices.append(stream_vertices[signature])
                     new_faces.append(indices)
+                if capture_indices:
+                    capture_maps[path] = capture_map
             corners = [c for row in original_corners for c in row]
             sharp = set(map(tuple, state['sharp']))
             new_state = state | {
@@ -146,6 +153,8 @@ def prepare(fbx, out, expected, factors=SPLIT_FACTORS, *, variants=('tri-indexed
         write(job / 'request.json', {'job': str(uuid4()), 'source_sha256': sha(scene),
                                      'meshes': sorted(snapshot_hash(n) for n in mesh_names),
                                      'shading': shading_proof(mesh_names), 'tolerance': 0, 'quads': quads})
+        if capture_maps:
+            write(job / 'test-capture-indices.json', {'source_sha256': sha(scene), 'parts': capture_maps})
     if fbx is not None and sha(fbx) != expected:
         raise ValueError('AUTHOR_FBX_CHANGED')
     write(out / 'truth.json', {'fbx_sha256': expected, 'texture_fixture': missing, 'meshes': truth})
@@ -242,7 +251,7 @@ def canonical(triangle):
     return min(triangle[i:] + triangle[:i] for i in range(3))
 
 
-def score(root, report_path):
+def score(root, report_path, *, include_artist=True):
     from MeshScout_Quads import _Source
     from scene_worker import maya
 
@@ -261,7 +270,7 @@ def score(root, report_path):
             staged[path] = (stats, mapping, {canonical(row): i for i, row in enumerate(recovered.faces)})
             if len(staged[path][2]) != len(recovered.faces):
                 raise ValueError(f'EVALUATION_AMBIGUOUS_TRIANGLE_OCCURRENCES {path}')
-        stages = read(job / 'v2.json')
+        stages = read(job / 'v2.json') if include_artist else {}
         v1 = repair.get('quads', {})
         stages['V1'] = {'scene': 'Smart Quads.mb' if v1.get('status') == 'PASS' else 'Repair.mb',
                         'parts': {path: {'output': v1.get('parts', {}).get(path, path),
@@ -320,6 +329,7 @@ def main():
     parser.add_argument('--sha256')
     parser.add_argument('--v2', type=Path)
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--v1-only', action='store_true')
     args = parser.parse_args()
     runtime = args.runtime.resolve()
     out = args.output.resolve()
@@ -332,7 +342,7 @@ def main():
         elif args.action == 'artist':
             artist_trial(out, args.v2.resolve())
         else:
-            score(out, args.report.resolve() if args.report else out / 'score.json')
+            score(out, args.report.resolve() if args.report else out / 'score.json', include_artist=not args.v1_only)
     finally:
         from maya import standalone
         standalone.uninitialize()

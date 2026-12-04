@@ -71,7 +71,7 @@ def run_quads(folder, before, textures):
             'parts': {source: row['shape'] for source, row in copies.items()}}
 
 
-def process(folder, report):
+def process(folder, report, *, topology_options=None):
     request = json.loads((folder / 'request.json').read_bytes())
     source = folder / 'source.mb'
     if file_hash(source) != request['source_sha256']:
@@ -108,8 +108,9 @@ def process(folder, report):
             try:
                 if topology_hold:
                     validate_corner_data(state)
+                options = topology_options(name, state) if topology_hold and topology_options else {}
                 mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state),
-                                             protect_opposing=opposing, topology_witness=topology_hold)
+                                             protect_opposing=opposing, topology_witness=topology_hold, **options)
             except ValueError as error:
                 row['local_reason'] = str(error)
             else:
