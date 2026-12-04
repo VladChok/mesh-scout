@@ -10,6 +10,7 @@ FILES = {
     'p09/tripo-p01/repair_maya.py': P09 / 'tripo-p01/repair_maya.py',
     'p09/tripo-p01/repair_scene.py': P09 / 'tripo-p01/repair_scene.py',
     'p09/tools/maya-quads/MeshScout_Quads.py': P09 / 'tools/maya-quads/MeshScout_Quads.py',
+    'p09/tools/maya-quads/v2_lab/mesh_incidence.py': P09 / 'tools/maya-quads/v2_lab/mesh_incidence.py',
     'LICENSE': P09 / 'payload/extension/LICENSE',
 }
 for name in ('MeshScout_AfterImport.py', 'maya_after_import.py', 'import_job.py', 'scene_worker.py',

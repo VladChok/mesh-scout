@@ -20,7 +20,7 @@ def build(output, wheel):
     wheel_pin = next(row for row in pins['artifacts'] if row['name'].endswith('.whl'))
     sources = {name: (HERE / name).read_bytes() for name in (
         '__init__.py', 'launch.py', 'v2_panel.py', 'hybrid_pairing.py', 'quad_pairing.py',
-        'normal_policy.py', 'README.md', 'donors.json')}
+        'normal_policy.py', 'mesh_incidence.py', 'README.md', 'donors.json')}
     baseline = 'deps/MeshScout_Quads.py'
     solver = f'donors/{wheel_pin["name"]}'
     sources[baseline] = windows_baseline((HERE.parent / 'MeshScout_Quads.py').read_bytes())

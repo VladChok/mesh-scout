@@ -15,6 +15,7 @@ from maya.api import OpenMaya as om
 
 HERE = Path(__file__).resolve().parent
 from .hybrid_pairing import hybrid_matching
+from .mesh_incidence import changed_incidence, edge_incidence
 from . import normal_policy
 from .normal_policy import NormalPolicy
 from .quad_pairing import edge, pair_map
@@ -171,6 +172,8 @@ def source_state(mesh):
 
 def verify_copy(source, target, rows, policy):
     joined = ms._check_edges(source, target.fn, rows)
+    if changed_incidence(edge_incidence(source.fn), edge_incidence(target.fn)):
+        raise ValueError('Maya изменила смежность рёбер. Копия не создана.')
     if any(smooth != source.edges[key][0] for key, (smooth, _) in target.edges.items()):
         raise ValueError('Изменилась жёсткость рёбер копии.')
     if policy == NormalPolicy.EDITABLE and any(not source.edges[key][0]
