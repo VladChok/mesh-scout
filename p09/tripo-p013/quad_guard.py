@@ -1,6 +1,23 @@
 """Verify Smart Quads V1 edge incidence in the disposable After Import worker."""
 import MeshScout_Quads as quads
 from v2_lab.mesh_incidence import changed_incidence, edge_incidence
+from v2_lab.quad_pairing import candidate_table, clear_choices
+
+
+def keep_clear_pairs(source, proposed):
+    eligible = {key: faces for key, (smooth, faces) in source.edges.items()
+                if source.joinable(key, smooth, faces, True)}
+    loops = quads._exportable_pairs(source, eligible)
+    clear = clear_choices(candidate_table(source, eligible, loops)[0])
+    result = {}
+    for row in proposed.values():
+        if row is None:
+            continue
+        _, (a, b) = row
+        diagonal = tuple(sorted(set(source.faces[a]).intersection(source.faces[b])))
+        if diagonal in clear:
+            result.update({a: row, b: None})
+    return result
 
 
 def verified_surface(transform, source, rows, original_edges):
@@ -29,7 +46,9 @@ def build_verified_copies(shapes, edges):
     result = {}
     for shape in shapes:
         source = quads._Source(shape)
-        pairs, _, _ = quads._choose(source, 30, True, True)
+        pairs, mode, _ = quads._choose(source, 30, True, True)
+        if pairs and mode == 'estimated':
+            pairs = keep_clear_pairs(source, pairs)
         parent = shape.rsplit('|', 1)[0]
         label = parent.rsplit('|', 1)[-1].rsplit(':', 1)[-1] + '_Quads'
         transform = cmds.ls(cmds.createNode('transform', name=':' + label), long=True)[0]

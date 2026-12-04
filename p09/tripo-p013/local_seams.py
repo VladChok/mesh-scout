@@ -114,17 +114,54 @@ def _face_components(edge_map, face_count):
     return [find(face) for face in range(face_count)]
 
 
-def _witnessed_pair(first, second, faces, corners, components):
+def _witnessed_pair(first, second, faces, corners, components, *, same_component=True):
     i, a, b = first
     j, c, d = second
-    if components[i] != components[j]:
+    if same_component and components[i] != components[j]:
         return False
     for u, v in ((a, d), (b, c)):
         left_uv, left_normal = corners[i][faces[i].index(u)]
         right_uv, right_normal = corners[j][faces[j].index(v)]
-        if left_uv != right_uv or sum(x * y for x, y in zip(left_normal, right_normal)) < OPEN_NORMAL_COSINE:
+        close = (sum(x * y for x, y in zip(left_normal, right_normal)) >= OPEN_NORMAL_COSINE
+                 if same_component else math.dist(left_normal, right_normal) <= 1e-5)
+        if left_uv != right_uv or not close:
             return False
     return True
+
+
+def _witnessed_chains(candidates, points):
+    """Require a continuous exact-attribute seam between the same two components."""
+    neighbors = defaultdict(lambda: defaultdict(list))
+    touches = defaultdict(set)
+    for group, a, b, c, d in candidates:
+        for u, v in ((a, d), (b, c)):
+            point = points[u]
+            neighbors[group][point].append(((a, b, c, d), (u, v)))
+            touches[point].add(group)
+    verified = []
+    for group, graph in neighbors.items():
+        seen = set()
+        for start in graph:
+            if start in seen:
+                continue
+            pending = [start]
+            seen.add(start)
+            chain = set()
+            valid = True
+            for point in pending:
+                entries = graph[point]
+                if len(entries) > 2 or len(touches[point]) != 1 or len({ids for _, ids in entries}) != 1:
+                    valid = False
+                for pair, _ in entries:
+                    chain.add(pair)
+                    for vertex in pair[:2]:
+                        neighbor = points[vertex]
+                        if neighbor not in seen:
+                            pending.append(neighbor)
+                            seen.add(neighbor)
+            if valid and len(chain) >= 3:
+                verified.extend(sorted(chain))
+    return verified
 
 
 def _boundary_conflicts(before, after, mapping, joined):
@@ -191,6 +228,7 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_
         for v in face:
             vertex_groups[v].add(material)
     pairs = []
+    cross = []
     opposing_edges = 0
     for coordinates, rows in boundary.items():
         if len(rows) == 1:
@@ -203,6 +241,12 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_
                     if not open_mode or _witnessed_pair(rows[0], rows[1], faces, open_corners, components):
                         pairs.append((a, b, c, d))
                         continue
+                    if (components[i] != components[j] and
+                            _witnessed_pair(rows[0], rows[1], faces, open_corners, components, same_component=False)):
+                        if components[i] < components[j]:
+                            cross.append(((components[i], components[j]), a, b, c, d))
+                        else:
+                            cross.append(((components[j], components[i]), c, d, a, b))
                     # A neighboring weld may change indices on this edge. Its
                     # incident face must remain unchanged in the candidate.
                     continue
@@ -212,6 +256,8 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_
         protected.update(coordinates)
     if protect_opposing and not opposing_edges:
         raise ValueError('LOCAL_OPPOSING_EDGE_EVIDENCE_REQUIRED')
+    chains = _witnessed_chains(cross, points)
+    pairs.extend(chains)
 
     for _ in range(20):
         mapping, count = _union_map(len(points), pairs, points, protected)
@@ -244,6 +290,7 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_
                              'duplicate_face_positions': len(duplicate_positions),
                              'protected_opposing_edges': opposing_edges,
                              'protected_open_edges': len(unmatched) if open_mode else 0,
+                             'cross_component_chain_candidates': len(chains),
                              'shape_deviation': 0.0, 'before': before, 'after': after}
         if not invalid - protected:
             break
