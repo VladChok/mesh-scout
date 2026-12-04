@@ -127,6 +127,19 @@ def _witnessed_pair(first, second, faces, corners, components):
     return True
 
 
+def _boundary_conflicts(before, after, mapping, joined):
+    """Verify that each boundary has exactly its planned incident faces."""
+    conflicts = set()
+    for positions, uses in before.items():
+        mapped = [(face, mapping[a], mapping[b]) for face, a, b in uses]
+        groups = (mapped,) if positions in joined else ([row] for row in mapped)
+        for group in groups:
+            _, a, b = group[0]
+            if after.get(tuple(sorted((a, b)))) != group:
+                conflicts.update(positions)
+    return conflicts
+
+
 def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_corners=None):
     """Exact matches only. Retain original face coverage and every known defect."""
     if (not points or not faces or len(points) > MAX_VERTICES or len(faces) * 3 > MAX_CORNERS or
@@ -190,6 +203,9 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_
                     if not open_mode or _witnessed_pair(rows[0], rows[1], faces, open_corners, components):
                         pairs.append((a, b, c, d))
                         continue
+                    # A neighboring weld may change indices on this edge. Its
+                    # incident face must remain unchanged in the candidate.
+                    continue
                 elif protect_opposing:
                     protected.update(points[v] for face in (faces[i], faces[j]) for v in face)
                     opposing_edges += 1
@@ -205,6 +221,10 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, open_
         final = edges(repaired)
         merged = {v for i, v in enumerate(mapping) if v != i}
         invalid = _invalid_positions(repaired, final, old_defects, merged, points)
+        if open_mode:
+            joined = {tuple(sorted((points[a], points[b]))) for a, b, _, _ in pairs
+                      if points[a] not in protected and points[b] not in protected}
+            invalid.update(_boundary_conflicts(boundary, final, mapping, joined))
         if not invalid:
             resulting_defects = {tuple(sorted((face, points[a], points[b]) for face, a, b in rows))
                                  for rows in final.values() if _bad_edge(rows)}

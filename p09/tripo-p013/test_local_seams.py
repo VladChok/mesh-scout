@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'payload/maya'))
-from local_seams import open_corner_witness, preview_local
+from local_seams import _boundary_conflicts, open_corner_witness, preview_local
 
 
 class LocalSeams(unittest.TestCase):
@@ -99,6 +99,15 @@ class LocalSeams(unittest.TestCase):
         corners = [[(((0, 0),), (0, 0, 1))] * 3] * len(faces)
         with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
             preview_local(points, faces, ['one'] * len(faces), None, open_corners=corners)
+
+    def test_boundary_audit_rejects_an_unselected_edge_closed_by_other_pairs(self):
+        seam = ((0, 0, 0), (1, 0, 0))
+        adjacent = ((1, 0, 0), (1, 1, 0))
+        before = {seam: [(0, 0, 1), (1, 3, 2)], adjacent: [(2, 3, 4)]}
+        candidate = {(0, 1): [(0, 0, 1), (1, 1, 0)], (1, 4): [(2, 1, 4)]}
+        mapping = [0, 1, 0, 1, 4]
+        self.assertEqual(_boundary_conflicts(before, candidate, mapping, {seam}), set())
+        self.assertEqual(_boundary_conflicts(before, candidate, mapping, set()), set(seam))
 
 
 class ReceiverIsolation(unittest.TestCase):

@@ -1,23 +1,6 @@
 """Verify Smart Quads V1 edge incidence in the disposable After Import worker."""
-from collections import defaultdict
-
 import MeshScout_Quads as quads
-
-
-def edge_incidence(mesh):
-    edges = defaultdict(list)
-    it = quads.om.MItMeshEdge(mesh.getPath())
-    while not it.isDone():
-        key = quads._edge(it.vertexId(0), it.vertexId(1))
-        edges[key].append(it.numConnectedFaces())
-        it.next()
-    return {key: tuple(sorted(uses)) for key, uses in edges.items()}
-
-
-def changed_incidence(source, target):
-    """Quad recovery may only remove an ordinary two-face diagonal."""
-    return {key for key, uses in target.items() if source.get(key) != uses} | {
-        key for key, uses in source.items() if key not in target and uses != (2,)}
+from v2_lab.mesh_incidence import changed_incidence, edge_incidence
 
 
 def verified_surface(transform, source, rows, original_edges):
