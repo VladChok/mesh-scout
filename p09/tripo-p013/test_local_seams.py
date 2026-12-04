@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'payload/maya'))
-from local_seams import _boundary_conflicts, _witnessed_chains, open_corner_witness, preview_local
+from local_seams import _boundary_conflicts, preview_local, validate_corner_data
 
 
 class LocalSeams(unittest.TestCase):
@@ -65,7 +65,7 @@ class LocalSeams(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'LOCAL_UNMATCHED_OPEN_BOUNDARY'):
             preview_local(points, faces, ['one'] * len(faces), None, protect_opposing=True)
 
-    def test_open_shell_weld_keeps_the_outer_border_and_respects_uv(self):
+    def test_open_shell_weld_keeps_the_outer_border_across_materials(self):
         points = [(x, y, 0) for y in range(5) for x in range(5)]
         faces = []
         for y in range(4):
@@ -75,38 +75,36 @@ class LocalSeams(unittest.TestCase):
         points.append(points[12])
         face = next(row for row in faces if row == [12, 13, 18])
         face[0] = 25
-        ids = [v for row in faces for v in row]
-        uv = {'counts': [3] * len(faces), 'ids': ids, 'u': [p[0] for p in points], 'v': [p[1] for p in points]}
-        state = {'faces': faces, 'uvs': {'map1': uv}, 'normals': [(0, 0, 1)] * len(ids)}
-        options = {'materials': ['one'] * len(faces), 'uv': None}
-        mapping, report = preview_local(points, faces, **options, open_corners=open_corner_witness(state))
+        materials = ['two' if row is face else 'one' for row in faces]
+        mapping, report = preview_local(points, faces, materials, None, topology_witness=True)
         self.assertEqual(mapping[25], 12)
         self.assertEqual(report['protected_open_edges'], 16)
         self.assertEqual(report['after']['boundary_edges'], 16)
 
-        state['uvs']['extra'] = uv | {'u': uv['u'][:-1] + [9]}
-        with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
-            preview_local(points, faces, **options, open_corners=open_corner_witness(state))
+        face[0] = 12
+        points[25] = points[10]
+        boundary_face = next(row for row in faces if row == [10, 11, 16])
+        boundary_face[0] = 25
+        mapping, report = preview_local(points, faces, materials, None, topology_witness=True)
+        self.assertEqual(mapping[25], 10)
+        self.assertEqual(report['after']['boundary_edges'], 16)
 
-        del state['uvs']['extra']
-        state['normals'] = [(0, 1, 0) if v == 25 else (0, 0, 1) for v in ids]
-        with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
-            preview_local(points, faces, **options, open_corners=open_corner_witness(state))
+    def test_corner_validation_accepts_differences_and_rejects_incomplete_uv(self):
+        state = {'faces': [[0, 1, 2], [0, 2, 3]], 'normal_locks': [False] * 6,
+                 'normals': [(0, 0, 1)] * 3 + [(0, 1, 0)] * 3,
+                 'uvs': {'map1': {'counts': [3, 3], 'ids': list(range(6)),
+                                 'u': [0, 1, 1, 4, 5, 4], 'v': [0, 0, 1, 0, 1, 1]}}}
+        validate_corner_data(state)
+        state['uvs']['map1']['ids'].pop()
+        with self.assertRaisesRegex(ValueError, 'LOCAL_OPEN_COMPLETE_UV_REQUIRED'):
+            validate_corner_data(state)
 
-    def test_open_shell_witness_cannot_join_two_separate_components(self):
-        points, faces = self.fixture()
-        points, faces = points[:6], faces[:2]
-        corners = [[(((0, 0),), (0, 0, 1))] * 3] * len(faces)
+    def test_long_identical_boundary_cannot_join_separate_components(self):
+        points = [(x, y, 0) for bounds in ((-1, 0), (0, 1)) for y in range(5) for x in bounds]
+        faces = [row for start in (0, 10) for a in range(start, start + 8, 2)
+                 for row in ([a, a + 1, a + 3], [a, a + 3, a + 2])]
         with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
-            preview_local(points, faces, ['one'] * len(faces), None, open_corners=corners)
-
-    def test_component_chain_requires_continuity_and_rejects_a_third_shell(self):
-        run = [(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)]
-        points = run * 3
-        chain = [((0, 1), i, i + 1, i + 5, i + 4) for i in range(3)]
-        self.assertEqual(len(_witnessed_chains(chain, points)), 3)
-        self.assertFalse(_witnessed_chains(chain[:2], points))
-        self.assertFalse(_witnessed_chains(chain + [((0, 2), 1, 2, 10, 9)], points))
+            preview_local(points, faces, ['one'] * len(faces), None, topology_witness=True)
 
     def test_boundary_audit_rejects_an_unselected_edge_closed_by_other_pairs(self):
         seam = ((0, 0, 0), (1, 0, 0))
