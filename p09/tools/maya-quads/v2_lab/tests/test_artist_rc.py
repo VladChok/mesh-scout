@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from v2_lab import build_lab, normal_policy
 from v2_lab.hybrid_pairing import hybrid_matching
 from v2_lab.normal_policy import NormalPolicy
-from v2_lab.quad_pairing import Candidate, global_matching
+from v2_lab.quad_pairing import Candidate, clear_choices, global_matching
 
 
 class Vec(tuple):
@@ -60,6 +60,12 @@ class NormalPolicyTests(unittest.TestCase):
 
 
 class MatchingTests(unittest.TestCase):
+    def test_estimated_v1_pairs_require_a_clear_alternative_margin(self):
+        first, second, weak, strong = (0, 1), (1, 2), (2, 3), (3, 4)
+        table = {first: Candidate((), (), (0, 1), .41), second: Candidate((), (), (1, 2), .39),
+                 weak: Candidate((), (), (3, 4), .17), strong: Candidate((), (), (4, 5), .44)}
+        self.assertEqual(clear_choices(table), {strong})
+
     def test_scope_and_manual_edge_removal(self):
         source = SimpleNamespace(
             points=list(map(Vec, [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)])),

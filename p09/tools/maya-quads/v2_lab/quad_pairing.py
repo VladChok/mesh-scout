@@ -75,6 +75,18 @@ def candidate_table(source, eligible, loops, protected=()):
     return candidates, by_side
 
 
+def clear_choices(candidates):
+    """Reuse the V2 clear-choice margins without its artist matching policy."""
+    by_face = defaultdict(list)
+    for key, item in candidates.items():
+        for face in item.faces:
+            by_face[face].append((item.base, key))
+    best = {face: sorted(entries, reverse=True)[:2] for face, entries in by_face.items()}
+    return {key for key, item in candidates.items() if item.base >= 0.18 and all(
+        item.base - next((score for score, other in best[face] if other != key), 0) >= 0.045
+        for face in item.faces)}
+
+
 def topology_influence(source, candidates, by_side):
     pending = {key: val.base for key, val in candidates.items()}
     heap = [(-score, key) for key, score in pending.items()]

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'payload/maya'))
-from local_seams import _boundary_conflicts, open_corner_witness, preview_local
+from local_seams import _boundary_conflicts, _witnessed_chains, open_corner_witness, preview_local
 
 
 class LocalSeams(unittest.TestCase):
@@ -99,6 +99,14 @@ class LocalSeams(unittest.TestCase):
         corners = [[(((0, 0),), (0, 0, 1))] * 3] * len(faces)
         with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
             preview_local(points, faces, ['one'] * len(faces), None, open_corners=corners)
+
+    def test_component_chain_requires_continuity_and_rejects_a_third_shell(self):
+        run = [(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)]
+        points = run * 3
+        chain = [((0, 1), i, i + 1, i + 5, i + 4) for i in range(3)]
+        self.assertEqual(len(_witnessed_chains(chain, points)), 3)
+        self.assertFalse(_witnessed_chains(chain[:2], points))
+        self.assertFalse(_witnessed_chains(chain + [((0, 2), 1, 2, 10, 9)], points))
 
     def test_boundary_audit_rejects_an_unselected_edge_closed_by_other_pairs(self):
         seam = ((0, 0, 0), (1, 0, 0))
