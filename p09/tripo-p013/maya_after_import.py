@@ -152,6 +152,7 @@ class AfterImport:
                 text = 'Импорт уже обработан' if existing else 'Копия сохранена'
                 text += f' · сшито вершин: {report["vertices_merged"]}'
                 text += f' · HOLD: {report["held_parts"]}' if report['held_parts'] else ''
+                text += f' · частично: {report["partial_parts"]}' if report.get('partial_parts') else ''
                 if quad.get('status') == 'PASS':
                     text += f' · квадов: {quad["quads"]}'
                 elif quad:

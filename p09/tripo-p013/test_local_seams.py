@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'payload/maya'))
-from local_seams import preview_local
+from local_seams import open_corner_witness, preview_local
 
 
 class LocalSeams(unittest.TestCase):
@@ -64,6 +64,41 @@ class LocalSeams(unittest.TestCase):
         faces.pop()
         with self.assertRaisesRegex(ValueError, 'LOCAL_UNMATCHED_OPEN_BOUNDARY'):
             preview_local(points, faces, ['one'] * len(faces), None, protect_opposing=True)
+
+    def test_open_shell_weld_keeps_the_outer_border_and_respects_uv(self):
+        points = [(x, y, 0) for y in range(5) for x in range(5)]
+        faces = []
+        for y in range(4):
+            for x in range(4):
+                a = 5 * y + x
+                faces.extend(([a, a + 1, a + 6], [a, a + 6, a + 5]))
+        points.append(points[12])
+        face = next(row for row in faces if row == [12, 13, 18])
+        face[0] = 25
+        ids = [v for row in faces for v in row]
+        uv = {'counts': [3] * len(faces), 'ids': ids, 'u': [p[0] for p in points], 'v': [p[1] for p in points]}
+        state = {'faces': faces, 'uvs': {'map1': uv}, 'normals': [(0, 0, 1)] * len(ids)}
+        options = {'materials': ['one'] * len(faces), 'uv': None}
+        mapping, report = preview_local(points, faces, **options, open_corners=open_corner_witness(state))
+        self.assertEqual(mapping[25], 12)
+        self.assertEqual(report['protected_open_edges'], 16)
+        self.assertEqual(report['after']['boundary_edges'], 16)
+
+        state['uvs']['extra'] = uv | {'u': uv['u'][:-1] + [9]}
+        with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
+            preview_local(points, faces, **options, open_corners=open_corner_witness(state))
+
+        del state['uvs']['extra']
+        state['normals'] = [(0, 1, 0) if v == 25 else (0, 0, 1) for v in ids]
+        with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
+            preview_local(points, faces, **options, open_corners=open_corner_witness(state))
+
+    def test_open_shell_witness_cannot_join_two_separate_components(self):
+        points, faces = self.fixture()
+        points, faces = points[:6], faces[:2]
+        corners = [[(((0, 0),), (0, 0, 1))] * 3] * len(faces)
+        with self.assertRaisesRegex(ValueError, 'LOCAL_NO_SAFE_PAIRS'):
+            preview_local(points, faces, ['one'] * len(faces), None, open_corners=corners)
 
 
 class ReceiverIsolation(unittest.TestCase):

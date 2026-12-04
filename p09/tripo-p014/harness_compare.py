@@ -157,14 +157,15 @@ def main():
 
     rows = pair_reports(reports, quad_map)
     regression = any(row['introduced_issues'] or row['unexpected_changes'] for row in rows)
-    warning = worker['held_parts'] or any(row['existing_issues'] for row in rows) or any(
+    warning = worker['held_parts'] or worker.get('partial_parts') or any(row['existing_issues'] for row in rows) or any(
         report['issues'] for report in reports.values()) or receipt.get('raw_status') == 'RAW_IMPORTED_WITH_WARNINGS'
     status = 'HOLD' if regression else 'WARN' if warning else 'PASS'
     result = {'status': status, 'source_glb_sha256': before_glb, 'job': worker['job'],
               'receipt_sha256': sha(args.receipt), 'mesh_scout_report_sha256': sha(job / 'report.json'),
               'forge_commit': FORGE_COMMIT, 'harness_sha256': sha(tool), 'maya_api': 20260300,
               'clean_status': receipt.get('clean_status'), 'raw_status': receipt.get('raw_status'),
-              'mesh_scout_held_parts': worker['held_parts'], 'scenes': scene_pins, 'parts': rows}
+              'mesh_scout_held_parts': worker['held_parts'], 'mesh_scout_partial_parts': worker.get('partial_parts', 0),
+              'scenes': scene_pins, 'parts': rows}
     (out / 'comparison.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f'{status} | {len(quad_map)} delivered parts | {out}')
     return int(status == 'HOLD')

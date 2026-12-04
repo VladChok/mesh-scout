@@ -11,7 +11,7 @@ sys.path[:0] = [str(HERE.parent / 'tripo-p01'), str(HERE.parent / 'tripo-p01/dep
 import repair_maya as maya
 from repair_scene import file_hash, fingerprint, grouped_uv, plan, remapped, verify
 from mesh_scout_clean_maya import mesh_snapshot
-from local_seams import preview_local
+from local_seams import open_corner_witness, preview_local
 from import_job import shading_proof
 
 
@@ -93,18 +93,20 @@ def process(folder, report):
         mapping, row = plan(state, tolerance_percent=request['tolerance'])
         strict_hold = row.get('reason')
         opposing = strict_hold == 'TOPOLOGY_WELD_HOLD: OPPOSING_COINCIDENT_SURFACES'
-        if mapping is None and (opposing or strict_hold in {
+        open_border = strict_hold == 'TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES'
+        if mapping is None and (opposing or open_border or strict_hold in {
             'TOPOLOGY_WELD_HOLD: SOURCE_NONMANIFOLD_EDGE',
             'TOPOLOGY_WELD_HOLD: SOURCE_INCONSISTENT_WINDING',
             'TOPOLOGY_WELD_HOLD: REPEATED_GEOMETRIC_FACE',
         }):
             try:
+                witness = open_corner_witness(state) if open_border else None
                 mapping, row = preview_local(state['points'], state['faces'], state['materials'], grouped_uv(state),
-                                             protect_opposing=opposing)
+                                             protect_opposing=opposing, open_corners=witness)
             except ValueError as error:
                 row['local_reason'] = str(error)
             else:
-                row['status'] = 'PASS'
+                row['status'] = 'PARTIAL' if open_border else 'PASS'
                 row['strict_hold_reason'] = strict_hold
         rows[name] = row
         if mapping is None:
@@ -124,7 +126,8 @@ def process(folder, report):
     output.rename(folder / 'Repair.mb')
     report.update(status='PASS', job=request['job'], repair='Repair.mb', textures=len(textures),
                   vertices_merged=sum(len(before[name]['points']) - len(part[0]) for name, part in mappings.items()),
-                  held_parts=sum(row['status'] == 'HOLD' for row in rows.values()))
+                  held_parts=sum(row['status'] == 'HOLD' for row in rows.values()),
+                  partial_parts=sum(row['status'] == 'PARTIAL' for row in rows.values()))
     if request['quads']:
         try:
             report['quads'] = run_quads(folder, names, textures)
