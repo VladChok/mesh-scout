@@ -58,7 +58,7 @@ def controls(maya):
     charts(fn, points, faces, set())
 
 
-def run(args):
+def run(args, *, configure=None, capture_indices=False, control_builder=controls):
     for folder in ('tripo-p013', 'tripo-p01', 'tripo-p01/dependencies', 'tools/maya-quads'):
         sys.path.append(str(args.runtime / folder))
     from scene_worker import maya, process
@@ -71,6 +71,9 @@ def run(args):
             job.mkdir(parents=True)
             for filename in ('source.mb', 'request.json'):
                 (job / filename).write_bytes((seed / 'tri-split' / filename).read_bytes())
+            if capture_indices and (seed / 'tri-split/test-capture-indices.json').is_file():
+                trace = 'test-capture-indices.json'
+                (job / trace).write_bytes((seed / 'tri-split' / trace).read_bytes())
             (root / 'truth.json').write_bytes((seed / 'truth.json').read_bytes())
         else:
             root.mkdir(parents=True)
@@ -80,11 +83,14 @@ def run(args):
             if anchored and args.fbx is not None:
                 raise ValueError('Anchored fixtures are defined only for the control panel')
             prepare(args.fbx, root, args.sha256, SPLIT_FACTORS if factor == 'combined' else (factor,),
-                    variants=('tri-split',), quads=False, control=controls if args.fbx is None else None,
-                    split_vertex=anchored_corner if anchored else None)
+                    variants=('tri-split',), quads=False, control=control_builder if args.fbx is None else None,
+                    split_vertex=anchored_corner if anchored else None, capture_indices=capture_indices)
         report = {}
         try:
-            process(job, report)
+            if configure is None:
+                process(job, report)
+            else:
+                process(job, report, topology_options=configure(job, report))
         except (KeyError, OSError, RuntimeError, ValueError) as error:
             report.update(status='HOLD', reason=str(error))
         write(job / 'report.json', report)

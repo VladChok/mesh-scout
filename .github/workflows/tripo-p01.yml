@@ -7,6 +7,7 @@ on:
       - 'p09/tripo-p012/**'
       - 'p09/tripo-p013/**'
       - 'p09/tripo-p014/**'
+      - 'p09/tripo-p018/**'
       - 'p09/payload/maya/mesh_scout_geometry_repair.py'
       - 'p09/tests/*geometry_repair*'
       - '.github/workflows/tripo-p01.yml'
@@ -49,3 +50,5 @@ jobs:
           python -m zipfile -t "$env:RUNNER_TEMP/MeshScout-P013-Maya-AfterImport.zip"
       - name: External Harness comparison
         run: python -B -m unittest discover -s p09/tripo-p014 -p 'test_*.py'
+      - name: Hybrid weld proof and conflict checks
+        run: python -B p09/tripo-p018/test_weld_routes.py

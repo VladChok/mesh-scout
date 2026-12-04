@@ -111,7 +111,45 @@ def _boundary_conflicts(before, after, mapping, joined):
     return conflicts
 
 
-def preview_local(points, faces, materials, uv, *, protect_opposing=False, topology_witness=False):
+def _audit_plan(points, faces, pairs, protected, old_defects, boundary):
+    mapping, count = _union_map(len(points), pairs, points, protected)
+    repaired = [[mapping[v] for v in face] for face in faces]
+    final = edges(repaired)
+    merged = {v for i, v in enumerate(mapping) if v != i}
+    invalid = _invalid_positions(repaired, final, old_defects, merged, points)
+    if boundary is not None:
+        joined = {tuple(sorted((points[a], points[b]))) for a, b, _, _ in pairs
+                  if points[a] not in protected and points[b] not in protected}
+        invalid.update(_boundary_conflicts(boundary, final, mapping, joined))
+    return mapping, final, repaired, count, invalid
+
+
+def _accommodate_cross_groups(groups, indexed, points, protected, audit):
+    """Keep verified indexed welds fixed and reject competing groups atomically."""
+    indexed_positions = {points[v] for pair in indexed for v in pair}
+    unavailable = protected | indexed_positions
+    candidates = []
+    for group in groups:
+        touched = {points[v] for pair in group for v in pair}
+        if not touched.intersection(unavailable):
+            candidates.append((touched, group))
+    for _ in range(20):
+        if not candidates:
+            break
+        cross = [pair for _, group in candidates for pair in group]
+        proposed = audit(indexed + cross, protected)
+        invalid = proposed[-1]
+        if not invalid:
+            return proposed, len(cross)
+        remaining = [(touched, group) for touched, group in candidates if not touched.intersection(invalid)]
+        if len(remaining) == len(candidates):
+            break
+        candidates = remaining
+    return None, 0
+
+
+def preview_local(points, faces, materials, uv, *, protect_opposing=False, topology_witness=False,
+                  cross_plan=None, include_indexed=True):
     """Exact matches only. Retain original face coverage and every known defect."""
     if (not points or not faces or len(points) > MAX_VERTICES or len(faces) * 3 > MAX_CORNERS or
             len(materials) != len(faces) or any(not material for material in materials)):
@@ -159,6 +197,7 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, topol
             for v in face:
                 vertex_groups[v].add(material)
     pairs = []
+    cross_rows = []
     opposing_edges = 0
     held_disconnected = 0
     for coordinates, rows in boundary.items():
@@ -173,6 +212,8 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, topol
                 if not compatible:
                     if topology_witness:
                         held_disconnected += 1
+                        if cross_plan is not None and sum(x * y for x, y in zip(directions[i], directions[j])) > -.999999:
+                            cross_rows.append((groups[i], groups[j], rows[0], rows[1]))
                     else:
                         protected.update(coordinates)
                     continue
@@ -185,19 +226,26 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, topol
         protected.update(coordinates)
     if protect_opposing and not opposing_edges:
         raise ValueError('LOCAL_OPPOSING_EDGE_EVIDENCE_REQUIRED')
+
+    def audit(selected, excluded):
+        return _audit_plan(points, faces, selected, excluded, old_defects, boundary if topology_witness else None)
+
+    if topology_witness and not include_indexed:
+        pairs.clear()
+    if not pairs and not cross_rows:
+        raise ValueError('LOCAL_NO_SAFE_PAIRS')
     for _ in range(20):
-        mapping, count = _union_map(len(points), pairs, points, protected)
-        if not count:
-            raise ValueError('LOCAL_NO_SAFE_PAIRS')
-        repaired = [[mapping[v] for v in face] for face in faces]
-        final = edges(repaired)
-        merged = {v for i, v in enumerate(mapping) if v != i}
-        invalid = _invalid_positions(repaired, final, old_defects, merged, points)
-        if topology_witness:
-            joined = {tuple(sorted((points[a], points[b]))) for a, b, _, _ in pairs
-                      if points[a] not in protected and points[b] not in protected}
-            invalid.update(_boundary_conflicts(boundary, final, mapping, joined))
+        mapping, final, repaired, count, invalid = audit(pairs, protected)
         if not invalid:
+            accepted_cross = 0
+            if cross_rows:
+                indexed = [p for p in pairs if points[p[0]] not in protected and points[p[1]] not in protected]
+                cross = cross_plan(cross_rows, points)
+                proposed, accepted_cross = _accommodate_cross_groups(cross, indexed, points, protected, audit)
+                if proposed is not None:
+                    mapping, final, repaired, count, _ = proposed
+            if not count:
+                raise ValueError('LOCAL_NO_SAFE_PAIRS')
             resulting_defects = {tuple(sorted((face, points[a], points[b]) for face, a, b in rows))
                                  for rows in final.values() if _bad_edge(rows)}
             if resulting_defects != old_defects or any(points[i] != points[v] for i, v in enumerate(mapping)):
@@ -215,6 +263,7 @@ def preview_local(points, faces, materials, uv, *, protect_opposing=False, topol
                              'protected_opposing_edges': opposing_edges,
                              'protected_open_edges': len(unmatched) if topology_witness else 0,
                              'disconnected_candidates': held_disconnected,
+                             'cross_component_paired_edges': accepted_cross,
                              'shape_deviation': 0.0, 'before': before, 'after': after}
         if not invalid - protected:
             break
