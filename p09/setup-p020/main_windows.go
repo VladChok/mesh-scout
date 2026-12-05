@@ -137,13 +137,15 @@ func cli() error {
 		case "install", "repair", "uninstall", "recover":
 			var recovered bool
 			recovered, err = action(o, mode, nil)
-			report = fmt.Sprintf("P02.1 %s complete (pending transaction recovered: %t)", mode, recovered)
+			if err == nil {
+				report = fmt.Sprintf("P02.1 %s complete (pending transaction recovered: %t)", mode, recovered)
+			}
 		default:
 			err = errors.New("choose status, install, repair, uninstall, recover or -verify-bundle")
 		}
 	}
 	if err != nil {
-		report = "HOLD · " + err.Error() + "\r\n" + report
+		report = strings.TrimSpace("HOLD · " + err.Error() + "\r\n" + report)
 	}
 	if *output != "" {
 		if writeErr := os.WriteFile(filepath.Clean(*output), []byte(report+"\r\n"), 0600); writeErr != nil {

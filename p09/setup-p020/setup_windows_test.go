@@ -229,7 +229,7 @@ func TestOverlayKeepsExistingReceiverChromeAndRollback(t *testing.T) {
 	for name, raw := range pinned {
 		require(t, l.write(name, raw))
 	}
-	before := []byte("# other studio tools\r\n" + strings.ReplaceAll(oldHook, "\n", "\r\n"))
+	before := []byte("# other studio tools\r\n" + oldHook + "\n# existing Maya preferences\r\n")
 	require(t, l.write(startup, before))
 	native := filepath.Join(l.app, "config", "native-host.json")
 	require(t, l.reg.set(&native))

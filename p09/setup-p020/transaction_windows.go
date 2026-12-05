@@ -254,6 +254,13 @@ func hookFor(raw []byte, value string) []byte {
 	return []byte(value)
 }
 
+func hasApprovedHook(raw []byte, value string) bool {
+	// Some Maya profiles have a pre-existing CRLF userSetup and a managed
+	// hook appended with LF. Normalize only the comparison, never the file.
+	normalized := bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
+	return bytes.Count(normalized, []byte(value)) == 1
+}
+
 func receiverHook(raw []byte) ([]byte, error) {
 	block := hookFor(raw, hook)
 	if bytes.Count(raw, block) == 1 {
@@ -280,7 +287,7 @@ func startHook(raw []byte, overlay bool) ([]byte, error) {
 	base := raw
 	var err error
 	if overlay {
-		if !bytes.Contains(raw, hookFor(raw, hook)) && !bytes.Contains(raw, hookFor(raw, oldHook)) {
+		if !hasApprovedHook(raw, hook) && !hasApprovedHook(raw, oldHook) {
 			return nil, errors.New("existing Receiver startup uses an unrecognised hook")
 		}
 	} else {
@@ -305,8 +312,8 @@ func removeHook(raw, baseline []byte) ([]byte, error) {
 		return nil, errors.New("the After Import startup hook was edited and needs review")
 	}
 	raw = bytes.Replace(raw, addon, nil, 1)
-	if bytes.Contains(baseline, hookFor(baseline, hook)) ||
-		(bytes.Contains(baseline, hookFor(baseline, oldHook)) && bytes.Contains(raw, hookFor(raw, oldHook))) {
+	if hasApprovedHook(baseline, hook) ||
+		(hasApprovedHook(baseline, oldHook) && hasApprovedHook(raw, oldHook)) {
 		return raw, nil
 	}
 	block := hookFor(raw, hook)
