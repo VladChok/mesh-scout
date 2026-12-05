@@ -1,0 +1,56 @@
+name: P02.0 Windows Setup
+
+on:
+  pull_request:
+    paths:
+      - p09/setup-p020/**
+      - p09/native/**
+      - .github/workflows/p020-windows-setup.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check native host protocol
+        working-directory: p09/native
+        run: go test -v .
+      - name: Build and check reproducibility
+        run: |
+          python p09/setup-p020/build.py --out p09/setup-p020/dist
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python p09/setup-p020/build.py --out p09/setup-p020/dist/rebuild
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $first = Get-FileHash p09/setup-p020/dist/MeshScout-Setup-P020-x64.exe
+          $second = Get-FileHash p09/setup-p020/dist/rebuild/MeshScout-Setup-P020-x64.exe
+          if ($first.Hash -ne $second.Hash) { throw 'Rebuild hash mismatch' }
+      - name: Run the Windows EXE and verify its embedded contents
+        working-directory: p09/setup-p020/dist
+        run: |
+          $process = Start-Process -FilePath (Resolve-Path 'MeshScout-Setup-P020-x64.exe') -ArgumentList '-verify-bundle', '-report', 'verified.txt' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Windows EXE verification failed' }
+          Get-Content verified.txt
+      - name: Test Windows install, repair, interrupted recovery and uninstall
+        working-directory: p09/setup-p020
+        run: go test -v .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeshScout-P020-Windows-x64
+          path: |
+            p09/setup-p020/dist/MeshScout-Setup-P020-x64.exe
+            p09/setup-p020/dist/SHA256SUMS.txt
+            p09/setup-p020/dist/payload-manifest.json

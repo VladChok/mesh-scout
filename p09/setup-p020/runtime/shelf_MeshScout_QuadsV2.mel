@@ -1,0 +1,5 @@
+global proc shelf_MeshScout_QuadsV2 () {
+    shelfButton -annotation "Mesh Scout - manual Smart Quads V2" -label "Smart Quads V2"
+        -docTag "MeshScoutP020V2" -image1 "polyQuad.png" -sourceType "python"
+        -command "import os, runpy\nfrom pathlib import Path\nrunpy.run_path(str(Path(os.environ['LOCALAPPDATA']) / 'MeshScout/workbench/P01.9-Artist-RC/SmartQuadsV2/launch.py'))['show']()";
+}
