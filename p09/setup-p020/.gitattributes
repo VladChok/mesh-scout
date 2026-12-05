@@ -1,0 +1,3 @@
+** text eol=lf
+stable/** -text -whitespace
+stable/*.zip binary

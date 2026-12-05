@@ -1,0 +1,5 @@
+global proc shelf_MeshScout_Repair () {
+    shelfButton -annotation "Mesh Scout - After Import" -label "Repair + Quads"
+        -docTag "MeshScoutP020Repair" -image1 "polyMergeVertex.png" -sourceType "python"
+        -command "import os, runpy\nfrom pathlib import Path\nrunpy.run_path(str(Path(os.environ['LOCALAPPDATA']) / 'MeshScout/workbench/P01.9-Artist-RC/AfterImport/p09/tripo-p013/MeshScout_AfterImport.py'))['open_panel']()";
+}
