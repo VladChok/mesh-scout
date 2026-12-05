@@ -192,7 +192,7 @@ func (w *wizard) start(mode string) {
 				case "install", "repair":
 					r.note += "Setup verified. Launch Maya and finish Chrome activation if needed."
 				case "uninstall":
-					r.note += "P02.0 setup removed. Remove Mesh Scout from chrome://extensions if it is still listed."
+					r.note += "P02.1 removed. On a first-time install, also remove the unpacked entry from Chrome."
 				}
 			}
 		}
@@ -232,7 +232,7 @@ func (w *wizard) command(id int) {
 	case actionRepair:
 		w.start("repair")
 	case actionUninstall:
-		if message(w.window, "Remove P02.0 from this Maya profile? Imported models, job results and other tools remain available.", 0x24) == 6 {
+		if message(w.window, "Remove P02.1 from this Maya profile? Imported models, job results and other tools remain available.", 0x24) == 6 {
 			w.start("uninstall")
 		}
 	case actionCheck:
@@ -266,7 +266,7 @@ func (w *wizard) command(id int) {
 		}
 	case openExtension:
 		if !w.check.present {
-			message(w.window, "Install P02.0 first.", 0x40)
+			message(w.window, "Install P02.1 first.", 0x40)
 		} else if err := openTarget(filepath.Join(w.check.location.app, "extension")); err != nil {
 			message(w.window, err.Error(), 0x30)
 		}
@@ -294,7 +294,7 @@ func runWizard() error {
 	w := wizard{done: make(chan workerResult, 1)}
 	w.instance, _, _ = kernel32.NewProc("GetModuleHandleW").Call(0)
 	cursor, _, _ := user32.NewProc("LoadCursorW").Call(0, 32512)
-	className, _ := syscall.UTF16PtrFromString("MeshScout.P020.Setup")
+	className, _ := syscall.UTF16PtrFromString("MeshScout.P021.Setup")
 	callback := syscall.NewCallback(func(window uintptr, msg uint32, a, b uintptr) uintptr {
 		switch msg {
 		case wmCommand:

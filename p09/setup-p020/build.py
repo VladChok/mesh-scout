@@ -13,7 +13,7 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 STABLE = HERE / "stable"
-EXE_NAME = "MeshScout-Setup-P020-x64.exe"
+EXE_NAME = "MeshScout-Setup-P021-x64.exe"
 EXTENSION_ID = "phnlbpccdjaoiekeaideeabkmfjpmlmi"
 
 
@@ -67,6 +67,15 @@ def frozen_payload():
     chrome_files["popup.html"] = html.replace("Blender: 127.0.0.1:17553 · Maya:".encode(), b"Maya:")
     payload = {f"app/extension/{k}": v for k, v in chrome_files.items()}
     payload.update({f"app/workbench/P01.9-Artist-RC/{k}": v for k, v in rc_files.items()})
+    # Keep the previous workbench and both shelf targets byte exact. The
+    # installed P02.1 service has its own path and uses the frozen algorithms.
+    addon = "app/workbench/P02.1/"
+    payload.update({f"{addon}{k}": v for k, v in rc_files.items() if k.startswith("AfterImport/")})
+    source = HERE.parent / "tripo-p013"
+    for name in ("after_import_service.py", "import_job.py", "maya_after_import.py",
+                 "presentation.py", "scene_worker.py"):
+        payload[f"{addon}AfterImport/p09/tripo-p013/{name}"] = (source / name).read_bytes().replace(b"\r\n", b"\n")
+    payload[addon + "startup.py"] = (HERE / "runtime/mesh_scout_p021_startup.py").read_bytes()
     for name, expected in pins["receiver"].items():
         data = (STABLE / "receiver" / name).read_bytes()
         checks(sha(data) == expected, f"Receiver failed its production pin: {name}")
@@ -100,11 +109,13 @@ def main():
                           sort_keys=True, indent=2).encode() + b"\n"
     archive = HERE / "embedded.zip"
     # STORE avoids varying zlib output across build runners.
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as z:
+    temporary = archive.with_suffix(".pending")
+    with zipfile.ZipFile(temporary, "w", zipfile.ZIP_STORED) as z:
         for name, data in sorted({**payload, "manifest.json": manifest}.items()):
             member = zipfile.ZipInfo(name, date_time=(2026, 12, 5, 0, 0, 0))
             member.create_system = 0
             z.writestr(member, data)
+    temporary.replace(archive)
     executable = output / EXE_NAME
     subprocess.run([options.go, "build", *flags, "-H=windowsgui -buildid=",
                     "-o", executable, "."], cwd=HERE, env=env, check=True)

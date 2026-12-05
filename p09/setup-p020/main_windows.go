@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-const setupTitle = "Mesh Scout P02.0 • Windows Setup"
+const setupTitle = "Mesh Scout P02.1 • Windows Setup"
 
 type assessment struct {
 	location locations
@@ -46,7 +46,7 @@ func assess(o parameters) (assessment, error) {
 func (a assessment) report() string {
 	state := "Ready for a new installation"
 	if a.present {
-		state = "P02.0 is installed"
+		state = "P02.1 is installed"
 	}
 	if len(a.problems) != 0 {
 		state = "Prerequisites need attention"
@@ -101,7 +101,7 @@ func action(o parameters, mode string, step func(string) error) (bool, error) {
 			return recovered, err
 		}
 		if s == nil {
-			return recovered, errors.New("no P02.0 installation to repair; choose Install")
+			return recovered, errors.New("no P02.1 installation to repair; choose Install")
 		}
 	}
 	return recovered, l.install(paths, step)
@@ -124,7 +124,7 @@ func cli() error {
 	if *verify {
 		var files map[string][]byte
 		files, err = loadPayload()
-		report = fmt.Sprintf("P02.0 embedded payload verified: %d files", len(files))
+		report = fmt.Sprintf("P02.1 embedded payload verified: %d files", len(files))
 	} else {
 		switch mode := options.Arg(0); mode {
 		case "status":
@@ -137,7 +137,7 @@ func cli() error {
 		case "install", "repair", "uninstall", "recover":
 			var recovered bool
 			recovered, err = action(o, mode, nil)
-			report = fmt.Sprintf("P02.0 %s complete (pending transaction recovered: %t)", mode, recovered)
+			report = fmt.Sprintf("P02.1 %s complete (pending transaction recovered: %t)", mode, recovered)
 		default:
 			err = errors.New("choose status, install, repair, uninstall, recover or -verify-bundle")
 		}

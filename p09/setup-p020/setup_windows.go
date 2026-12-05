@@ -34,7 +34,8 @@ const hostManifest = "app/config/native-host-p020.json"
 const config = "app/config/setup-p020.json"
 const pairPath = "app/config/pair.json"
 const startup = "maya/scripts/userSetup.py"
-const receipt = "app/setup-p020/receipt.json"
+const receipt = "app/setup-p021/receipt.json"
+const addonPrefix = "app/workbench/P02.1/"
 const hook = "\n# >>> MeshScout P020 approved Maya Bridge\nimport maya.utils as _meshscout_p020_utils\n_meshscout_p020_utils.executeDeferred(\"import os, runpy; runpy.run_path(os.path.join(os.environ['LOCALAPPDATA'], 'MeshScout', 'workbench', 'p020_startup.py'))['start']()\")\n# <<< MeshScout P020\n"
 
 var validToken = regexp.MustCompile(`^[A-Za-z0-9_-]{32,128}$`)

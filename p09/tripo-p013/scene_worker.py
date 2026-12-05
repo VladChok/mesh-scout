@@ -143,6 +143,19 @@ def process(folder, report, *, topology_options=None):
             report['quads'] = {'status': 'HOLD', 'reason': str(error)}
     report['scene_sha256'] = {name: file_hash(folder / name) for name, ready in (
         ('Repair.mb', True), ('Smart Quads.mb', report.get('quads', {}).get('status') == 'PASS')) if ready}
+    if request.get('viewport'):
+        from presentation import export_transfer
+
+        scene = 'Smart Quads.mb' if 'Smart Quads.mb' in report['scene_sha256'] else 'Repair.mb'
+        try:
+            if file_hash(folder / scene) != report['scene_sha256'][scene]:
+                raise ValueError('PRESENT_SAVED_SCENE_HASH_HOLD')
+            maya.load(folder / scene)
+            parts = report['quads']['parts'] if scene == 'Smart Quads.mb' else {name: name for name in names}
+            report['viewport_sha256'] = export_transfer(folder, parts, scene)
+            report['viewport_scene'] = scene
+        except (KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
+            report['viewport_reason'] = str(error)
 
 
 if __name__ == '__main__':

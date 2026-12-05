@@ -1,9 +1,10 @@
-name: P02.0 Windows Setup
+name: P02.1 Windows Setup
 
 on:
   pull_request:
     paths:
       - p09/setup-p020/**
+      - p09/tripo-p013/**
       - p09/native/**
       - .github/workflows/p020-windows-setup.yml
   workflow_dispatch:
@@ -35,13 +36,13 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python p09/setup-p020/build.py --out p09/setup-p020/dist/rebuild
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $first = Get-FileHash p09/setup-p020/dist/MeshScout-Setup-P020-x64.exe
-          $second = Get-FileHash p09/setup-p020/dist/rebuild/MeshScout-Setup-P020-x64.exe
+          $first = Get-FileHash p09/setup-p020/dist/MeshScout-Setup-P021-x64.exe
+          $second = Get-FileHash p09/setup-p020/dist/rebuild/MeshScout-Setup-P021-x64.exe
           if ($first.Hash -ne $second.Hash) { throw 'Rebuild hash mismatch' }
       - name: Run the Windows EXE and verify its embedded contents
         working-directory: p09/setup-p020/dist
         run: |
-          $process = Start-Process -FilePath (Resolve-Path 'MeshScout-Setup-P020-x64.exe') -ArgumentList '-verify-bundle', '-report', 'verified.txt' -Wait -PassThru
+          $process = Start-Process -FilePath (Resolve-Path 'MeshScout-Setup-P021-x64.exe') -ArgumentList '-verify-bundle', '-report', 'verified.txt' -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw 'Windows EXE verification failed' }
           Get-Content verified.txt
       - name: Test Windows install, repair, interrupted recovery and uninstall
@@ -49,8 +50,8 @@ jobs:
         run: go test -v .
       - uses: actions/upload-artifact@v4
         with:
-          name: MeshScout-P020-Windows-x64
+          name: MeshScout-P021-Windows-x64
           path: |
-            p09/setup-p020/dist/MeshScout-Setup-P020-x64.exe
+            p09/setup-p020/dist/MeshScout-Setup-P021-x64.exe
             p09/setup-p020/dist/SHA256SUMS.txt
             p09/setup-p020/dist/payload-manifest.json
