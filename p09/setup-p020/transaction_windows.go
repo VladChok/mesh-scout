@@ -286,22 +286,22 @@ func removeHook(raw, baseline []byte) ([]byte, error) {
 	return bytes.Replace(raw, block, old, 1), nil
 }
 
-func equivalentShelf(name string, raw, expected []byte) bool {
-	if !strings.HasPrefix(name, "maya/prefs/shelves/shelf_MeshScout_") || len(raw) > 8192 {
+func equivalentShelf(name string, raw []byte) bool {
+	// Maya 2026.3 expands its shelves the first time it saves preferences.
+	// Recognize that serialization while holding if the artist changed anything.
+	pins := map[string]string{
+		"maya/prefs/shelves/shelf_MeshScout_Repair.mel":  "6559332f617e096c43eb0c98058b3a1e3b9c3e47d8c08a4bcf1a3469fc71ec89",
+		"maya/prefs/shelves/shelf_MeshScout_QuadsV2.mel": "deca493615a9aecc980dbeca893b163e6e7ade807b5501c84be29c2f77efb20d",
+	}
+	expected, ok := pins[name]
+	if !ok || len(raw) > 8192 {
 		return false
 	}
-	tag := []byte(`-docTag "MeshScoutP020Repair"`)
-	if strings.HasSuffix(name, "_QuadsV2.mel") {
-		tag = []byte(`-docTag "MeshScoutP020V2"`)
+	lines := bytes.Split(raw, []byte("\n"))
+	for i, line := range lines {
+		lines[i] = bytes.TrimRight(line, " \t\r")
 	}
-	command := bytes.SplitN(expected, []byte(`-command "`), 2)
-	if len(command) != 2 {
-		return false
-	}
-	command = bytes.SplitN(command[1], []byte(`";`), 2)
-	return bytes.Count(raw, []byte("shelfButton")) == 1 &&
-		bytes.Count(raw, tag) == 1 && bytes.Contains(raw, command[0]) &&
-		bytes.Count(raw, []byte(";")) == 4 && bytes.Count(raw, []byte("global proc")) == 1
+	return sha(bytes.Join(lines, []byte("\n"))) == expected
 }
 
 func (l locations) install(paths runtimePaths, step func(string) error) error {
@@ -378,7 +378,7 @@ func (l locations) install(paths runtimePaths, step func(string) error) error {
 		if err != nil {
 			return err
 		}
-		if same(raw, target) || equivalentShelf(name, raw, target) {
+		if same(raw, target) || equivalentShelf(name, raw) {
 			continue
 		}
 		entry, owned := s.Files[name]
@@ -417,10 +417,6 @@ func (l locations) uninstall(step func(string) error) error {
 	if regOld != nil && !sameRegistry(regOld, &s.RegCurrent) {
 		return errors.New("Chrome Native Messaging registration no longer belongs to P02.0")
 	}
-	expected, err := loadPayload()
-	if err != nil {
-		return err
-	}
 	t := transaction{Profile: l.profile, RegOld: regOld, RegNew: s.RegPrevious}
 	for _, name := range sorted(s.Files) {
 		entry := s.Files[name]
@@ -431,7 +427,7 @@ func (l locations) uninstall(step func(string) error) error {
 		if same(raw, entry.Before) {
 			continue
 		}
-		if raw != nil && sha(raw) != entry.Hash && !equivalentShelf(name, raw, expected[name]) {
+		if raw != nil && sha(raw) != entry.Hash && !equivalentShelf(name, raw) {
 			if name != startup {
 				return fmt.Errorf("managed file was edited; uninstall is on hold: %s", name)
 			}

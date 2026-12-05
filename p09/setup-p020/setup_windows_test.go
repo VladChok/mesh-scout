@@ -238,3 +238,33 @@ func TestActualPrerequisitesAndStage(t *testing.T) {
 	}
 	require(t, l.install(paths, nil))
 }
+
+func TestMaintenanceAfterMayaSavedShelves(t *testing.T) {
+	root := os.Getenv("MESHSCOUT_P020_QA_SAVED_PROFILE")
+	if root == "" {
+		t.Skip("requires the isolated Maya test to save both generated shelves")
+	}
+	l := isolated(t, root)
+	receipt, err := l.status()
+	require(t, err)
+	if receipt == nil || !strings.HasPrefix(filepath.Base(root), "maya-stage-") {
+		t.Fatal("expected a private installer staging receipt")
+	}
+	files := []string{"maya/prefs/shelves/shelf_MeshScout_Repair.mel", "maya/prefs/shelves/shelf_MeshScout_QuadsV2.mel"}
+	for _, name := range files {
+		raw := readRequired(t, l, name)
+		if !equivalentShelf(name, raw) || equivalentShelf(name, bytes.ReplaceAll(raw, []byte("-width 35"), []byte("-width 40"))) {
+			t.Fatalf("unexpected Maya serialization or edited shelf accepted: %s", name)
+		}
+	}
+	var p runtimePaths
+	require(t, json.Unmarshal(readRequired(t, l, config), &p))
+	require(t, l.install(p, nil))
+	require(t, l.uninstall(nil))
+	for _, name := range files {
+		missing(t, l, name)
+	}
+	if _, err := os.Stat(filepath.Join(l.app, "p013-jobs")); err != nil {
+		t.Fatalf("generated Maya results directory was not retained: %v", err)
+	}
+}
