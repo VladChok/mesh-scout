@@ -59,7 +59,7 @@ def read_receipt(path):
     return receipt
 
 
-def select_asset(job_id, receipt):
+def select_asset(job_id, receipt, *, include_shapes=False):
     journal = receipt['transaction_journal']
     namespace = 'MS_' + job_id.replace('-', '')
     digest = receipt['payload_sha256']
@@ -103,24 +103,30 @@ def select_asset(job_id, receipt):
             row['name']: row['face_corner_data_sha256'] for row in proof['meshes']}:
         # Receiver's legacy hash serializes exactly the same mesh snapshot.
         raise ValueError('SOURCE_CORNER_DATA_CHANGED')
-    return sorted(roots), sorted(hashes.values()), shading_proof(meshes)
+    result = sorted(roots), sorted(hashes.values()), shading_proof(meshes)
+    return (*result, meshes) if include_shapes else result
 
 
-def stage(receipt_path, job_dir, tolerance, quads):
+def stage(receipt_path, job_dir, tolerance, quads, *, viewport=False, expected=None):
     receipt = read_receipt(receipt_path)
     job_id = receipt_path.parent.name
+    if expected is not None and receipt != expected:
+        raise ValueError('RECEIPT_CHANGED_HOLD')
     roots, hashes, shading = select_asset(job_id, receipt)
     job_dir.mkdir(parents=True)
     scene = job_dir / 'source.mb'
-    previous = cmds.ls(selection=True, long=True) or []
+    previous = om.MGlobal.getActiveSelectionList()
     try:
-        cmds.select(roots, replace=True)
+        selected = om.MSelectionList()
+        for root in roots:
+            selected.add(root)
+        om.MGlobal.setActiveSelectionList(selected)
         cmds.file(str(scene), exportSelected=True, type='mayaBinary', preserveReferences=False)
     finally:
-        cmds.select(previous, replace=True) if previous else cmds.select(clear=True)
+        om.MGlobal.setActiveSelectionList(previous)
     with scene.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     (job_dir / 'request.json').write_text(json.dumps({'job': job_id, 'source_sha256': digest,
                                                        'meshes': hashes, 'shading': shading,
-                                                       'tolerance': tolerance, 'quads': quads}),
+                                                       'tolerance': tolerance, 'quads': quads, 'viewport': viewport}),
                                            encoding='utf-8')

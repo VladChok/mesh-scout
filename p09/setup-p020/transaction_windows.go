@@ -12,8 +12,9 @@ import (
 	"unsafe"
 )
 
-const journal = "app/setup-p020/pending.json"
+const journal = "app/setup-p021/pending.json"
 const oldHook = "\n# >>> MeshScout P09 approved Maya Bridge\nimport maya.utils as _ms_utils\n_ms_utils.executeDeferred('import mesh_scout_maya; mesh_scout_maya.start()')\n# <<< MeshScout P09\n"
+const addonHook = "\n# >>> MeshScout P021 approved After Import\nimport maya.utils as _meshscout_p021_utils\n_meshscout_p021_utils.executeDeferred(\"import os, runpy; runpy.run_path(os.path.join(os.environ['LOCALAPPDATA'], 'MeshScout', 'workbench', 'P02.1', 'startup.py'))['start']()\")\n# <<< MeshScout P021\n"
 
 type ownedFile struct {
 	Before []byte
@@ -25,6 +26,7 @@ type state struct {
 	Files       map[string]ownedFile
 	RegPrevious *string
 	RegCurrent  string
+	Overlay     bool
 }
 
 type operation struct {
@@ -94,11 +96,11 @@ func (l locations) status() (*state, error) {
 		return nil, err
 	}
 	var result state
-	if err := json.Unmarshal(raw, &result); err != nil || result.Files == nil || result.RegCurrent == "" {
-		return nil, errors.New("the P02.0 maintenance receipt is incomplete")
+	if err := json.Unmarshal(raw, &result); err != nil || result.Files == nil || (!result.Overlay && result.RegCurrent == "") {
+		return nil, errors.New("the P02.1 maintenance receipt is incomplete")
 	}
 	if !strings.EqualFold(result.Profile, l.profile) {
-		return nil, fmt.Errorf("P02.0 ownership belongs to the Maya profile %s", result.Profile)
+		return nil, fmt.Errorf("P02.1 ownership belongs to the Maya profile %s", result.Profile)
 	}
 	return &result, nil
 }
@@ -252,7 +254,14 @@ func hookFor(raw []byte, value string) []byte {
 	return []byte(value)
 }
 
-func startHook(raw []byte) ([]byte, error) {
+func hasApprovedHook(raw []byte, value string) bool {
+	// Some Maya profiles have a pre-existing CRLF userSetup and a managed
+	// hook appended with LF. Normalize only the comparison, never the file.
+	normalized := bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
+	return bytes.Count(normalized, []byte(value)) == 1
+}
+
+func receiverHook(raw []byte) ([]byte, error) {
 	block := hookFor(raw, hook)
 	if bytes.Count(raw, block) == 1 {
 		return raw, nil
@@ -274,7 +283,39 @@ func startHook(raw []byte) ([]byte, error) {
 	return append(bytes.Clone(raw), block...), nil
 }
 
+func startHook(raw []byte, overlay bool) ([]byte, error) {
+	base := raw
+	var err error
+	if overlay {
+		if !hasApprovedHook(raw, hook) && !hasApprovedHook(raw, oldHook) {
+			return nil, errors.New("existing Receiver startup uses an unrecognised hook")
+		}
+	} else {
+		base, err = receiverHook(raw)
+		if err != nil {
+			return nil, err
+		}
+	}
+	block := hookFor(base, addonHook)
+	if bytes.Count(base, block) == 1 {
+		return base, nil
+	}
+	if bytes.Contains(base, []byte("MeshScout P021")) {
+		return nil, errors.New("the After Import startup marker was edited")
+	}
+	return append(bytes.Clone(base), block...), nil
+}
+
 func removeHook(raw, baseline []byte) ([]byte, error) {
+	addon := hookFor(raw, addonHook)
+	if bytes.Count(raw, addon) != 1 {
+		return nil, errors.New("the After Import startup hook was edited and needs review")
+	}
+	raw = bytes.Replace(raw, addon, nil, 1)
+	if hasApprovedHook(baseline, hook) ||
+		(hasApprovedHook(baseline, oldHook) && hasApprovedHook(raw, oldHook)) {
+		return raw, nil
+	}
 	block := hookFor(raw, hook)
 	if bytes.Count(raw, block) != 1 {
 		return nil, errors.New("the Maya startup hook was edited and needs review")
@@ -320,6 +361,24 @@ func (l locations) install(paths runtimePaths, step func(string) error) error {
 	if err != nil {
 		return err
 	}
+	overlay := oldState != nil && oldState.Overlay
+	if oldState == nil || overlay {
+		overlay, err = l.existingBaseline(candidate)
+		if err != nil {
+			return err
+		}
+		if oldState != nil && !overlay {
+			return errors.New("the previous Mesh Scout baseline is missing")
+		}
+	}
+	if overlay {
+		for name := range candidate {
+			if !strings.HasPrefix(name, addonPrefix) {
+				delete(candidate, name)
+			}
+		}
+		return l.planInstall(candidate, oldState, regOld, regOld, true, step)
+	}
 	native, err := l.target(hostManifest)
 	if err != nil {
 		return err
@@ -340,12 +399,10 @@ func (l locations) install(paths runtimePaths, step func(string) error) error {
 			}
 		}
 	}
-	s := state{Profile: l.profile, Files: map[string]ownedFile{}, RegPrevious: regOld, RegCurrent: native}
 	if oldState != nil {
 		if regOld != nil && !sameRegistry(regOld, &oldState.RegCurrent) {
 			return errors.New("another Chrome Native Messaging host now uses the Mesh Scout name")
 		}
-		s = *oldState
 	} else if regOld != nil && !strings.EqualFold(*regOld, filepath.Join(l.app, "config", "native-host.json")) {
 		return errors.New("another Chrome Native Messaging host already uses the Mesh Scout name")
 	}
@@ -363,15 +420,50 @@ func (l locations) install(paths runtimePaths, step func(string) error) error {
 		"name": "com.meshscout.bridge", "description": "Mesh Scout authenticated Maya connection",
 		"path": exe, "type": "stdio", "allowed_origins": []string{extensionOrigin + "/"},
 	})
+	return l.planInstall(candidate, oldState, regOld, &native, false, step)
+}
+
+func (l locations) existingBaseline(candidate map[string][]byte) (bool, error) {
+	previous, err := l.read("app/workbench/P01.9-Artist-RC/README.md")
+	if err != nil || previous == nil {
+		return false, err
+	}
+	for _, name := range sorted(candidate) {
+		if !strings.HasPrefix(name, "app/workbench/P01.9-Artist-RC/") && !strings.HasPrefix(name, "maya/scripts/") {
+			continue
+		}
+		raw, err := l.read(name)
+		if err != nil || !same(raw, candidate[name]) {
+			return false, fmt.Errorf("the existing Mesh Scout baseline differs: %s", name)
+		}
+	}
+	pairing, err := l.read(pairPath)
+	var value pair
+	if err != nil || json.Unmarshal(pairing, &value) != nil || value.Origin != extensionOrigin ||
+		!validToken.MatchString(value.Token) {
+		return false, errors.New("the existing Mesh Scout pairing is unavailable")
+	}
+	return true, nil
+}
+
+func (l locations) planInstall(candidate map[string][]byte, oldState *state, regOld, regNew *string,
+	overlay bool, step func(string) error) error {
+	s := state{Profile: l.profile, Files: map[string]ownedFile{}, RegPrevious: regOld, Overlay: overlay}
+	if regNew != nil {
+		s.RegCurrent = *regNew
+	}
+	if oldState != nil {
+		s = *oldState
+	}
 	setup, err := l.read(startup)
 	if err != nil {
 		return err
 	}
-	candidate[startup], err = startHook(setup)
+	candidate[startup], err = startHook(setup, overlay)
 	if err != nil {
 		return err
 	}
-	t := transaction{Profile: l.profile, RegOld: regOld, RegNew: &native}
+	t := transaction{Profile: l.profile, RegOld: regOld, RegNew: regNew}
 	for _, name := range sorted(candidate) {
 		target := candidate[name]
 		raw, err := l.read(name)
@@ -414,10 +506,14 @@ func (l locations) uninstall(step func(string) error) error {
 	if err != nil {
 		return err
 	}
-	if regOld != nil && !sameRegistry(regOld, &s.RegCurrent) {
-		return errors.New("Chrome Native Messaging registration no longer belongs to P02.0")
+	if !s.Overlay && regOld != nil && !sameRegistry(regOld, &s.RegCurrent) {
+		return errors.New("Chrome Native Messaging registration no longer belongs to P02.1")
 	}
-	t := transaction{Profile: l.profile, RegOld: regOld, RegNew: s.RegPrevious}
+	regNew := s.RegPrevious
+	if s.Overlay {
+		regNew = regOld
+	}
+	t := transaction{Profile: l.profile, RegOld: regOld, RegNew: regNew}
 	for _, name := range sorted(s.Files) {
 		entry := s.Files[name]
 		raw, err := l.read(name)

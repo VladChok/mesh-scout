@@ -15,7 +15,7 @@ FILES = {
     'LICENSE': P09 / 'payload/extension/LICENSE',
 }
 for name in ('MeshScout_AfterImport.py', 'maya_after_import.py', 'import_job.py', 'scene_worker.py',
-             'local_seams.py', 'quad_guard.py'):
+             'local_seams.py', 'quad_guard.py', 'after_import_service.py', 'presentation.py'):
     FILES[f'p09/tripo-p013/{name}'] = HERE / name
 for name in ('mesh_scout_clean_maya.py', 'mesh_scout_clean_topology.py', 'mesh_scout_geometry_repair.py'):
     FILES[f'p09/tripo-p01/dependencies/{name}'] = P09 / 'payload/maya' / name

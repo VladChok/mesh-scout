@@ -212,6 +212,61 @@ func TestInterruptedJournal(t *testing.T) {
 	}
 }
 
+func TestOverlayKeepsExistingReceiverChromeAndRollback(t *testing.T) {
+	l := isolated(t, t.TempDir())
+	payload, err := loadPayload()
+	require(t, err)
+	pinned := map[string][]byte{
+		pairPath:                      jsonData(map[string]string{"origin": extensionOrigin, "token": strings.Repeat("a", 43)}),
+		"app/extension/popup.html":    []byte("installed extension may have different setup controls"),
+		"app/setup-p020/receipt.json": []byte("previous setup data retained by P02.1"),
+	}
+	for name, raw := range payload {
+		if strings.HasPrefix(name, "app/workbench/P01.9-Artist-RC/") || strings.HasPrefix(name, "maya/scripts/") {
+			pinned[name] = raw
+		}
+	}
+	for name, raw := range pinned {
+		require(t, l.write(name, raw))
+	}
+	before := []byte("# other studio tools\r\n" + oldHook + "\n# existing Maya preferences\r\n")
+	require(t, l.write(startup, before))
+	native := filepath.Join(l.app, "config", "native-host.json")
+	require(t, l.reg.set(&native))
+	require(t, l.install(runtimePaths{}, nil))
+	installed := readRequired(t, l, startup)
+	if !bytes.HasPrefix(installed, before) || !bytes.Contains(installed, hookFor(installed, addonHook)) {
+		t.Fatal("overlay changed the approved Receiver hook or failed to add its own")
+	}
+	s, err := l.status()
+	require(t, err)
+	if s == nil || !s.Overlay {
+		t.Fatal("existing workbench was not treated as an overlay")
+	}
+	for _, name := range sorted(payload) {
+		if strings.HasPrefix(name, addonPrefix) && !same(payload[name], readRequired(t, l, name)) {
+			t.Fatal("overlay payload failed verification", name)
+		}
+	}
+	unrelated := []byte("# user edited while P02.1 installed\r\n")
+	require(t, l.write(startup, append(installed, unrelated...)))
+	require(t, l.uninstall(nil))
+	if !same(readRequired(t, l, startup), append(before, unrelated...)) {
+		t.Fatal("the P01.9 Receiver hook and external edits were not restored")
+	}
+	for name, raw := range pinned {
+		if !same(raw, readRequired(t, l, name)) {
+			t.Fatalf("overlay changed retained file %s", name)
+		}
+	}
+	host, err := l.reg.read()
+	require(t, err)
+	if !sameRegistry(host, &native) {
+		t.Fatal("overlay changed the existing native host")
+	}
+	missing(t, l, addonPrefix+"startup.py")
+}
+
 func TestOccupiedPort(t *testing.T) {
 	s, err := net.Listen("tcp4", "127.0.0.1:0")
 	require(t, err)
